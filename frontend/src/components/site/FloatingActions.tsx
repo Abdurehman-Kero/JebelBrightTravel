@@ -1,0 +1,49 @@
+import { MessageCircle, Phone, Send } from "lucide-react";
+import { agency } from "@/content/agency";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { btn } from "@/components/ui/styles";
+import { ChatLinks } from "./ChatLinks";
+
+const popover = "absolute bottom-full mb-3 w-64 rounded-2xl border border-line bg-white p-2 shadow-pop";
+
+/** Phones: a fixed bar with the three actions that matter most (decision: help is one tap away). */
+export function MobileActionBar({ t, requestHref }: { t: Dictionary["common"]; requestHref: string }) {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <div className="grid h-[var(--action-bar-h)] grid-cols-3 items-center gap-2 px-3">
+        <a href={`tel:${agency.mainPhone.tel}`} className={btn("outline", "md")}>
+          <Phone className="size-4.5" aria-hidden="true" />
+          {t.call}
+        </a>
+        <details data-popover className="relative">
+          <summary className={`${btn("outline", "md")} w-full`}>
+            <MessageCircle className="size-4.5" aria-hidden="true" />
+            {t.chat}
+          </summary>
+          <div className={`${popover} start-1/2 -translate-x-1/2 rtl:translate-x-1/2`}>
+            <ChatLinks t={t} />
+          </div>
+        </details>
+        <a href={requestHref} className={btn("accent", "md")}>
+          <Send className={`size-4.5 rtl:-scale-x-100`} aria-hidden="true" />
+          {t.request}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** Wide screens: a chat button in the bottom-right corner (the language pill sits bottom-left). */
+export function ChatButton({ t }: { t: Dictionary["common"] }) {
+  return (
+    <details data-popover dir="ltr" className="fixed bottom-6 right-6 z-40 hidden lg:block">
+      <summary className="flex h-12 items-center gap-2 rounded-full bg-navy ps-4 pe-5 font-semibold text-white shadow-pop ring-1 ring-white/10 hover:bg-navy-800">
+        <MessageCircle className="size-5 text-sky" aria-hidden="true" />
+        {t.chatWithUs}
+      </summary>
+      <div className={`${popover} right-0`} dir="auto">
+        <ChatLinks t={t} withCall />
+      </div>
+    </details>
+  );
+}

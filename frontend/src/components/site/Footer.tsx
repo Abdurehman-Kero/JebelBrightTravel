@@ -1,0 +1,117 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Mail, MapPin, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import logo from "@/assets/brand/logo.png";
+import { agency } from "@/content/agency";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { LetterheadBottom } from "@/components/brand/Letterhead";
+import { flipRtl } from "@/components/ui/styles";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+
+/** Contact line in the letterhead style: text next to a small sky square with a white icon. */
+function ContactLine({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-sky text-white">
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      <span className="pt-1.5">{children}</span>
+    </li>
+  );
+}
+
+// Footer in the owner's letterhead style: white paper, contact block with sky squares,
+// and the letterhead's bottom band (exact shapes and colors) closing the page.
+export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
+  const href = (path: string) => `/${locale}/${path}`;
+  const services = [
+    { label: t.services.items.umrah.title, path: "umrah" },
+    { label: t.services.items.hajj.title, path: "hajj" },
+    { label: t.services.items.flights.title, path: "flights" },
+    { label: t.services.items.visas.title, path: "visas" },
+    { label: t.services.items.tours.title, path: "tours" },
+    { label: t.nav.hotelsTransport, path: "hotels" },
+  ];
+  const company = [
+    { label: t.nav.gallery, path: "gallery" },
+    { label: t.nav.about, path: "about" },
+    { label: t.nav.contact, path: "contact" },
+    { label: t.footer.faq, path: "faq" },
+    { label: t.common.trackBooking, path: "track" },
+  ];
+  const heading = "flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider text-navy";
+  const bar = <span aria-hidden="true" className="h-1 w-6 rounded-full bg-sky" />;
+  const link = "text-ink-muted hover:text-navy";
+
+  return (
+    <footer className="relative border-t border-line bg-white">
+      <div className="page-container grid gap-10 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr]">
+        <div>
+          <Link href={`/${locale}`} className="inline-block rounded-lg" aria-label={agency.name}>
+            <Image src={logo} alt={agency.name} sizes="180px" className="h-24 w-auto" />
+          </Link>
+          <p className="mt-5 max-w-xs text-ink-muted">{t.footer.tagline}</p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-sky-100">
+            <ShieldCheck className="size-4 text-sky-700" aria-hidden="true" />
+            {t.footer.licensed}
+            {agency.licenseNumber && <span className="text-ink-muted">· {agency.licenseNumber}</span>}
+          </p>
+        </div>
+        <nav aria-label={t.footer.services}>
+          <p className={heading}>{bar}{t.footer.services}</p>
+          <ul className="mt-5 grid gap-2.5">
+            {services.map((s) => (
+              <li key={s.path}><Link href={href(s.path)} className={link}>{s.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label={t.footer.company}>
+          <p className={heading}>{bar}{t.footer.company}</p>
+          <ul className="mt-5 grid gap-2.5">
+            {company.map((c) => (
+              <li key={c.path}><Link href={href(c.path)} className={link}>{c.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className={heading}>{bar}{t.footer.help}</p>
+          <ul className="mt-5 grid gap-3.5 text-navy">
+            <ContactLine Icon={Phone}>
+              {agency.phones.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`} className="block font-semibold hover:text-sky-700" dir="ltr">{p.display}</a>
+              ))}
+            </ContactLine>
+            <ContactLine Icon={Mail}>
+              <a href={`mailto:${agency.email}`} className="break-all hover:text-sky-700">{agency.email}</a>
+            </ContactLine>
+            <ContactLine Icon={MapPin}>
+              <a href={agency.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700" dir="ltr">
+                {agency.address.join(", ")}
+              </a>
+            </ContactLine>
+          </ul>
+        </div>
+      </div>
+
+      <div className="page-container grid gap-5 border-t border-line py-6 pb-16 lg:pb-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="text-sm font-semibold text-navy">{t.footer.languages}:</span>
+          <LanguageSwitcher locale={locale} variant="list" labels={{ language: t.footer.languages, chooseLanguage: t.common.chooseLanguage }} />
+        </div>
+        <div className="flex flex-col gap-3 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>{t.footer.rights}</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><Link href={href("terms")} className="hover:text-navy">{t.footer.terms}</Link></li>
+            <li><Link href={href("privacy")} className="hover:text-navy">{t.footer.privacy}</Link></li>
+            <li><Link href={href("refunds")} className="hover:text-navy">{t.footer.refunds}</Link></li>
+          </ul>
+        </div>
+      </div>
+
+      <LetterheadBottom className={`block h-24 w-full sm:h-32 lg:h-44 ${flipRtl}`} />
+      {/* Phones: room for the fixed action bar, so it never covers the band. */}
+      <div aria-hidden="true" className="h-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] bg-white lg:hidden" />
+    </footer>
+  );
+}

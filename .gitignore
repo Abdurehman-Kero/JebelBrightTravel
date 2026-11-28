@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+# the database client is generated from backend/prisma/schema.prisma (npm install and the build do it)
+backend/src/generated/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment files: only the .example files are committed
+.env
+.env.*
+!.env.example
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.pem
+
+# deployment tooling
+.vercel

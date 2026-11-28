@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/*
+ * Jebel Bright design tokens (docs/plan/02-brand-and-ux.md).
+ * Navy and sky are measured from the owner's logo. Readability rules:
+ *   - sky (#16AADA) is never used for text on white, and white text never sits on sky;
+ *   - sky-colored text on white uses sky-700; accent (sky) buttons use navy text.
+ */
+@theme {
+  --color-navy: #1f2f63;
+  --color-navy-800: #1a2856;
+  --color-navy-900: #16224a;
+  --color-navy-950: #101a3a;
+  --color-sky: #16aada;
+  --color-sky-300: #48bfe6;
+  --color-sky-600: #1791b6;
+  --color-sky-700: #0e7da6;
+  --color-sky-100: #d3eff9;
+  --color-sky-50: #ecf8fd;
+  --color-surface: #f4f6fa;
+  --color-line: #e3e7ef;
+  --color-ink: #1f2f63;
+  --color-ink-muted: #5b6478;
+  --color-on-navy: #b9c3dc;
+  --color-success: #0f6e44;
+  --color-success-50: #e6f5ed;
+  --color-warning: #85540a;
+  --color-warning-50: #fff3d9;
+
+  /* Latin first (Poppins); Ethiopic and Arabic glyphs fall through to their own fonts, which
+     download only on pages that contain those scripts (unicode-range). */
+  --font-sans:
+    var(--font-poppins), var(--font-ethiopic), var(--font-arabic), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* For language names in their own script: system fonts only, so no web font is downloaded.
+     Never list "Noto Sans Ethiopic" or "Noto Kufi Arabic" here: those are our web font names. */
+  --font-system:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Nyala", "Ebrima",
+    "Noto Sans Arabic", Arial, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(31 47 99 / 0.06), 0 6px 16px -4px rgb(31 47 99 / 0.08);
+  --shadow-pop: 0 12px 32px -8px rgb(16 26 58 / 0.35);
+
+  /* Hero motion: only opacity and transform, so the browser animates on the GPU without re-layout.
+     prefers-reduced-motion switches all of them off (see the end of this file). */
+  /* Text transitions share the photo crossfade's rhythm (about 1.4 s), so both sides change together. */
+  --animate-word-in: word-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms both;
+  --animate-word-out: word-out 550ms cubic-bezier(0.4, 0, 0.6, 1) both;
+  --animate-hero-zoom: hero-zoom 12s ease-out both;
+  --animate-underline: underline 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 450ms both;
+  --animate-progress: progress var(--slide-ms, 6500ms) linear both;
+  /* Announcement strip: glides by one half of the track (one full copy of the list), then repeats.
+     The component sets animation-duration itself, because a var() here would be resolved at the root. */
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-fade-up: word-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 350ms both;
+
+  /* Hero text: a soft fade with a very small drift (opacity and transform only, so it stays cheap and smooth). */
+  @keyframes word-in {
+    from { opacity: 0; transform: translateY(0.18em); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes word-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-0.1em); }
+  }
+  @keyframes underline {
+    from { transform: scaleX(0.35); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(var(--marquee-end, -50%)); }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+:root {
+  /* Height of the phone action bar; pages keep this much space at the bottom. */
+  --action-bar-h: 4.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  /* The script's own font goes first: Poppins' metric fallback (local Arial) contains Arabic letters,
+     so without this Arabic text would stop at Arial and never reach Noto Kufi Arabic.
+     Latin text still uses Poppins, because these fonts only cover their own script (unicode-range). */
+  body:lang(ar) {
+    font-family: var(--font-arabic), var(--font-sans);
+  }
+
+  body:lang(am),
+  body:lang(ti) {
+    font-family: var(--font-ethiopic), var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Arabic and Ethiopic glyphs are taller: give headings a little more room. */
+  :lang(ar) :is(h1, h2, h3),
+  :lang(am) :is(h1, h2, h3),
+  :lang(ti) :is(h1, h2, h3) {
+    line-height: 1.35;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky-700);
+    outline-offset: 2px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+/* Header. The in-flow box keeps the full height; the fixed bar inside it changes while the page scrolls, through CSS
+   scroll-linked animations (no JavaScript, no scroll listener):
+   - everywhere: the bar shrinks and the logo scales down over the first 140 px;
+   - on the home page (the header has data-over-hero, set from the address by HeaderShell, never by looking for a hero:
+     Next.js keeps hidden copies of visited pages in the document): the bar starts see-through over the hero, with white text,
+     the white-text logo and an outlined call button, and turns white within the first 90 px.
+   Browsers without scroll-linked animation, and visitors who prefer reduced motion, keep the plain white bar. */
+:root {
+  --header-h: 4.75rem;
+  --header-h-small: 3.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 5.75rem;
+    --header-h-small: 4rem;
+  }
+}
+
+.site-header {
+  height: var(--header-h);
+}
+
+.site-header-bar {
+  height: var(--header-h);
+}
+
+.site-header-logo {
+  transform-origin: 0 50%;
+}
+
+:dir(rtl) .site-header-logo {
+  transform-origin: 100% 50%;
+}
+
+/* The white-text logo exists only for the see-through state. */
+.logo-hero {
+  display: none;
+}
+
+@keyframes header-shrink {
+  to {
+    height: var(--header-h-small);
+    box-shadow: 0 8px 24px -14px rgb(16 26 58 / 0.4);
+  }
+}
+
+@keyframes header-logo-shrink {
+  to {
+    transform: scale(0.74);
+  }
+}
+
+@keyframes header-solid {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    color: #fff;
+  }
+  to {
+    background-color: #fff;
+    border-bottom-color: var(--color-line);
+    color: var(--color-navy);
+  }
+}
+
+@keyframes header-cta-solid {
+  from {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.65);
+  }
+  to {
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+  }
+}
+
+@keyframes logo-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header-bar {
+      animation: header-shrink linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+
+    .site-header-logo {
+      animation: header-logo-shrink linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+
+    /* Home page: the hero reaches up behind the header. */
+    .site-header[data-over-hero] {
+      margin-bottom: calc(var(--header-h) * -1);
+    }
+
+    .site-header[data-over-hero] .site-header-bar {
+      animation: header-shrink linear both, header-solid linear both;
+      animation-timeline: scroll(root block), scroll(root block);
+      animation-range: 0 140px, 0 90px;
+    }
+
+    .site-header[data-over-hero] .site-header-cta {
+      animation: header-cta-solid linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90px;
+    }
+
+    .site-header[data-over-hero] .logo-hero {
+      display: block;
+      animation: logo-hide linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90px;
+    }
+
+    .site-header[data-over-hero] .logo-default {
+      animation: logo-show linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90px;
+    }
+
+    /* The hero fills the first screen including the header's height. */
+    body:has(.site-header[data-over-hero]) .hero-top .hero-inner {
+      padding-top: calc(var(--header-h) + 1.5rem);
+      min-height: 100svh;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    body:has(.site-header[data-over-hero]) .hero-top .hero-inner {
+      padding-top: calc(var(--header-h) + 2.5rem);
+      min-height: min(100svh, calc(56rem + var(--header-h)));
+    }
+  }
+}
+
+/* Horizontal gutter + max width shared by every section. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1rem;
+
+  @media (min-width: 40rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Skip rendering of off-screen sections until they come near: keeps scrolling smooth. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* The dotted grid from the brochures, drawn by CSS (no image download). */
+@utility dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Halftone dots like the poster, for light backgrounds. */
+@utility dots-ink {
+  background-image: radial-gradient(rgb(31 47 99 / 0.09) 1.3px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+@utility dots-sky {
+  background-image: radial-gradient(rgb(22 170 218 / 0.55) 2.4px, transparent 2.7px);
+  background-size: 16px 16px;
+}
+
+/* Small spaced capitals (hero eyebrow, trust line, labels). Arabic letters join and Ethiopic has no capitals,
+   so those scripts keep normal spacing. */
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  @media (min-width: 40rem) {
+    letter-spacing: 0.22em;
+  }
+
+  &:lang(ar),
+  &:lang(am),
+  &:lang(ti) {
+    letter-spacing: normal;
+  }
+}
+
+/* Horizontal lists that scroll with a finger but show no scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Umrah page hero: photos that crossfade one after another, with no JavaScript. Every slide runs the same
+   animation, started a slide-length apart (inline animation-delay); the cycle length is set inline as --cycle.
+   A slide fades in over the first 5% of the cycle, stays until 25% (for four slides), and fades out as the
+   next one fades in. Reduced motion: only the first photo is shown. */
+@keyframes umrah-slide {
+  0% { opacity: 0; }
+  5%, 25% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+
+/* Three photos instead of four: each one holds for a third of the cycle. */
+@keyframes umrah-slide-3 {
+  0% { opacity: 0; }
+  5%, 33.33% { opacity: 1; }
+  38.33%, 100% { opacity: 0; }
+}
+
+.umrah-slide {
+  opacity: 0;
+  animation: umrah-slide var(--cycle, 28s) linear infinite both;
+}
+
+.umrah-slide[data-n="3"] {
+  animation-name: umrah-slide-3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .umrah-slide {
+    animation: none;
+  }
+
+  .umrah-slide:first-child {
+    opacity: 1;
+  }
+}

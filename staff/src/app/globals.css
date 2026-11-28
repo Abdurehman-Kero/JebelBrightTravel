@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/*
+ * Jebel Bright design tokens, the same as the website's (docs/plan/02-brand-and-ux.md), plus "danger" for late items.
+ * When `packages/shared` exists (milestone M2) these move there and both apps import them: until then, keep the two
+ * lists in step by hand.
+ * Readability rules: sky is never used for text on white (use sky-700), white text never sits on sky (use navy).
+ */
+@theme {
+  --color-navy: #1f2f63;
+  --color-navy-800: #1a2856;
+  --color-navy-900: #16224a;
+  --color-navy-950: #101a3a;
+  --color-sky: #16aada;
+  --color-sky-300: #48bfe6;
+  --color-sky-600: #1791b6;
+  --color-sky-700: #0e7da6;
+  --color-sky-100: #d3eff9;
+  --color-sky-50: #ecf8fd;
+  --color-surface: #f4f6fa;
+  --color-line: #e3e7ef;
+  --color-ink: #1f2f63;
+  --color-ink-muted: #5b6478;
+  --color-on-navy: #b9c3dc;
+  --color-success: #0f6e44;
+  --color-success-50: #e6f5ed;
+  --color-warning: #85540a;
+  --color-warning-50: #fff3d9;
+  --color-danger: #b42318;
+  --color-danger-50: #fdecea;
+
+  --font-sans:
+    var(--font-poppins), var(--font-ethiopic), var(--font-arabic), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  /* For language names in their own script: system fonts only, so no web font is downloaded for them. */
+  --font-system:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Nyala", "Ebrima", "Noto Sans Arabic",
+    Arial, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(31 47 99 / 0.06), 0 6px 16px -4px rgb(31 47 99 / 0.08);
+  --shadow-pop: 0 12px 32px -8px rgb(16 26 58 / 0.35);
+}
+
+:root {
+  /* Height of the phone bottom bar; pages keep this much space at the bottom. */
+  --bottom-bar-h: 4.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  /* The script's own font goes first (Poppins' fallback contains Arabic letters, so it would never reach the Arabic font). */
+  body:lang(ar) {
+    font-family: var(--font-arabic), var(--font-sans);
+  }
+
+  body:lang(am) {
+    font-family: var(--font-ethiopic), var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :lang(ar) :is(h1, h2, h3),
+  :lang(am) :is(h1, h2, h3) {
+    line-height: 1.35;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky-700);
+    outline-offset: 2px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Small spaced capitals for section labels. Arabic letters join and Ethiopic has no capitals: normal spacing there. */
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+
+  &:lang(ar),
+  &:lang(am) {
+    letter-spacing: normal;
+  }
+}
+
+/* Horizontal lists that scroll with a finger but show no scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

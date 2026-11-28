@@ -1,0 +1,32 @@
+# Development database only (the plan: "PostgreSQL in Docker" for development; docs/plan/05-architecture.md).
+# Production runs its own PostgreSQL behind the API. The password below exists for this local container alone and is
+# never reused: keep it out of any shared or deployed environment.
+#
+#   npm run db:up      start it (waits until it accepts connections)
+#   npm run db:down    stop it (the data stays in the volume)
+#   npm run db:reset   delete the data and start again
+#
+# The host port is 5440 so it does not clash with a PostgreSQL already running on 5432.
+name: jebel-bright
+
+services:
+  db:
+    image: postgres:17
+    container_name: jebel-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jebel
+      POSTGRES_PASSWORD: jebel_dev
+      POSTGRES_DB: jebel_dev
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - jebel-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jebel -d jebel_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  jebel-db-data:

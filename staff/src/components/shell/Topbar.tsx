@@ -1,0 +1,77 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Bell, FileText, Inbox, Plus, Search, TriangleAlert } from "lucide-react";
+import logo from "@/assets/brand/logo-reverse.png";
+import { notifications } from "@/data/sample";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { fmt } from "@/i18n/format";
+
+const notificationIcon = { request: Inbox, receipt: FileText, expiring: TriangleAlert } as const;
+
+/**
+ * The top bar. Wide screens: white, with the search field that searches every booking (name, phone, reference), the
+ * bell and "New booking". Phones: navy, with the logo and icon buttons; the search icon opens the bookings search.
+ */
+export function Topbar({ t }: { t: Dictionary }) {
+  const icon = "grid size-11 place-items-center rounded-xl hover:bg-white/10 lg:hover:bg-surface";
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-1 bg-navy-950 px-3 text-white sm:gap-2 sm:px-4 lg:gap-4 lg:border-b lg:border-line lg:bg-white lg:px-8 lg:text-navy">
+      <Link href="/" aria-label={t.common.portal} className="me-auto shrink-0 rounded-lg lg:hidden">
+        <Image src={logo} alt="" className="h-10 w-auto" />
+      </Link>
+
+      <form action="/bookings" role="search" className="hidden max-w-xl flex-1 lg:block">
+        <label className="relative block">
+          <span className="sr-only">{t.common.searchLabel}</span>
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 size-[1.15rem] -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+          <input
+            type="search"
+            name="q"
+            placeholder={t.common.search}
+            className="h-11 w-full rounded-xl border border-line bg-surface ps-11 pe-4 text-navy placeholder:text-ink-muted focus-visible:bg-white"
+          />
+        </label>
+      </form>
+
+      <div className="flex items-center gap-1 sm:gap-2 lg:ms-auto lg:gap-3">
+        <Link href="/bookings?focus=1" aria-label={t.common.searchLabel} className={`${icon} lg:hidden`}>
+          <Search className="size-5" aria-hidden="true" />
+        </Link>
+
+        <details data-popover className="relative">
+          <summary aria-label={t.common.notifications} className={`${icon} relative`}>
+            <Bell className="size-5" aria-hidden="true" />
+            <span aria-hidden="true" className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-sky ring-2 ring-navy-950 lg:ring-white" />
+          </summary>
+          <div className="absolute end-0 top-full z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-white p-2 text-navy shadow-pop">
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t.common.notifications}</p>
+            <ul className="grid gap-0.5">
+              {notifications.map((n) => {
+                const Icon = notificationIcon[n.key];
+                return (
+                  <li key={n.id}>
+                    <Link href={`/bookings/${n.ref}`} className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-surface">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
+                        <Icon className="size-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="text-sm font-medium">{fmt(t.notifications.items[n.key], { ref: n.ref })}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
+
+        <Link
+          href="/new-booking"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky px-3 font-semibold text-navy transition-colors hover:bg-sky-300 sm:px-4"
+          aria-label={t.common.newBooking}
+        >
+          <Plus className="size-5" aria-hidden="true" />
+          <span className="hidden sm:inline">{t.common.newBooking}</span>
+        </Link>
+      </div>
+    </header>
+  );
+}

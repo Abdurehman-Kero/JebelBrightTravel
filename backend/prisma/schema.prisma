@@ -1,0 +1,1028 @@
+// Jebel Bright Travel: the data model (docs/plan/05-architecture.md, "Data model").
+//
+// Rules for every model below:
+// - IDs are UUIDv7 (time ordered, so new rows land at the end of the index). Tables are snake_case plurals (@@map).
+// - Money is a whole number of SANTIM (1 birr = 100 santim) in a BigInt column, never a decimal. @jebel/shared converts.
+// - Translated text is Json shaped { en, om?, am?, ar?, so?, ti? } with English as the fallback; @jebel/shared validates it.
+// - Prices are internal (decision D1): the public API uses its own response shapes without any price field.
+// - Enum values are lower-case words and must match the lists in packages/shared (a test compares them).
+// - Integrity rules Prisma cannot express (CHECK constraints) are appended by hand to the first migration.
+// - Sign-in tables (credentials, sessions, two-step codes) are added with the authentication library, in the next step.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+/// Website and customer languages (decision D4).
+enum Language {
+  en
+  om
+  am
+  ar
+  so
+  ti
+}
+
+/// Staff Portal interface languages (decision D5).
+enum StaffLanguage {
+  en
+  om
+  am
+  ar
+}
+
+enum StaffRole {
+  admin
+  manager
+  sales
+  ticketing
+  visa
+  coordinator
+  finance
+  content
+}
+
+/// Where a customer or a request came from.
+enum ContactSource {
+  web
+  phone
+  telegram
+  whatsapp
+  office
+  referral
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum ServiceKey {
+  umrah
+  hajj
+  visa
+  flight
+  tour
+  hotel
+  transport
+}
+
+/// How a service is sold: Umrah and tours by package request, Hajj by pre-registration, visas by application,
+/// flights by price request, hotels and transport by enquiry.
+enum SaleMode {
+  package
+  preregistration
+  application
+  price_request
+  enquiry
+}
+
+enum PublishStatus {
+  draft
+  published
+  archived
+}
+
+enum DepartureStatus {
+  open
+  few_seats
+  full
+  closed
+}
+
+enum RoomType {
+  quad
+  triple
+  double
+  single
+}
+
+enum PassengerKind {
+  adult
+  child
+  infant
+}
+
+/// The request phase is new_request, price_sent, lost. Accepting the price starts the booking phase at pending_payment.
+enum BookingStage {
+  new_request
+  price_sent
+  pending_payment
+  confirmed
+  in_progress
+  ready_to_travel
+  traveling
+  completed
+  lost
+  cancelled
+}
+
+enum PaymentStatus {
+  unpaid
+  partly_paid
+  paid
+  refund_pending
+  refunded
+}
+
+enum LostReason {
+  price_too_high
+  chose_other_agency
+  changed_plans
+  no_answer
+  other
+}
+
+/// Per traveler: documents, visa and ticket progress (the traveler checklist).
+enum DocumentsState {
+  missing
+  received
+  verified
+}
+
+enum VisaState {
+  not_needed
+  preparing
+  submitted
+  approved
+  rejected
+}
+
+enum TicketState {
+  not_needed
+  pending
+  issued
+}
+
+enum QuoteStatus {
+  draft
+  sent
+  accepted
+  expired
+  declined
+}
+
+enum AcceptedVia {
+  tracking_page
+  phone
+  office
+}
+
+enum PaymentMethod {
+  bank_transfer
+  mobile_money
+  cash
+  online
+}
+
+/// A payment record: submitted (by the customer or recorded by staff), then verified or rejected by someone else.
+enum PaymentRecordStatus {
+  submitted
+  verified
+  rejected
+}
+
+enum RefundStatus {
+  requested
+  approved
+  processed
+  rejected
+}
+
+enum TimelineType {
+  created
+  stage_change
+  note
+  call
+  message
+  file
+  quote
+  payment
+  assignment
+}
+
+enum DocumentType {
+  passport
+  photo
+  vaccination
+  visa
+  ticket
+  receipt
+  voucher
+  other
+}
+
+enum DocumentStatus {
+  received
+  verified
+  rejected
+}
+
+enum VisaApplicationStatus {
+  preparing
+  submitted
+  approved
+  rejected
+}
+
+enum TicketStatus {
+  issued
+  voided
+  refunded
+}
+
+enum VoucherType {
+  hotel
+  transport
+  tour
+}
+
+enum SupplierKind {
+  hotel
+  airline
+  transport
+  visa_agent
+  other
+}
+
+enum EnquiryStatus {
+  received
+  handled
+  closed
+}
+
+enum NotificationChannel {
+  sms
+  email
+  telegram
+}
+
+enum NotificationStatus {
+  queued
+  sent
+  failed
+}
+
+// ───────────────────────────── People ─────────────────────────────
+
+model StaffUser {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  name           String
+  /// Lower case; the sign-in identity.
+  email          String        @unique
+  phone          String?
+  /// One person can hold several roles (permissions are checked per action, roles are presets).
+  roles          StaffRole[]
+  language       StaffLanguage @default(en)
+  twoStepEnabled Boolean       @default(false)
+  active         Boolean       @default(true)
+  lastLoginAt    DateTime?     @db.Timestamptz(3)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+
+  assignedBookings  Booking[]       @relation("BookingAssignee")
+  timelineEvents    TimelineEvent[]
+  quotesSent        Quote[]
+  paymentsRecorded  Payment[]       @relation("PaymentRecordedBy")
+  paymentsVerified  Payment[]       @relation("PaymentVerifiedBy")
+  refundsRequested  Refund[]        @relation("RefundRequestedBy")
+  refundsApproved   Refund[]        @relation("RefundApprovedBy")
+  documentsUploaded Document[]      @relation("DocumentUploadedBy")
+  documentsVerified Document[]      @relation("DocumentVerifiedBy")
+  enquiries         Enquiry[]
+  auditLogs         AuditLog[]
+
+  @@map("staff_users")
+}
+
+model Customer {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  name      String
+  /// International format with the country code (+251...), digits only after the plus sign. Unique.
+  phone     String        @unique
+  email     String?
+  /// Language for SMS, email and PDFs.
+  language  Language      @default(en)
+  city      String?
+  /// ISO 3166-1 alpha-2 (ET, SA, AE ...): customers abroad book for family at home.
+  country   String?
+  source    ContactSource @default(web)
+  /// When the customer agreed to the privacy policy (consent is recorded at booking).
+  consentAt DateTime?     @db.Timestamptz(3)
+  notes     String?
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  travelers Traveler[]
+  bookings  Booking[]
+  documents Document[]
+
+  @@map("customers")
+}
+
+model Traveler {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  /// The person who books for them (saved travelers: "my family").
+  customerId     String?   @db.Uuid
+  /// Name exactly as in the passport.
+  fullName       String
+  gender         Gender?
+  dateOfBirth    DateTime? @db.Date
+  nationality    String?
+  passportNumber String?
+  passportExpiry DateTime? @db.Date
+  /// Relation to the booker: self, spouse, child, parent, sibling ...
+  relation       String?
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+
+  customer         Customer?         @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  bookingTravelers BookingTraveler[]
+  documents        Document[]
+
+  @@index([customerId])
+  @@index([passportNumber])
+  @@map("travelers")
+}
+
+// ───────────────────────────── Catalog ─────────────────────────────
+
+model Service {
+  id                 String     @id @default(uuid(7)) @db.Uuid
+  key                ServiceKey @unique
+  saleMode           SaleMode
+  /// Translated.
+  title              Json
+  /// Translated.
+  summary            Json
+  /// Documents customers must send: [{ key, label (translated), required }].
+  documentChecklist  Json       @default("[]")
+  /// Internal: the default service fee, and how long a quote for this service stays valid.
+  defaultFeeSantim   BigInt     @default(0)
+  quoteValidityHours Int        @default(48)
+  active             Boolean    @default(true)
+  position           Int        @default(0)
+  createdAt          DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime   @updatedAt @db.Timestamptz(3)
+
+  packages  Package[]
+  bookings  Booking[]
+  faqs      Faq[]
+  offers    Offer[]
+  enquiries Enquiry[]
+
+  @@map("services")
+}
+
+model Package {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  serviceKey  ServiceKey
+  slug        String        @unique
+  /// Translated.
+  title       Json
+  /// Translated.
+  summary     Json
+  /// Translated, one entry per day: [{ title, text }].
+  itinerary   Json          @default("[]")
+  lengthDays  Int?
+  /// Translated lists of strings.
+  inclusions  Json          @default("[]")
+  exclusions  Json          @default("[]")
+  /// [{ city, name, stars, distanceToHaramMeters }].
+  hotels      Json          @default("[]")
+  /// { kind: "fixed" | "percent", amountSantim?, percent? }; the deposit pre-fills the quote.
+  depositRule Json?
+  /// How many hours seats stay held while a quote is valid.
+  holdHours   Int           @default(48)
+  status      PublishStatus @default(draft)
+  featured    Boolean       @default(false)
+  publishedAt DateTime?     @db.Timestamptz(3)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  service      Service        @relation(fields: [serviceKey], references: [key])
+  departures   Departure[]
+  priceOptions PriceOption[]
+  bookings     Booking[]
+  media        PackageMedia[]
+
+  @@index([serviceKey, status])
+  @@map("packages")
+}
+
+model Departure {
+  id               String          @id @default(uuid(7)) @db.Uuid
+  packageId        String          @db.Uuid
+  departureDate    DateTime        @db.Date
+  returnDate       DateTime?       @db.Date
+  capacity         Int
+  seatsHeld        Int             @default(0)
+  seatsSold        Int             @default(0)
+  bookingDeadline  DateTime?       @db.Date
+  status           DepartureStatus @default(open)
+  /// Flights out and back: [{ airline, number, from, to, departsAt, arrivesAt }].
+  flightDetails    Json?
+  groupLeaderName  String?
+  groupLeaderPhone String?
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime        @updatedAt @db.Timestamptz(3)
+
+  package      Package       @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  priceOptions PriceOption[]
+  bookings     Booking[]
+  groups       Group[]
+
+  @@index([packageId, departureDate])
+  @@index([departureDate, status])
+  @@map("departures")
+}
+
+/// INTERNAL price list entry, per package or per departure and room type. It pre-fills quotes and is never sent to the website.
+model PriceOption {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  packageId    String?   @db.Uuid
+  departureId  String?   @db.Uuid
+  roomType     RoomType?
+  adultSantim  BigInt
+  childSantim  BigInt?
+  infantSantim BigInt?
+  currency     String    @default("ETB")
+  note         String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  package   Package?   @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  departure Departure? @relation(fields: [departureId], references: [id], onDelete: Cascade)
+
+  @@index([packageId])
+  @@index([departureId])
+  @@map("price_options")
+}
+
+model VisaProduct {
+  id                  String   @id @default(uuid(7)) @db.Uuid
+  /// The address of its page on the website: umrah-saudi-arabia, dubai-visit-30 ...
+  slug                String   @unique
+  /// ISO 3166-1 alpha-2 of the destination.
+  country             String
+  /// umrah, tourist ...
+  kind                String
+  /// Translated.
+  title               Json
+  /// Translated.
+  summary             Json
+  stayDays            Int?
+  processingDays      Int?
+  /// INTERNAL all-in price used to pre-fill the quote.
+  internalPriceSantim BigInt?
+  /// Documents: [{ key, label (translated), required }].
+  checklist           Json     @default("[]")
+  active              Boolean  @default(true)
+  position            Int      @default(0)
+  createdAt           DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime @updatedAt @db.Timestamptz(3)
+
+  applications VisaApplication[]
+
+  @@index([country, kind])
+  @@map("visa_products")
+}
+
+// ───────────────────────────── Bookings and money ─────────────────────────────
+
+model Booking {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  /// JB-YY-NNNNNN: random digits, unique, easy to read out on the phone.
+  reference         String        @unique
+  serviceKey        ServiceKey
+  saleMode          SaleMode
+  /// The booker.
+  customerId        String        @db.Uuid
+  stage             BookingStage  @default(new_request)
+  paymentStatus     PaymentStatus @default(unpaid)
+  /// The agreed total, set when the price is accepted. What was paid comes from verified payments; the balance is computed.
+  totalSantim       BigInt?
+  depositSantim     BigInt?
+  depositDueAt      DateTime?     @db.Timestamptz(3)
+  balanceDueOn      DateTime?     @db.Date
+  packageId         String?       @db.Uuid
+  departureId       String?       @db.Uuid
+  /// What was asked for: a per-service shape validated by @jebel/shared.
+  details           Json          @default("{}")
+  assigneeId        String?       @db.Uuid
+  source            ContactSource @default(web)
+  /// The customer's language for messages.
+  language          Language      @default(en)
+  /// The reply timer runs from here until priceSentAt.
+  requestReceivedAt DateTime      @default(now()) @db.Timestamptz(3)
+  priceSentAt       DateTime?     @db.Timestamptz(3)
+  lostReason        LostReason?
+  cancelReason      String?
+  closedAt          DateTime?     @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  service   Service           @relation(fields: [serviceKey], references: [key])
+  customer  Customer          @relation(fields: [customerId], references: [id])
+  package   Package?          @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  departure Departure?        @relation(fields: [departureId], references: [id], onDelete: SetNull)
+  assignee  StaffUser?        @relation("BookingAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  travelers BookingTraveler[]
+  quotes    Quote[]
+  payments  Payment[]
+  refunds   Refund[]
+  timeline  TimelineEvent[]
+  documents Document[]
+  vouchers  Voucher[]
+
+  @@index([stage, requestReceivedAt])
+  @@index([assigneeId, stage])
+  @@index([serviceKey, stage])
+  @@index([customerId])
+  @@index([departureId])
+  @@map("bookings")
+}
+
+model BookingTraveler {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  bookingId      String         @db.Uuid
+  travelerId     String         @db.Uuid
+  kind           PassengerKind  @default(adult)
+  roomType       RoomType?
+  priceSantim    BigInt?
+  documentsState DocumentsState @default(missing)
+  visaState      VisaState      @default(not_needed)
+  ticketState    TicketState    @default(not_needed)
+  roomId         String?        @db.Uuid
+  /// Per document: { passport: "received", photo: "missing", ... }.
+  checklist      Json           @default("{}")
+  createdAt      DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime       @updatedAt @db.Timestamptz(3)
+
+  booking          Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  traveler         Traveler          @relation(fields: [travelerId], references: [id])
+  room             RoomAssignment?   @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  visaApplications VisaApplication[]
+  tickets          FlightTicket[]
+
+  @@unique([bookingId, travelerId])
+  @@index([travelerId])
+  @@map("booking_travelers")
+}
+
+model Quote {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  bookingId     String       @db.Uuid
+  version       Int          @default(1)
+  /// [{ label, travelerId?, quantity, unitSantim, totalSantim, changeReason? }]: pre-filled from the internal price list; a change needs a reason.
+  lines         Json         @default("[]")
+  totalSantim   BigInt
+  depositSantim BigInt?
+  validUntil    DateTime     @db.Timestamptz(3)
+  status        QuoteStatus  @default(draft)
+  sentAt        DateTime?    @db.Timestamptz(3)
+  sentById      String?      @db.Uuid
+  acceptedAt    DateTime?    @db.Timestamptz(3)
+  acceptedVia   AcceptedVia?
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+
+  booking Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  sentBy  StaffUser? @relation(fields: [sentById], references: [id], onDelete: SetNull)
+
+  @@unique([bookingId, version])
+  @@map("quotes")
+}
+
+model Payment {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  bookingId      String              @db.Uuid
+  amountSantim   BigInt
+  method         PaymentMethod
+  /// The bank or mobile-money channel: CBE, Awash, Telebirr ...
+  channel        String?
+  payerName      String?
+  transactionRef String?
+  /// The receipt file, in private storage (a Document of type receipt).
+  receiptId      String?             @unique @db.Uuid
+  status         PaymentRecordStatus @default(submitted)
+  /// Empty when the customer submitted the receipt through the tracking page.
+  recordedById   String?             @db.Uuid
+  verifiedById   String?             @db.Uuid
+  verifiedAt     DateTime?           @db.Timestamptz(3)
+  rejectReason   String?
+  /// When the money was sent.
+  paidAt         DateTime?           @db.Timestamptz(3)
+  createdAt      DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime            @updatedAt @db.Timestamptz(3)
+
+  booking    Booking    @relation(fields: [bookingId], references: [id])
+  receipt    Document?  @relation("PaymentReceipt", fields: [receiptId], references: [id], onDelete: SetNull)
+  recordedBy StaffUser? @relation("PaymentRecordedBy", fields: [recordedById], references: [id], onDelete: SetNull)
+  verifiedBy StaffUser? @relation("PaymentVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+  refunds    Refund[]
+
+  @@index([bookingId])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+model Refund {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  bookingId     String       @db.Uuid
+  paymentId     String?      @db.Uuid
+  amountSantim  BigInt
+  reason        String
+  status        RefundStatus @default(requested)
+  requestedById String?      @db.Uuid
+  approvedById  String?      @db.Uuid
+  processedAt   DateTime?    @db.Timestamptz(3)
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+
+  booking     Booking    @relation(fields: [bookingId], references: [id])
+  payment     Payment?   @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  requestedBy StaffUser? @relation("RefundRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
+  approvedBy  StaffUser? @relation("RefundApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@map("refunds")
+}
+
+/// The booking's history: stage changes, notes, calls, messages, files, payments. Some entries are shown to the customer.
+model TimelineEvent {
+  id                String       @id @default(uuid(7)) @db.Uuid
+  bookingId         String       @db.Uuid
+  type              TimelineType
+  visibleToCustomer Boolean      @default(false)
+  /// Empty for the customer or the system.
+  actorId           String?      @db.Uuid
+  text              String?
+  /// Structured details: { from, to } for a stage change, { amountSantim } for a payment ...
+  data              Json?
+  createdAt         DateTime     @default(now()) @db.Timestamptz(3)
+
+  booking Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actor   StaffUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, createdAt])
+  @@map("timeline_events")
+}
+
+// ───────────────────────────── Operations ─────────────────────────────
+
+model Document {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  /// The owner: a traveler (passport, photo, vaccination), a booking (voucher, receipt) or a customer.
+  travelerId         String?        @db.Uuid
+  bookingId          String?        @db.Uuid
+  customerId         String?        @db.Uuid
+  type               DocumentType
+  /// The object key in PRIVATE storage. Files are reached only through the API, with short-lived links.
+  fileKey            String         @unique
+  originalName       String?
+  mimeType           String
+  sizeBytes          Int
+  status             DocumentStatus @default(received)
+  rejectReason       String?
+  expiresOn          DateTime?      @db.Date
+  uploadedById       String?        @db.Uuid
+  uploadedByCustomer Boolean        @default(false)
+  verifiedById       String?        @db.Uuid
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime       @updatedAt @db.Timestamptz(3)
+
+  traveler   Traveler?         @relation(fields: [travelerId], references: [id], onDelete: Cascade)
+  booking    Booking?          @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  customer   Customer?         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  uploadedBy StaffUser?        @relation("DocumentUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  verifiedBy StaffUser?        @relation("DocumentVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+  paymentOf  Payment[]         @relation("PaymentReceipt")
+  visaOf     VisaApplication[]
+  ticketOf   FlightTicket[]
+  voucherOf  Voucher[]
+
+  @@index([bookingId])
+  @@index([travelerId])
+  @@index([customerId])
+  @@map("documents")
+}
+
+model VisaApplication {
+  id                String                @id @default(uuid(7)) @db.Uuid
+  bookingTravelerId String                @db.Uuid
+  productId         String?               @db.Uuid
+  status            VisaApplicationStatus @default(preparing)
+  submittedOn       DateTime?             @db.Date
+  decidedOn         DateTime?             @db.Date
+  visaNumber        String?
+  /// The visa file (a Document of type visa).
+  fileId            String?               @db.Uuid
+  createdAt         DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime              @updatedAt @db.Timestamptz(3)
+
+  bookingTraveler BookingTraveler @relation(fields: [bookingTravelerId], references: [id], onDelete: Cascade)
+  product         VisaProduct?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  file            Document?       @relation(fields: [fileId], references: [id], onDelete: SetNull)
+
+  @@index([bookingTravelerId])
+  @@index([status])
+  @@map("visa_applications")
+}
+
+model FlightTicket {
+  id                String       @id @default(uuid(7)) @db.Uuid
+  bookingTravelerId String       @db.Uuid
+  airline           String
+  pnr               String
+  ticketNumber      String?
+  /// [{ from, to, flightNumber, departsAt, arrivesAt, cabin }]
+  segments          Json         @default("[]")
+  /// INTERNAL: the fare and the fee are recorded separately; the customer sees one total.
+  fareSantim        BigInt?
+  feeSantim         BigInt?
+  fileId            String?      @db.Uuid
+  status            TicketStatus @default(issued)
+  createdAt         DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime     @updatedAt @db.Timestamptz(3)
+
+  bookingTraveler BookingTraveler @relation(fields: [bookingTravelerId], references: [id], onDelete: Cascade)
+  file            Document?       @relation(fields: [fileId], references: [id], onDelete: SetNull)
+
+  @@index([bookingTravelerId])
+  @@index([pnr])
+  @@map("flight_tickets")
+}
+
+model Supplier {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  name      String
+  kind      SupplierKind
+  contacts  Json         @default("[]")
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime     @updatedAt @db.Timestamptz(3)
+
+  vouchers Voucher[]
+
+  @@map("suppliers")
+}
+
+model Voucher {
+  id                 String      @id @default(uuid(7)) @db.Uuid
+  bookingId          String      @db.Uuid
+  type               VoucherType
+  supplierId         String?     @db.Uuid
+  confirmationNumber String?
+  fromDate           DateTime?   @db.Date
+  toDate             DateTime?   @db.Date
+  fileId             String?     @db.Uuid
+  createdAt          DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime    @updatedAt @db.Timestamptz(3)
+
+  booking  Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  supplier Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  file     Document? @relation(fields: [fileId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@map("vouchers")
+}
+
+/// A pilgrim group of one departure, with its rooms.
+model Group {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  departureId String   @db.Uuid
+  name        String
+  leaderName  String?
+  leaderPhone String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  departure Departure        @relation(fields: [departureId], references: [id], onDelete: Cascade)
+  rooms     RoomAssignment[]
+
+  @@index([departureId])
+  @@map("groups")
+}
+
+model RoomAssignment {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  groupId    String   @db.Uuid
+  city       String?
+  hotel      String?
+  roomType   RoomType
+  roomNumber String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  group     Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  travelers BookingTraveler[]
+
+  @@index([groupId])
+  @@map("room_assignments")
+}
+
+// ───────────────────────────── Content and system ─────────────────────────────
+
+model MediaAsset {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// The object key in the PUBLIC bucket (website photos).
+  fileKey   String   @unique
+  mimeType  String
+  width     Int?
+  height    Int?
+  sizeBytes Int
+  /// Translated; required before an image can be published (accessibility).
+  alt       Json     @default("{}")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  packages PackageMedia[]
+  offers   Offer[]
+
+  @@map("media_assets")
+}
+
+model PackageMedia {
+  packageId String @db.Uuid
+  mediaId   String @db.Uuid
+  position  Int    @default(0)
+
+  package Package    @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  media   MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([packageId, mediaId])
+  @@map("package_media")
+}
+
+model Page {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  slug        String        @unique
+  /// Translated.
+  title       Json
+  /// Content blocks, translated inside each block.
+  blocks      Json          @default("[]")
+  /// { title, description } per language.
+  seo         Json?
+  status      PublishStatus @default(draft)
+  publishedAt DateTime?     @db.Timestamptz(3)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@map("pages")
+}
+
+model HomeSection {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  key       String        @unique
+  content   Json          @default("{}")
+  position  Int           @default(0)
+  status    PublishStatus @default(draft)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@map("home_sections")
+}
+
+/// An offer or an announcement poster on the home page: shown between its start and end dates.
+model Offer {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  serviceKey ServiceKey?
+  /// Translated.
+  title      Json
+  /// Translated.
+  text       Json          @default("{}")
+  imageId    String?       @db.Uuid
+  linkUrl    String?
+  startsAt   DateTime      @db.Timestamptz(3)
+  endsAt     DateTime      @db.Timestamptz(3)
+  /// Translated terms.
+  terms      Json?
+  status     PublishStatus @default(draft)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime      @updatedAt @db.Timestamptz(3)
+
+  service Service?    @relation(fields: [serviceKey], references: [key], onDelete: SetNull)
+  image   MediaAsset? @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  @@index([status, startsAt, endsAt])
+  @@map("offers")
+}
+
+model Faq {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  serviceKey ServiceKey?
+  /// Translated.
+  question   Json
+  /// Translated.
+  answer     Json
+  position   Int         @default(0)
+  published  Boolean     @default(false)
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @db.Timestamptz(3)
+
+  service Service? @relation(fields: [serviceKey], references: [key], onDelete: SetNull)
+
+  @@index([serviceKey, published])
+  @@map("faqs")
+}
+
+model Testimonial {
+  id           String      @id @default(uuid(7)) @db.Uuid
+  name         String
+  serviceKey   ServiceKey?
+  /// Translated.
+  text         Json
+  /// Published only with the traveler's consent.
+  consentGiven Boolean     @default(false)
+  position     Int         @default(0)
+  published    Boolean     @default(false)
+  createdAt    DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@map("testimonials")
+}
+
+/// One row (id "site"): contact details, hours, social links and the accounts customers pay into.
+model SiteSettings {
+  id              String   @id @default("site")
+  phones          Json     @default("[]")
+  emails          Json     @default("[]")
+  address         Json     @default("{}")
+  mapUrl          String?
+  hours           Json     @default("{}")
+  socials         Json     @default("{}")
+  /// Bank and mobile-money accounts shown at the payment step: [{ kind, bank, accountName, number }].
+  paymentAccounts Json     @default("[]")
+  licenseNumber   String?
+  defaultLanguage Language @default(en)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("site_settings")
+}
+
+/// A message from the contact form, or a call-back request.
+model Enquiry {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  name       String
+  phone      String
+  serviceKey ServiceKey?
+  message    String?
+  language   Language      @default(en)
+  status     EnquiryStatus @default(received)
+  assigneeId String?       @db.Uuid
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime      @updatedAt @db.Timestamptz(3)
+
+  service  Service?   @relation(fields: [serviceKey], references: [key], onDelete: SetNull)
+  assignee StaffUser? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("enquiries")
+}
+
+/// SMS, email and chat messages to send (a database-backed outbox: the API's scheduled job sends them and retries failures).
+model Notification {
+  id            String              @id @default(uuid(7)) @db.Uuid
+  channel       NotificationChannel
+  recipient     String
+  template      String
+  bookingId     String?             @db.Uuid
+  payload       Json                @default("{}")
+  status        NotificationStatus  @default(queued)
+  attempts      Int                 @default(0)
+  nextAttemptAt DateTime            @default(now()) @db.Timestamptz(3)
+  providerId    String?
+  error         String?
+  sentAt        DateTime?           @db.Timestamptz(3)
+  createdAt     DateTime            @default(now()) @db.Timestamptz(3)
+
+  @@index([status, nextAttemptAt])
+  @@index([bookingId])
+  @@map("notifications")
+}
+
+/// Who changed what and when, for every booking, price, payment and setting. Append only.
+model AuditLog {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// Empty for the system or the customer.
+  actorId   String?  @db.Uuid
+  action    String
+  entity    String
+  entityId  String?
+  summary   Json?
+  ip        String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  actor StaffUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

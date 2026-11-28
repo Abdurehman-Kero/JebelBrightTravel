@@ -1,0 +1,1376 @@
+// Somali. AI-assisted DRAFT: must be reviewed by a native speaker before launch (decision Q2).
+import type { Dictionary } from "./en";
+
+export const so: Dictionary = {
+  meta: {
+    title: "Jebel Bright Travel Agency | Cumrad, Xaj, tigidhada diyaaradda iyo fiisooyin",
+    description:
+      "Wakaalad safar oo shati leh oo ku taal Addis Ababa. Xirmooyinka Cumrada iyo Xajka, tigidhada diyaaradda, fiisaha Cumrada iyo Dubai, socdaallo gudaha Itoobiya, hudheello iyo gaadiid. Taageero 24/7.",
+  },
+  common: {
+    skipToContent: "U bood nuxurka",
+    call: "Wac",
+    callUs: "Na soo wac 24/7",
+    chat: "Fariin",
+    chatWithUs: "Noo soo dir fariin",
+    request: "Codso",
+    getPrice: "Weydii qiimaha",
+    language: "Luqadda",
+    chooseLanguage: "Dooro luqaddaada",
+    menu: "Liiska",
+    home: "Bogga hore",
+    breadcrumb: "Jidka boggaga",
+    close: "Xir",
+    sample: "Tusaale",
+    telegram: "Telegram",
+    whatsapp: "WhatsApp",
+    trackBooking: "La soco ballantayda",
+    learnMore: "Wax badan baro",
+    days: "{n} maalmood",
+    whatsappGreeting: "Salaan Jebel Bright, waxaan rabaa inaan wax ka weydiiyo safar.",
+  },
+  nav: {
+    umrah: "Cumrad",
+    hajj: "Xaj",
+    flights: "Duulimaadyo",
+    visas: "Fiisooyin",
+    tours: "Socdaallo",
+    hotelsTransport: "Hudheello & gaadiid",
+    gallery: "Sawirro",
+    about: "Annaga",
+    contact: "Nala soo xiriir",
+  },
+  hero: {
+    eyebrow: "Wakaalad safar oo shati leh, Addis Ababa",
+    title: "{service}, si fudud.",
+    subtitle:
+      "Waxaan qorsheynaa Cumradaada, Xajkaaga, duulimaadyadaada iyo fiisahaaga bilow ilaa dhammaad, si aad diiradda u saarto safarka.",
+    primary: "Eeg xirmooyinka Cumrada",
+    secondary: "Daawo safaradeena",
+    imageAlt: "Xaaji xiran dharka ihraamka oo wata shandaddiisa, iyo diyaarad duulaysa",
+    trust: { licensed: "Wakaalad shati leh", support: "Taageero 24/7", halal: "Xalaal tallaabo kasta" },
+    cardSupportTitle: "Dib ayaan kuu soo wacaynaa",
+    cardSupportText: "30 daqiiqo gudahood, 8:00–20:00",
+    slides: {
+      umrah: { word: "Cumradaada", caption: "Xirmooyinka Cumrada oo leh fiiso, duulimaad iyo hudheello u dhow Xaramka.", example: "Tusaale: Cumrada Ramadaanka 2 qof" },
+      hajj: { word: "Xajkaaga", caption: "Hore isu diiwaangeli Xajka. Waxaan kugu hagaynaa tallaabada ugu horreysa.", example: "Tusaale: Xajka 1448 waalidkay" },
+      visa: { word: "Fiisahaaga", caption: "Fiisaha Cumrada iyo fiisaha booqashada Dubai, annagaa kuu diyaarinayna.", example: "Tusaale: fiisaha booqashada Dubai, 30 maalmood" },
+      flights: { word: "Duulimaadkaaga", caption: "Tigidhada diyaaradda ee Jidda, Madiina iyo meel kasta oo aad u baahan tahay.", example: "Tusaale: Addis Ababa ilaa Jidda, 12 Janaayo" },
+      hotels: { word: "Hudheelkaaga", caption: "Hudheello u dhow Xaramka ee Makka iyo Madiina.", example: "Tusaale: Makka, 5 habeen oo u dhow Xaramka" },
+    },
+    search: { service: "Adeeg", details: "Noo sheeg waxaad u baahan tahay" },
+    popularLabel: "Hadda caan ah:",
+    showSlide: "Tus {name}",
+  },
+  services: {
+    eyebrow: "Adeegyadeena",
+    title: "Maxaad u *baahan tahay?*",
+    subtitle: "Dooro adeeg. Waxaan kuu soo wacaynaa qiimaha, inta kalena annagaa qabanayna.",
+    popular: "Ugu badan ee la codsado",
+    items: {
+      umrah: { title: "Cumrad", text: "Xirmooyin leh fiiso, duulimaad, hudheel u dhow Xaramka iyo hage." },
+      hajj: { title: "Xaj", text: "Hore isu diiwaangeli xilliga soo socda." },
+      flights: { title: "Tigidhada diyaaradda", text: "Duulimaadyo gudaha iyo dibadda ah." },
+      visas: { title: "Fiisooyin", text: "Fiisaha Cumrada iyo fiisaha booqashada Dubai." },
+      tours: { title: "Socdaallo Itoobiya", text: "Safarro gaagaaban oo lagu barto dalkeena." },
+      hotels: { title: "Hudheello", text: "Makka, Madiina, Dubai iyo Addis Ababa." },
+      transport: { title: "Gaadiid", text: "Gaarsiinta garoonka iyo baabuur darawal leh." },
+      help: { title: "Ma hubtid waxaad u baahan tahay?", text: "Nala hadal. Tallaabo tallaabo ayaan kugu hagaynaa." },
+    },
+  },
+  umrah: {
+    eyebrow: "Cumro",
+    title: "Cumro, *adiga kuu diyaarsan*",
+    subtitle: "Fiiso, duulimaad, hudheello u dhow Xaramka, gaadiid iyo hage. Adigu taariikhda dooro, annaga inta kale waan qabannaa.",
+    sampleNote: "Nuxur tijaabo ah: taariikhaha, hudheellada iyo barnaamijku waa tusaalayaal ilaa wakaaladdu xaqiijiso.",
+    trust: {
+      licensed: "Wakaalad shati leh",
+      halal: "Xalaal tallaabo kasta",
+      guide: "Hage koox kasta la socda",
+      support: "Taageero 24/7",
+    },
+    plan: {
+      title: "Qorshee *safarkaaga*",
+      subtitle: "Saddex doorasho oo degdeg ah, ka dibna qiimaha ayaan kuugu soo wacnaa. Hadda lacag ma jirto.",
+      step1: "Dooro bixitaan",
+      step2: "Dooro qol",
+      step3: "Yaa safraya?",
+      full: "Buuxa",
+      fullHelp: "Kursi ma harin",
+      rooms: {
+        quad: {
+          title: "Qol afar qof",
+          text: "Lala wadaago 4 socotooyin ah",
+        },
+        triple: {
+          title: "Qol saddex qof",
+          text: "Lala wadaago 3 socotooyin ah",
+        },
+        double: {
+          title: "Qol laba qof",
+          text: "Lala wadaago 2 socotooyin ah",
+        },
+      },
+      adults: "Dadka waaweyn",
+      adultsHelp: "12 sano iyo ka weyn",
+      children: "Carruurta",
+      childrenHelp: "2 ilaa 11 sano",
+      infants: "Dhallaanka",
+      infantsHelp: "Ka yar 2 sano, qof weyn la socda",
+      add: "Kordhi mid",
+      remove: "Ka jar mid",
+      seatsLimit: "Bixitaankan waxaa ka harsan {n} kursi: ilaa {n} socotooyin ah (dad waaweyn iyo carruur).",
+      summary: {
+        title: "Doorashadaada",
+        departure: "Bixitaan",
+        room: "Qol",
+        travelers: "Socotooyin",
+        cta: "Hel qiimaha",
+        noPayment: "Hadda lacag ma jirto. 30 daqiiqo gudahood ayaan kuu soo wacnaa (8:00–20:00).",
+        call: "Ama nagu soo wac",
+      },
+    },
+    included: {
+      title: "Waxa *ku jira*",
+      subtitle: "Wax kasta oo safarka looga baahan yahay, hal baakad ah.",
+      items: {
+        visa: {
+          title: "Fiisaha Cumro",
+          text: "Waan kuu diyaarinaa oo waan gudbinaa.",
+        },
+        flights: {
+          title: "Duulimaad",
+          text: "Tigidh ka noqosho oo ka yimaada Addis Ababa.",
+        },
+        hotels: {
+          title: "Hudheello",
+          text: "Makka iyo Madiina, u dhow masaajidyada barakaysan.",
+        },
+        transport: {
+          title: "Gaadiid",
+          text: "Gaadiid garoonka iyo magaalada gudaheeda.",
+        },
+        guide: {
+          title: "Hage",
+          text: "Kooxdaada la socda oo tallaabo kasta kaa caawiya.",
+        },
+      },
+      notTitle: "Aan ku jirin",
+      not: ["Kharash shakhsi ah iyo wax iibsi", "Booqasho dheeraad ah oo ikhtiyaari ah", "Cunto aan ku qornayn barnaamijka"],
+    },
+    itinerary: {
+      title: "Maalin *maalinta kale*",
+      subtitle: "Barnaamij caadi ah. Qorshaha ugu dambeeya waa la xaqiijiyaa bixitaan kasta.",
+      days: [
+        {
+          title: "Ka bixitaanka Addis Ababa",
+          text: "Ku kulan garoonka, la diiwaangeli hagaha, kuna duul Sacuudi Carabiya.",
+        },
+        {
+          title: "Imaatin iyo Madiina",
+          text: "U wareeg hudheelka u dhow Masjidka Nebiga, oo nasasho.",
+        },
+        {
+          title: "Madiina: salaad iyo booqasho",
+          text: "Ku tukasho Masjidka Nebiga, booqo Rawdada, Quba iyo Uhud hagaha la jirto.",
+        },
+        {
+          title: "Makka iyo Cumro",
+          text: "U gudub Makka, xiro axraamka, ka dibna samee Cumro: dawaaf, sacy iyo timo jaridda.",
+        },
+        {
+          title: "Makka: salaad iyo waqti firaaqo",
+          text: "Ku tukasho Xaramka, booqo goobaha barakaysan, oo isticmaal waqtiga firaaqada.",
+        },
+        {
+          title: "Macsalaameyn iyo ku noqosho",
+          text: "Dawaafka macsalaamada, u gudub garoonka, oo ku duul gurigaaga.",
+        },
+      ],
+    },
+    hotels: {
+      title: "Meesha *aad degi doonto*",
+      subtitle: "Hudheello u dhow Xaramka iyo Masjidka Nebiga, sidaas darteed socodku waa fudud yahay.",
+      makkah: {
+        title: "Makka",
+        text: "Masaafo lugeed ah oo Xaramka ah. Masaafada saxda ah waxaa lagu muujiyaa bixitaan kasta.",
+      },
+      madinah: {
+        title: "Madiina",
+        text: "U dhow Masjidka Nebiga, waxay fududaysaa shanta salaadood.",
+      },
+    },
+    documents: {
+      title: "Dukumiintiyada *aad u baahan tahay*",
+      subtitle: "Wax walba waan kula hubinaa ka hor intaan gudbin.",
+      items: ["Baasaboor ansax ah ugu yaraan 6 bilood ka dib soo laabashadaada", "Sawir cusub oo gadaal cadaan leh", "Shahaadada tallaalka meningitis"],
+    },
+    price: {
+      title: "Sida qiimaha iyo lacag bixintu *u shaqeeyaan*",
+      text: "Qiimuhu wuxuu isbeddelaa iyadoo ay taariikhdu, hudheelladu iyo duulimaadku isbeddelaan, sidaas darteed halkan ma soo bandhigno. Soo dir codsigaaga, qiimaha saxda ah ayaan kuugu soo wacnaa, inta badan 30 daqiiqo gudahood (8:00–20:00). Haddii aad aqbasho, waxaad bixisaa kafaalo bangi, lacag mobile ama xafiiskayaga.",
+    },
+    faqTitle: "Su'aalaha ku saabsan *Cumro*",
+    cta: {
+      title: "Ma diyaar u tahay inaad socoto, mise su'aal ayaad qabtaa?",
+      text: "Kooxdayadu waxay ka jawaabtaa maalin kasta 8:00 ilaa 20:00, wada hadalkuna waa furan yahay waqti kasta.",
+    },
+  },
+  servicePage: {
+    how: "Sida ay u shaqeyso",
+    stepsTitle: "Sida ay *u shaqeyso*",
+    docsTitle: "Dukumiintiyada *aad u baahan tahay*",
+    docsSubtitle: "Wax walba waan kula hubinaa ka hor intaan dirin.",
+    faqTitle: "Su'aalo *caan ah*",
+    price: {
+      title: "Sida qiimaha iyo lacag bixintu *u shaqeeyaan*",
+      text: "Qiimaha onlayn kuma muujinno. Soo dir codsigaaga, qiimaha saxda ah ayaan kuugu soo wacnaa, inta badan 30 daqiiqo gudahood (8:00–20:00). Haddii aad aqbasho, waxaad ku bixisaa bangi, lacag mobile ama xafiiskayaga.",
+    },
+  },
+  servicePages: {
+    hajj: {
+      eyebrow: "Xaj",
+      title: "Xaj, *tallaabo tallaabo*",
+      subtitle: "Horay u diiwaangeli xiisahaaga. Marka xilliga furmo, marxalad kasta ayaan kuu hagi doonnaa.",
+      cta: "Diiwaangeli xiisahaaga",
+      highlights: [
+        {
+          title: "Diiwaangelin hore",
+          text: "Hadda soo dir xiisahaaga si aan kuugu soo xidhiidhno marka xilliga furmo.",
+        },
+        {
+          title: "Hagid tallaabo kasta",
+          text: "Hal qof ayaa sharxaya habka, dukumiintiyada iyo taariikhaha.",
+        },
+        {
+          title: "La safar hage",
+          text: "Kooxuhu waxay wada safraan hage khibrad leh.",
+        },
+        {
+          title: "Daryeel xalaal ah",
+          text: "Hudheellada, cuntada iyo barnaamijku waxay ilaaliyaan qiyamka Islaamka.",
+        },
+      ],
+      steps: [
+        {
+          title: "Diiwaangeli xiisahaaga",
+          text: "Soo dir codsi gaaban oo magacaaga iyo lambarkaaga ah.",
+        },
+        {
+          title: "Waan kuu soo wacnaa",
+          text: "Marka habka rasmiga ah la xaqiijiyo, faahfaahin iyo qiimo ayaan kuu soo wacnaa.",
+        },
+        {
+          title: "Wada diyaarinno",
+          text: "Dukumiintiyadaada waan hubinaa, qorshaha safarkana waan qabannaa.",
+        },
+      ],
+      docs: ["Baasaboor ansax ah ugu yaraan 6 bilood ka dib soo laabashadaada", "Sawir cusub oo gadaal cadaan leh", "Dukumiintiyo kale: liiska saxda ah ayaan kuu sheegaynaa marka xilliga furmo"],
+      faq: [
+        {
+          q: "Goorma ayaan u diiwaangelin karaa Xaj?",
+          a: "Maanta ayaad soo diri kartaa xiisahaaga. Dhammaan kuwa is diiwaangeliyay waan la xidhiidhnaa marka habka rasmiga ah iyo taariikhaha la xaqiijiyo.",
+        },
+        {
+          q: "Hadda miyaan bixiyaa?",
+          a: "Maya. Waxaad bixisaa kaliya marka aan kuu soo wacno faahfaahinta oo aad aqbasho.",
+        },
+        {
+          q: "Qoyskaygu miyuu wada safri karaa?",
+          a: "Haa. Noo sheeg inta qof ee safraysa, annagu wada qorsheyn doonnaa.",
+        },
+      ],
+    },
+    flights: {
+      eyebrow: "Duulimaad",
+      title: "Duulimaad, *dhib la'aan*",
+      subtitle: "Tigidhada Jeddah, Madiina, Dubai iyo meel kasta oo aad u baahan tahay, gudaha iyo dibadda.",
+      cta: "Hel qiimaha duulimaadka",
+      highlights: [
+        {
+          title: "Gudaha iyo caalami",
+          text: "Addis Ababa ilaa adduunka, iyo duulimaad gudaha Itoobiya.",
+        },
+        {
+          title: "Waddooyinka xujaajta",
+          text: "Jeddah, Madiina iyo kuwo kale, Cumro, Xaj iyo booqasho.",
+        },
+        {
+          title: "Qiimo 30 daqiiqo gudahood",
+          text: "Qiimaha waan eegnaa oo kuu soo wacnaa, 8:00–20:00.",
+        },
+        {
+          title: "Caawimo hor iyo dib",
+          text: "Isbeddelada, su'aalaha iyo xusuusinta hal koox ayaa qabata.",
+        },
+      ],
+      steps: [
+        {
+          title: "Noo sheeg safarka",
+          text: "Waddada, taariikhaha, tirada rakaabka iyo shirkadda aad doorbidayso.",
+        },
+        {
+          title: "Qiimaha waan eegnaa",
+          text: "Doorashooyinka waan isbarbardhignaa oo qiimaha kuugu soo wacnaa.",
+        },
+        {
+          title: "Aqbal oo bixi",
+          text: "Ku bixi bangi, lacag mobile ama xafiiskayaga, oo hel tigidhkaaga elektarooniga ah.",
+        },
+      ],
+      docs: ["Baasaboor duulimaadka caalamiga ah, magacyada oo sida ay ku qoran yihiin loo qoray", "Lambarkaaga telefoonka si aan kuu helno", "Taariikhaha safarka iyo, haddii aad leedahay, shirkadda aad doorbidayso"],
+      faq: [
+        {
+          q: "Miyaan beddeli karaa ama baajin karaa tigidh?",
+          a: "Xeerarku waxay ku xiran yihiin shirkadda iyo qiimaha. Waan kuu sheegnaa ka hor intaadan bixin.",
+        },
+        {
+          q: "Sidee ayaan tigidhkayga u helaa?",
+          a: "Tigidhka elektarooniga ah waxaan ku soo dirnaa SMS ama email marka lacag bixinta la xaqiijiyo.",
+        },
+        {
+          q: "Miyaad koox u qabsataan duulimaad?",
+          a: "Haa. Noo sheeg inta qof ee safraysa iyo taariikhaha.",
+        },
+      ],
+    },
+    visas: {
+      eyebrow: "Fiisooyin",
+      title: "Fiisooyin, *adiga kuu diyaarsan*",
+      subtitle: "Fiisaha Cumro iyo fiisaha booqashada Dubai. Dukumiintiyadaada waan hubinaa oo kuu ogeysiinaa.",
+      cta: "Codso fiise",
+      highlights: [
+        {
+          title: "Fiisaha Cumro",
+          text: "Dadka leh duulimaadkooda iyo hudheelkooda.",
+        },
+        {
+          title: "Fiisaha booqashada Dubai",
+          text: "Booqasho 30 ama 60 maalmood ah.",
+        },
+        {
+          title: "Dukumiintiyadaada waan hubinaa",
+          text: "Waxa ka maqan ayaan kuu sheegnaa ka hor intaan gudbin.",
+        },
+        {
+          title: "Ogeysiis cad",
+          text: "Xaaladda waad ogtahay tallaabo kasta.",
+        },
+      ],
+      steps: [
+        {
+          title: "Dooro fiisaha oo soo dir dukumiintiyada",
+          text: "Noo sheeg fiisaha aad u baahan tahay, soo dir baasaboorkaaga iyo sawirkaaga.",
+        },
+        {
+          title: "Waan hubinaa oo qiimaha kuu dirnaa",
+          text: "Wax walba waan eegnaa oo qiimaha kuugu soo wacnaa.",
+        },
+        {
+          title: "Waan gudbinaa oo kuu ogeysiinaa",
+          text: "Faylka fiisahaaga ayaad helaysaa marka uu diyaar noqdo.",
+        },
+      ],
+      docs: ["Baasaboor ansax ah ugu yaraan 6 bilood", "Sawir cusub oo gadaal cadaan leh", "Dukumiintiyo kale: liiska wuxuu ku xiran yahay fiisaha, annagana waan kuu sheegnaa"],
+      faq: [
+        {
+          q: "Fiisuhu muddo intee le'eg ayuu qaadanayaa?",
+          a: "Wuxuu ku xiran yahay fiisaha iyo xilliga. Waxaan kuu sheegnaa waqtiga la filayo marka aad weydiiso.",
+        },
+        {
+          q: "Miyaan u codsan karaa qoyskayga?",
+          a: "Haa. Soo dir codsi oo ay ku jiraan xogta socotooyin kasta.",
+        },
+        {
+          q: "Miyaan u baahanahay duulimaad iyo hudheel fiisaha Cumro?",
+          a: "Waxa khuseeya xaaladdaada ayaan kuu sheegnaa. Dad badan ayaa doortaa baakadkayaga Cumro oo dhammaystiran kaas oo wax walba ka kooban.",
+        },
+      ],
+    },
+    hotels: {
+      eyebrow: "Hudheello iyo gaadiid",
+      title: "Hudheello iyo gaadiid, *adiga kuu habaysan*",
+      subtitle: "Qolal Makka, Madiina, Dubai iyo Addis Ababa ah, oo ay weheliyaan gaadiid garoonka iyo baabuur darawal leh.",
+      cta: "Hel qiimo",
+      highlights: [
+        {
+          title: "Hudheello u dhow Xaramka",
+          text: "Makka iyo Madiina, u dhow masaajidyada barakaysan.",
+        },
+        {
+          title: "Dubai iyo Addis Ababa",
+          text: "Hudheello ganacsi, booqasho qoys iyo hakad safar.",
+        },
+        {
+          title: "Gaadiid garoonka",
+          text: "Waan ku soo dhaweynaa oo hudheelkaaga ku geynaa.",
+        },
+        {
+          title: "Baabuur darawal leh",
+          text: "Magaalada, safarro ama koox dhan.",
+        },
+      ],
+      steps: [
+        {
+          title: "Noo sheeg waxaad u baahan tahay",
+          text: "Magaalada, taariikhaha, tirada marti, iyo miisaaniyadda ama xaafadda aad doorbidayso.",
+        },
+        {
+          title: "Waan eegnaa oo kuu soo wacnaa",
+          text: "Doorashooyinka waan isbarbardhignaa oo qiimaha kuugu soo wacnaa.",
+        },
+        {
+          title: "Aqbal oo hel foojarka",
+          text: "Marka aad aqbasho oo aad bixiso, waxaad heleysaa xaqiijinta.",
+        },
+      ],
+      docs: ["Magacyada martida, sida ay baasaboorradooda ugu qoran yihiin", "Taariikhda gelitaanka iyo bixitaanka, ama taariikhda iyo saacadda gaadiidka", "Lambarkaaga telefoonka si aan kuu helno"],
+      faq: [
+        {
+          q: "Miyaan keliya hudheel qabsan karaa baakad la'aan?",
+          a: "Haa. Soo dir codsi leh magaalada iyo taariikhaha, qiimaha ayaan kuugu soo wacnaa.",
+        },
+        {
+          q: "Hudheelku Xaramka intee buu ka fog yahay?",
+          a: "Masaafada saxda ah hudheel kasta ayaan kuu sheegnaa, si aad u doorato.",
+        },
+        {
+          q: "Miyaad koox u habayn kartaan gaadiid?",
+          a: "Haa. Noo sheeg tirada dadka, meelaha iyo taariikhda.",
+        },
+      ],
+    },
+  },
+  aboutPage: {
+    subtitle: "Shirkad safar oo casri ah oo ku taal Addis Ababa, u adeegta socotooyinka dibadda iyo gudaha Itoobiya.",
+    storyTitle: "*Sheekadeena*",
+    missionTitle: "Hadafkayaga",
+    mission: "Inaan bixino adeeg safar xalaal ah oo tayo sare leh oo qiimo iyo farxad u keena macmiil kasta, una yeela safar kasta mid micne leh oo raaxo leh.",
+    visionTitle: "Aragtidayada",
+    vision: "Inaan noqono shirkad safar xalaal ah oo hormuud ah, oo laga yaqaan Itoobiya iyo Afrika tayo, aamin iyo qiyamka Islaamka.",
+    servicesTitle: "Waxa *aan qabano*",
+    servicesSubtitle: "Adeeg kasta oo safarka looga baahan yahay, hal koox ayaa bixisa.",
+    quote: "Adduunku waa ururin sheekooyin ah. Bax oo samee tiisa.",
+    quoteBy: "Agaasimaha Guud ee Fulinta",
+  },
+  faqPage: {
+    eyebrow: "Su'aalo",
+    subtitle: "Jawaabo degdeg ah oo ku saabsan Cumro, Xaj, duulimaad, fiisooyin, hudheello iyo gaadiid. Ma helin kaaga? Nagu soo wac ama nala sheekeyso.",
+    browse: "Eeg su'aalaha",
+    general: "Guud iyo Cumro",
+    topics: "Mawduucyo",
+  },
+  track: {
+    title: "La soco *ballantaada*",
+    subtitle: "Geli lambarka tixraaca ee aan kuu dirnay iyo lambarka telefoonka aad isticmaashay.",
+    reference: "Lambarka tixraaca",
+    referenceHelp: "Tusaale JB-26-483920. Waxaa ku jira fariinta aan kuu dirnay.",
+    submit: "La soco",
+    sampleHint: "Ma rabtaa inaad aragto sida ay u muuqato?",
+    trySample: "Tus ballan tijaabo ah",
+    notFound: "Wali ballantan ma helin. Hubi lambarka tixraaca, ama nagu soo wac, isla markiiba ayaan kaa caawin doonnaa.",
+    note: "Muuqaal hore: la socodka onlayn wuxuu furmi doonaa dhawaan nidaamkeena cusub. Ilaa markaas, nagu soo wac ama noo qor lambarka tixraacaaga.",
+    sampleTitle: "Ballan tijaabo ah",
+    stages: {
+      received: "Codsi",
+      priced: "Qiimo",
+      accepted: "Aqbalid",
+      deposit: "Lacag horudhac ah",
+      documents: "Dukumiintiyo",
+      visa: "Fiise",
+      tickets: "Tigidhada",
+      ready: "Diyaar u ah safar",
+    },
+    done: "La dhammeeyay",
+    current: "Waa socdaa",
+    next: "Xiga",
+    updateTitle: "Warbixintii ugu dambeysay",
+    sampleUpdate: "Dukumiintiyadaada waan helnay, fiisahaagana waa la diyaarinayaa. Marka uu diyaar noqdo ayaan fariin kuu soo diri doonnaa.",
+    help: "Su'aalo ma ka qabtaa ballantaada?",
+    another: "Hubi ballan kale",
+  },
+  legal: {
+    eyebrow: "Sharci",
+    note: "Boggan waan diyaarinaynaa. Qoraalka ugu dambeeya halkan ayaa lagu daabici doonaa dhawaan.",
+    help: "Intaa ka hor, nagu soo wac ama nala sheekeyso, si farxad leh ayaan kuu sharxi doonnaa.",
+  },
+  request: {
+    eyebrow: "Codsi",
+    title: "Weydii *qiimahaaga*",
+    subtitle: "Noo sheeg waxaad u baahan tahay. Waan kuu soo wacnaa qiimaha, inta badan 30 daqiiqo gudahood (8:00–20:00).",
+    stepLabel: "Tallaabada {n} ee {total}",
+    steps: {
+      need: "Codsigaaga",
+      contact: "Xidhiidhkaaga",
+      review: "Hubi",
+    },
+    service: "Adeeg",
+    details: "Maxaad u baahan tahay?",
+    detailsHelp: "Taariikhaha, goobaha, tirada dadka. Ereyo yar ayaa ku filan.",
+    name: "Magacaaga",
+    phone: "Lambarka telefoonka",
+    phoneHelp: "Lambarkan ayaan kugu wacaynaa, tusaale +251 91 123 4567.",
+    email: "Email (ikhtiyaari)",
+    language: "Luqadda wicitaanka",
+    time: "Waqtiga ugu fiican ee wicitaanka",
+    times: {
+      any: "Waqti kasta, 8:00–20:00",
+      morning: "Subax",
+      afternoon: "Galab",
+      evening: "Fiidkii",
+    },
+    consent: "Waan ogolahay in Jebel Bright Travel igala soo xidhiidho codsigan.",
+    next: "Sii wad",
+    back: "Dib",
+    edit: "Wax ka beddel",
+    whatsapp: "Ku soo dir WhatsApp",
+    telegram: "Ku soo dir Telegram",
+    call: "Nagu soo wac",
+    errors: {
+      required: "Fadlan buuxi.",
+      phone: "Geli lambar telefoon sax ah.",
+      consent: "Fadlan oggolow si aad u sii socoto.",
+    },
+    reviewTitle: "Hubi codsigaaga",
+    reviewHelp: "Wax walba sax miyay yihiin? Mar keliya noo dir.",
+    note: "Muuqaal hore: hadda codsigaaga waxaa lagu diraa WhatsApp ama Telegram. Ka dirista boggan, lambar tixraac leh, dhawaan ayaa furmi doonta.",
+    copied: "Fariinta waa la koobiyeeyay. Ku dheji wada hadalka Telegram.",
+    sentTitle: "Hadda fariinta dir",
+    sentText: "Codsi kasta waan akhrinaa oo waan ka jawaabnaa 30 daqiiqo gudahood, 8:00–20:00. Hadda lacag looma baahna.",
+    nextTitle: "Maxaa xiga",
+    n1: "Codsigaaga waan akhrinaa",
+    n2: "Qiimaha ayaan kuugu soo wacnaa",
+    n3: "Adigaa go'aamiya. Hadda lacag ma jirto.",
+    helpTitle: "Ma doorbidaysaa inaad la hadashid?",
+    message: "Salaan Jebel Bright! Waxaan u baahanahay: {service}.\nTafaasiil: {details}\nMagac: {name}\nTelefoon: {phone}\nWaqtiga wicitaanka: {time}\nLuqad: {language}",
+  },
+  announcements: {
+    eyebrow: "Wararka iyo ogeysiisyada",
+    title: "Ogeysiisyo *ka yimid xafiiskeena*",
+    subtitle: "Wareegyo cusub, wicitaano hanuunin ah iyo dalabyo u ah dhammaan adeegyadeena. Taabo boostada si aad wax uga weydiiso.",
+    cta: "Diiwaangeli xiisahaaga",
+    more: "Eeg dhammaan adeegyada",
+    open: "Weydii: {title}",
+    items: {
+      umrahDec: "Baakhad Cumro gaar ah: 3 maalmood Madiina, 7 maalmood Makka. Diisembar 2–12",
+      umrahOct: "Baakhad Cumro gaar ah: 3 maalmood Madiina, 7 maalmood Makka. Oktoobar 14–24",
+      umrahAug: "Baakhad Cumro gaar ah oo xagaaga ah: 3 maalmood Madiina, 7 maalmood Makka. Ogosto 12–22",
+      family: "Baakhad Cumro gaar ah oo qoyska ah: 3 maalmood Madiina, 7 maalmood Makka. Juun 25 – Luulyo 5",
+    },
+  },
+  videos: {
+    eyebrow: "Daawo ka hor intaadan safrin",
+    title: "Daawo *safaradeena*",
+    subtitle: "Daqiiqado dhab ah oo ka mid ah kooxahayaga Cumrada iyo Xajka. Daawo, kadibna qorshee safarkaaga.",
+    play: "Daar muuqaalka: {title}",
+    close: "Xir muuqaalka",
+    cta: "Waxaan rabaa safar sidan oo kale ah",
+    dataNote: "Muuqaalka ugu horreeya wuxuu ku bilaabmaa si aamusnaan leh marka aad gaarto. Muuqaallada kale waxay soo shubmaan oo kaliya marka aad taabato, si loo badbaadiyo xogtaada.",
+    pause: "Hakad muuqaalka",
+    resume: "Sii wad muuqaalka",
+    soundOn: "Daar codka",
+    soundOff: "Demi codka",
+    fullscreen: "Shaashad buuxda",
+    exitFullscreen: "Ka bax shaashadda buuxda",
+    sampleNotice: "Muuqaalka safarka ee wakaaladda ayaa halkan ka ciyaari doona.",
+    categories: { umrah: "Cumrad", hajj: "Xaj", tours: "Socdaallo", story: "Sheekada musaafir" },
+    items: {
+      umrahGroup: "Kooxdeena Cumrada ee Makka",
+      madinah: "Imaatinka Madiina",
+      hajj: "Xaj: safarka xujaajkeena",
+      harar: "Maalin Harar ah",
+      family: "Cumradii ugu horreysay ee qoys",
+    },
+  },
+  departures: {
+    eyebrow: "Cumrad",
+    title: "Safarrada Cumrada ee *soo socda*",
+    subtitle: "Safar kastaa wuxuu leeyahay kuraas xaddidan. Soo dir codsi, waxaanna kuu soo wacaynaa qiimaha.",
+    departs: "Ka bixitaanka",
+    seatsLeft: "{n} kursi ayaa haray",
+    fewSeats: "{n} kursi oo keliya ayaa haray",
+    full: "Waa buuxdaa",
+    hotelDistance: "Hudheelka Makka wuxuu Xaramka u jiraa {n} m",
+    includes: "Waxaa ku jira",
+    levels: { ramadan: "Cumrada Ramadaanka", standard: "Cumrad caadi ah", economy: "Cumrad dhaqaale" },
+    include: { visa: "Fiiso", flights: "Duulimaad", hotels: "Hudheel", transport: "Gaadiid", guide: "Hage" },
+    cta: "Weydii qiimaha",
+    all: "Eeg dhammaan xirmooyinka Cumrada",
+  },
+  why: {
+    title: "Maxaad ula safraysaa *Jebel Bright*",
+    items: {
+      licensed: { title: "Shati leh oo la isku halleyn karo", text: "Wakaalad safar oo diiwaangashan oo xafiis dhab ah ku leh Addis Ababa." },
+      support: { title: "Taageero 24/7", text: "Safarka ka hor, inta lagu jiro iyo kadib, had iyo jeer qof ayaa ku jawaabaya." },
+      halal: { title: "Xalaal tallaabo kasta", text: "Safar kastaa wuxuu ixtiraamaa diinta Islaamka, laga bilaabo hudheelka ilaa cuntada." },
+      personal: { title: "Cad oo shakhsi ah", text: "Hal qof ayaa la socda ballantaada oo kuu sharxaya tallaabo kasta." },
+    },
+  },
+  how: {
+    title: "Sida ay u *shaqeyso*",
+    subtitle: "Afar tallaabo oo fudud. Looma baahna akoon.",
+    steps: {
+      choose: { title: "Dooro oo codso", text: "Dooro xirmo ama noo sheeg waxaad u baahan tahay." },
+      call: { title: "Waxaan kuu soo wacaynaa qiimaha", text: "Badanaa 30 daqiiqo gudahood, 8:00 ilaa 20:00." },
+      pay: { title: "Aqbal oo bixi", text: "Bixi lacag hormaris ah adigoo isticmaalaya bangi, lacag mobile ama xafiiskeena." },
+      prepare: { title: "Wax walba waan diyaarinaynaa", text: "Fiiso, tigidh iyo hudheel. Wararka waxaad ku helaysaa SMS." },
+    },
+  },
+  about: {
+    eyebrow: "Ku saabsan Jebel Bright",
+    title: "Safarro xalaal ah, *si taxadar leh loo qorsheeyay*",
+    text: "Jebel Bright Travel Agency waa shirkad safar oo casri ah oo ku taal Addis Ababa. Waxaan u diyaarinaa Cumro, Xaj, tigidhada duulimaadka, fiisooyin, hudheello iyo dalxiisyo dadka u safraya dibadda iyo gudaha Itoobiya, annagoo tallaabo kasta ilaalinayna tayo, aamin iyo qiyamka Islaamka.",
+    mission: "Hadafkayagu: adeeg safar xalaal ah oo tayo sare leh oo qiimo iyo farxad u keena macmiil kasta, una yeela safar kasta mid micne leh oo raaxo leh.",
+    cta: "Wax dheeraad ah nagu saabsan",
+    visit: "Booqo xafiiskeena",
+    flagAlt: "Calanka Jebel Bright iyo koob kursi ku yaal bannaanka Masjidka Nebiga ee Madiina",
+  },
+  tours: {
+    eyebrow: "Socdaallo Itoobiya",
+    title: "*Itoobiya* nala soo booqo",
+    subtitle: "Safarro gaagaaban oo leh hage, gaadiid iyo cunto xalaal ah.",
+    cta: "Wax ka weydii safarkan",
+    more: "Goobo kale oo aan booqanno",
+    viewAll: "Eeg dhammaan goobaha",
+    andMore: "iyo kuwo kale",
+    items: {
+      harar: { title: "Harar", text: "Magaalada qadiimiga ah ee darbiga leh, irdaheeda, masaajiddeeda iyo suuqyadeeda." },
+      bale: { title: "Buuraha Baale", text: "Dhul sare oo qabow, duurjoog iyo hawo buureed oo nadiif ah." },
+      sofOmar: { title: "Godadka Soof Cumar", text: "Mid ka mid ah nidaamyada godadka ugu dheer Afrika." },
+    },
+  },
+  testimonials: {
+    title: "Waxa ay *musaafiriintayadu* yiraahdaan",
+    eyebrow: "Sheekooyinka safarka",
+    subtitle: "Xujaaj iyo socotooyin ayaa ku sheegaya safarkooda erayadooda.",
+    watch: "Daawo sheekada: {name}",
+    items: {
+      one: { quote: "Wax walba waa la habeeyay laga bilaabo fiisaha ilaa hudheelka. Hooyaday Cumradeeda nabad ayay ku gudatay.", name: "Magaca musaafirka", detail: "Addis Ababa · Cumrad" },
+      two: { quote: "Isla maalintaas ayay ii soo celiyeen wicitaanka oo ii sharxeen tallaabo kasta. Waxaan dareemay daryeel.", name: "Magaca musaafirka", detail: "Adama · Tigidh diyaaradeed" },
+      three: { quote: "Hoggaamiyaha kooxdeena had iyo jeer wuu nala joogay. Mar kale ayaan la safri doonnaa.", name: "Magaca musaafirka", detail: "Jimma · Cumrad" },
+    },
+  },
+  faq: {
+    title: "Su'aalaha dadku *weydiiyaan*",
+    all: "Eeg dhammaan su'aalaha",
+    items: {
+      price: { q: "Maxaa qiimaha loogu muujin waayay websaydka?", a: "Qiimuhu wuxuu isbeddelaa taariikhda, hudheelka iyo duulimaadka. Soo dir codsi, waxaanna kuu soo wacaynaa qiimaha saxda ah ee safarkaaga, badanaa 30 daqiiqo gudahood." },
+      documents: { q: "Dukumentiyo noocee ah ayaan u baahanahay Cumrada?", a: "Baasaboor ansax ah ugu yaraan 6 bilood kadib markaad soo laabato, sawir cusub oo gadaal cad leh, iyo shahaado tallaal qoorgooye (meningitis). Wax walba waan kula hubinaynaa." },
+      pay: { q: "Sidee ayaan u bixiyaa?", a: "Markaad aqbasho qiimaha, bixi lacag hormaris ah adigoo isticmaalaya bangi, lacag mobile ama xafiiskeena, kadibna noo soo dir rasiidka. Waxaan kuu xaqiijinaynaa SMS." },
+      family: { q: "Ma u ballami karaa waalidkay ama qoyskayga?", a: "Haa. Isticmaal lambarka taleefankaaga xiriir ahaan oo ku dar musaafir kasta. Xujaaj badan oo naga mid ah waxaa u ballamiya carruurtooda." },
+      support: { q: "Ma i caawin doontaan inta safarku socdo?", a: "Haa. Kooxdeenu waxay jawaabtaa 24/7, kooxaha Cumrada iyo Xajkana waxay la safraan hage." },
+    },
+  },
+  contact: {
+    title: "Nala *hadal*",
+    subtitle: "Wac, fariin soo dir ama soo booqo xafiiskeena. Waxaan ka jawaabnaa 24/7.",
+    phone: "Taleefan",
+    chatTitle: "Fariin",
+    chatText: "Fariin noogu soo dir Telegram ama WhatsApp.",
+    office: "Xafiis",
+    openMap: "Ka fur Google Maps",
+    email: "Iimayl",
+  },
+  footer: {
+    tagline: "Safarkaaga, si fudud. Annagaa qorsheyna, adiguna sahamiso.",
+    licensed: "Wakaalad safar oo shati leh",
+    services: "Adeegyada",
+    company: "Shirkadda",
+    help: "Caawimo",
+    faq: "Su'aalaha",
+    terms: "Shuruudaha",
+    privacy: "Asturnaanta",
+    refunds: "Siyaasadda lacag celinta",
+    languages: "Luqadaha",
+    rights: "© Jebel Bright Travel Agency. Xuquuqda oo dhan way dhowran tahay.",
+  },
+  // GX-BEGIN: the extra content of every tab (extras) and the gallery texts (galleryPage)
+  "extras": {
+    "onThisPage": "Boggan ku jira",
+    "umrah": {
+      "levels": {
+        "title": "Dooro *heerkaaga*",
+        "subtitle": "Daryeel isku mid ah xirmo kasta. Farqiga waa hudheelka iyo xilliga.",
+        "items": [
+          {
+            "title": "Dhaqaale-yar",
+            "text": "Qiimo wanaagsan. Hudheello raaxo leh oo masaafo gaaban ka jira Xaramka."
+          },
+          {
+            "title": "Caadi",
+            "text": "Xirmadayada ugu jecel. Hudheello Xaramka u dhow, iyo hagaaje kooxda la socda."
+          },
+          {
+            "title": "Cumrada Ramadaan",
+            "text": "Bisha barakaysan, oo leh hudheellada ugu dhow. Kuraastu way dhammaadaan, haddaba hore u weydii."
+          }
+        ]
+      },
+      "rituals": {
+        "title": "Cumrada, *tallaabo tallaabo*",
+        "subtitle": "Wixii aad samaynayso si isku xigta. Hagaha ayaa kula jira tallaabo kasta.",
+        "items": [
+          {
+            "title": "Axraam",
+            "text": "Miiqaadka waxaad ku niyaysataa oo xidhataa axraamka. Dheh talbiyada."
+          },
+          {
+            "title": "Dawaaf",
+            "text": "Ku wareeg Kacbada toddoba goor, kadibna ku tuko laba rakco."
+          },
+          {
+            "title": "Sacyi",
+            "text": "Ku soco toddoba jeer inta u dhaxaysa Safaa iyo Marwa."
+          },
+          {
+            "title": "Gudidda timaha",
+            "text": "Ragga waa xiiraan ama gaabiyaan; dumarku waxoogaa way gaabiyaan. Cumradaadu way dhammaatay."
+          },
+          {
+            "title": "Booqo Madiina",
+            "text": "Ku tuko Masjidka Nabiga oo booqo Rawdada iyo goobaha taariikhiga ah."
+          }
+        ]
+      },
+      "who": {
+        "title": "Yaa *safri kara*",
+        "subtitle": "Qoysas, kooxo iyo kuwa keligood socda dhammaantood waa lagu soo dhaweeyaa.",
+        "items": [
+          {
+            "title": "Qoysas",
+            "text": "Qolal qoysaska, iyo goobo carruurta ah haddii la weydiisto."
+          },
+          {
+            "title": "Dumar",
+            "text": "Dumarku waxay la socdaan qoyska ama koox dumar ah. Xeerarka hadda jira ayaan kuu sharaxnaa."
+          },
+          {
+            "title": "Safarleyda da'da ah",
+            "text": "Xawaare degan, hudheello dhow iyo caawimaad kursi-fadhi haddii la weydiisto."
+          },
+          {
+            "title": "Kooxo iyo hay'ado",
+            "text": "Masaajid, shirkado iyo saaxiibo: hal qorshe iyo hal hage dhammaan."
+          }
+        ]
+      },
+      "pack": {
+        "title": "Maxaad *qaadataa*",
+        "subtitle": "Liis gaaban oo laga bilaabo. Hagahaagu wuxuu kuu soo diraa liiska buuxa ka hor inta aadan duulin.",
+        "items": [
+          "Dharka axraamka ragga; dhar xishood leh oo ballaadhan dumarka",
+          "Kab raaxo leh oo socodka ku habboon",
+          "Jin yar oo aad Xaramka u qaadato",
+          "Saabuun iyo agabka nadiifinta oo aan udgoon",
+          "Daawooyinkaaga, iyo qoraal dhakhtar",
+          "Baasaboorkaaga iyo koobi daabacan",
+          "Chargerka taleefanka iyo power bank",
+          "Sajaado salaad iyo buug yar oo ducooyin ah"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Intee le'eg ayay socotaa safarka Cumrada caadiga ah?",
+          "a": "Xirmooyinka badankoodu waa 10 ilaa 15 maalmood, oo u kala qaybsan Madiina iyo Makka. Safar kastaa wuxuu muujiyaa muddadiisa."
+        },
+        {
+          "q": "Taariikhdayda ma dooran karaa?",
+          "a": "Dooro mid ka mid ah safarrada la taxay. Haddii aad u baahan tahay taariikho kale, noo sheeg oo waan baadhnaa."
+        },
+        {
+          "q": "Tallaal miyaan u baahanahay?",
+          "a": "Shahaadada tallaalka meningitis (ACWY) badanaa waa loo baahan yahay. Xeerarka hadda jira ayaan kuu sheegnaa ka hor safarka."
+        },
+        {
+          "q": "Maalmo ama booqasho dheeraad ah ma ku dari karaa?",
+          "a": "Haa. Noo weydii maalmo dheeraad ah Madiina ama Makka, ama booqashooyin siyaaro."
+        }
+      ]
+    },
+    "hajj": {
+      "season": {
+        "title": "Safarka *Xajka*",
+        "subtitle": "Laga bilaabo maalinta aad is-diiwaangeliso ilaa maalinta aad guriga ku soo laabato.",
+        "items": [
+          {
+            "title": "Diiwaangeli rabitaankaaga",
+            "text": "Hadda soo dir faahfaahintaada, si aad liiskayaga ugu jirto ka hor intaan xilligu furmin."
+          },
+          {
+            "title": "Xaqiijinta rasmiga ah",
+            "text": "Waxaan raacnaa habka rasmiga ah oo ku wacnaa marka taariikhaha iyo meelaha la xaqiijiyo."
+          },
+          {
+            "title": "Dukumeenti iyo caafimaad",
+            "text": "Waxaan kula eegnaa baasaboorkaaga, sawirkaaga iyo tallaalladaada."
+          },
+          {
+            "title": "Hanuuninta",
+            "text": "Kulan sharraxaya cibaadooyinka, barnaamijka iyo waxa la qaadanayo."
+          },
+          {
+            "title": "La safar kooxdaada",
+            "text": "Ku duul Sacuudi Carabiya adigoo la socda hoggaamiyaha kooxda iyo hagaha."
+          },
+          {
+            "title": "Cibaadooyinka iyo soo laabashada",
+            "text": "Maalmaha Xajka, sagootinta iyo safarka guriga."
+          }
+        ]
+      },
+      "rituals": {
+        "title": "Maalmaha *Xajka*",
+        "subtitle": "Hage gaaban oo tallaabooyinka ugu muhiimsan ah. Hagahaagu mid kasta wuu sharaxaa.",
+        "items": [
+          {
+            "title": "8 Dhul Xijjah: Minaa",
+            "text": "Xujaajtu waxay gashaan axraamka oo aadaan Minaa salaad iyo nasasho."
+          },
+          {
+            "title": "9 Dhul Xijjah: Carafaat",
+            "text": "Maalinta ugu muhiimsan. Ku istaag Carafaat salaad iyo ducada ilaa qorrax-dhaca."
+          },
+          {
+            "title": "Habeenka Muzdalifa",
+            "text": "U gudub Muzdalifa, tuko, nasoo oo ururi dhagaxyada yaryar."
+          },
+          {
+            "title": "10 Dhul Xijjah: Ciid",
+            "text": "Ku tuur Jamaraat al-Caqaba, gawraci, timaha jaro, kadibna dawaaf iyo sacyi samee."
+          },
+          {
+            "title": "11 ilaa 13: Minaa",
+            "text": "Maalin kasta ku tuur saddexda jamaraat oo ku sii jooja Minaa."
+          },
+          {
+            "title": "Dawaafka sagootinta",
+            "text": "Ka hor inta aadan ka bixin Makka, samee dawaafka sagootinta."
+          }
+        ]
+      },
+      "who": {
+        "title": "Ka hor inta aadan *is-diiwaangelin*",
+        "subtitle": "Wixii badanaa loo baahan yahay. Xeerarka sax ah ayaan xaqiijinnaa marka xilligu furmo.",
+        "items": [
+          {
+            "title": "Caafimaad iyo awood",
+            "text": "Waa inaad ku filan tahay caafimaad safar adag. Noo sheeg xaalad kasta."
+          },
+          {
+            "title": "Baasaboor",
+            "text": "Ansax ah ugu yaraan 6 bilood kadib marka aad soo laabato."
+          },
+          {
+            "title": "Tallaallo",
+            "text": "Tallaallada loo baahan yahay waxay raacaan xeerarka caafimaadka Sacuudiga. Waxaan kuu sheegnaa kuwa ay yihiin."
+          },
+          {
+            "title": "Dumarka safraya",
+            "text": "Xeerarka dumarka, maxramka iyo xaddiga da'da waxaa dejiya maamulka. Xeerka hadda jira ayaan kuu sharaxnaa."
+          },
+          {
+            "title": "Meelaha rasmiga ah",
+            "text": "Meelaha waa xaddidan yihiin oo waxaa la habeeyaa jid rasmi ah. Habka hadda jira ayaan kuu sheegnaa."
+          }
+        ]
+      },
+      "pack": {
+        "title": "Liiska *Xajka*",
+        "subtitle": "Fudud oo fudud ayaa ugu wanaagsan.",
+        "items": [
+          "Laba nooc oo axraam ah ragga; dhar fudud oo xishood leh dumarka",
+          "Kab raaxo leh",
+          "Agabka nadiifinta oo aan udgoon",
+          "Jawaan yar oo dhabarka lagu xidho",
+          "Daawooyin iyo qoraal dhakhtar",
+          "Dallad fudud ama koofiyad qorraxda",
+          "Taleefan, charger iyo power bank"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Maxay ku kala duwan yihiin Xajka iyo Cumrada?",
+          "a": "Xajku wuxuu dhacaa hal mar sannadkii, maalmo go'an. Cumrada waxaa la samayn karaa xilli kasta sannadka."
+        },
+        {
+          "q": "Dad badan ma diiwaangelin karaa?",
+          "a": "Haa. Noo sheeg yaa safraya oo dhammaantood wada diiwaangelinnaa."
+        },
+        {
+          "q": "Hage ma jiraa?",
+          "a": "Haa. Kooxuhu waxay la safraan hoggaamiye khibrad leh oo sharaxa cibaadooyinka."
+        },
+        {
+          "q": "Qof kale ma diiwaangelin karaa?",
+          "a": "Haa. Isticmaal lambarkaaga taleefanka xiriirka oo ku dar faahfaahintooda."
+        }
+      ]
+    },
+    "flights": {
+      "routes": {
+        "title": "Halka aan *ku duulno*",
+        "subtitle": "Tigidhada meelaha ay safarleydeenu ugu badan tagaan.",
+        "items": [
+          {
+            "title": "Sacuudi Carabiya",
+            "text": "Jidda iyo Madiina Cumrada iyo Xajka, iyo magaalooyin kale oo Sacuudi ah."
+          },
+          {
+            "title": "Khaliijka",
+            "text": "Dubai, Abu Dhabi iyo magaalooyin kale oo Khaliij ah, booqasho iyo shaqo."
+          },
+          {
+            "title": "Afrika iyo Bariga Dhexe",
+            "text": "Nairobi, Qaahira, Istanbul iyo kuwa kale."
+          },
+          {
+            "title": "Yurub iyo Waqooyiga Ameerika",
+            "text": "Qoysas iyo ardayda dibadda u safraya ama gurigooda soo laabanaya."
+          },
+          {
+            "title": "Gudaha Itoobiya",
+            "text": "Duulimaadyo gudaha ah oo ka bilaabma Addis Ababa una socda magaalooyinka waaweyn."
+          }
+        ]
+      },
+      "services": {
+        "title": "In ka badan *tigidh*",
+        "subtitle": "Wixii kale ee aan daryeelno.",
+        "items": [
+          {
+            "title": "Qiimaha kooxda",
+            "text": "Qoysas, masaajid iyo shirkado: hal ballan iyo hal qiimo."
+          },
+          {
+            "title": "Isbeddello iyo xasuusin",
+            "text": "Waan ku caawinnaa beddelka taariikhda oo ku xasuusinnaa ka hor duulimaadka."
+          },
+          {
+            "title": "Caawimaad gaar ah",
+            "text": "Caawimaad kursi-fadhi, da'yar iyo carruur ayaa la weydiisan karaa."
+          },
+          {
+            "title": "Duulimaad iyo fiise ama hudheel",
+            "text": "Tigidhkaaga, fiisaha, hudheelka iyo gaadiidka hal codsi ku soo dir."
+          }
+        ]
+      },
+      "tips": {
+        "title": "Ka hor inta aadan *ballansan*",
+        "subtitle": "Hubin yaryar oo waqti iyo lacag badbaadisa.",
+        "items": [
+          "Magac kasta u qor sida baasaboorka ku qoran",
+          "Hubi in baasaboorkaagu ansax yahay 6 bilood ama ka badan",
+          "Hubi xeerarka fiisaha dalka aad u socoto",
+          "Weydii xaddiga boorsooyinka iyo xeerarka qiimaha",
+          "Tigidhka elektarooniga ah iyo koobiga baasaboorka ku hayso taleefankaaga",
+          "Garoonka goor hore gaar, gaar ahaan xilliyada mashquulka ah"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Qiimaha ugu wanaagsan ma heli kartaan?",
+          "a": "Waxaan is barbardhignaa qiimaha jira oo kuu sheegnaa fursadaha iyo qiimahooda."
+        },
+        {
+          "q": "Duulimaadyada Cumrada ma ballansan kartaan xirmo la'aan?",
+          "a": "Haa. Soo dir taariikhaha iyo tirada safarleyda."
+        },
+        {
+          "q": "Haddii shirkadda duulimaadku beddesho duulimaadkayga?",
+          "a": "Noo sheeg. Waxaan la xiriirnaa shirkadda oo kaa caawinnaa wakhtiga cusub."
+        }
+      ]
+    },
+    "visas": {
+      "types": {
+        "title": "Fiisooyinka *aan hagaajinno*",
+        "subtitle": "Fiisooyinka macaamiisheenna badankoodu weydiistaan.",
+        "items": [
+          {
+            "title": "Fiisada Cumrada",
+            "text": "Safarleyda leh duulimaadkooda iyo hudheelkooda, ama xirmadayada ka mid ah."
+          },
+          {
+            "title": "Fiisada booqashada Dubai, 30 maalmood",
+            "text": "Booqasho gaaban, qoys iyo ganacsi."
+          },
+          {
+            "title": "Fiisada booqashada Dubai, 60 maalmood",
+            "text": "Booqasho dheer."
+          },
+          {
+            "title": "Fiisa kale?",
+            "text": "Noo weydii. Haddii aan hagaajinno, dukumeentiyada iyo waqtiga ayaan kuu sheegnaa."
+          }
+        ]
+      },
+      "tips": {
+        "title": "Ka fogow *daahitaanka*",
+        "subtitle": "Daahitaanka badankiisu wuxuu ka yimaadaa dukumeenti maqan ama aan cadayn.",
+        "items": [
+          "Soo dir iskaanno cad oo midab buuxa ah oo bogga baasaboorka ah",
+          "Hubi in magacyada iyo taariikhuhu ku sinnaadaan dukumeenti kasta",
+          "Isticmaal sawir cusub oo gadaal cadaan leh",
+          "Hore u codso ka hor inta aadan iibsan tigidh aan la soo celin karin",
+          "Taleefankaaga furan ku hay: waan ku wacnaa haddii wax maqan yihiin",
+          "Soo dir faahfaahinta dhammaan safarleyda hal codsi"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Xaaladda fiisadayda ma arki karaa?",
+          "a": "Haa. Isticmaal lambarkaaga tixraaca bogga la socodka, ama na wac."
+        },
+        {
+          "q": "Haddii fiisadayda la diido?",
+          "a": "Sababta ayaan kuu sheegnaa marka aan ogaanno, iyo fursadaha aad leedahay."
+        },
+        {
+          "q": "Carruurtu ma u baahan yihiin fiisa?",
+          "a": "Haa, safarle kastaa wuu u baahan yahay. Soo dir baasaboorka iyo sawirka ilmo kasta."
+        }
+      ]
+    },
+    "hotels": {
+      "tiers": {
+        "title": "Dooro *joogistaada*",
+        "subtitle": "Makka iyo Madiina, masaafada masaajidda barakeysan ayaa ugu muhiimsan.",
+        "items": [
+          {
+            "title": "Xaramka ugu dhow",
+            "text": "Socod aad u gaaban oo masjidka ah. Ku habboon safarleyda da'da ah iyo qoysaska."
+          },
+          {
+            "title": "Raaxo leh oo dhow",
+            "text": "Socod gaaban ama socod gaaban oo gaadiid ah, qiimo wanaagsan."
+          },
+          {
+            "title": "Qiimo jaban",
+            "text": "Qolal fudud oo nadiif ah safarleyda rabta inay badbaadiyaan."
+          }
+        ]
+      },
+      "rooms": {
+        "title": "Noocyada *qolalka*",
+        "subtitle": "Dooro qolka ku habboon kooxdaada.",
+        "items": [
+          {
+            "title": "Keliya",
+            "text": "Hal safarle, haddii la weydiisto."
+          },
+          {
+            "title": "Laba",
+            "text": "Laba safarle."
+          },
+          {
+            "title": "Saddex",
+            "text": "Saddex safarle."
+          },
+          {
+            "title": "Afar",
+            "text": "Afar safarle, kan ugu dhaqaale badbaadinta badan."
+          }
+        ]
+      },
+      "transport": {
+        "title": "Gaadiid *tallaabo kasta*",
+        "subtitle": "Anagu waxaan habaynaa gaadiidka, adigu waad ku raaxaysataa safarka.",
+        "items": [
+          {
+            "title": "Gaadiidka garoonka",
+            "text": "Waan ku soo dhaweynaa oo hudheelkaaga kuu gaarsiinnaa Addis Ababa, Jidda, Madiina ama Dubai."
+          },
+          {
+            "title": "Makka iyo Madiina dhexdooda",
+            "text": "Gudbin raaxo leh labada magaalo dhexdooda, baas ama tareen, iyadoo xirmada ku xiran."
+          },
+          {
+            "title": "Booqashooyinka siyaaradda",
+            "text": "Booqashooyin hage ah oo goobaha barakeysan ee Makka iyo Madiina."
+          },
+          {
+            "title": "Gaari darawal leh",
+            "text": "Magaalada, kulamada ama safar hal maalin ah."
+          },
+          {
+            "title": "Baasas kooxeed",
+            "text": "Faanas iyo baasas qoysaska, arooska, dugsiyada iyo shirkadaha."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Hudheel ma u habayn kartaan qoyskayga Addis Ababa?",
+          "a": "Haa. Soo dir taariikhaha iyo tirada martida."
+        },
+        {
+          "q": "Cuntadu ma xalaal baa?",
+          "a": "Makka iyo Madiina, haa. Cuntooyinka xirmo kasta ku jira ayaan xaqiijinnaa."
+        },
+        {
+          "q": "Ma joogi karaa wakhti ka badan xirmada?",
+          "a": "Haa. Noo weydii habeenno dheeraad ah."
+        }
+      ]
+    },
+    "tours": {
+      "kinds": {
+        "title": "Safarro *qof kasta*",
+        "subtitle": "Dooro nooca kuu habboon.",
+        "items": [
+          {
+            "title": "Safarro hal maalin ah",
+            "text": "Tag oo dib u soo noqo hal maalin, laga bilaabo Addis Ababa."
+          },
+          {
+            "title": "Socdaallo maalmo badan",
+            "text": "Laba ilaa toddoba maalmood oo hage, gaadiid iyo hudheello leh."
+          },
+          {
+            "title": "Safarro qoys",
+            "text": "Xawaare raaxo leh, carruurta la tix-gelinayo."
+          },
+          {
+            "title": "Kooxo iyo dugsiyo",
+            "text": "Masaajid, dugsiyo iyo shirkado: hal qorshe dhammaan."
+          },
+          {
+            "title": "Booqashada gurigaaga",
+            "text": "Qoysaska dibadda jooga ee rabta inay mar kale arkaan Itoobiya."
+          }
+        ]
+      },
+      "places": {
+        "title": "Meelo kale oo *la ogaado*",
+        "subtitle": "Noo weydii mid kasta, ama noo sheeg halka aad rabto inaad tagto.",
+        "items": [
+          {
+            "title": "Harar Jugol",
+            "text": "Magaalada derbiyada leh, xarunta aqoonta Islaamka, masaajidkeeda iyo suuqyadeeda."
+          },
+          {
+            "title": "Negash",
+            "text": "Tuulada la xiriirta Hijrada koowaad, masjidkeeda hore."
+          },
+          {
+            "title": "Lalibela",
+            "text": "Kaniisadaha dhagaxa laga qoday, hiddaha adduunka."
+          },
+          {
+            "title": "Buuraha Simien",
+            "text": "Dhaladyo sare, dooxooyin qoto dheer iyo duur-joog dhif ah."
+          },
+          {
+            "title": "Harada Tana iyo Bahir Dar",
+            "text": "Harada, hoyga diimeed ee jasiiradaha iyo Biyo-dhaca Nile-ka Buluuga ah."
+          },
+          {
+            "title": "Godka Danakil",
+            "text": "Mid ka mid ah meelaha ugu kulul oo ugu yaabka badan dhulka."
+          }
+        ]
+      },
+      "season": {
+        "title": "*Waqtiga ugu wanaagsan* ee safarka",
+        "subtitle": "Itoobiya waa safar wanaagsan xilli kasta.",
+        "items": [
+          {
+            "title": "Oktoobar ilaa Maarso",
+            "text": "Engegan oo qorrax leh. Waqtiga ugu wanaagsan socdaallada badankooda."
+          },
+          {
+            "title": "Juun ilaa Sebtembar",
+            "text": "Xilliga cagaarka: dhul cagaaran iyo booqdayaal yar."
+          },
+          {
+            "title": "Fasaxyada",
+            "text": "Ciidda iyo fasaxa dugsiyadu way mashquulaan. Hore u ballansan."
+          }
+        ]
+      },
+      "included": {
+        "title": "Waxa *ku jira*",
+        "subtitle": "Safar kastaa wuxuu muujiyaa liiskiisa.",
+        "items": [
+          "Hage deegaanka ah",
+          "Gaadiid raaxo leh",
+          "Hudheello ama hoyaad, haddii aad habeen jooganayso",
+          "Cunto xalaal ah",
+          "Qiimaha gelitaanka, haddii la taxay",
+          "Taageero kooxdeena, 24/7"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Socdaalladu miyay xalaal ku habboon yihiin?",
+          "a": "Haa. Waxaan qorsheynaa cunto xalaal ah iyo wakhtiyada salaadda safar kasta."
+        },
+        {
+          "q": "Jidkayga ma samayn karaa?",
+          "a": "Haa. Noo sheeg meelaha iyo taariikhaha, waanu qorsheynaa."
+        },
+        {
+          "q": "Socdaalladu ma amaan baa?",
+          "a": "Waxaan raacnaa talooyinka safarka rasmiga ah oo la shaqaynnaa hageyaal deegaan oo la isku halleyn karo."
+        },
+        {
+          "q": "Dibadda ma ka ballansan karaa?",
+          "a": "Haa. Soo dir codsi lambarkaaga taleefanka, oo waan kuu wacnaa meel kasta oo aad joogto."
+        }
+      ]
+    },
+    "about": {
+      "values": {
+        "title": "Waxa aan *u taagannahay*",
+        "subtitle": "Afar qiyam oo safar kasta gadaashiisa ah.",
+        "items": [
+          {
+            "title": "Aamin",
+            "text": "Wakaalad diiwaangashan oo xafiis dhab ah leh. Had iyo jeer waad ogtahay cidda aad la macaamilayso."
+          },
+          {
+            "title": "Daryeel",
+            "text": "Hal qof ayaa ballantaada la socda oo su'aalahaaga ka jawaaba."
+          },
+          {
+            "title": "Dhaqan xalaal ah",
+            "text": "Hudheellada, cuntada iyo barnaamijku waxay ixtiraamaan qiyamka Islaamka."
+          },
+          {
+            "title": "Caddayn",
+            "text": "Hal qiimo oo cad, oo kuu la sharaxo ka hor inta aadan bixin."
+          }
+        ]
+      },
+      "promises": {
+        "title": "*Ballanqaadyadeenna*",
+        "subtitle": "Wixii aad naga filan karto safar kasta.",
+        "items": [
+          "Waxaan kuu soo wacnaa 30 daqiiqo gudahood (8:00–20:00)",
+          "Qiimaha ayaan kuu sharaxnaa ka hor inta aadan bixin",
+          "Lacagtaada waxaan ku xaqiijinnaa SMS",
+          "Waxaan kuu sheegnaa wixii ka maqan dukumeentiyadaada",
+          "Waan joognaa inta safarkaagu socdo, 24/7",
+          "Waxaan dhegaysannaa jawaabtaada marka aad soo laabato"
+        ]
+      }
+    },
+    "contact": {
+      "hours": {
+        "title": "Saacadaha furan iyo jawaabta",
+        "text": "Waxaan kuu soo wacnaa 30 daqiiqo gudahood, 8:00 ilaa 20:00, maalin kasta. Caawimaad degdeg ah, na wac ama noo qor wakhti kasta, 24/7."
+      },
+      "departments": {
+        "title": "Cidda *aad la hadlayso*",
+        "subtitle": "Noo sheeg wixii aad u baahan tahay, qofka ku habboon ayaa kuu soo wacaya.",
+        "items": [
+          {
+            "title": "Cumrada iyo Xajka",
+            "text": "Xirmooyin, taariikho, kooxo iyo is-diiwaangelin hore."
+          },
+          {
+            "title": "Duulimaadyo",
+            "text": "Qiimaha, isbeddellada iyo tigidhada."
+          },
+          {
+            "title": "Fiisooyin",
+            "text": "Dukumeentiyada, xaaladda iyo su'aalaha."
+          },
+          {
+            "title": "Hudheello iyo gaadiid",
+            "text": "Qolal, gudbin iyo gaari."
+          },
+          {
+            "title": "Socdaallada Itoobiya",
+            "text": "Jidadka, taariikhaha iyo kooxaha."
+          },
+          {
+            "title": "Lacag-bixin iyo rasiidh",
+            "text": "Su'aalo ku saabsan lacag-bixin ama rasiidh."
+          }
+        ]
+      },
+      "visit": {
+        "title": "Booqo *xafiiskeena*",
+        "subtitle": "Kaalay oo si toos ah nala hadal.",
+        "items": [
+          {
+            "title": "Na hel",
+            "text": "Dhismaha Kelela, Jemo 1, dabaqa 4aad, xafiiska 4. Fur khariidadda hagitaanka."
+          },
+          {
+            "title": "La kaalay",
+            "text": "Baasaboorkaaga, iyo haddii aad hayso, taariikhaha iyo fikradaha safarkaaga."
+          },
+          {
+            "title": "Wax kasta weydii",
+            "text": "Waxaan kuu sharaxnaa fursadaha iyo qiimaha, ilaalin la'aan."
+          }
+        ]
+      },
+      "emergency": {
+        "title": "Degdeg, inta safarka lagu jiro",
+        "text": "Haddii aad safraysid oo aad u baahan tahay caawimaad, na wac ama noo qor lambar kasta oo annaga ah, habeen iyo maalin."
+      }
+    }
+  },
+  "galleryPage": {
+    "eyebrow": "Sawirro",
+    "title": "Daqiiqado ka mid ah *safarradayada*",
+    "subtitle": "Cumrada, Xajka, socdaallada iyo nolosha Jebel Bright, oo ay wadaagaan kooxdeenna iyo safarleydeenna.",
+    "filters": "Sifee sawirrada",
+    "all": "Dhammaan",
+    "count": "{n} sawir",
+    "cats": {
+      "umrah": "Cumrada",
+      "hajj": "Xajka",
+      "tours": "Socdaallada Itoobiya",
+      "hotels": "Hudheello",
+      "travelers": "Safarleydeena",
+      "team": "Kooxdeena"
+    },
+    "featuredTitle": "Daqiiqado *la doortay*",
+    "featuredSubtitle": "Qaar ka mid ah sawirradayada aan jecelnahay.",
+    "allTitle": "*Dhammaan* sawirrada",
+    "allSubtitle": "Taabo sawir si aad u aragto weyn.",
+    "open": "Fur sawirka: {title}",
+    "close": "Xir sawirka",
+    "prev": "Sawirka hore",
+    "next": "Sawirka xiga",
+    "position": "Sawirka {n} ee {m}",
+    "sampleNote": "Sawirro tijaabo ah. Kooxdeennu waxay ku darta sawirrada wakaaladda laga soo qaaday Albaabka Shaqaalaha.",
+    "ctaTitle": "Ma rabtaa inaad ku jirto sawirka xiga?",
+    "ctaText": "Noo sheeg halka aad rabto inaad tagto. Waxaan kuu soo wacnaa qiimaha.",
+    "ask": "Qorshee safar sidan oo kale ah",
+    "empty": "Sawirro weli halkan kuma jiraan.",
+    "fullscreen": "Shaashad buuxda",
+    "exitFullscreen": "Ka bax shaashadda buuxda",
+    "browseTitle": "Ku raadi *albamka*",
+    "browseSubtitle": "Dooro albam si aad u aragto sawirradiisa.",
+    "thumbs": "Liiska sawirrada",
+    "preview": {
+      "eyebrow": "Sawirro",
+      "title": "Daqiiqado ka mid ah *safarradayada*",
+      "subtitle": "Meelo dhab ah iyo safarley dhab ah.",
+      "cta": "Arag sawirrada oo dhan"
+    },
+    "items": {
+      "umrahMakkah": "Munaaradda Saacadda ee Makka",
+      "hajjHaram": "Munaaradaha Xaramka",
+      "madinahMosque": "Masjidka Nabiga ee Madiina",
+      "minarets": "Munaarado cirka ku taagan",
+      "hotelsMakkah": "Hudheello Xaramka agtiisa, Makka",
+      "pilgrim": "Xaaji u diyaar ah Cumrada",
+      "flagMadinah": "Calankeenna Madiina",
+      "bale": "Buuraha Bale",
+      "harar": "Harar, magaalada derbiyada leh",
+      "sofOmar": "Godadka Sof Cumar"
+    }
+  },
+  // GX-END
+  notFound: {
+    title: "Boggan weli ma diyaarsana",
+    text: "Waxaa laga yaabaa in la raray, ama weli waan diyaarinaynaa. Na soo wac ama fariin noo soo dir, isla markiiba waan ku caawinaynaa.",
+    home: "Ku noqo bogga hore",
+  },
+};

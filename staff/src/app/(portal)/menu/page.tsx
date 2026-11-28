@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ChevronRight, Plus } from "lucide-react";
+import { ME, staff } from "@/data/sample";
+import { fmt } from "@/i18n/format";
+import { getDictionary } from "@/i18n/get";
+import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
+import { navGroups } from "@/components/shell/nav";
+import { Avatar, PageHeader } from "@/components/ui/primitives";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getDictionary();
+  return { title: t.menu.title };
+}
+
+// The phone's "More" tab: everything the bottom bar has no room for, and the interface language. (The sidebar has all
+// of this on wide screens, but the page works there too.)
+export default async function MenuPage() {
+  const { locale, t } = await getDictionary();
+  const me = staff[ME];
+  const heading = "mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-muted";
+
+  return (
+    <div className="grid max-w-xl grid-cols-1 gap-6">
+      <PageHeader title={t.menu.title} subtitle={fmt(t.menu.signedInAs, { name: me.name })} />
+
+      <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-card ring-1 ring-line">
+        <Avatar size="lg" initials={me.initials} />
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-navy">{me.name}</p>
+          <p className="text-sm text-ink-muted">{t.roles[me.role]}</p>
+        </div>
+      </div>
+
+      <Link href="/new-booking" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800">
+        <Plus className="size-5" aria-hidden="true" />
+        {t.common.newBooking}
+      </Link>
+
+      {navGroups
+        .filter(({ group }) => group !== "work")
+        .map(({ group, items }) => (
+          <section key={group} aria-labelledby={`menu-${group}`}>
+            <h2 id={`menu-${group}`} className={heading}>
+              {t.nav.groups[group]}
+            </h2>
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line">
+              {items.map(({ key, href, Icon }) => (
+                <li key={key}>
+                  <Link href={href} className="flex min-h-12 items-center gap-3 px-4 font-medium text-navy hover:bg-surface">
+                    <Icon className="size-5 text-sky-700" aria-hidden="true" />
+                    {t.nav[key]}
+                    <ChevronRight className="ms-auto size-4 text-ink-muted rtl:-scale-x-100" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+      <section aria-labelledby="menu-languages">
+        <h2 id="menu-languages" className={heading}>
+          {t.menu.languages}
+        </h2>
+        <LanguageSwitch locale={locale} label={t.menu.languages} chooseLabel={t.common.chooseLanguage} variant="list" />
+      </section>
+    </div>
+  );
+}

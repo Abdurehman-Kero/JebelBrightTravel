@@ -3,6 +3,8 @@ import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
 import { locales } from "@/i18n/config";
 import { getPageDictionary } from "@/lib/page-dictionary";
 import { MissionVision, QuoteBand, Story, WhatWeDo } from "@/components/about/AboutSections";
+import { TeamSlides } from "@/components/about/TeamSlides";
+import { OfficeSlides } from "@/components/home/OfficeSlides";
 import { ContactSection } from "@/components/home/SocialProofAndHelp";
 import { HowItWorks, WhyUs } from "@/components/home/TrustAndSteps";
 import { heroPhotos, PageHero, TrustBar } from "@/components/service/PageHero";
@@ -51,10 +53,12 @@ export default async function AboutPage() {
       <Story title={a.storyTitle} text={t.about.text} flagAlt={t.about.flagAlt} pilgrimAlt={t.hero.imageAlt} />
       <MissionVision t={a} />
       <WhyUs t={t.why} />
+      <TeamSlides t={t.team} />
       <AboutExtras x={t.extras.about} />
       <HowItWorks t={t.how} />
       <WhatWeDo t={t} locale={locale} />
-      <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={["team", "travelers"]} />
+      <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={["team", "travelers"]} tone="surface" />
+      <OfficeSlides t={t.office} />
       <QuoteBand quote={a.quote} by={a.quoteBy} />
       <ContactSection t={t.contact} common={t.common} />
     </>

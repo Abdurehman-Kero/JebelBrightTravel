@@ -553,12 +553,20 @@ export const am: Dictionary = {
     n3: "እርስዎ ይወስናሉ። አሁን ክፍያ የለም።",
     helpTitle: "መነጋገር ይመርጣሉ?",
   },
+  // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
+  team: {
+    eyebrow: "ቡድናችን",
+    title: "*ከጉዞዎ ጀርባ* ያሉት ሰዎች።",
+    text: "መላውን የጀበል ብራይት ቡድን ይተዋወቁ፦ አብረዎት የሚጓዙ አስጎብኚዎች እና በአዲስ አበባ ጠረጴዛችን ላይ እያንዳንዱን ደረጃ የሚያዘጋጁ ሠራተኞች። ከመጀመሪያው ጥሪ እስከ ደህና መመለስዎ አንድ ቡድን።",
+    alt: "የጀበል ብራይት ቡድን አባላት",
+  },
   // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
   office: {
     eyebrow: "የአዲስ አበባ ቢሮ",
     title: "የሚጎበኙት *እውነተኛ ቢሮ*።",
     text: "ለዋጋ ግምት፣ ለገለጻ እና ለግልጽ ቀጣይ እርምጃዎች ወደ መቀበያችን ይግቡ — የመካና የመዲና ጉዞዎን የሚያስተባብረው ያው ቡድን።",
-    alts: ["በአዲስ አበባ የሚገኘው የመቀበያ ጠረጴዛችን ከኢትዮጵያ እና ከጀበል ብራይት ባንዲራዎች ጋር", "የጀበል ብራይት ቡድን በድርጅቱ ምልክት ፊት", "ሁለት የቡድናችን አባላት በቢሮ ውስጥ"],
+    // [0] describes the reception desk photo, [1] every photo of the team
+    alts: ["በአዲስ አበባ የሚገኘው የመቀበያ ጠረጴዛችን ከኢትዮጵያ እና ከጀበል ብራይት ባንዲራዎች ጋር", "የጀበል ብራይት ቡድን በድርጅቱ ምልክት ፊት"],
   },
   announcements: {
     eyebrow: "ዜናና ማስታወቂያ",

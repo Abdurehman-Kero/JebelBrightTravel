@@ -552,12 +552,20 @@ export const ti: Dictionary = {
     n3: "ንስኻትኩም ትውስኑ። ሕጂ ክፍሊት የለን።",
     helpTitle: "ምዝራብ ትመርጹ ዶ?",
   },
+  // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
+  team: {
+    eyebrow: "ጋንታና",
+    title: "እቶም *ድሕሪ ጉዕዞኹም ዘለዉ* ሰባት።",
+    text: "ምሉእ ጋንታ ጀበል ብራይት ፍለጡ፦ ምሳኹም ዝጓዓዙ መምርሕቲን ኣብ መቐበልና ኣዲስ ኣበባ ነፍሲ ወከፍ ስጉምቲ ዘዳልዉ ሰራሕተኛታትን። ሓደ ጋንታ፣ ካብ ቀዳማይ ተለፎንኩም ክሳብ ብሰላም ምምላስኩም።",
+    alt: "ኣባላት ጋንታ ጀበል ብራይት",
+  },
   // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
   office: {
     eyebrow: "ቤት ጽሕፈት ኣዲስ ኣበባ",
     title: "ክትበጽሑዎ ትኽእሉ *ሓቀኛ ቤት ጽሕፈት*።",
     text: "ንዋጋ ግምት፣ ንመምርሒን ንጹር ቀጻሊ ስጉምትን ናብ መቐበልናኹም እተዉ — ንጉዕዞ መካን መዲናን ዘወሃህድ ተመሳሳሊ ጋንታ።",
-    alts: ["መቐበሊ ሰሌዳና ኣብ ኣዲስ ኣበባ ምስ ባንዴራ ኢትዮጵያን ጀበል ብራይትን", "ጋንታ ጀበል ብራይት ኣብ ቅድሚ ምልክት ትካል", "ክልተ ኣባላት ጋንታና ኣብ ቤት ጽሕፈት"],
+    // [0] describes the reception desk photo, [1] every photo of the team
+    alts: ["መቐበሊ ሰሌዳና ኣብ ኣዲስ ኣበባ ምስ ባንዴራ ኢትዮጵያን ጀበል ብራይትን", "ጋንታ ጀበል ብራይት ኣብ ቅድሚ ምልክት ትካል"],
   },
   announcements: {
     eyebrow: "ዜናን ምልክታን",

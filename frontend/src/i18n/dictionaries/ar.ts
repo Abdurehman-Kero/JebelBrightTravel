@@ -553,12 +553,20 @@ export const ar: Dictionary = {
     n3: "أنت تقرر. لا دفع الآن.",
     helpTitle: "تفضّل التحدث؟",
   },
+  // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
+  team: {
+    eyebrow: "فريقنا",
+    title: "الأشخاص *خلف رحلتك*.",
+    text: "تعرّف على فريق جبل برايت بأكمله: المرشدون الذين يسافرون معك والموظفون في مكتبنا بأديس أبابا الذين يجهّزون كل خطوة. فريق واحد، من اتصالك الأول حتى عودتك سالمًا إلى بلدك.",
+    alt: "أفراد من فريق جبل برايت",
+  },
   // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
   office: {
     eyebrow: "مكتب أديس أبابا",
     title: "مكتب حقيقي *يمكنك زيارته*.",
     text: "ادخل إلى استقبالنا لتحصل على عروض الأسعار والتوجيه وخطوات واضحة تالية — الفريق نفسه الذي ينسّق رحلتك إلى مكة والمدينة.",
-    alts: ["مكتب الاستقبال في أديس أبابا مع العلمين الإثيوبي وجبل برايت", "فريق جبل برايت أمام لافتة الوكالة", "اثنان من أفراد الفريق في المكتب"],
+    // [0] describes the reception desk photo, [1] every photo of the team
+    alts: ["مكتب الاستقبال في أديس أبابا مع العلمين الإثيوبي وجبل برايت", "فريق جبل برايت أمام لافتة الوكالة"],
   },
   announcements: {
     eyebrow: "أخبار وإعلانات",

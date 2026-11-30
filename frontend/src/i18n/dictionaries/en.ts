@@ -552,12 +552,20 @@ export const en = {
     n3: "You decide. No payment now.",
     helpTitle: "Prefer to talk?",
   },
+  // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
+  team: {
+    eyebrow: "Our team",
+    title: "The people *behind your journey*.",
+    text: "Meet the whole Jebel Bright team: the guides who travel with you and the staff at our Addis Ababa desk who prepare every step. One team, from your first call to your safe return home.",
+    alt: "Members of the Jebel Bright team",
+  },
   // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
   office: {
     eyebrow: "Addis Ababa office",
     title: "A real desk *you can visit*.",
     text: "Walk into our reception for quotes, orientation, and clear next steps — the same team that coordinates your Makkah and Madinah journey.",
-    alts: ["Our reception desk in Addis Ababa with the Ethiopian and Jebel Bright flags", "The Jebel Bright team in front of the agency sign", "Two members of the team at the office"],
+    // [0] describes the reception desk photo, [1] every photo of the team
+    alts: ["Our reception desk in Addis Ababa with the Ethiopian and Jebel Bright flags", "The Jebel Bright team in front of the agency sign"],
   },
   announcements: {
     eyebrow: "News and announcements",

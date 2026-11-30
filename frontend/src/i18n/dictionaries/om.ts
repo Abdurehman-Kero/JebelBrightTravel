@@ -553,12 +553,20 @@ export const om: Dictionary = {
     n3: "Isin murteessitu. Amma kaffaltii hin jiru.",
     helpTitle: "Dubbachuu barbaaddu?",
   },
+  // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
+  team: {
+    eyebrow: "Garee keenya",
+    title: "Namoota *imala keessan duuba jiran*.",
+    text: "Garee Jebel Bright guutuu beekaa: qajeeltonni isin waliin imalan fi hojjettoonni teessoo keenya Finfinnee jiran tarkaanfii hunda isiniif qopheessan. Garee tokko, bilbila jalqabaa irraa hanga gara mana keessan nagaan deebi'uutti.",
+    alt: "Miseensota garee Jebel Bright",
+  },
   // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
   office: {
     eyebrow: "Waajjira Finfinnee",
     title: "Teessoo dhugaa *isin ziyaaran dandeessan*.",
     text: "Gara simannaa keenyaa dhufaa: gatii, qajeelfama fi tarkaanfii itti aanu ifa ta'e argattu. Garee isin imala Makkaa fi Madiinaa isiniif qindeessu isuma.",
-    alts: ["Teessoon simannaa keenyaa Finfinneetti, ibsaa Itoophiyaa fi Jebel Bright waliin", "Garee Jebel Bright mallattoo waajjiraa duratti", "Miseensonni garee keenyaa lama waajjira keessatti"],
+    // [0] describes the reception desk photo, [1] every photo of the team
+    alts: ["Teessoon simannaa keenyaa Finfinneetti, ibsaa Itoophiyaa fi Jebel Bright waliin", "Garee Jebel Bright mallattoo waajjiraa duratti"],
   },
   announcements: {
     eyebrow: "Oduu fi beeksisa",

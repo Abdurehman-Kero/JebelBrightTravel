@@ -15,7 +15,7 @@ import { TripVideos } from "@/components/home/TripVideos";
 import { HowItWorks, WhyUs } from "@/components/home/TrustAndSteps";
 
 // Home page. Order follows how visitors decide: what do you offer → what is new (announcements) → show me (videos) →
-// when can I go → can I trust you → how does it work → help.
+// where do I go (the office, right after the trip photos) → when can I go → can I trust you → how does it work → help.
 export default async function HomePage() {
   const { locale, t } = await getPageDictionary(); // the dictionary with the texts staff wrote (About, why us, how it works) put in
   // The first five general questions (written in the Staff Portal; the dictionaries' own five only if the API cannot be reached).
@@ -27,6 +27,7 @@ export default async function HomePage() {
       <Announcements t={t.announcements} common={t.common} locale={locale} />
       <TripVideos t={t.videos} common={t.common} locale={locale} />
       <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} tone="surface" />
+      <OfficeSlides t={t.office} />
       <Departures t={t.departures} common={t.common} locale={locale} />
       <WhyUs t={t.why} />
       <HowItWorks t={t.how} />
@@ -34,7 +35,6 @@ export default async function HomePage() {
       <Tours t={t.tours} common={t.common} locale={locale} />
       <TravelerStories t={t.testimonials} common={t.common} videos={t.videos} locale={locale} />
       <FaqPreview t={t.faq} locale={locale} items={homeFaq} />
-      <OfficeSlides t={t.office} />
       <ContactSection t={t.contact} common={t.common} />
     </>
   );

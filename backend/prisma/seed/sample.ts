@@ -228,7 +228,8 @@ async function seedBooking(prisma: PrismaClient, b: SampleBooking, staff: Ids, c
         },
       });
     }
-  });
+    // Over a slow link (seeding a hosted database from a laptop) one booking takes more than Prisma's default 5 s.
+  }, { timeout: 120_000, maxWait: 30_000 });
   return true;
 }
 

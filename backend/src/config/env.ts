@@ -111,7 +111,14 @@ export type Env = z.infer<typeof envSchema>;
 
 /** `ConfigModule.forRoot({ validate })` hook: returns only the validated variables. */
 export function validateEnv(config: Record<string, unknown>): Env {
-  const result = envSchema.safeParse(config);
+  // Neon Object Storage injects the AWS-standard names (AWS_REGION, AWS_ENDPOINT_URL_S3, plus the two keys the S3 client reads itself);
+  // they fill S3_REGION and S3_ENDPOINT when those are not set, so `neon env pull` output works with only the bucket names added.
+  const withNeonStorage = {
+    ...config,
+    S3_REGION: config.S3_REGION || config.AWS_REGION || undefined,
+    S3_ENDPOINT: config.S3_ENDPOINT || config.AWS_ENDPOINT_URL_S3 || undefined,
+  };
+  const result = envSchema.safeParse(withNeonStorage);
   if (!result.success) {
     throw new Error(`Invalid environment configuration:\n${z.prettifyError(result.error)}`);
   }

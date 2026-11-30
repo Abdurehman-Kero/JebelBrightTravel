@@ -82,6 +82,15 @@ describe('validateEnv', () => {
       expect(validateEnv({ ...s3, S3_PRIVATE_BUCKET: 'jebel-documents' }).S3_BUCKET).toBe('jebel-photos');
     });
 
+    it('takes the region and address of Neon Object Storage from its AWS-standard variables', () => {
+      const neon = { ...production, STAFF_PORTAL_URL: 'https://staff.example.com', STORAGE_DRIVER: 's3', S3_BUCKET: 'photos', S3_PRIVATE_BUCKET: 'documents', AWS_REGION: 'us-east-2', AWS_ENDPOINT_URL_S3: 'https://storage.example.neon.tech' };
+      const env = validateEnv(neon);
+      expect(env.S3_REGION).toBe('us-east-2');
+      expect(env.S3_ENDPOINT).toBe('https://storage.example.neon.tech');
+      // an explicit S3_* value wins
+      expect(validateEnv({ ...neon, S3_REGION: 'auto' }).S3_REGION).toBe('auto');
+    });
+
     it('knows where the website is, and keeps its refresh secret optional but long', () => {
       expect(validateEnv({}).FRONTEND_URL).toBe('http://localhost:3000');
       expect(validateEnv({ FRONTEND_URL: 'https://jebelbrighttravel.com/' }).FRONTEND_URL).toBe('https://jebelbrighttravel.com');

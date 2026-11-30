@@ -1,7 +1,11 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { NodeAdapter, type NestNodeApplication } from '@nestjs/platform-node';
 import { Test } from '@nestjs/testing';
 import { isBookingReference, isInternationalPhone, santimFromBigInt, serviceKeys } from '@jebel/shared';
 import { runSeed } from '../prisma/seed/index.js';
+import { seedSampleTours } from '../prisma/seed/tours.js';
 import type { PrismaService } from '../src/database/prisma.service.js';
 import { emptyDatabase } from './empty-database.js';
 
@@ -34,6 +38,31 @@ describe('Seed script (e2e)', () => {
     const settings = await prisma.siteSettings.findUniqueOrThrow({ where: { id: 'site' } });
     expect(JSON.stringify(settings.phones)).toContain('+251912289996');
     expect(settings.licenseNumber).toBeNull(); // waiting for the owner
+    // The website's starting questions and answers, in all six languages, so production starts with what the site already says.
+    const faq = await prisma.faq.findMany({ orderBy: { position: 'asc' } });
+    expect(faq).toHaveLength(38);
+    expect(faq.every((item) => item.published)).toBe(true);
+    expect(faq.filter((item) => item.serviceKey === null)).toHaveLength(5); // the general questions
+    for (const item of faq) {
+      expect(Object.keys(item.question as object).sort(), item.id).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+      expect(Object.keys(item.answer as object).sort(), item.id).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+    }
+    // The three levels of Umrah every departure belongs to (named in all six languages) and the owner's list of other places for the tours page.
+    const levels = await prisma.package.findMany({ where: { serviceKey: 'umrah' }, orderBy: { position: 'asc' } });
+    expect(levels.map((level) => level.slug)).toEqual(['umrah-economy', 'umrah-standard', 'umrah-ramadan']);
+    for (const level of levels) {
+      expect(level.status, level.slug).toBe('published');
+      expect(Object.keys(level.title as object).sort(), level.slug).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+    }
+    expect(settings.tourPlaces).toHaveLength(13);
+    // The page texts the website already carried (About, why us, how it works, the About page), in all six languages; the legal pages wait for the owner.
+    const texts = await prisma.siteText.findMany({ orderBy: { key: 'asc' } });
+    expect(texts).toHaveLength(30);
+    for (const text of texts) expect(Object.keys(text.value as object).sort(), text.key).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+    expect(texts.some((text) => text.key.startsWith('legal.'))).toBe(false);
+    // Nothing invented: no departures and no tours until the agency adds its own.
+    expect(await prisma.departure.count()).toBe(0);
+    expect(await prisma.package.count({ where: { serviceKey: 'tour' } })).toBe(0);
     expect(await prisma.staffUser.count()).toBe(0);
     expect(await prisma.customer.count()).toBe(0);
     expect(await prisma.booking.count()).toBe(0);
@@ -49,11 +78,63 @@ describe('Seed script (e2e)', () => {
     expect(await counts()).toEqual(before);
   });
 
+  it('gives every sample staff member a sign-in, but never to production', async () => {
+    await runSeed(prisma, { sample: true });
+    expect(await prisma.staffCredential.count()).toBe(await prisma.staffUser.count());
+    const credential = await prisma.staffCredential.findFirstOrThrow();
+    expect(credential.passwordHash).toMatch(/^\$scrypt\$/);
+    expect(credential.passwordHash).not.toContain('jebel-dev-password');
+
+    // A person who already has a password keeps it when the seed runs again.
+    await prisma.staffCredential.update({ where: { staffUserId: credential.staffUserId }, data: { passwordHash: '$scrypt$changed' } });
+    await runSeed(prisma, { sample: true });
+    expect((await prisma.staffCredential.findUniqueOrThrow({ where: { staffUserId: credential.staffUserId } })).passwordHash).toBe('$scrypt$changed');
+
+    await emptyDatabase(prisma);
+    await runSeed(prisma, { sample: false });
+    expect(await prisma.staffCredential.count()).toBe(0);
+  });
+
   it('keeps the existing reference data when staff have edited it', async () => {
     await runSeed(prisma, { sample: false });
     await prisma.service.update({ where: { key: 'umrah' }, data: { title: { en: 'Umrah packages', om: 'Paakeejii Umraa' } } });
     await runSeed(prisma, { sample: false });
     expect((await prisma.service.findUniqueOrThrow({ where: { key: 'umrah' } })).title).toEqual({ en: 'Umrah packages', om: 'Paakeejii Umraa' });
+  });
+
+  it('never overwrites or brings back questions that staff edited or deleted', async () => {
+    await runSeed(prisma, { sample: false });
+    const [first, second] = await prisma.faq.findMany({ orderBy: { position: 'asc' }, take: 2 });
+    await prisma.faq.update({ where: { id: first!.id }, data: { question: { en: 'Our own question?' } } });
+    await prisma.faq.delete({ where: { id: second!.id } });
+    await runSeed(prisma, { sample: false });
+    expect(await prisma.faq.count()).toBe(37);
+    expect((await prisma.faq.findUniqueOrThrow({ where: { id: first!.id } })).question).toEqual({ en: 'Our own question?' });
+  });
+
+  it('never overwrites or brings back levels of Umrah that staff renamed or deleted', async () => {
+    await runSeed(prisma, { sample: false });
+    await prisma.package.update({ where: { slug: 'umrah-standard' }, data: { title: { en: 'Our own level' } } });
+    await prisma.package.delete({ where: { slug: 'umrah-ramadan' } });
+    await runSeed(prisma, { sample: false });
+    expect(await prisma.package.count({ where: { serviceKey: 'umrah' } })).toBe(2);
+    expect((await prisma.package.findUniqueOrThrow({ where: { slug: 'umrah-standard' } })).title).toEqual({ en: 'Our own level' });
+  });
+
+  it('never overwrites a page text that staff edited, and adds one that is missing', async () => {
+    await runSeed(prisma, { sample: false });
+    await prisma.siteText.update({ where: { key: 'why.title' }, data: { value: { en: 'Why *us*' } } });
+    await prisma.siteText.delete({ where: { key: 'how.subtitle' } }); // as if the text were added to the website later
+    await runSeed(prisma, { sample: false });
+    expect((await prisma.siteText.findUniqueOrThrow({ where: { key: 'why.title' } })).value).toEqual({ en: 'Why *us*' });
+    expect(await prisma.siteText.count({ where: { key: 'how.subtitle' } })).toBe(1);
+  });
+
+  it('never overwrites the places staff put in the list of the tours page', async () => {
+    await runSeed(prisma, { sample: false });
+    await prisma.siteSettings.update({ where: { id: 'site' }, data: { tourPlaces: ['Lalibela'] } });
+    await runSeed(prisma, { sample: false });
+    expect((await prisma.siteSettings.findUniqueOrThrow({ where: { id: 'site' } })).tourPlaces).toEqual(['Lalibela']);
   });
 
   describe('the sample story', () => {
@@ -106,11 +187,49 @@ describe('Seed script (e2e)', () => {
       expect(await prisma.timelineEvent.count({ where: { type: { in: ['note', 'call', 'quote', 'payment'] }, visibleToCustomer: true } })).toBe(0);
     });
 
+    it('gives the sample departures what their website cards show: hotel distance, what is included, and one that is full', async () => {
+      const departures = await prisma.departure.findMany({ orderBy: { departureDate: 'asc' } });
+      expect(departures).toHaveLength(4);
+      for (const departure of departures) {
+        expect(departure.hotelDistanceM, departure.id).not.toBeNull();
+        expect(departure.includes.length, departure.id).toBeGreaterThan(0);
+      }
+      expect(departures.filter((departure) => departure.status === 'full')).toHaveLength(1);
+      expect(await prisma.package.count({ where: { serviceKey: 'umrah' } })).toBe(3); // the sample packages are the levels themselves
+      expect((await prisma.package.findUniqueOrThrow({ where: { slug: 'umrah-standard' } })).title).toMatchObject({ en: 'Standard Umrah', om: 'Umraa Idilee' });
+    });
+
     it('has a reason on every lost booking, and seats that fit the departures', async () => {
       const lost = await prisma.booking.findMany({ where: { stage: 'lost' } });
       expect(lost.length).toBeGreaterThan(0);
       for (const booking of lost) expect(booking.lostReason).not.toBeNull();
       for (const departure of await prisma.departure.findMany()) expect(departure.seatsHeld + departure.seatsSold).toBeLessThanOrEqual(departure.capacity);
+    });
+  });
+
+  describe('the sample tours (development only)', () => {
+    let storage: string;
+    beforeAll(async () => {
+      storage = await mkdtemp(join(tmpdir(), 'jebel-seed-tours-'));
+    });
+    afterAll(async () => {
+      await rm(storage, { recursive: true, force: true });
+    });
+
+    it('adds the three tours with their photos and six languages once, and leaves what staff changed alone', async () => {
+      await runSeed(prisma, { sample: true });
+      expect(await seedSampleTours(prisma, { storageRoot: storage })).toBe(3);
+      const tours = await prisma.package.findMany({ where: { serviceKey: 'tour' }, orderBy: { position: 'asc' }, include: { media: true } });
+      expect(tours.map((tour) => (tour.title as { en: string }).en)).toEqual(['Harar', 'Bale Mountains', 'Sof Omar Caves']);
+      for (const tour of tours) {
+        expect(tour.status).toBe('published');
+        expect(tour.media, tour.slug).toHaveLength(1);
+        expect(Object.keys(tour.summary as object).sort(), tour.slug).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+      }
+
+      await prisma.package.update({ where: { id: tours[0]!.id }, data: { title: { en: 'Our Harar' } } });
+      expect(await seedSampleTours(prisma, { storageRoot: storage })).toBe(0);
+      expect((await prisma.package.findUniqueOrThrow({ where: { id: tours[0]!.id } })).title).toEqual({ en: 'Our Harar' });
     });
   });
 });

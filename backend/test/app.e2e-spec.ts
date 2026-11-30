@@ -1,11 +1,13 @@
 import { Controller, Get } from '@nestjs/common';
 import { NodeAdapter, type NestNodeApplication } from '@nestjs/platform-node';
+import { Public } from '@nestjs/authentication';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { PublicCache } from '../src/common/public-cache.js';
 
-// Stand-ins for the feature routes that do not exist yet.
+// Stand-ins for the feature routes that do not exist yet. Every route needs a signed-in person unless it is @Public().
 @Controller('probe')
+@Public()
 class ProbeController {
   @Get('private')
   privateRoute() {

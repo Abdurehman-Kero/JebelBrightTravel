@@ -1,4 +1,4 @@
-import type { BookingStage } from './vocabulary.js';
+import type { BookingStage, DocumentsState, TicketState, VisaState } from './vocabulary.js';
 
 // The life of a request and then of a booking (docs/plan/04-staff-portal.md, "Statuses"):
 //
@@ -65,5 +65,50 @@ export function customerStageLabel(stage: BookingStage): CustomerStageLabel {
     case 'lost':
     case 'cancelled':
       return 'closed';
+  }
+}
+
+/** The eight steps the Staff Portal shows on a booking, in order (the real stages, with the traveler checklist split into documents, visa and tickets). */
+export const bookingSteps = ['request', 'priced', 'accepted', 'deposit', 'documents', 'visa', 'tickets', 'ready'] as const;
+export type BookingStep = (typeof bookingSteps)[number];
+/** What a booking is shown as: one of the eight steps, or where it ended. */
+export type DisplayStage = BookingStep | 'traveling' | 'completed' | 'cancelled' | 'lost';
+
+/** One traveler's checklist inside `in_progress`. */
+export interface TravelerChecklist {
+  documentsState: DocumentsState;
+  visaState: VisaState;
+  ticketState: TicketState;
+}
+
+/** Documents, visas and tickets are not stages: while a booking is `in_progress`, the step it is in is the first part of the checklist that is not done for everyone. */
+export function preparationStep(travelers: readonly TravelerChecklist[]): 'documents' | 'visa' | 'tickets' {
+  if (travelers.some((t) => t.documentsState !== 'verified')) return 'documents';
+  if (travelers.some((t) => t.visaState === 'preparing' || t.visaState === 'submitted' || t.visaState === 'rejected')) return 'visa';
+  return 'tickets';
+}
+
+/** Whether the checklist is complete for everyone (what "ready to travel" needs). Nobody listed means nothing to check. */
+export function checklistComplete(travelers: readonly TravelerChecklist[]): boolean {
+  return travelers.every((t) => t.documentsState === 'verified' && t.visaState !== 'preparing' && t.visaState !== 'submitted' && t.visaState !== 'rejected' && t.ticketState !== 'pending');
+}
+
+/** The step or end state to show for a booking (the Staff Portal's progress bar, chips and next-step button). */
+export function displayStage(stage: BookingStage, travelers: readonly TravelerChecklist[] = []): DisplayStage {
+  switch (stage) {
+    case 'new_request':
+      return 'request';
+    case 'price_sent':
+      return 'priced';
+    case 'pending_payment':
+      return 'accepted';
+    case 'confirmed':
+      return 'deposit';
+    case 'in_progress':
+      return preparationStep(travelers);
+    case 'ready_to_travel':
+      return 'ready';
+    default:
+      return stage;
   }
 }

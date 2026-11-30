@@ -6,6 +6,7 @@ import * as vocabulary from './vocabulary.js';
 export const languageSchema = z.enum(vocabulary.languages);
 export const staffLanguageSchema = z.enum(vocabulary.staffLanguages);
 export const staffRoleSchema = z.enum(vocabulary.staffRoles);
+export const staffAreaSchema = z.enum(vocabulary.staffAreas);
 export const contactSourceSchema = z.enum(vocabulary.contactSources);
 export const genderSchema = z.enum(vocabulary.genders);
 export const serviceKeySchema = z.enum(vocabulary.serviceKeys);

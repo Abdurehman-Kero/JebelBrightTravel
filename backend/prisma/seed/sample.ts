@@ -1,6 +1,7 @@
+import { PasswordHasher } from '@nestjs/authentication';
 import { birrToSantim, santimToBigInt, serviceSaleModes, type BookingStage } from '@jebel/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
-import { sampleBookings, sampleEnquiries, samplePackages, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
+import { sampleBookings, sampleEnquiries, samplePackages, samplePendingPayments, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
 
 type Database = Pick<PrismaClient, 'booking' | 'customer' | 'traveler' | 'bookingTraveler' | 'document' | 'payment' | 'quote' | 'timelineEvent'>;
 type Ids = Map<string, string>;
@@ -9,15 +10,24 @@ const santim = (birr: number) => santimToBigInt(birrToSantim(birr));
 const minutesBefore = (now: Date, minutes: number) => new Date(now.getTime() - minutes * 60_000);
 const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - days * 86_400_000);
 
-/** Staff accounts (no password yet: sign-in arrives with the authentication step). Returns key -> id. */
+/**
+ * The password of every sample staff account, for development only (the sample data is never seeded in production).
+ * The CEO account (admin@example.test) must still set up an authenticator on its first sign-in, as in production.
+ */
+export const DEVELOPMENT_STAFF_PASSWORD = 'jebel-dev-password';
+
+/** Staff accounts with the development password. Returns key -> id. An account that already has a password keeps it. */
 async function seedStaff(prisma: PrismaClient): Promise<Ids> {
   const ids: Ids = new Map();
+  // A light setting, so seeding is quick; the first real sign-in stores a hash with the full-strength setting instead.
+  const hash = await new PasswordHasher({ logN: 12 }).hash(DEVELOPMENT_STAFF_PASSWORD);
   for (const person of sampleStaff) {
     const row = await prisma.staffUser.upsert({
       where: { email: person.email },
       update: {},
-      create: { name: person.name, email: person.email, roles: person.roles },
+      create: { name: person.name, email: person.email, role: person.role, ...(person.areas ? { areas: person.areas } : {}) },
     });
+    await prisma.staffCredential.upsert({ where: { staffUserId: row.id }, update: {}, create: { staffUserId: row.id, passwordHash: hash } });
     ids.set(person.key, row.id);
   }
   return ids;
@@ -49,9 +59,14 @@ async function seedCatalog(prisma: PrismaClient): Promise<Map<string, { packageI
     for (const dep of pack.departures) {
       const date = new Date(`${dep.date}T00:00:00Z`);
       let departure = await prisma.departure.findFirst({ where: { packageId: row.id, departureDate: date } });
+      const card = { hotelDistanceM: dep.hotelDistanceM, includes: [...dep.includes], status: dep.sold + dep.held >= dep.capacity ? ('full' as const) : dep.capacity - dep.sold - dep.held < 5 ? ('few_seats' as const) : ('open' as const) };
+      if (departure && departure.hotelDistanceM === null && departure.includes.length === 0) {
+        // A sample departure made before the website's departure cards existed: give it what the card shows (sample data only).
+        departure = await prisma.departure.update({ where: { id: departure.id }, data: card });
+      }
       if (!departure) {
         departure = await prisma.departure.create({
-          data: { packageId: row.id, departureDate: date, returnDate: new Date(`${dep.returnDate}T00:00:00Z`), capacity: dep.capacity, seatsHeld: dep.held, seatsSold: dep.sold, bookingDeadline: daysBefore(dep.date, 30) },
+          data: { packageId: row.id, departureDate: date, returnDate: new Date(`${dep.returnDate}T00:00:00Z`), capacity: dep.capacity, seatsHeld: dep.held, seatsSold: dep.sold, bookingDeadline: daysBefore(dep.date, 30), ...card },
         });
         for (const roomType of ['quad', 'triple', 'double'] as const) {
           await prisma.priceOption.create({
@@ -157,7 +172,7 @@ async function seedBooking(prisma: PrismaClient, b: SampleBooking, staff: Ids, c
           bookingId: booking.id,
           travelerId: travelerIds.get(doc.owner),
           type: doc.type,
-          fileKey: `sample/${b.reference}/${index + 1}.pdf`, // the file itself is not stored in the sample
+          fileKey: `sample/${b.reference}/${index + 1}.pdf`, // seed/sample-documents.ts writes a sample PDF for it (development)
           mimeType: 'application/pdf',
           sizeBytes: 1,
           status: doc.status,
@@ -231,6 +246,15 @@ export async function seedSampleData(prisma: PrismaClient, now: Date = new Date(
       data: { name: enquiry.name, phone: enquiry.phone, serviceKey: enquiry.service, language: enquiry.language, message: enquiry.message, createdAt: minutesBefore(now, enquiry.ago) },
     });
     enquiries++;
+  }
+
+  // Payments waiting to be verified, so the Payments area has a queue to show (each is made once).
+  for (const item of samplePendingPayments) {
+    const booking = await prisma.booking.findUnique({ where: { reference: item.reference }, select: { id: true } });
+    if (!booking || (await prisma.payment.findFirst({ where: { bookingId: booking.id, transactionRef: item.transactionRef }, select: { id: true } }))) continue;
+    await prisma.payment.create({
+      data: { bookingId: booking.id, amountSantim: santim(item.birr), method: item.method, channel: item.channel, payerName: item.payer, transactionRef: item.transactionRef, status: 'submitted', recordedById: staff.get(item.by), paidAt: minutesBefore(now, item.ago), createdAt: minutesBefore(now, item.ago) },
+    });
   }
   return { bookings, enquiries };
 }

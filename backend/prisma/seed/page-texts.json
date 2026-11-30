@@ -1,0 +1,242 @@
+{
+  "about.title": {
+    "en": "Halal journeys, *planned with care*",
+    "om": "Imala halaalaa, *kunuunsaan qophaa'e*",
+    "am": "ሐላል ጉዞዎች፣ *በጥንቃቄ የተዘጋጁ*",
+    "ar": "رحلات حلال، *مُخطَّط لها بعناية*",
+    "so": "Safarro xalaal ah, *si taxadar leh loo qorsheeyay*",
+    "ti": "ሓላል ጉዕዞታት፣ *ብጥንቃቐ ዝተዳለዉ*"
+  },
+  "about.text": {
+    "en": "Jebel Bright Travel Agency is a modern travel company in Addis Ababa. We plan Umrah, Hajj, flights, visas, hotels and tours for travelers going abroad and across Ethiopia, with quality, trust and Islamic values at every step.",
+    "om": "Jebel Bright Travel Agency dhaabbata imalaa ammayyaawaa Finfinnee keessa jiru dha. Imala Umraa, Hajjii, tikeetii xiyyaaraa, viizaa, hoteelaa fi daawwannaa warra biyya alaatti fi Itiyoophiyaa keessatti imalaniif ni qopheessina; tarkaanfii hundaan qulqullina, amanamummaa fi duudhaa Islaamaa eegna.",
+    "am": "Jebel Bright Travel Agency በአዲስ አበባ የሚገኝ ዘመናዊ የጉዞ ድርጅት ነው። ወደ ውጭ አገር እና በኢትዮጵያ ውስጥ ለሚጓዙ መንገደኞች ዑምራ፣ ሐጅ፣ የበረራ ትኬት፣ ቪዛ፣ ሆቴል እና ጉብኝቶችን እናዘጋጃለን፤ በእያንዳንዱ ደረጃ ጥራትን፣ አመኔታንና እስላማዊ እሴቶችን እናከብራለን።",
+    "ar": "Jebel Bright Travel Agency شركة سفر حديثة في أديس أبابا. ننظّم العمرة والحج وتذاكر الطيران والتأشيرات والفنادق والجولات للمسافرين إلى الخارج وداخل إثيوبيا، بجودة وثقة وقيم إسلامية في كل خطوة.",
+    "so": "Jebel Bright Travel Agency waa shirkad safar oo casri ah oo ku taal Addis Ababa. Waxaan u diyaarinaa Cumro, Xaj, tigidhada duulimaadka, fiisooyin, hudheello iyo dalxiisyo dadka u safraya dibadda iyo gudaha Itoobiya, annagoo tallaabo kasta ilaalinayna tayo, aamin iyo qiyamka Islaamka.",
+    "ti": "Jebel Bright Travel Agency ኣብ ኣዲስ ኣበባ ዘሎ ዘመናዊ ትካል ጉዕዞ እዩ። ናብ ወጻኢ ሃገርን ኣብ ውሽጢ ኢትዮጵያን ንዝጓዓዙ ተጓዓዝቲ ዑምራ፣ ሓጅ፣ ትኬት ነፈርቲ፣ ቪዛ፣ ሆቴልን ጉብኝትን ነዳሉ፤ ኣብ ነፍሲ ወከፍ ስጉምቲ ጥራይን እምነትን ኢስላማዊ ዕቤትን ንሓልዎ።"
+  },
+  "about.mission": {
+    "en": "Our mission: high-quality halal travel that brings value and happiness to every customer and makes every trip meaningful and comfortable.",
+    "om": "Ergama keenya: tajaajila imalaa halaalaa qulqullina olaanaa qabu, maamila hundaaf faayidaa fi gammachuu fidu, imala hundas hiika qabeessaa fi mijataa taasisu.",
+    "am": "ተልዕኳችን፦ ለደንበኞቻችን ሁሉ ዋጋና ደስታ የሚያመጣ ጥራት ያለው ሐላል የጉዞ አገልግሎት መስጠት፣ እያንዳንዱንም ጉዞ ትርጉም ያለውና ምቹ ማድረግ።",
+    "ar": "رسالتنا: خدمات سفر حلال عالية الجودة تحقق القيمة والسعادة لكل عميل، وتجعل كل رحلة ذات معنى ومريحة.",
+    "so": "Hadafkayagu: adeeg safar xalaal ah oo tayo sare leh oo qiimo iyo farxad u keena macmiil kasta, una yeela safar kasta mid micne leh oo raaxo leh.",
+    "ti": "ዕላማና፦ ንነፍሲ ወከፍ ዓሚል ዋጋን ሓጎስን ዘምጽእ ጥራት ዘለዎ ሓላል ኣገልግሎት ጉዕዞ ምሃብን ነፍሲ ወከፍ ጉዕዞ ትርጉም ዘለዎን ምቹእን ምግባርን።"
+  },
+  "why.title": {
+    "en": "Why travel with *Jebel Bright*",
+    "om": "Maaliif *Jebel Bright* waliin imaltu",
+    "am": "ለምን ከ *Jebel Bright* ጋር ይጓዙ",
+    "ar": "لماذا تسافر مع *Jebel Bright*",
+    "so": "Maxaad ula safraysaa *Jebel Bright*",
+    "ti": "ስለምንታይ ምስ *Jebel Bright* ትጓዓዙ"
+  },
+  "why.items.licensed.title": {
+    "en": "Licensed and trusted",
+    "om": "Hayyama qabna, amanamoodha",
+    "am": "ፈቃድ ያለው እና የታመነ",
+    "ar": "مرخصون وموثوقون",
+    "so": "Shati leh oo la isku halleyn karo",
+    "ti": "ፍቓድ ዘለዎን እሙንን"
+  },
+  "why.items.licensed.text": {
+    "en": "A registered travel agency with a real office in Addis Ababa.",
+    "om": "Dhaabbata imalaa galmaa'e, waajjira dhugaa Finfinnee keessaa qabu.",
+    "am": "በአዲስ አበባ እውነተኛ ቢሮ ያለው የተመዘገበ የጉዞ ወኪል።",
+    "ar": "وكالة سفر مسجلة ولها مكتب حقيقي في أديس أبابا.",
+    "so": "Wakaalad safar oo diiwaangashan oo xafiis dhab ah ku leh Addis Ababa.",
+    "ti": "ኣብ ኣዲስ ኣበባ ሓቀኛ ቤት ጽሕፈት ዘለዎ ዝተመዝገበ ትካል ጉዕዞ።"
+  },
+  "why.items.support.title": {
+    "en": "Support 24/7",
+    "om": "Deeggarsa 24/7",
+    "am": "24/7 ድጋፍ",
+    "ar": "دعم على مدار الساعة",
+    "so": "Taageero 24/7",
+    "ti": "ደገፍ 24/7"
+  },
+  "why.items.support.text": {
+    "en": "Before, during and after your trip, someone always answers.",
+    "om": "Imala dura, yeroo imalaa fi booda, yeroo hunda namni deebisu jira.",
+    "am": "ከጉዞ በፊት፣ በጉዞ ወቅት እና በኋላ ሁልጊዜ የሚመልስ ሰው አለ።",
+    "ar": "قبل رحلتك وأثناءها وبعدها، هناك دائمًا من يجيبك.",
+    "so": "Safarka ka hor, inta lagu jiro iyo kadib, had iyo jeer qof ayaa ku jawaabaya.",
+    "ti": "ቅድሚ ጉዕዞ፣ ኣብ እዋን ጉዕዞን ድሕሪኡን ኩሉ ግዜ ዝምልስ ሰብ ኣሎ።"
+  },
+  "why.items.halal.title": {
+    "en": "Halal at every step",
+    "om": "Halaal tarkaanfii hundaan",
+    "am": "በሁሉም ደረጃ ሐላል",
+    "ar": "حلال في كل خطوة",
+    "so": "Xalaal tallaabo kasta",
+    "ti": "ኣብ ነፍሲ ወከፍ ስጉምቲ ሓላል"
+  },
+  "why.items.halal.text": {
+    "en": "Every trip respects Islamic practice, from hotels to meals.",
+    "om": "Imalli hundi barsiisa Islaamaa kabaja, hoteela irraa hanga nyaataatti.",
+    "am": "እያንዳንዱ ጉዞ ከሆቴል እስከ ምግብ የእስልምና ሥርዓትን ያከብራል።",
+    "ar": "كل رحلة تراعي الأحكام الإسلامية، من الفنادق إلى الوجبات.",
+    "so": "Safar kastaa wuxuu ixtiraamaa diinta Islaamka, laga bilaabo hudheelka ilaa cuntada.",
+    "ti": "ነፍሲ ወከፍ ጉዕዞ ካብ ሆቴል ክሳብ መግቢ ኣስላማዊ ልምዲ የኽብር።"
+  },
+  "why.items.personal.title": {
+    "en": "Clear and personal",
+    "om": "Ifaa fi dhuunfaa",
+    "am": "ግልጽ እና ግላዊ",
+    "ar": "وضوح واهتمام شخصي",
+    "so": "Cad oo shakhsi ah",
+    "ti": "ንጹርን ውልቃውን"
+  },
+  "why.items.personal.text": {
+    "en": "One person follows your booking and explains every step.",
+    "om": "Namni tokko qabsiisa keessan hordofee tarkaanfii hunda isiniif ibsa.",
+    "am": "አንድ ሰው ምዝገባዎን ይከታተላል፣ እያንዳንዱን ደረጃ ያብራራልዎታል።",
+    "ar": "موظف واحد يتابع حجزك ويشرح لك كل خطوة.",
+    "so": "Hal qof ayaa la socda ballantaada oo kuu sharxaya tallaabo kasta.",
+    "ti": "ሓደ ሰብ ምዝገባኹም ይከታተል፣ ነፍሲ ወከፍ ስጉምቲ ድማ የረድኣኩም።"
+  },
+  "how.title": {
+    "en": "How it *works*",
+    "om": "Akkamitti *hojjata*",
+    "am": "እንዴት *ይሠራል*",
+    "ar": "كيف تعمل *الخدمة*",
+    "so": "Sida ay u *shaqeyso*",
+    "ti": "ከመይ *ይሰርሕ*"
+  },
+  "how.subtitle": {
+    "en": "Four simple steps. No account needed.",
+    "om": "Tarkaanfii salphaa afur. Herrega banuu hin barbaachisu.",
+    "am": "አራት ቀላል ደረጃዎች። አካውንት መክፈት አያስፈልግም።",
+    "ar": "أربع خطوات بسيطة. لا حاجة لإنشاء حساب.",
+    "so": "Afar tallaabo oo fudud. Looma baahna akoon.",
+    "ti": "ኣርባዕተ ቀለልቲ ስጉምትታት። ኣካውንት ምኽፋት ኣየድልን።"
+  },
+  "how.steps.choose.title": {
+    "en": "Choose and request",
+    "om": "Filadhaa gaafadhaa",
+    "am": "ይምረጡ እና ይጠይቁ",
+    "ar": "اختر وأرسل طلبك",
+    "so": "Dooro oo codso",
+    "ti": "ምረጹን ሕተቱን"
+  },
+  "how.steps.choose.text": {
+    "en": "Pick a package or tell us what you need.",
+    "om": "Paakeejii filadhaa ykn waan barbaaddan nutti himaa.",
+    "am": "ፓኬጅ ይምረጡ ወይም የሚፈልጉትን ይንገሩን።",
+    "ar": "اختر باقة أو أخبرنا بما تحتاجه.",
+    "so": "Dooro xirmo ama noo sheeg waxaad u baahan tahay.",
+    "ti": "ፓኬጅ ምረጹ ወይ ዝደለኹምዎ ንገሩና።"
+  },
+  "how.steps.call.title": {
+    "en": "We call you with the price",
+    "om": "Gatii isiniif bilbilla",
+    "am": "ዋጋውን ደውለን እንነግርዎታለን",
+    "ar": "نتصل بك بالسعر",
+    "so": "Waxaan kuu soo wacaynaa qiimaha",
+    "ti": "ዋጋ ደዊልና ንነግረኩም"
+  },
+  "how.steps.call.text": {
+    "en": "Usually within 30 minutes, from 8:00 to 20:00.",
+    "om": "Yeroo baay'ee daqiiqaa 30 keessatti, 8:00 hanga 20:00.",
+    "am": "ብዙውን ጊዜ በ30 ደቂቃ ውስጥ፣ ከ8:00 እስከ 20:00።",
+    "ar": "عادةً خلال 30 دقيقة، من 8:00 إلى 20:00.",
+    "so": "Badanaa 30 daqiiqo gudahood, 8:00 ilaa 20:00.",
+    "ti": "መብዛሕትኡ ግዜ ኣብ ውሽጢ 30 ደቒቕ፣ ካብ 8:00 ክሳብ 20:00።"
+  },
+  "how.steps.pay.title": {
+    "en": "Accept and pay",
+    "om": "Fudhadhaa kaffalaa",
+    "am": "ይቀበሉ እና ይክፈሉ",
+    "ar": "وافق وادفع",
+    "so": "Aqbal oo bixi",
+    "ti": "ተቐበሉን ክፈሉን"
+  },
+  "how.steps.pay.text": {
+    "en": "Pay a deposit by bank transfer, mobile money or at our office.",
+    "om": "Kaffaltii jalqabaa baankiin, maallaqa moobaayilaatiin ykn waajjira keenyatti kaffalaa.",
+    "am": "ቅድመ ክፍያ በባንክ ዝውውር፣ በሞባይል ገንዘብ ወይም በቢሮአችን ይክፈሉ።",
+    "ar": "ادفع العربون بتحويل بنكي أو عبر المحفظة الإلكترونية أو في مكتبنا.",
+    "so": "Bixi lacag hormaris ah adigoo isticmaalaya bangi, lacag mobile ama xafiiskeena.",
+    "ti": "ቅድመ ክፍሊት ብባንኪ፣ ብሞባይል ገንዘብ ወይ ኣብ ቤት ጽሕፈትና ክፈሉ።"
+  },
+  "how.steps.prepare.title": {
+    "en": "We prepare everything",
+    "om": "Hunda ni qopheessina",
+    "am": "ሁሉንም እናዘጋጃለን",
+    "ar": "نجهز كل شيء",
+    "so": "Wax walba waan diyaarinaynaa",
+    "ti": "ኩሉ ነዳሉ"
+  },
+  "how.steps.prepare.text": {
+    "en": "Visa, tickets and hotels. You get updates by SMS.",
+    "om": "Viizaa, tikeetii fi hoteela. Odeeffannoo SMS'n argattu.",
+    "am": "ቪዛ፣ ትኬት እና ሆቴል። መረጃዎችን በኤስኤምኤስ ያገኛሉ።",
+    "ar": "التأشيرة والتذاكر والفنادق. تصلك التحديثات برسائل SMS.",
+    "so": "Fiiso, tigidh iyo hudheel. Wararka waxaad ku helaysaa SMS.",
+    "ti": "ቪዛ፣ ቲኬትን ሆቴልን። ሓበሬታ ብኤስኤምኤስ ክበጽሓኩም እዩ።"
+  },
+  "aboutPage.subtitle": {
+    "en": "A modern travel company in Addis Ababa, serving travelers abroad and across Ethiopia.",
+    "om": "Dhaabbata imalaa ammayyaawaa Finfinnee keessa jiru, imaltoota biyya alaa fi Itiyoophiyaa keessaa tajaajilu.",
+    "am": "በአዲስ አበባ የሚገኝ ዘመናዊ የጉዞ ድርጅት፣ ወደ ውጭ አገርና በኢትዮጵያ ውስጥ ለሚጓዙ መንገደኞች የሚያገለግል።",
+    "ar": "شركة سفر حديثة في أديس أبابا، تخدم المسافرين إلى الخارج وداخل إثيوبيا.",
+    "so": "Shirkad safar oo casri ah oo ku taal Addis Ababa, u adeegta socotooyinka dibadda iyo gudaha Itoobiya.",
+    "ti": "ኣብ ኣዲስ ኣበባ ዘሎ ዘመናዊ ትካል ጉዕዞ፣ ንተጓዓዝቲ ወጻኢ ሃገርን ውሽጢ ኢትዮጵያን ዘገልግል።"
+  },
+  "aboutPage.storyTitle": {
+    "en": "Our *story*",
+    "om": "Seenaa *keenya*",
+    "am": "*ታሪካችን*",
+    "ar": "*قصتنا*",
+    "so": "*Sheekadeena*",
+    "ti": "*ታሪኽና*"
+  },
+  "aboutPage.missionTitle": {
+    "en": "Our mission",
+    "om": "Ergama keenya",
+    "am": "ተልዕኳችን",
+    "ar": "رسالتنا",
+    "so": "Hadafkayaga",
+    "ti": "ዕላማና"
+  },
+  "aboutPage.mission": {
+    "en": "To give high-quality halal travel services that bring value and happiness to every customer, and make every trip meaningful and comfortable.",
+    "om": "Tajaajila imalaa halaalaa qulqullina olaanaa qabu, maamila hundaaf faayidaa fi gammachuu fidu kennuu, imala hundas hiika qabeessaa fi mijataa taasisuu.",
+    "am": "ለእያንዳንዱ ደንበኛ ዋጋና ደስታ የሚያመጣ ጥራት ያለው ሐላል የጉዞ አገልግሎት መስጠት፣ እያንዳንዱንም ጉዞ ትርጉም ያለውና ምቹ ማድረግ።",
+    "ar": "تقديم خدمات سفر حلال عالية الجودة تحقق القيمة والسعادة لكل عميل، وتجعل كل رحلة ذات معنى ومريحة.",
+    "so": "Inaan bixino adeeg safar xalaal ah oo tayo sare leh oo qiimo iyo farxad u keena macmiil kasta, una yeela safar kasta mid micne leh oo raaxo leh.",
+    "ti": "ንነፍሲ ወከፍ ዓሚል ዋጋን ሓጎስን ዘምጽእ ጥራት ዘለዎ ሓላል ኣገልግሎት ጉዕዞ ምሃብን ነፍሲ ወከፍ ጉዕዞ ትርጉም ዘለዎን ምቹእን ምግባርን።"
+  },
+  "aboutPage.visionTitle": {
+    "en": "Our vision",
+    "om": "Mul'ata keenya",
+    "am": "ራዕያችን",
+    "ar": "رؤيتنا",
+    "so": "Aragtidayada",
+    "ti": "ራእይና"
+  },
+  "aboutPage.vision": {
+    "en": "To become a leading halal travel company, well known in Ethiopia and Africa for quality, trust and Islamic values.",
+    "om": "Dhaabbata imalaa halaalaa kan durfamu ta'uu, Itiyoophiyaa fi Afrikaa keessatti qulqullina, amanamummaa fi duudhaa Islaamaatiin beekamuu.",
+    "am": "በጥራት፣ በአመኔታና በእስላማዊ እሴቶች በኢትዮጵያና በአፍሪካ የታወቀ ግንባር ቀደም የሐላል ጉዞ ድርጅት መሆን።",
+    "ar": "أن نصبح شركة سفر حلال رائدة، معروفة في إثيوبيا وأفريقيا بالجودة والثقة والقيم الإسلامية.",
+    "so": "Inaan noqono shirkad safar xalaal ah oo hormuud ah, oo laga yaqaan Itoobiya iyo Afrika tayo, aamin iyo qiyamka Islaamka.",
+    "ti": "ብጥራት፣ እምነትን ኢስላማዊ ዕቤትን ኣብ ኢትዮጵያን ኣፍሪቃን ዝፍለጥ ቀዳማይ ትካል ሓላል ጉዕዞ ምዃን።"
+  },
+  "aboutPage.quote": {
+    "en": "The world is a collection of stories. Go out and create yours.",
+    "om": "Addunyaan walitti qabama seenaa ti. Ba'aa, kan keessan uumaa.",
+    "am": "ዓለም የታሪኮች ስብስብ ናት። ውጡና የራስዎን ይፍጠሩ።",
+    "ar": "العالم مجموعة من القصص. اخرج واصنع قصتك.",
+    "so": "Adduunku waa ururin sheekooyin ah. Bax oo samee tiisa.",
+    "ti": "ዓለም ኣኼባ ታሪኻት እያ። ውጹ ናትኩም ፍጠሩ።"
+  },
+  "aboutPage.quoteBy": {
+    "en": "Our CEO",
+    "om": "CEO keenya",
+    "am": "ዋና ሥራ አስፈጻሚያችን",
+    "ar": "رئيسنا التنفيذي",
+    "so": "Agaasimaha Guud ee Fulinta",
+    "ti": "ዋና ሓላፊና"
+  }
+}

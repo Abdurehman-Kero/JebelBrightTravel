@@ -172,4 +172,27 @@ describe('Database integrity (e2e)', () => {
       expect(stored.question).toEqual({ en: 'Do I need a visa?', am: 'ቪዛ ያስፈልገኛል?', ar: 'هل أحتاج إلى تأشيرة؟' });
     });
   });
+
+  describe('staff sign-in', () => {
+    const staff = () => prisma.staffUser.create({ data: { name: 'Sara', email: `sara${Math.random()}@jebel.test`, role: 'staff' } });
+
+    it('keeps one credential per staff user, removed with the person, and never a negative failure count', async () => {
+      const person = await staff();
+      await expect(prisma.staffCredential.create({ data: { staffUserId: person.id, passwordHash: '$scrypt$x', failedAttempts: -1 } })).rejects.toThrow(/failed_attempts|check/i);
+      await prisma.staffCredential.create({ data: { staffUserId: person.id, passwordHash: '$scrypt$x' } });
+      await expect(prisma.staffCredential.create({ data: { staffUserId: person.id, passwordHash: '$scrypt$y' } })).rejects.toThrow(/unique/i);
+      await expect(prisma.staffCredential.create({ data: { staffUserId: '019ad1c4-0000-7000-8000-000000000000', passwordHash: '$scrypt$z' } })).rejects.toThrow(/foreign key/i);
+      await prisma.staffUser.delete({ where: { id: person.id } });
+      expect(await prisma.staffCredential.count()).toBe(0);
+    });
+
+    it('knows only two second-factor states for a session', async () => {
+      const now = new Date();
+      const base = { userId: 'someone', createdAt: now, expiresAt: now, lastActiveAt: now };
+      await expect(prisma.staffSession.create({ data: { ...base, id: 'a', mfa: 'maybe' } })).rejects.toThrow(/staff_sessions_mfa_check|check/i);
+      await prisma.staffSession.create({ data: { ...base, id: 'b', mfa: 'pending' } });
+      await prisma.staffSession.create({ data: { ...base, id: 'c', mfa: 'verified' } });
+      await prisma.staffSession.create({ data: { ...base, id: 'd' } });
+    });
+  });
 });

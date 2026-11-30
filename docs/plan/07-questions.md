@@ -18,6 +18,7 @@ Status: answered on 2026-11-24. Every recommended answer was accepted except whe
 | D9 | Hajj: information + pre-registration until Q15 is answered. |
 | D10 | No live flight search at launch; staff send fares. |
 | D11 | Mockups first for owner approval, then data, website, requests, Staff Portal, operations, editing, launch. |
+| D12 | Two account types: CEO (everything) and staff (daily work plus the areas the CEO switches on per person); new people get an emailed link to choose their own password; no authenticator app or codes. |
 
 ## B. Owner questions
 
@@ -70,7 +71,7 @@ Status: answered on 2026-11-24. Every recommended answer was accepted except whe
 - **Q27.** Online payment through Chapa in phase 2; start merchant registration now (trade license, TIN).
 - **Q28.** A short cancellation and refund rule per service, shown on every request and in every quote. *Facts needed: the owner's numbers.*
 - **Q29.** Interest-free installments for Umrah and Hajj in phase 2.
-- **Q30.** Payments verified by the cashier or finance person, never the person who took the booking; manager as backup.
+- **Q30.** Staff record payments and upload receipts; people with the Payments area confirm them (decision D12): the CEO, and any staff member the CEO gives that area to, for example when they are away.
 
 ### Contacts and business details
 
@@ -97,9 +98,9 @@ Status: answered on 2026-11-24. Every recommended answer was accepted except whe
 
 ### Staff and operations
 
-- **Q48.** Accounts from role presets; one person may hold several roles. *Facts needed: names, roles, emails.*
+- **Q48.** Two kinds of account: the CEO and staff, with the CEO choosing what each staff member can open (decision D12). *Facts needed: who is the CEO (one or more people), the names and emails of the staff, and which areas each should have. Also the email service to send invitations through (any SMTP server; a Gmail address with an app password works).*
 - **Q49.** Import existing customer lists once before launch.
-- **Q50.** Refunds and cancellations approved by the manager or owner only.
+- **Q50.** Refunds and cancellations are approved with the Payments area (the CEO, or whom the CEO chose).
 - **Q51.** Passport scans deleted 6 months after return; records kept as the law requires.
 - **Q52.** Phase 2: read-only phone view for group leaders.
 

@@ -1,46 +1,52 @@
 import { useState, type FormEvent } from "react";
 import { UserRound } from "lucide-react";
-import type { Booking } from "@/data/types";
-import type { Locale } from "@/i18n/config";
-import { ago } from "@/i18n/time";
+import type { BookingDetail } from "@/components/bookings/types";
+import { minutesSinceIso } from "@/components/office/format";
 import { Field, fieldClass } from "@/components/ui/Field";
 import { Avatar, Card } from "@/components/ui/primitives";
-import { historyText, type People } from "./historyText";
+import type { Locale } from "@/i18n/config";
+import { ago } from "@/i18n/time";
+import { historyText } from "./historyText";
 import type { BookingLabels } from "./labels";
 
 type Props = {
-  booking: Booking;
+  booking: BookingDetail;
   labels: BookingLabels;
   locale: Locale;
-  people: People;
-  onAdd: (kind: "note" | "call", text: string) => void;
+  busy: boolean;
+  onAdd: (kind: "note" | "call", text: string) => Promise<boolean>;
   className?: string;
 };
 
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
 /** Everything that happened to the booking, newest first, with a box to add a note or log a call. */
-export function HistoryPanel({ booking, labels, locale, people, onAdd, className = "" }: Props) {
+export function HistoryPanel({ booking, labels, locale, busy, onAdd, className = "" }: Props) {
   const h = labels.booking.history;
   const [kind, setKind] = useState<"note" | "call">("note");
   const [text, setText] = useState("");
   const [error, setError] = useState<string>();
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!text.trim()) {
       setError(h.required);
       document.getElementById("hist-text")?.focus();
       return;
     }
-    onAdd(kind, text);
-    setText("");
-    setError(undefined);
+    if (await onAdd(kind, text.trim())) {
+      setText("");
+      setError(undefined);
+    }
   };
 
-  // Newest first; entries made in this session (0 minutes ago) keep the order they were added in.
-  const entries = booking.history
-    .map((entry, i) => ({ entry, i }))
-    .sort((a, b) => a.entry.minutesAgo - b.entry.minutesAgo || b.i - a.i)
-    .map((x) => x.entry);
+  const entries = [...booking.timeline].reverse();
 
   const tab = (value: "note" | "call", label: string) => (
     <button
@@ -79,7 +85,7 @@ export function HistoryPanel({ booking, labels, locale, people, onAdd, className
           />
         </Field>
         <div>
-          <button type="submit" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800">
+          <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800 disabled:opacity-60">
             {labels.common.save}
           </button>
         </div>
@@ -89,20 +95,20 @@ export function HistoryPanel({ booking, labels, locale, people, onAdd, className
         {entries.map((entry) => (
           <li key={entry.id} className="flex gap-3">
             {entry.who ? (
-              <Avatar size="md" initials={people[entry.who].initials} />
+              <Avatar size="md" initials={initialsOf(entry.who.name)} />
             ) : (
               <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
                 <UserRound className="size-4.5" />
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-navy">{historyText(entry, labels, locale, people)}</p>
-              {entry.text && (
-                <p dir="auto" className="mt-1.5 rounded-xl bg-surface px-3 py-2 text-sm text-navy">
+              <p className="text-navy">{historyText(entry, labels, locale)}</p>
+              {entry.text && (entry.type === "note" || entry.type === "call" || entry.type === "file") && (
+                <p dir="auto" className="mt-1.5 whitespace-pre-line break-words rounded-xl bg-surface px-3 py-2 text-sm text-navy">
                   {entry.text}
                 </p>
               )}
-              <p className="mt-1 text-xs text-ink-muted">{ago(entry.minutesAgo, labels.common.time)}</p>
+              <p className="mt-1 text-xs text-ink-muted">{ago(minutesSinceIso(entry.createdAt), labels.common.time)}</p>
             </div>
           </li>
         ))}

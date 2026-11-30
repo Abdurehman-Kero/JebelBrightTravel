@@ -103,8 +103,11 @@ export function AboutExtras({ x }: { x: X["about"] }) {
   );
 }
 
-/** Contact page extras: opening times, who handles what (each card opens the request for that service), visiting, urgent help. */
-export function ContactExtras({ x, locale }: { x: X["contact"]; locale: Locale }) {
+/**
+ * Contact page extras: opening times, who handles what (each card opens the request for that service), visiting, urgent help.
+ * `hours` is the opening-times text the agency wrote in the Staff Portal (in the visitor's language); without it the built-in text shows.
+ */
+export function ContactExtras({ x, locale, hours }: { x: X["contact"]; locale: Locale; hours?: string }) {
   const services = ["umrah", "flights", "visas", "hotels", "tours"] as const;
   const icons: LucideIcon[] = [Moon, Plane, Stamp, BedDouble, Compass, Wallet];
   const hrefs = [...services.map((s) => `/${locale}/request?service=${s}`), `/${locale}/track`];
@@ -118,7 +121,7 @@ export function ContactExtras({ x, locale }: { x: X["contact"]; locale: Locale }
               <Clock className="size-7 shrink-0 text-sky" aria-hidden="true" />
               {x.hours.title}
             </h2>
-            <p className="mt-3 text-lg text-on-navy">{x.hours.text}</p>
+            <p className="mt-3 text-lg text-on-navy">{hours || x.hours.text}</p>
           </div>
           <div className="rounded-3xl bg-sky-50 p-6 ring-1 ring-sky-100 sm:p-8">
             <h2 className="flex items-center gap-3 text-2xl font-bold text-navy">

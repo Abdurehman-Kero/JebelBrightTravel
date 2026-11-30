@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Headset } from "lucide-react";
-import { agency } from "@/content/agency";
 import { locales, localeInfo } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getContact } from "@/lib/contact";
 import { LetterheadTop } from "@/components/brand/Letterhead";
 import { RequestForm } from "@/components/request/RequestForm";
 import { ChatLinks } from "@/components/site/ChatLinks";
@@ -21,9 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Request page (milestone M1 preview). Static: the form reads ?service= and ?details= in the browser after load.
+// Request page. Static: the form reads ?service= and ?details= in the browser after load, and sends the request to our own API, where staff
+// see it in the Staff Portal's Inbox.
 export default async function RequestPage() {
   const { locale, t } = await getDictionary();
+  const contact = await getContact();
   const r = t.request;
 
   const services = [
@@ -67,7 +69,7 @@ export default async function RequestPage() {
             languages={languages}
             examples={examples}
             defaultLanguage={locale}
-            contact={{ whatsapp: `https://wa.me/${agency.mainPhone.tel.slice(1)}`, telegram: agency.telegramUrl, tel: agency.mainPhone.tel }}
+            contact={{ tel: contact.mainPhone.tel }}
           />
 
           <aside className="grid gap-6">

@@ -26,3 +26,6 @@ Thumbs.db
 
 # deployment tooling
 .vercel
+
+# the owner's original photos (multi-MB camera files, kept on the computer); the gallery uses the resized copies in the Staff Portal storage
+galleryImage/

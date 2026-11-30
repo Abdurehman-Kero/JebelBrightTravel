@@ -52,6 +52,7 @@ export function Steps({ title, items }: { title: string; items: { title: string;
 
 /** Questions as an accordion (<details>): short page, no JavaScript. The first answer is open. */
 export function FaqList({ title, items }: { title: string; items: { q: string; a: string }[] }) {
+  if (items.length === 0) return null; // every question of this page was hidden in the Staff Portal
   return (
     <section aria-labelledby="faq-title" className={`cv-auto ${band}`}>
       <div className="page-container">

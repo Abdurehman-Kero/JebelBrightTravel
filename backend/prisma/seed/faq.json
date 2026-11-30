@@ -1,0 +1,724 @@
+[
+ {
+  "topic": "general",
+  "question": {
+   "en": "Why are prices not shown on the website?",
+   "om": "Gatiin maaliif marsariitii irratti hin mul'atu?",
+   "am": "ዋጋዎች ለምን በድረ-ገጹ ላይ አይታዩም?",
+   "ar": "لماذا لا تظهر الأسعار على الموقع؟",
+   "so": "Maxaa qiimaha loogu muujin waayay websaydka?",
+   "ti": "ዋጋታት ስለምንታይ ኣብ መርበብ ሓበሬታ ኣይርአዩን?"
+  },
+  "answer": {
+   "en": "Prices change with dates, hotels and flights. Send a request and we call you with the exact price for your trip, usually within 30 minutes.",
+   "om": "Gatiin guyyaa, hoteela fi xiyyaaraan jijjiirama. Gaaffii ergaa, gatii sirrii imala keessanii isiniif bilbilla, yeroo baay'ee daqiiqaa 30 keessatti.",
+   "am": "ዋጋዎች እንደ ቀን፣ ሆቴል እና በረራ ይለያያሉ። ጥያቄ ይላኩ፤ ለጉዞዎ ትክክለኛውን ዋጋ ደውለን እንነግርዎታለን፣ ብዙውን ጊዜ በ30 ደቂቃ ውስጥ።",
+   "ar": "تتغير الأسعار حسب التواريخ والفنادق والرحلات. أرسل طلبك وسنتصل بك بالسعر الدقيق لرحلتك، عادةً خلال 30 دقيقة.",
+   "so": "Qiimuhu wuxuu isbeddelaa taariikhda, hudheelka iyo duulimaadka. Soo dir codsi, waxaanna kuu soo wacaynaa qiimaha saxda ah ee safarkaaga, badanaa 30 daqiiqo gudahood.",
+   "ti": "ዋጋታት ብዕለት፣ ሆቴልን በረራን ይቀያየሩ። ሕቶ ስደዱ፣ ንጉዕዞኹም ልክዕ ዋጋ ደዊልና ንነግረኩም፣ መብዛሕትኡ ግዜ ኣብ ውሽጢ 30 ደቒቕ።"
+  }
+ },
+ {
+  "topic": "general",
+  "question": {
+   "en": "What documents do I need for Umrah?",
+   "om": "Umraaf sanadoota maalii na barbaachisa?",
+   "am": "ለዑምራ ምን ሰነዶች ያስፈልጉኛል?",
+   "ar": "ما المستندات التي أحتاجها للعمرة؟",
+   "so": "Dukumentiyo noocee ah ayaan u baahanahay Cumrada?",
+   "ti": "ንዑምራ እንታይ ሰነዳት የድልዩኒ?"
+  },
+  "answer": {
+   "en": "A passport valid for at least 6 months after your return, a recent photo with a white background, and a meningitis vaccination certificate. We check everything with you.",
+   "om": "Paaspoortii deebi'uu keessan booda yoo xiqqaate ji'a 6 hojjetu, suuraa haaraa duuba adii qabu, fi ragaa talaallii mansaa (meningitis). Hunda isin waliin ni mirkaneessina.",
+   "am": "ከተመለሱ በኋላ ቢያንስ ለ6 ወራት የሚያገለግል ፓስፖርት፣ ነጭ ዳራ ያለው የቅርብ ጊዜ ፎቶ እና የማጅራት ገትር (meningitis) ክትባት ሰርተፊኬት። ሁሉንም ከእርስዎ ጋር እናረጋግጣለን።",
+   "ar": "جواز سفر صالح لمدة 6 أشهر على الأقل بعد عودتك، وصورة حديثة بخلفية بيضاء، وشهادة تطعيم ضد الحمى الشوكية. نراجع كل شيء معك.",
+   "so": "Baasaboor ansax ah ugu yaraan 6 bilood kadib markaad soo laabato, sawir cusub oo gadaal cad leh, iyo shahaado tallaal qoorgooye (meningitis). Wax walba waan kula hubinaynaa.",
+   "ti": "ድሕሪ ምምላስኩም እንተወሓደ ን6 ኣዋርሕ ዘገልግል ፓስፖርት፣ ጸዓዳ ድሕሪት ዘለዎ ሓዲሽ ስእልን ናይ ማጅራት ገትር (meningitis) ክታበት ምስክርን። ኩሉ ምሳኹም ነረጋግጾ።"
+  }
+ },
+ {
+  "topic": "general",
+  "question": {
+   "en": "How do I pay?",
+   "om": "Akkamittan kaffala?",
+   "am": "እንዴት ነው የምከፍለው?",
+   "ar": "كيف أدفع؟",
+   "so": "Sidee ayaan u bixiyaa?",
+   "ti": "ከመይ እየ ዝኸፍል?"
+  },
+  "answer": {
+   "en": "After you accept the price, pay a deposit by bank transfer, mobile money or at our office, then send us the receipt. We confirm by SMS.",
+   "om": "Erga gatii fudhattanii booda, kaffaltii jalqabaa baankiin, maallaqa moobaayilaatiin ykn waajjira keenyatti kaffalaa nagahee nuuf ergaa. SMS'n isiniif mirkaneessina.",
+   "am": "ዋጋውን ከተቀበሉ በኋላ ቅድመ ክፍያ በባንክ ዝውውር፣ በሞባይል ገንዘብ ወይም በቢሮአችን ይክፈሉ፣ ከዚያም ደረሰኙን ይላኩልን። በኤስኤምኤስ እናረጋግጣለን።",
+   "ar": "بعد موافقتك على السعر، ادفع العربون بتحويل بنكي أو عبر المحفظة الإلكترونية أو في مكتبنا، ثم أرسل لنا الإيصال. نؤكد لك برسالة SMS.",
+   "so": "Markaad aqbasho qiimaha, bixi lacag hormaris ah adigoo isticmaalaya bangi, lacag mobile ama xafiiskeena, kadibna noo soo dir rasiidka. Waxaan kuu xaqiijinaynaa SMS.",
+   "ti": "ዋጋ ምስ ተቐበልኩም ቅድመ ክፍሊት ብባንኪ፣ ብሞባይል ገንዘብ ወይ ኣብ ቤት ጽሕፈትና ክፈሉ፣ ድሕሪኡ ቅብሊት ስደዱልና። ብኤስኤምኤስ ነረጋግጽ።"
+  }
+ },
+ {
+  "topic": "general",
+  "question": {
+   "en": "Can I book for my parents or family?",
+   "om": "Maatii ykn warra kootiif qabsiisuu nan danda'aa?",
+   "am": "ለወላጆቼ ወይም ለቤተሰቤ ማስያዝ እችላለሁ?",
+   "ar": "هل يمكنني الحجز لوالديّ أو عائلتي؟",
+   "so": "Ma u ballami karaa waalidkay ama qoyskayga?",
+   "ti": "ንወለደይ ወይ ንስድራይ ክምዝግብ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Use your phone number as the contact and add each traveler. Many of our pilgrims are booked by their children.",
+   "om": "Eeyyee. Lakkoofsa bilbila keessanii akka quunnamtiitti fayyadamiitii imalaa tokkoon tokkoon dabalaa. Hujjaajota keenya baay'een ijoollee isaaniitiin qabsiifamu.",
+   "am": "አዎ። የእርስዎን ስልክ ቁጥር እንደ መገናኛ ይጠቀሙ እና እያንዳንዱን ተጓዥ ያክሉ። ብዙ ሐጃጆቻችን በልጆቻቸው ይመዘገባሉ።",
+   "ar": "نعم. استخدم رقم هاتفك للتواصل وأضف كل مسافر. كثير من حجاجنا يحجز لهم أبناؤهم.",
+   "so": "Haa. Isticmaal lambarka taleefankaaga xiriir ahaan oo ku dar musaafir kasta. Xujaaj badan oo naga mid ah waxaa u ballamiya carruurtooda.",
+   "ti": "እወ። ቁጽሪ ስልክኹም ከም መራኸቢ ተጠቐሙ፣ ነፍሲ ወከፍ ተጓዓዚ ወስኹ። ብዙሓት ሓጃጅና ብደቆም እዮም ዝምዝገቡ።"
+  }
+ },
+ {
+  "topic": "general",
+  "question": {
+   "en": "Will you help me during the trip?",
+   "om": "Yeroo imalaa na gargaartuu?",
+   "am": "በጉዞ ወቅት ትረዱኛላችሁ?",
+   "ar": "هل ستساعدونني أثناء الرحلة؟",
+   "so": "Ma i caawin doontaan inta safarku socdo?",
+   "ti": "ኣብ እዋን ጉዕዞ ክትሕግዙኒ ዲኹም?"
+  },
+  "answer": {
+   "en": "Yes. Our team answers 24/7, and Umrah and Hajj groups travel with a guide.",
+   "om": "Eeyyee. Gareen keenya 24/7 deebisa, gareewwan Umraa fi Hajjii qajeelchaa wajjin imalu.",
+   "am": "አዎ። ቡድናችን 24/7 ይመልሳል፣ የዑምራ እና የሐጅ ቡድኖች ከአስጎብኚ ጋር ይጓዛሉ።",
+   "ar": "نعم. فريقنا يرد على مدار الساعة، وتسافر مجموعات العمرة والحج مع مرشد.",
+   "so": "Haa. Kooxdeenu waxay jawaabtaa 24/7, kooxaha Cumrada iyo Xajkana waxay la safraan hage.",
+   "ti": "እወ። ጉጅለና 24/7 ይምልስ፣ ጉጅለታት ዑምራን ሓጅን ምስ መራሕ ጉዕዞ ይጓዓዙ።"
+  }
+ },
+ {
+  "topic": "umrah",
+  "question": {
+   "en": "How long is a typical Umrah trip?",
+   "om": "Imalli Umraa idilee yeroo hammam fudhata?",
+   "am": "የተለመደ የዑምራ ጉዞ ምን ያህል ይረዝማል?",
+   "ar": "كم تستغرق رحلة العمرة المعتادة؟",
+   "so": "Intee le'eg ayay socotaa safarka Cumrada caadiga ah?",
+   "ti": "ልሙድ ጉዕዞ ዑምራ ክንደይ ይወስድ?"
+  },
+  "answer": {
+   "en": "Most packages are 10 to 15 days, shared between Madinah and Makkah. Each departure shows its length.",
+   "om": "Paakeejiin baay'een guyyaa 10 hanga 15, Madiinaa fi Makkaa gidduutti hirmaata. Imalli hunduu dheerina isaa agarsiisa.",
+   "am": "አብዛኞቹ ጥቅሎች ከ10 እስከ 15 ቀናት ሲሆኑ በመዲናና በመካ ይከፈላሉ። እያንዳንዱ ጉዞ የራሱን ርዝመት ያሳያል።",
+   "ar": "معظم الباقات من 10 إلى 15 يومًا موزعة بين المدينة ومكة. كل رحلة تعرض مدتها.",
+   "so": "Xirmooyinka badankoodu waa 10 ilaa 15 maalmood, oo u kala qaybsan Madiina iyo Makka. Safar kastaa wuxuu muujiyaa muddadiisa.",
+   "ti": "መብዛሕትኦም ፓኬጃት ካብ 10 ክሳብ 15 መዓልታት እዮም፣ ኣብ መዲናን መካን ዝካፈሉ። ነፍሲ ወከፍ ጉዕዞ ንውሓቱ የርእዩ።"
+  }
+ },
+ {
+  "topic": "umrah",
+  "question": {
+   "en": "Can I choose my own dates?",
+   "om": "Guyyaa ofiin filachuu nan danda'aa?",
+   "am": "የራሴን ቀን መምረጥ እችላለሁ?",
+   "ar": "هل أختار تواريخي بنفسي؟",
+   "so": "Taariikhdayda ma dooran karaa?",
+   "ti": "ናተይ መዓልቲ ክመርጽ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Choose one of the listed departures. If you need other dates, tell us and we check.",
+   "om": "Imala tarreeffame keessaa tokko filadhaa. Guyyaa biraa yoo barbaaddan nutti himaa, ni ilaalla.",
+   "am": "ከተዘረዘሩት ጉዞዎች አንዱን ይምረጡ። ሌላ ቀን ከፈለጉ ይንገሩን፣ እንፈትሻለን።",
+   "ar": "اختر إحدى الرحلات المدرجة. وإن احتجت تواريخ أخرى فأخبرنا ونتحقق.",
+   "so": "Dooro mid ka mid ah safarrada la taxay. Haddii aad u baahan tahay taariikho kale, noo sheeg oo waan baadhnaa.",
+   "ti": "ካብ ዝተዘርዘሩ ጉዕዞታት ሓደ ምረጹ። ካልእ መዓልቲ እንተ ደሊኹም ንገሩና፣ ንርእዮ።"
+  }
+ },
+ {
+  "topic": "umrah",
+  "question": {
+   "en": "Do I need a vaccination?",
+   "om": "Talaalliin na barbaachisaa?",
+   "am": "ክትባት ያስፈልገኛል?",
+   "ar": "هل أحتاج إلى تطعيم؟",
+   "so": "Tallaal miyaan u baahanahay?",
+   "ti": "ክታበት የድልየኒ ድዩ?"
+  },
+  "answer": {
+   "en": "A meningitis (ACWY) certificate is normally needed. We tell you the current rules before you travel.",
+   "om": "Ragaan talaalii meningitis (ACWY) yeroo baay'ee ni barbaachisa. Seera ammaa osoo hin imalin isin beeksifna.",
+   "am": "የማኒንጃይተስ (ACWY) የምስክር ወረቀት በተለምዶ ያስፈልጋል። ከመጓዝዎ በፊት ያለውን ደንብ እንነግርዎታለን።",
+   "ar": "عادةً يلزم شهادة تطعيم ضد التهاب السحايا (ACWY). نخبرك بالقواعد الحالية قبل السفر.",
+   "so": "Shahaadada tallaalka meningitis (ACWY) badanaa waa loo baahan yahay. Xeerarka hadda jira ayaan kuu sheegnaa ka hor safarka.",
+   "ti": "መመስከሪ ክታበት ማኒንጃይትስ (ACWY) መብዛሕትኡ ግዜ የድሊ እዩ። ቅድሚ ጉዕዞኹም ሕጂ ዘሎ ሕጊ ንነግረኩም።"
+  }
+ },
+ {
+  "topic": "umrah",
+  "question": {
+   "en": "Can I add extra days or visits?",
+   "om": "Guyyaa yookaan daawwannaa dabaluu nan danda'aa?",
+   "am": "ተጨማሪ ቀናት ወይም ጉብኝት መጨመር እችላለሁ?",
+   "ar": "هل أضيف أيامًا أو زيارات؟",
+   "so": "Maalmo ama booqasho dheeraad ah ma ku dari karaa?",
+   "ti": "ተወሳኺ መዓልታት ወይ ብጻሕቲ ክውስኽ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Ask us for extra days in Madinah or Makkah, or for ziyarah visits.",
+   "om": "Eeyyee. Guyyaa dabalataa Madiinaa yookaan Makkaa, yookaan daawwannaa ziyaaraa nu gaafadhaa.",
+   "am": "አዎ። በመዲና ወይም በመካ ተጨማሪ ቀናት ወይም የዚያራ ጉብኝቶች ይጠይቁን።",
+   "ar": "نعم. اطلب منا أيامًا إضافية في المدينة أو مكة، أو زيارات للمعالم.",
+   "so": "Haa. Noo weydii maalmo dheeraad ah Madiina ama Makka, ama booqashooyin siyaaro.",
+   "ti": "እወ። ተወሳኺ መዓልታት ኣብ መዲና ወይ መካ፣ ወይ ዚያራ ብጻሕቲ ሕተቱና።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "When can I register for Hajj?",
+   "om": "Hajjiif yoom galmaa'uu danda'a?",
+   "am": "ለሐጅ መቼ መመዝገብ እችላለሁ?",
+   "ar": "متى أستطيع التسجيل للحج؟",
+   "so": "Goorma ayaan u diiwaangelin karaa Xaj?",
+   "ti": "ንሓጅ መዓስ ክምዝገብ እኽእል?"
+  },
+  "answer": {
+   "en": "You can send your interest today. We contact everyone who registered as soon as the official process and dates are confirmed.",
+   "om": "Har'a fedhii keessan erguu dandeessu. Adeemsi ofiisaalaa fi guyyaan yeroo mirkanaa'u warra galmaa'an hunda ni bilbillina.",
+   "am": "ፍላጎትዎን ዛሬ መላክ ይችላሉ። ኦፊሴላዊው ሂደትና ቀኖች እንደተረጋገጡ የተመዘገቡትን ሁሉ እናነጋግራለን።",
+   "ar": "يمكنك إرسال اهتمامك اليوم. نتواصل مع كل المسجلين فور تأكيد الإجراءات الرسمية والمواعيد.",
+   "so": "Maanta ayaad soo diri kartaa xiisahaaga. Dhammaan kuwa is diiwaangeliyay waan la xidhiidhnaa marka habka rasmiga ah iyo taariikhaha la xaqiijiyo.",
+   "ti": "ድሌትኩም ሎሚ ክትልእኹ ትኽእሉ። እቲ ወግዓዊ መስርሕን ዕለታትን ምስ ተረጋገጹ ንዝተመዝገቡ ኩሎም ንድውል።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "Do I pay now?",
+   "om": "Amma nan kaffala?",
+   "am": "አሁን እከፍላለሁ?",
+   "ar": "هل أدفع الآن؟",
+   "so": "Hadda miyaan bixiyaa?",
+   "ti": "ሕጂ ይኽፍል ድየ?"
+  },
+  "answer": {
+   "en": "No. You pay only after we call you with the details and you accept.",
+   "om": "Lakki. Ibsa waliin isin bilbillee erga isin fudhattanii booda qofa kaffaltu.",
+   "am": "አይ። ዝርዝሩን ይዘን ደውለን እርስዎ ከተቀበሉ በኋላ ብቻ ይከፍላሉ።",
+   "ar": "لا. تدفع فقط بعد أن نتصل بك بالتفاصيل وتوافق.",
+   "so": "Maya. Waxaad bixisaa kaliya marka aan kuu soo wacno faahfaahinta oo aad aqbasho.",
+   "ti": "ኣይፋል። ዝርዝር ሒዝና ደዊልና ንስኻትኩም ምስ ተቐበልኩም ጥራይ ትኽፍሉ።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "Can my family travel together?",
+   "om": "Maatiin koo waliin imaluu danda'aa?",
+   "am": "ቤተሰቤ አብሮኝ ሊጓዝ ይችላል?",
+   "ar": "هل تسافر عائلتي معي؟",
+   "so": "Qoyskaygu miyuu wada safri karaa?",
+   "ti": "ስድራቤተይ ምሳይ ክጓዓዝ ይኽእል ዶ?"
+  },
+  "answer": {
+   "en": "Yes. Tell us how many people are travelling and we plan it together.",
+   "om": "Eeyyee. Namoota meeqa akka imalan nutti himaa, waliin karoorfanna.",
+   "am": "አዎ። ስንት ሰው እንደሚጓዝ ይንገሩን፣ አብረን እናቅዳለን።",
+   "ar": "نعم. أخبرنا بعدد المسافرين ونخطط معًا.",
+   "so": "Haa. Noo sheeg inta qof ee safraysa, annagu wada qorsheyn doonnaa.",
+   "ti": "እወ። ክንደይ ሰብ ከም ዝጓዓዝ ንገሩና፣ ብሓባር ንውጥን።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "What is the difference between Hajj and Umrah?",
+   "om": "Hajjii fi Umraan maal garaagara?",
+   "am": "በሐጅና በዑምራ መካከል ያለው ልዩነት ምንድን ነው?",
+   "ar": "ما الفرق بين الحج والعمرة؟",
+   "so": "Maxay ku kala duwan yihiin Xajka iyo Cumrada?",
+   "ti": "ኣብ መንጎ ሓጅን ዑምራን እንታይ ፍልልይ ኣሎ?"
+  },
+  "answer": {
+   "en": "Hajj takes place once a year, on fixed days. Umrah can be performed at any time of the year.",
+   "om": "Hajjiin yeroo tokko waggaatti guyyoota murtaa'aniitti ta'a. Umraan yeroo waggaa kamiyyuu raawwatama.",
+   "am": "ሐጅ በዓመት አንድ ጊዜ በተወሰኑ ቀናት ይካሄዳል። ዑምራ በማንኛውም የዓመቱ ጊዜ ሊደረግ ይችላል።",
+   "ar": "يقام الحج مرة في السنة في أيام محددة. أما العمرة فيمكن أداؤها في أي وقت من السنة.",
+   "so": "Xajku wuxuu dhacaa hal mar sannadkii, maalmo go'an. Cumrada waxaa la samayn karaa xilli kasta sannadka.",
+   "ti": "ሓጅ ብዓመት ሓደ ግዜ ኣብ ዝተወሰኑ መዓልታት ይካየድ። ዑምራ ኣብ ዝኾነ ግዜ ዓመት ክግበር ይኽእል።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "Can I register several people?",
+   "om": "Namoota baay'ee galmeessuu nan danda'aa?",
+   "am": "ብዙ ሰዎችን መመዝገብ እችላለሁ?",
+   "ar": "هل أسجّل عدة أشخاص؟",
+   "so": "Dad badan ma diiwaangelin karaa?",
+   "ti": "ብዙሓት ሰባት ክምዝግብ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Tell us who is travelling and we register everyone together.",
+   "om": "Eeyyee. Eenyutu imaluu akka danda'u nutti himaa, hunda waliin galmeessina.",
+   "am": "አዎ። ማን እንደሚጓዝ ይንገሩን፣ ሁሉንም በአንድ ላይ እንመዘግባለን።",
+   "ar": "نعم. أخبرنا بمن سيسافر ونسجّل الجميع معًا.",
+   "so": "Haa. Noo sheeg yaa safraya oo dhammaantood wada diiwaangelinnaa.",
+   "ti": "እወ። መን ከም ዝጓዓዝ ንገሩና፣ ኩሎም ብሓንሳብ ንምዝገብ።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "Will there be a guide?",
+   "om": "Geggeessaan ni jiraa?",
+   "am": "አስጎብኚ ይኖራል?",
+   "ar": "هل يوجد مرشد؟",
+   "so": "Hage ma jiraa?",
+   "ti": "መሪሕ ኣሎ ድዩ?"
+  },
+  "answer": {
+   "en": "Yes. Groups travel with an experienced leader who explains the rites.",
+   "om": "Eeyyee. Gareewwan geggeessaa muuxannoo qabuun, sirna ibsuun imalu.",
+   "am": "አዎ። ቡድኖች ሥርዓቶቹን ከሚያብራራ ልምድ ያለው መሪ ጋር ይጓዛሉ።",
+   "ar": "نعم. تسافر المجموعات مع قائد ذي خبرة يشرح المناسك.",
+   "so": "Haa. Kooxuhu waxay la safraan hoggaamiye khibrad leh oo sharaxa cibaadooyinka.",
+   "ti": "እወ። ጉጅለታት ምስ ስርዓታት ዘብርህ ተመክሮ ዘለዎ መራሒ ይጓዓዛ።"
+  }
+ },
+ {
+  "topic": "hajj",
+  "question": {
+   "en": "Can I register someone else?",
+   "om": "Nama biraa galmeessuu nan danda'aa?",
+   "am": "ሌላ ሰው መመዝገብ እችላለሁ?",
+   "ar": "هل أسجّل شخصًا آخر؟",
+   "so": "Qof kale ma diiwaangelin karaa?",
+   "ti": "ካልእ ሰብ ክምዝግብ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Use your phone number as the contact and add their details.",
+   "om": "Eeyyee. Lakkoofsa bilbila keessan quunnamtii godhaa, odeeffannoo isaanii dabalaa.",
+   "am": "አዎ። ስልክ ቁጥርዎን እንደ መገናኛ ይጠቀሙ እና የእነሱን ዝርዝር ይጨምሩ።",
+   "ar": "نعم. استخدم رقم هاتفك للتواصل وأضف بياناته.",
+   "so": "Haa. Isticmaal lambarkaaga taleefanka xiriirka oo ku dar faahfaahintooda.",
+   "ti": "እወ። ቁጽሪ ስልክኹም ከም መራኸቢ ተጠቐሙ ዝርዝሮም ድማ ወስኹ።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "Can I change or cancel a ticket?",
+   "om": "Tikeetii jijjiiruu yookaan haquu danda'aa?",
+   "am": "ትኬት መቀየር ወይም መሰረዝ እችላለሁ?",
+   "ar": "هل يمكنني تغيير التذكرة أو إلغاؤها؟",
+   "so": "Miyaan beddeli karaa ama baajin karaa tigidh?",
+   "ti": "ትኬት ክቕይር ወይ ክስረዝ እኽእል ዶ?"
+  },
+  "answer": {
+   "en": "Rules depend on the airline and the fare. We tell you before you pay.",
+   "om": "Seerri xiyyaara fi gatii irratti hundaa'a. Osoo hin kaffalin dura isinitti hima.",
+   "am": "ደንቡ በአየር መንገዱና በዋጋው ላይ ይወሰናል። ከመክፈልዎ በፊት እንነግርዎታለን።",
+   "ar": "تعتمد القواعد على شركة الطيران ونوع السعر. نخبرك قبل أن تدفع.",
+   "so": "Xeerarku waxay ku xiran yihiin shirkadda iyo qiimaha. Waan kuu sheegnaa ka hor intaadan bixin.",
+   "ti": "እቲ ሕጊ ብኣየር መንገድን ብዋጋን ይውስን። ቅድሚ ምኽፋልኩም ንነግረኩም።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "How do I receive my ticket?",
+   "om": "Tikeetii koo akkamitti argadha?",
+   "am": "ትኬቴን እንዴት አገኛለሁ?",
+   "ar": "كيف أستلم تذكرتي؟",
+   "so": "Sidee ayaan tigidhkayga u helaa?",
+   "ti": "ትኬተይ ብከመይ ይረኽብ?"
+  },
+  "answer": {
+   "en": "We send the e-ticket by SMS or email as soon as the payment is confirmed.",
+   "om": "Kaffaltiin erga mirkanaa'ee booda tikeetii elektiroonikii SMS yookaan imeeliin isin erginna.",
+   "am": "ክፍያው እንደተረጋገጠ ኢ-ትኬቱን በኤስኤምኤስ ወይም በኢሜይል እንልካለን።",
+   "ar": "نرسل التذكرة الإلكترونية برسالة نصية أو بريد إلكتروني فور تأكيد الدفع.",
+   "so": "Tigidhka elektarooniga ah waxaan ku soo dirnaa SMS ama email marka lacag bixinta la xaqiijiyo.",
+   "ti": "ክፍሊት ምስ ተረጋገጸ ኤሌክትሮኒክ ትኬት ብኤስኤምኤስ ወይ ብኢመይል ንልእኽ።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "Can you book flights for a group?",
+   "om": "Garee tokkoof xiyyaara qabachuu dandeessuu?",
+   "am": "ለቡድን በረራ መያዝ ትችላላችሁ?",
+   "ar": "هل تحجزون رحلات لمجموعة؟",
+   "so": "Miyaad koox u qabsataan duulimaad?",
+   "ti": "ንጉጅለ በረራ ትሕዙ ዲኹም?"
+  },
+  "answer": {
+   "en": "Yes. Tell us how many people are travelling and the dates.",
+   "om": "Eeyyee. Namoota meeqa akka imalan fi guyyaa nutti himaa.",
+   "am": "አዎ። ስንት ሰው እንደሚጓዝና ቀኖቹን ይንገሩን።",
+   "ar": "نعم. أخبرنا بعدد المسافرين والتواريخ.",
+   "so": "Haa. Noo sheeg inta qof ee safraysa iyo taariikhaha.",
+   "ti": "እወ። ክንደይ ሰብ ከም ዝጓዓዝን ዕለታትን ንገሩና።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "Can you find the best fare?",
+   "om": "Gatii gaarii argachuu dandeessuu?",
+   "am": "ምርጡን ዋጋ ማግኘት ይችላሉ?",
+   "ar": "هل تجدون أفضل سعر؟",
+   "so": "Qiimaha ugu wanaagsan ma heli kartaan?",
+   "ti": "ዝበለጸ ዋጋ ክትረኽቡ ትኽእሉ ዶ?"
+  },
+  "answer": {
+   "en": "We compare the available fares and tell you the options with the price.",
+   "om": "Gatiiwwan jiran wal-bira qabnee filannoowwan gatii wajjin isin beeksifna.",
+   "am": "ያሉትን ዋጋዎች አወዳድረን አማራጮቹን ከዋጋ ጋር እንነግርዎታለን።",
+   "ar": "نقارن الأسعار المتاحة ونخبرك بالخيارات مع السعر.",
+   "so": "Waxaan is barbardhignaa qiimaha jira oo kuu sheegnaa fursadaha iyo qiimahooda.",
+   "ti": "ዘለዉ ዋጋታት ነነጻጽር፣ ኣማራጺታት ምስ ዋጋ ድማ ንነግረኩም።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "Can you book flights for Umrah without a package?",
+   "om": "Paakeejii malee xiyyaara Umraa qabsiisuu dandeessuu?",
+   "am": "ያለ ጥቅል የዑምራ በረራ መያዝ ይችላሉ?",
+   "ar": "هل يمكنكم حجز رحلات العمرة دون باقة؟",
+   "so": "Duulimaadyada Cumrada ma ballansan kartaan xirmo la'aan?",
+   "ti": "ብዘይ ፓኬጅ በረራ ዑምራ ክትሕዙ ትኽእሉ ዶ?"
+  },
+  "answer": {
+   "en": "Yes. Send the dates and the number of travelers.",
+   "om": "Eeyyee. Guyyaa fi baay'ina imaltootaa ergaa.",
+   "am": "አዎ። ቀኖቹንና የተጓዦችን ብዛት ይላኩ።",
+   "ar": "نعم. أرسل التواريخ وعدد المسافرين.",
+   "so": "Haa. Soo dir taariikhaha iyo tirada safarleyda.",
+   "ti": "እወ። መዓልታትን ቁጽሪ ተጓዓዝትን ስደዱ።"
+  }
+ },
+ {
+  "topic": "flight",
+  "question": {
+   "en": "What if the airline changes my flight?",
+   "om": "Qaamni xiyyaaraa balaliia koo yoo jijjiire?",
+   "am": "አየር መንገዱ በረራዬን ቢቀይርስ?",
+   "ar": "ماذا لو غيّرت الشركة رحلتي؟",
+   "so": "Haddii shirkadda duulimaadku beddesho duulimaadkayga?",
+   "ti": "ኣየር መንገዲ በረራይ እንተ ቀየሮኸ?"
+  },
+  "answer": {
+   "en": "Tell us. We contact the airline and help you with the new time.",
+   "om": "Nutti himaa. Qaama xiyyaaraa quunnamnee yeroo haaraa irratti isin gargaarra.",
+   "am": "ይንገሩን። አየር መንገዱን አነጋግረን በአዲሱ ሰዓት እንረዳዎታለን።",
+   "ar": "أخبرنا. نتواصل مع الشركة ونساعدك في الموعد الجديد.",
+   "so": "Noo sheeg. Waxaan la xiriirnaa shirkadda oo kaa caawinnaa wakhtiga cusub.",
+   "ti": "ንገሩና። ምስ ኣየር መንገዲ ተራኺብና ብሓድሽ ሰዓት ንሕግዘኩም።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "How long does a visa take?",
+   "om": "Viizaan yeroo hammamii fudhata?",
+   "am": "ቪዛ ምን ያህል ጊዜ ይወስዳል?",
+   "ar": "كم تستغرق التأشيرة؟",
+   "so": "Fiisuhu muddo intee le'eg ayuu qaadanayaa?",
+   "ti": "ቪዛ ክንደይ ግዜ ይወስድ?"
+  },
+  "answer": {
+   "en": "It depends on the visa and the season. We give you the expected time when you ask.",
+   "om": "Viizaa fi yeroo irratti hundaa'a. Yeroo gaafattan yeroo eegamu isinitti hima.",
+   "am": "በቪዛውና በወቅቱ ላይ ይወሰናል። ሲጠይቁ የሚጠበቀውን ጊዜ እንነግርዎታለን።",
+   "ar": "تعتمد على نوع التأشيرة والموسم. نخبرك بالمدة المتوقعة عند السؤال.",
+   "so": "Wuxuu ku xiran yahay fiisaha iyo xilliga. Waxaan kuu sheegnaa waqtiga la filayo marka aad weydiiso.",
+   "ti": "ብቪዛን ብወቕትን ይውስን። ምስ ሓተትኩም እቲ ዝተጸበየ ግዜ ንነግረኩም።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "Can I apply for my family?",
+   "om": "Maatiif iyyachuu danda'aa?",
+   "am": "ለቤተሰቤ ማመልከት እችላለሁ?",
+   "ar": "هل أقدّم لعائلتي؟",
+   "so": "Miyaan u codsan karaa qoyskayga?",
+   "ti": "ንስድራቤተይ ከመልክት እኽእል ዶ?"
+  },
+  "answer": {
+   "en": "Yes. Send a request with each traveler's details.",
+   "om": "Eeyyee. Odeeffannoo imaltoota hundaa waliin gaaffii ergaa.",
+   "am": "አዎ። ከእያንዳንዱ ተጓዥ ዝርዝር ጋር ጥያቄ ይላኩ።",
+   "ar": "نعم. أرسل طلبًا مع بيانات كل مسافر.",
+   "so": "Haa. Soo dir codsi oo ay ku jiraan xogta socotooyin kasta.",
+   "ti": "እወ። ምስ ዝርዝር ነፍሲ ወከፍ ተጓዓዚ ሕቶ ለኣኹ።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "Do I need a flight and a hotel for the Umrah visa?",
+   "om": "Viizaa Umraaf xiyyaaraa fi hoteelli na barbaachisaa?",
+   "am": "ለዑምራ ቪዛ በረራና ሆቴል ያስፈልገኛል?",
+   "ar": "هل أحتاج رحلة وفندقًا لتأشيرة العمرة؟",
+   "so": "Miyaan u baahanahay duulimaad iyo hudheel fiisaha Cumro?",
+   "ti": "ንቪዛ ዑምራ በረራን ሆቴልን የድልየኒ ዶ?"
+  },
+  "answer": {
+   "en": "We tell you what applies to your case. Many people choose our full Umrah package, which includes everything.",
+   "om": "Haala keessaniin waan ta'u isinitti himna. Namoonni baay'een paakeejii Umraa keenya guutuu kan hunda of keessaa qabu filatu.",
+   "am": "በእርስዎ ሁኔታ የሚሠራውን እንነግርዎታለን። ብዙዎች ሁሉንም የሚያካትተውን ሙሉ የዑምራ ፓኬጃችንን ይመርጣሉ።",
+   "ar": "نخبرك بما ينطبق على حالتك. كثيرون يختارون باقة العمرة الكاملة لدينا وهي تشمل كل شيء.",
+   "so": "Waxa khuseeya xaaladdaada ayaan kuu sheegnaa. Dad badan ayaa doortaa baakadkayaga Cumro oo dhammaystiran kaas oo wax walba ka kooban.",
+   "ti": "ንኩነታትኩም ዝምልከት ንነግረኩም። ብዙሓት ኩሉ ዝሓዘ ምሉእ ፓኬጅ ዑምራና ይመርጹ።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "Can I check the status of my visa?",
+   "om": "Haala viizaa koo ilaaluu nan danda'aa?",
+   "am": "የቪዛዬን ሁኔታ ማየት እችላለሁ?",
+   "ar": "هل أستطيع متابعة حالة تأشيرتي؟",
+   "so": "Xaaladda fiisadayda ma arki karaa?",
+   "ti": "ኩነታት ቪዛይ ክርኢ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Use your reference number on the tracking page, or call us.",
+   "om": "Eeyyee. Lakkoofsa wabii keessan fuula hordoffii irratti fayyadamaa, yookaan nu bilbilaa.",
+   "am": "አዎ። በመከታተያ ገጹ ላይ የማጣቀሻ ቁጥርዎን ይጠቀሙ፣ ወይም ይደውሉልን።",
+   "ar": "نعم. استخدم رقمك المرجعي في صفحة التتبع، أو اتصل بنا.",
+   "so": "Haa. Isticmaal lambarkaaga tixraaca bogga la socodka, ama na wac.",
+   "ti": "እወ። ኣብ ገጽ መክታተቲ ቁጽሪ ወይ ምጥቃስኩም ተጠቐሙ፣ ወይ ደውሉልና።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "What if my visa is refused?",
+   "om": "Viizaan koo yoo didame?",
+   "am": "ቪዛዬ ቢከለከልስ?",
+   "ar": "ماذا لو رُفضت تأشيرتي؟",
+   "so": "Haddii fiisadayda la diido?",
+   "ti": "ቪዛይ እንተ ተኸልከለኸ?"
+  },
+  "answer": {
+   "en": "We tell you the reason as soon as we know it, and the options you have.",
+   "om": "Sababa isaa yeroo beekne, fi filannoo qabdan isin beeksifna.",
+   "am": "ምክንያቱን እንዳወቅን እና ያሉዎትን አማራጮች እንነግርዎታለን።",
+   "ar": "نخبرك بالسبب فور معرفته وبالخيارات المتاحة لك.",
+   "so": "Sababta ayaan kuu sheegnaa marka aan ogaanno, iyo fursadaha aad leedahay.",
+   "ti": "ምኽንያቱ ምስ ፈለጥና፣ ዘለዉኩም ኣማራጺታትን ንነግረኩም።"
+  }
+ },
+ {
+  "topic": "visa",
+  "question": {
+   "en": "Do children need a visa?",
+   "om": "Daa'imni viizaa barbaadaa?",
+   "am": "ሕፃናት ቪዛ ያስፈልጋቸዋል?",
+   "ar": "هل يحتاج الأطفال إلى تأشيرة؟",
+   "so": "Carruurtu ma u baahan yihiin fiisa?",
+   "ti": "ህጻናት ቪዛ የድልዮም ድዩ?"
+  },
+  "answer": {
+   "en": "Yes, every traveler needs one. Send each child's passport and photo.",
+   "om": "Eeyyee, imaltuun hundi barbaada. Paaspoortii fi suuraa daa'ima tokkoon tokkoo ergaa.",
+   "am": "አዎ፣ እያንዳንዱ ተጓዥ ያስፈልገዋል። የእያንዳንዱን ልጅ ፓስፖርትና ፎቶ ይላኩ።",
+   "ar": "نعم، كل مسافر يحتاج إليها. أرسل جواز وصورة كل طفل.",
+   "so": "Haa, safarle kastaa wuu u baahan yahay. Soo dir baasaboorka iyo sawirka ilmo kasta.",
+   "ti": "እወ፣ ነፍሲ ወከፍ ተጓዓዚ የድልዮ። ፓስፖርትን ስእልን ነፍሲ ወከፍ ቆልዓ ስደዱ።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "Can I book only a hotel, without a package?",
+   "om": "Hoteela qofa, paakeejii malee qabachuu danda'aa?",
+   "am": "ያለ ፓኬጅ ሆቴል ብቻ መያዝ እችላለሁ?",
+   "ar": "هل يمكنني حجز فندق فقط دون باقة؟",
+   "so": "Miyaan keliya hudheel qabsan karaa baakad la'aan?",
+   "ti": "ብዘይ ፓኬጅ ሆቴል ጥራይ ክሕዝ እኽእል ዶ?"
+  },
+  "answer": {
+   "en": "Yes. Send a request with the city and dates, and we call you with the price.",
+   "om": "Eeyyee. Magaalaa fi guyyaa waliin gaaffii ergaa, gatii waliin isin bilbillina.",
+   "am": "አዎ። ከተማውንና ቀኖቹን ጥያቄ ይላኩ፣ ዋጋውን ይዘን እንደውላለን።",
+   "ar": "نعم. أرسل طلبًا بالمدينة والتواريخ ونتصل بك بالسعر.",
+   "so": "Haa. Soo dir codsi leh magaalada iyo taariikhaha, qiimaha ayaan kuugu soo wacnaa.",
+   "ti": "እወ። ምስ ከተማን ዕለታትን ሕቶ ለኣኹ፣ ዋጋ ሒዝና ንድውል።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "How far is the hotel from the Haram?",
+   "om": "Hoteelli Haramarraa fageenya hammamii?",
+   "am": "ሆቴሉ ከሐረም ምን ያህል ይርቃል?",
+   "ar": "كم يبعد الفندق عن الحرم؟",
+   "so": "Hudheelku Xaramka intee buu ka fog yahay?",
+   "ti": "እቲ ሆቴል ካብ ሓረም ክንደይ ይርሕቕ?"
+  },
+  "answer": {
+   "en": "We tell you the exact distance for each hotel, so you can choose.",
+   "om": "Hoteela hundaaf fageenya sirrii isinitti himna, akka filattaniif.",
+   "am": "ለእያንዳንዱ ሆቴል ትክክለኛውን ርቀት እንነግርዎታለን፣ እንዲመርጡ።",
+   "ar": "نخبرك بالمسافة الدقيقة لكل فندق لتختار.",
+   "so": "Masaafada saxda ah hudheel kasta ayaan kuu sheegnaa, si aad u doorato.",
+   "ti": "ንነፍሲ ወከፍ ሆቴል ቅኑዕ ርሕቀት ንነግረኩም፣ ክትመርጹ።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "Can you arrange transport for a group?",
+   "om": "Garee tokkoof geejjiba qopheessuu dandeessuu?",
+   "am": "ለቡድን ትራንስፖርት ማዘጋጀት ትችላላችሁ?",
+   "ar": "هل ترتبون النقل لمجموعة؟",
+   "so": "Miyaad koox u habayn kartaan gaadiid?",
+   "ti": "ንጉጅለ መጓዓዝያ ከተዳልዉ ትኽእሉ ዲኹም?"
+  },
+  "answer": {
+   "en": "Yes. Tell us the number of people, the places and the date.",
+   "om": "Eeyyee. Lakkoofsa namootaa, bakkeewwan fi guyyaa nutti himaa.",
+   "am": "አዎ። የሰዎችን ብዛት፣ ቦታዎቹንና ቀኑን ይንገሩን።",
+   "ar": "نعم. أخبرنا بعدد الأشخاص والأماكن والتاريخ.",
+   "so": "Haa. Noo sheeg tirada dadka, meelaha iyo taariikhda.",
+   "ti": "እወ። ብዝሒ ሰባት፣ ቦታታትን ዕለትን ንገሩና።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "Can you arrange a hotel for my family in Addis Ababa?",
+   "om": "Hoteela maatii kootiif Finfinnee keessatti qopheessuu dandeessuu?",
+   "am": "ለቤተሰቤ በአዲስ አበባ ሆቴል ማዘጋጀት ይችላሉ?",
+   "ar": "هل ترتبون فندقًا لعائلتي في أديس أبابا؟",
+   "so": "Hudheel ma u habayn kartaan qoyskayga Addis Ababa?",
+   "ti": "ንስድራቤተይ ኣብ ኣዲስ ኣበባ ሆቴል ከዳልዉ ትኽእሉ ዶ?"
+  },
+  "answer": {
+   "en": "Yes. Send the dates and the number of guests.",
+   "om": "Eeyyee. Guyyaa fi baay'ina keessummaa ergaa.",
+   "am": "አዎ። ቀኖቹንና የእንግዶችን ብዛት ይላኩ።",
+   "ar": "نعم. أرسل التواريخ وعدد النزلاء.",
+   "so": "Haa. Soo dir taariikhaha iyo tirada martida.",
+   "ti": "እወ። መዓልትታትን ቁጽሪ እንግዶትን ስደዱ።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "Is the food halal?",
+   "om": "Nyaanni halaala?",
+   "am": "ምግቡ ሐላል ነው?",
+   "ar": "هل الطعام حلال؟",
+   "so": "Cuntadu ma xalaal baa?",
+   "ti": "መግቢ ሓላል ድዩ?"
+  },
+  "answer": {
+   "en": "In Makkah and Madinah, yes. We confirm the meals included in each package.",
+   "om": "Makkaa fi Madiinaa keessatti, eeyyee. Nyaata paakeejii hunda keessa jiru mirkaneessina.",
+   "am": "በመካና በመዲና አዎ። በእያንዳንዱ ጥቅል የተካተቱትን ምግቦች እናረጋግጣለን።",
+   "ar": "في مكة والمدينة نعم. نؤكد الوجبات المشمولة في كل باقة.",
+   "so": "Makka iyo Madiina, haa. Cuntooyinka xirmo kasta ku jira ayaan xaqiijinnaa.",
+   "ti": "ኣብ መካን መዲናን እወ። ኣብ ነፍሲ ወከፍ ፓኬጅ ዝተኣተዉ መግብታት ነረጋግጽ።"
+  }
+ },
+ {
+  "topic": "hotel",
+  "question": {
+   "en": "Can I stay longer than the package?",
+   "om": "Paakeejii caalaa turuu nan danda'aa?",
+   "am": "ከጥቅሉ በላይ መቆየት እችላለሁ?",
+   "ar": "هل أبقى أطول من مدة الباقة؟",
+   "so": "Ma joogi karaa wakhti ka badan xirmada?",
+   "ti": "ካብ ፓኬጅ ንላዕሊ ክጸንሕ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Ask us for extra nights.",
+   "om": "Eeyyee. Halkan dabalataa nu gaafadhaa.",
+   "am": "አዎ። ተጨማሪ ምሽቶችን ይጠይቁን።",
+   "ar": "نعم. اطلب منا ليالي إضافية.",
+   "so": "Haa. Noo weydii habeenno dheeraad ah.",
+   "ti": "እወ። ተወሳኺ ለይቲ ሕተቱና።"
+  }
+ },
+ {
+  "topic": "tour",
+  "question": {
+   "en": "Are the tours halal-friendly?",
+   "om": "Imalli halaalaaf mijataa?",
+   "am": "ጉብኝቶቹ ለሐላል ተስማሚ ናቸው?",
+   "ar": "هل الجولات مناسبة للحلال؟",
+   "so": "Socdaalladu miyay xalaal ku habboon yihiin?",
+   "ti": "እቶም ዑደታት ንሓላል ምቹኣት ድዮም?"
+  },
+  "answer": {
+   "en": "Yes. We plan halal meals and prayer times into every trip.",
+   "om": "Eeyyee. Nyaata halaalaa fi yeroo kadhannaa imala hunda keessatti karoorfna.",
+   "am": "አዎ። ሐላል ምግብና የሶላት ጊዜ በእያንዳንዱ ጉዞ ውስጥ እናቅዳለን።",
+   "ar": "نعم. نخطط للوجبات الحلال وأوقات الصلاة في كل رحلة.",
+   "so": "Haa. Waxaan qorsheynaa cunto xalaal ah iyo wakhtiyada salaadda safar kasta.",
+   "ti": "እወ። ሓላል መግብን ሰዓት ጸሎትን ኣብ ነፍሲ ወከፍ ጉዕዞ ነውጽእ።"
+  }
+ },
+ {
+  "topic": "tour",
+  "question": {
+   "en": "Can I make my own route?",
+   "om": "Karaa mataa koo hojjechuu nan danda'aa?",
+   "am": "የራሴን መንገድ መሥራት እችላለሁ?",
+   "ar": "هل أصمم مساري بنفسي؟",
+   "so": "Jidkayga ma samayn karaa?",
+   "ti": "ናተይ መንገዲ ክሰርሕ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Tell us the places and the dates, and we plan it.",
+   "om": "Eeyyee. Bakkeewwan fi guyyaa nutti himaa, nuti karoorfna.",
+   "am": "አዎ። ቦታዎቹንና ቀኖቹን ይንገሩን፣ እኛ እናቅዳለን።",
+   "ar": "نعم. أخبرنا بالأماكن والتواريخ ونخطط لك.",
+   "so": "Haa. Noo sheeg meelaha iyo taariikhaha, waanu qorsheynaa.",
+   "ti": "እወ። ቦታታትን መዓልትታትን ንገሩና፣ ንሕና ነውጽኦ።"
+  }
+ },
+ {
+  "topic": "tour",
+  "question": {
+   "en": "Are the tours safe?",
+   "om": "Imalli nageenya qabaa?",
+   "am": "ጉብኝቶቹ ደኅንነታቸው የተጠበቀ ነው?",
+   "ar": "هل الجولات آمنة؟",
+   "so": "Socdaalladu ma amaan baa?",
+   "ti": "እቶም ዑደታት ውሑስ ድዮም?"
+  },
+  "answer": {
+   "en": "We follow official travel advice and work with trusted local guides.",
+   "om": "Gorsa imalaa sirnaawaa hordofna, geggeessitoota naannoo amansiisaa wajjin hojjenna.",
+   "am": "ይፋዊ የጉዞ ምክሮችን እንከተላለን እና ከታመኑ የአካባቢ አስጎብኚዎች ጋር እንሠራለን።",
+   "ar": "نتبع نصائح السفر الرسمية ونعمل مع مرشدين محليين موثوقين.",
+   "so": "Waxaan raacnaa talooyinka safarka rasmiga ah oo la shaqaynnaa hageyaal deegaan oo la isku halleyn karo.",
+   "ti": "መንግስታዊ ምኽሪ ጉዕዞ ንስዕብ፣ ምስ እሙናት ናይ ከባቢ መሪሕተኛታት ድማ ንሰርሕ።"
+  }
+ },
+ {
+  "topic": "tour",
+  "question": {
+   "en": "Can I book from abroad?",
+   "om": "Biyya alaa irraa qabsiisuu nan danda'aa?",
+   "am": "ከውጭ ሀገር ማስያዝ እችላለሁ?",
+   "ar": "هل أحجز من الخارج؟",
+   "so": "Dibadda ma ka ballansan karaa?",
+   "ti": "ካብ ወጻኢ ክሕዝ ይኽእል ድየ?"
+  },
+  "answer": {
+   "en": "Yes. Send a request with your phone number and we call you, wherever you are.",
+   "om": "Eeyyee. Gaaffii lakkoofsa bilbila keessan wajjin ergaa, eessa jirtus isin bilbillina.",
+   "am": "አዎ። ጥያቄ ከስልክ ቁጥርዎ ጋር ይላኩ፣ የትም ይሁኑ እንደውልልዎታለን።",
+   "ar": "نعم. أرسل طلبًا مع رقم هاتفك ونتصل بك أينما كنت.",
+   "so": "Haa. Soo dir codsi lambarkaaga taleefanka, oo waan kuu wacnaa meel kasta oo aad joogto.",
+   "ti": "እወ። ሕቶ ምስ ቁጽሪ ስልክኹም ስደዱ፣ ኣብ ዝኾንኩም ደዊልና ንረኽበኩም።"
+  }
+ }
+]

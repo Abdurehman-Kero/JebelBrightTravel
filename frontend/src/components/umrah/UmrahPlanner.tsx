@@ -13,6 +13,7 @@ export type DepartureView = {
   date: string;
   hijri: string;
   ethiopian: string | null;
+  /** Empty when staff have not written them. */
   days: string;
   hotel: string;
   seatsLeft: number;
@@ -101,7 +102,7 @@ export function UmrahPlanner({ t, departures, requestHref, tel, telLabel }: Prop
   };
 
   const travelers = `${t.adults}: ${adults} · ${t.children}: ${children} · ${t.infants}: ${infants}`;
-  const details = [dep.level, dep.date, dep.days, t.rooms[room].title, travelers].join(" · ");
+  const details = [dep.level, dep.date, dep.days, t.rooms[room].title, travelers].filter(Boolean).join(" · ");
   const href = `${requestHref}?service=umrah&details=${encodeURIComponent(details)}`;
 
   const row = (title: string, value: string) => (
@@ -137,9 +138,7 @@ export function UmrahPlanner({ t, departures, requestHref, tel, telLabel }: Prop
                         <span className="block text-sm text-ink-muted">{[d.hijri, d.ethiopian].filter(Boolean).join(" · ")}</span>
                       </span>
                     </span>
-                    <span className="text-sm text-ink-muted">
-                      {d.days} · {d.hotel}
-                    </span>
+                    {(d.days || d.hotel) && <span className="text-sm text-ink-muted">{[d.days, d.hotel].filter(Boolean).join(" · ")}</span>}
                     <span className={`mt-auto inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold ${full ? "bg-white text-ink-muted" : d.seatsLeft < 5 ? "bg-warning-50 text-warning" : "bg-success-50 text-success"}`}>
                       <Users className="size-4" aria-hidden="true" />
                       {full ? t.fullHelp : d.seats}

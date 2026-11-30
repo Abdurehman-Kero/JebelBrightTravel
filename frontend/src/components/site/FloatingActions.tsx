@@ -1,22 +1,23 @@
 import { MessageCircle, Phone, Send } from "lucide-react";
-import { agency } from "@/content/agency";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { getContact } from "@/lib/contact";
 import { btn } from "@/components/ui/styles";
 import { ChatLinks } from "./ChatLinks";
 
 const popover = "absolute bottom-full mb-3 w-64 rounded-2xl border border-line bg-white p-2 shadow-pop";
 
 /** Phones: a fixed bar with the three actions that matter most (decision: help is one tap away). */
-export function MobileActionBar({ t, requestHref }: { t: Dictionary["common"]; requestHref: string }) {
+export async function MobileActionBar({ t, requestHref }: { t: Dictionary["common"]; requestHref: string }) {
+  const { mainPhone } = await getContact();
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <div className="grid h-[var(--action-bar-h)] grid-cols-3 items-center gap-2 px-3">
-        <a href={`tel:${agency.mainPhone.tel}`} className={btn("outline", "md")}>
+      <div className="grid h-[var(--action-bar-h)] grid-cols-[1fr_1fr_1.25fr] items-center gap-2 px-3">
+        <a href={`tel:${mainPhone.tel}`} className={btn("outline", "bar")}>
           <Phone className="size-4.5" aria-hidden="true" />
           {t.call}
         </a>
         <details data-popover className="relative">
-          <summary className={`${btn("outline", "md")} w-full`}>
+          <summary className={`${btn("outline", "bar")} w-full`}>
             <MessageCircle className="size-4.5" aria-hidden="true" />
             {t.chat}
           </summary>
@@ -24,7 +25,7 @@ export function MobileActionBar({ t, requestHref }: { t: Dictionary["common"]; r
             <ChatLinks t={t} />
           </div>
         </details>
-        <a href={requestHref} className={btn("accent", "md")}>
+        <a href={requestHref} className={btn("accent", "bar")}>
           <Send className={`size-4.5 rtl:-scale-x-100`} aria-hidden="true" />
           {t.request}
         </a>

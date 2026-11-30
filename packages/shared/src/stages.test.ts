@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canMoveStage, customerStageLabel, isClosedStage, isRequestStage, stageNeedsReason, stageTransitions } from './stages.js';
+import type { TravelerChecklist } from './stages.js';
+import { bookingSteps, canMoveStage, checklistComplete, customerStageLabel, displayStage, isClosedStage, isRequestStage, preparationStep, stageNeedsReason, stageTransitions } from './stages.js';
 import { bookingStages } from './vocabulary.js';
 
 describe('booking stages', () => {
@@ -56,5 +57,28 @@ describe('booking stages', () => {
     expect(customerStageLabel('traveling')).toBe('ready');
     expect(customerStageLabel('lost')).toBe('closed');
     expect(new Set(bookingStages.map(customerStageLabel))).toEqual(new Set(['received', 'price_sent', 'confirmed', 'preparing', 'ready', 'completed', 'closed']));
+  });
+});
+
+describe('what a booking is shown as', () => {
+  const done = { documentsState: 'verified', visaState: 'approved', ticketState: 'issued' } as const;
+  it('maps each real stage to a step, and splits the preparation by the checklist', () => {
+    expect(bookingSteps).toHaveLength(8);
+    expect(['new_request', 'price_sent', 'pending_payment', 'confirmed', 'ready_to_travel'].map((s) => displayStage(s as never))).toEqual(['request', 'priced', 'accepted', 'deposit', 'ready']);
+    expect(['traveling', 'completed', 'lost', 'cancelled'].map((s) => displayStage(s as never))).toEqual(['traveling', 'completed', 'lost', 'cancelled']);
+    expect(displayStage('in_progress', [{ ...done, documentsState: 'received' }, done])).toBe('documents');
+    expect(displayStage('in_progress', [done, { ...done, visaState: 'submitted' }])).toBe('visa');
+    expect(displayStage('in_progress', [done, { ...done, ticketState: 'pending' }])).toBe('tickets');
+    expect(displayStage('in_progress', [done])).toBe('tickets');
+    expect(displayStage('in_progress')).toBe('tickets');
+  });
+
+  it('puts documents before visas before tickets, and needs all three for everyone to be complete', () => {
+    expect(preparationStep([{ documentsState: 'missing', visaState: 'preparing', ticketState: 'pending' }])).toBe('documents');
+    expect(preparationStep([{ documentsState: 'verified', visaState: 'rejected', ticketState: 'pending' }])).toBe('visa');
+    expect(checklistComplete([])).toBe(true);
+    expect(checklistComplete([done, { ...done, visaState: 'not_needed', ticketState: 'not_needed' }])).toBe(true);
+    const bads: Partial<TravelerChecklist>[] = [{ documentsState: 'received' }, { visaState: 'preparing' }, { visaState: 'submitted' }, { visaState: 'rejected' }, { ticketState: 'pending' }];
+    for (const bad of bads) expect(checklistComplete([done, { ...done, ...bad }]), JSON.stringify(bad)).toBe(false);
   });
 });

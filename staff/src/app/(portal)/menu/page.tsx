@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Plus } from "lucide-react";
-import { ME, staff } from "@/data/sample";
 import { fmt } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get";
+import { initialsOf } from "@/lib/session-state";
+import { requireSession } from "@/lib/session";
+import { SignOutButton } from "@/components/auth/SignOutButton";
+import { KeyRound } from "lucide-react";
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
-import { navGroups } from "@/components/shell/nav";
+import { menuFor } from "@/components/shell/nav";
 import { Avatar, PageHeader } from "@/components/ui/primitives";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // The phone's "More" tab: everything the bottom bar has no room for, and the interface language. (The sidebar has all
 // of this on wide screens, but the page works there too.)
 export default async function MenuPage() {
-  const { locale, t } = await getDictionary();
-  const me = staff[ME];
+  const [{ locale, t }, { user }] = await Promise.all([getDictionary(), requireSession()]);
+  const me = { name: user.name, initials: initialsOf(user.name), role: user.role, areas: user.areas };
   const heading = "mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-muted";
 
   return (
@@ -37,9 +40,7 @@ export default async function MenuPage() {
         {t.common.newBooking}
       </Link>
 
-      {navGroups
-        .filter(({ group }) => group !== "work")
-        .map(({ group, items }) => (
+      {menuFor(me).map(({ group, items }) => (
           <section key={group} aria-labelledby={`menu-${group}`}>
             <h2 id={`menu-${group}`} className={heading}>
               {t.nav.groups[group]}
@@ -64,6 +65,13 @@ export default async function MenuPage() {
         </h2>
         <LanguageSwitch locale={locale} label={t.menu.languages} chooseLabel={t.common.chooseLanguage} variant="list" />
       </section>
+
+      <Link href="/password/change" className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-white px-3 text-[0.95rem] font-medium text-navy shadow-card ring-1 ring-line hover:bg-surface">
+        <KeyRound className="size-5 shrink-0 text-sky-700" aria-hidden="true" />
+        {t.auth.password.link}
+        <ChevronRight className="ms-auto size-4 text-ink-muted rtl:-scale-x-100" aria-hidden="true" />
+      </Link>
+      <SignOutButton label={t.auth.signOut} busyLabel={t.auth.signingOut} variant="light" />
     </div>
   );
 }

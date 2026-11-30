@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Camera, Headset, Moon, ShieldCheck } from "lucide-react";
-import { galleryCategories, galleryPhotos } from "@/content/gallery";
+import { galleryCategories, getGallery, pickText } from "@/lib/content";
 import { localeInfo, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
-import { GalleryExplorer } from "@/components/gallery/GalleryExplorer";
+import { GalleryShell } from "@/components/gallery/GalleryShell";
 import { TripVideos } from "@/components/home/TripVideos";
 import { heroPhotos, PageHero, TrustBar } from "@/components/service/PageHero";
 import { plain } from "@/components/ui/Accent";
-import { SampleBadge } from "@/components/ui/SampleBadge";
 import { ClosingStrip } from "@/components/umrah/UmrahSections";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,17 +22,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Gallery (owner request): photos from Umrah, Hajj, tours and the office, in categories, with a viewer. Today the
-// photos come from content/gallery.ts (sample); in production staff upload them in the Staff Portal and they appear here.
-// The trip videos sit below the photos, so "see the trips" is one place.
+// Gallery (owner request): photos from Umrah, Hajj, tours and the office, in categories, with a viewer. The photos are the
+// published ones of the Staff Portal's Website > Gallery (uploaded there, with a caption per language, a category and a
+// service); a change shows within seconds. The trip videos sit below the photos, so "see the trips" is one place.
 export default async function GalleryPage() {
   const { locale, t } = await getDictionary();
   const g = t.galleryPage;
 
-  const photos = galleryPhotos.map((p) => ({
+  const gallery = await getGallery();
+  const photos = gallery.map((p) => ({
     id: p.id,
     image: p.image,
-    title: g.items[p.id],
+    title: pickText(p.caption, locale),
     category: p.category,
     categoryLabel: g.cats[p.category],
     service: p.service,
@@ -65,13 +65,14 @@ export default async function GalleryPage() {
         slides={heroPhotos(["umrah", "hotels", "hajj", "flights"])}
       />
       <TrustBar items={trust} sampleLabel={t.common.sample} />
-      <p className="page-container mt-8 flex items-center gap-2 text-sm text-ink-muted">
-        <SampleBadge label={t.common.sample} />
-        {g.sampleNote}
-      </p>
-      <GalleryExplorer
+      {photos.length === 0 ? (
+        <p id="photos" className="page-container py-20 text-center text-lg text-ink-muted">
+          {g.empty}
+        </p>
+      ) : (
+      <GalleryShell
         photos={photos}
-        featuredIds={galleryPhotos.filter((p) => p.featured).map((p) => p.id)}
+        featuredIds={gallery.filter((p) => p.featured).map((p) => p.id)}
         categories={categories}
         labels={{
           filters: g.filters,
@@ -93,9 +94,11 @@ export default async function GalleryPage() {
           exitFullscreen: g.exitFullscreen,
           thumbs: g.thumbs,
         }}
+        lens={g.lens}
         requestHref={`/${locale}/request`}
         rtl={localeInfo[locale].dir === "rtl"}
       />
+      )}
       <TripVideos t={t.videos} common={t.common} locale={locale} />
       <ClosingStrip t={{ title: g.ctaTitle, text: g.ctaText }} common={t.common} requestHref={`/${locale}/request`} />
     </>

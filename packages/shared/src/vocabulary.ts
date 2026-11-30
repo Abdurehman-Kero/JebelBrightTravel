@@ -13,10 +13,75 @@ export const rtlLanguages: readonly Language[] = ['ar'];
 export const staffLanguages = ['en', 'om', 'am', 'ar'] as const;
 export type StaffLanguage = (typeof staffLanguages)[number];
 
-export const staffRoles = ['admin', 'manager', 'sales', 'ticketing', 'visa', 'coordinator', 'finance', 'content'] as const;
+/**
+ * Only two kinds of staff account (decision D12): `admin` is the CEO (or owner) and can do everything, including adding
+ * people and choosing what each of them may open; `staff` is everyone else and does the daily work.
+ */
+export const staffRoles = ['admin', 'staff'] as const;
 export type StaffRole = (typeof staffRoles)[number];
 
+/**
+ * The areas of the Staff Portal an admin switches on or off for each staff member. Everyone can always open Today, Inbox
+ * and Bookings (the daily work of requests and bookings); these five are the choices. Admins have all of them.
+ */
+export const staffAreas = ['customers', 'umrah_hajj', 'payments', 'website', 'reports'] as const;
+export type StaffArea = (typeof staffAreas)[number];
+
+/**
+ * What a new staff member gets unless the admin chooses otherwise: the daily work, customers, Umrah & Hajj and the website
+ * content (photos, videos, announcements...), which both the CEO and staff keep up to date; not money or reports.
+ */
+export const defaultStaffAreas: readonly StaffArea[] = ['customers', 'umrah_hajj', 'website'];
+
+/** Only admins open these, and an admin cannot hand them out: staff accounts and the settings behind them. To share them, make the person an admin. */
+export const adminOnlyAreas = ['settings'] as const;
+
+/** The two facts that decide what a signed-in person may open (the API's `StaffPrincipal` has them too). */
+export interface StaffAccess {
+  role: StaffRole;
+  areas: readonly StaffArea[];
+}
+
+/**
+ * Whether this person may open an area of the Staff Portal, or call the API behind it. Admins may open everything. For
+ * staff, the choosable areas need their switch on, the admin-only areas stay closed, and every other area (Today, Inbox,
+ * Bookings...) is open.
+ */
+export function canAccess(person: StaffAccess, area: string): boolean {
+  if (person.role === 'admin') return true;
+  if ((adminOnlyAreas as readonly string[]).includes(area)) return false;
+  if ((staffAreas as readonly string[]).includes(area)) return person.areas.includes(area as StaffArea);
+  return true;
+}
+
+/** Gallery filters on the website. */
+export const galleryCategories = ['umrah', 'hajj', 'tours', 'hotels', 'travelers', 'team'] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+/** Trip video groups on the website. */
+export const videoCategories = ['umrah', 'hajj', 'tours', 'story'] as const;
+export type VideoCategory = (typeof videoCategories)[number];
+
+/**
+ * Where a website video lives. `youtube` and `tiktok` videos play on our pages (loaded only when a visitor taps them); `link`
+ * is any other address, which opens on its own website. See `video-link.ts`.
+ */
+export const videoProviders = ['youtube', 'tiktok', 'link'] as const;
+export type VideoProvider = (typeof videoProviders)[number];
+
+/**
+ * What a question on the website's FAQ is about: the general questions, or one service. The topic decides where it shows: the
+ * FAQ page lists every topic, and each service page shows its own (General also feeds the home page). Hotels and transport
+ * share one page, so they share the topic `hotel`.
+ */
+export const faqTopics = ['general', 'umrah', 'hajj', 'visa', 'flight', 'hotel', 'tour'] as const;
+export type FaqTopic = (typeof faqTopics)[number];
+
 /** Where a customer or a request came from. */
+/** How staff reached a customer after a request (the "contacted" tick). */
+export const contactVias = ['call', 'whatsapp', 'telegram', 'other'] as const;
+export type ContactVia = (typeof contactVias)[number];
+
 export const contactSources = ['web', 'phone', 'telegram', 'whatsapp', 'office', 'referral'] as const;
 export type ContactSource = (typeof contactSources)[number];
 
@@ -46,6 +111,10 @@ export type PublishStatus = (typeof publishStatuses)[number];
 
 export const departureStatuses = ['open', 'few_seats', 'full', 'closed'] as const;
 export type DepartureStatus = (typeof departureStatuses)[number];
+
+/** What a departure's package includes, as the website's departure cards show it (an icon and a word each). */
+export const packageIncludes = ['visa', 'flights', 'hotels', 'transport', 'guide'] as const;
+export type PackageInclude = (typeof packageIncludes)[number];
 
 export const roomTypes = ['quad', 'triple', 'double', 'single'] as const;
 export type RoomType = (typeof roomTypes)[number];

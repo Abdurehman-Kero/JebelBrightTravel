@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { agency } from "@/content/agency";
-import { sampleDepartures } from "@/content/home-sample";
+import { getContact } from "@/lib/contact";
+import { getDepartures, getFaq, pickText } from "@/lib/content";
+import { faqItems } from "@/lib/faq";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fmt, formatDate, formatEthiopianDate, formatHijriMonth } from "@/i18n/format";
 import { plain } from "@/components/ui/Accent";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Headset, Moon, Phone, ShieldCheck, UserRound } from "lucide-react";
 import { heroPhotos, PageHero, TrustBar } from "@/components/service/PageHero";
+import { btn, flipRtl } from "@/components/ui/styles";
 import { UmrahPlanner, type DepartureView } from "@/components/umrah/UmrahPlanner";
 import { ClosingStrip, DocumentsAndPrice, Hotels, Included, Itinerary } from "@/components/umrah/UmrahSections";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
@@ -30,17 +33,20 @@ export async function generateMetadata(): Promise<Metadata> {
 // No prices (decision D1): every path ends in "Get the price".
 export default async function UmrahPage() {
   const { locale, t } = await getDictionary();
+  const { mainPhone } = await getContact();
+  const faq = faqItems(await getFaq(), ["general", "umrah"], locale, [...Object.values(t.faq.items), ...t.extras.umrah.faq]);
   const u = t.umrah;
   const dt = t.departures;
 
-  const departures: DepartureView[] = sampleDepartures.map((d) => ({
+  // The departures people listed in the Staff Portal (Website > Umrah departures): soonest first, never a price.
+  const departures: DepartureView[] = (await getDepartures()).map((d) => ({
     id: d.id,
-    level: dt.levels[d.level],
+    level: pickText(d.level, locale),
     date: formatDate(d.date, locale),
     hijri: formatHijriMonth(d.date, locale),
     ethiopian: formatEthiopianDate(d.date, locale),
-    days: fmt(t.common.days, { n: d.days }),
-    hotel: fmt(dt.hotelDistance, { n: d.hotelDistanceM }),
+    days: d.days !== null ? fmt(t.common.days, { n: d.days }) : "",
+    hotel: d.hotelDistanceM !== null ? fmt(dt.hotelDistance, { n: d.hotelDistanceM }) : "",
     seatsLeft: d.seatsLeft,
     seats: d.seatsLeft < 5 ? fmt(dt.fewSeats, { n: d.seatsLeft }) : fmt(dt.seatsLeft, { n: d.seatsLeft }),
   }));
@@ -81,7 +87,24 @@ export default async function UmrahPage() {
           <SectionHeading id="plan-title" title={u.plan.title} subtitle={u.plan.subtitle} />
           <p className="mt-3 text-sm text-ink-muted">{u.sampleNote}</p>
           <div className="mt-10">
-            <UmrahPlanner t={u.plan} departures={departures} requestHref={requestHref} tel={agency.mainPhone.tel} telLabel={agency.mainPhone.display} />
+            {departures.length > 0 ? (
+              <UmrahPlanner t={u.plan} departures={departures} requestHref={requestHref} tel={mainPhone.tel} telLabel={mainPhone.display} />
+            ) : (
+              // No departure is listed (yet): the visitor can still ask, and we call with the options.
+              <div className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+                <p className="max-w-2xl text-lg text-navy">{u.plan.noDepartures}</p>
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <Link href={`${requestHref}?service=umrah`} className={`${btn("accent", "lg")} rounded-full`}>
+                    {t.common.getPrice}
+                    <ArrowRight className={`size-5 ${flipRtl}`} aria-hidden="true" />
+                  </Link>
+                  <a href={`tel:${mainPhone.tel}`} className="inline-flex items-center gap-2 font-semibold text-navy hover:text-sky-700">
+                    <Phone className="size-4 text-sky-700" aria-hidden="true" />
+                    <span dir="ltr">{mainPhone.display}</span>
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -91,7 +114,7 @@ export default async function UmrahPage() {
       <Hotels t={u.hotels} />
       <UmrahExtras x={t.extras.umrah} />
       <DocumentsAndPrice docs={u.documents} price={u.price} />
-      <FaqList title={u.faqTitle} items={[...Object.values(t.faq.items), ...t.extras.umrah.faq]} />
+      <FaqList title={u.faqTitle} items={faq} />
       <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={["umrah", "travelers"]} tone="surface" />
       <ClosingStrip t={u.cta} common={t.common} requestHref={requestHref} />
     </>

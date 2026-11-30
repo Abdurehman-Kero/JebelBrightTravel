@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
 import { locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
+import { getPageDictionary } from "@/lib/page-dictionary";
 import { MissionVision, QuoteBand, Story, WhatWeDo } from "@/components/about/AboutSections";
 import { ContactSection } from "@/components/home/SocialProofAndHelp";
 import { HowItWorks, WhyUs } from "@/components/home/TrustAndSteps";
@@ -11,7 +11,7 @@ import { GalleryStrip } from "@/components/gallery/GalleryStrip";
 import { plain } from "@/components/ui/Accent";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
+  const { locale, t } = await getPageDictionary();
   return {
     title: t.nav.about,
     description: t.aboutPage.subtitle,
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // positioning, mission, vision, promises and the quote. The founding year, license number and team are left out
 // until the owner provides them (docs/plan/06-roadmap.md, "What we need from the owner").
 export default async function AboutPage() {
-  const { locale, t } = await getDictionary();
+  const { locale, t } = await getPageDictionary(); // with the texts staff wrote (Website > Page texts) put in
   const a = t.aboutPage;
   const trust = [
     { Icon: ShieldCheck, text: t.umrah.trust.licensed },

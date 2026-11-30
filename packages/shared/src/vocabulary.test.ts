@@ -21,6 +21,11 @@ describe('vocabulary', () => {
     expect(vocabulary.rtlLanguages).toEqual(['ar']);
   });
 
+  it('has a FAQ topic for the general questions and one per service page (the topic is stored as the service key)', () => {
+    expect(vocabulary.faqTopics[0]).toBe('general');
+    for (const topic of vocabulary.faqTopics.slice(1)) expect(vocabulary.serviceKeys, topic).toContain(topic);
+  });
+
   it('knows how every service is sold', () => {
     expect(Object.keys(vocabulary.serviceSaleModes).sort()).toEqual([...vocabulary.serviceKeys].sort());
     expect(vocabulary.serviceSaleModes.umrah).toBe('package');
@@ -49,5 +54,31 @@ describe('translated text', () => {
     expect(translatedTextSchema.safeParse({ en: '  ' }).success).toBe(false);
     expect(translatedTextSchema.safeParse({ om: 'Akkam' }).success).toBe(false);
     expect(translatedTextSchema.safeParse({ en: 'Hello', fr: 'Bonjour' }).success).toBe(false);
+  });
+
+  it('has two roles: the CEO (admin) and everyone else (staff)', () => {
+    expect(vocabulary.staffRoles).toEqual(['admin', 'staff']);
+  });
+
+  const staff = (...areas: vocabulary.StaffArea[]) => ({ role: 'staff' as const, areas });
+  const admin = { role: 'admin' as const, areas: [] };
+
+  it('lets the CEO open everything, even when no area is listed for them', () => {
+    for (const area of [...vocabulary.staffAreas, ...vocabulary.adminOnlyAreas, 'inbox', 'bookings', 'today']) expect(vocabulary.canAccess(admin, area)).toBe(true);
+  });
+
+  it('gives a new staff member the daily work, the default areas and the website content, and nothing about money or reports', () => {
+    const fresh = staff(...vocabulary.defaultStaffAreas);
+    expect(vocabulary.defaultStaffAreas).toEqual(['customers', 'umrah_hajj', 'website']);
+    for (const area of ['today', 'inbox', 'bookings', 'new-booking', 'customers', 'umrah_hajj', 'website']) expect(vocabulary.canAccess(fresh, area), area).toBe(true);
+    for (const area of ['payments', 'reports', 'settings']) expect(vocabulary.canAccess(fresh, area), area).toBe(false);
+  });
+
+  it('lets the CEO switch each choosable area on or off for a person, but never hand out the settings', () => {
+    expect(vocabulary.canAccess(staff('payments'), 'payments')).toBe(true);
+    expect(vocabulary.canAccess(staff('payments'), 'website')).toBe(false);
+    expect(vocabulary.canAccess(staff('website'), 'website')).toBe(true);
+    expect(vocabulary.canAccess(staff(), 'customers')).toBe(false); // switched off
+    for (const area of vocabulary.staffAreas) expect(vocabulary.canAccess(staff(...vocabulary.staffAreas), 'settings'), area).toBe(false);
   });
 });

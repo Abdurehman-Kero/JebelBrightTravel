@@ -1,13 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import { siFacebook, siInstagram, siTelegram, siTiktok, siX, siYoutube, type SimpleIcon } from "simple-icons";
 import logo from "@/assets/brand/logo.png";
 import { agency } from "@/content/agency";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { getContact, type SocialKey } from "@/lib/contact";
 import { LetterheadBottom } from "@/components/brand/Letterhead";
+import { BrandIcon } from "@/components/ui/icons";
 import { flipRtl } from "@/components/ui/styles";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+
+/** The agency's pages on social networks, in this order; a network without a saved link is left out. */
+const socialNetworks: { key: SocialKey; name: string; icon: SimpleIcon }[] = [
+  { key: "facebook", name: "Facebook", icon: siFacebook },
+  { key: "instagram", name: "Instagram", icon: siInstagram },
+  { key: "youtube", name: "YouTube", icon: siYoutube },
+  { key: "tiktok", name: "TikTok", icon: siTiktok },
+  { key: "telegram", name: "Telegram", icon: siTelegram },
+  { key: "x", name: "X", icon: siX },
+];
 
 /** Contact line in the letterhead style: text next to a small sky square with a white icon. */
 function ContactLine({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) {
@@ -23,7 +36,9 @@ function ContactLine({ Icon, children }: { Icon: LucideIcon; children: React.Rea
 
 // Footer in the owner's letterhead style: white paper, contact block with sky squares,
 // and the letterhead's bottom band (exact shapes and colors) closing the page.
-export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
+export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
+  const contact = await getContact();
+  const socials = socialNetworks.filter((network) => contact.socials[network.key]);
   const href = (path: string) => `/${locale}/${path}`;
   const services = [
     { label: t.services.items.umrah.title, path: "umrah" },
@@ -55,7 +70,7 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
           <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-sky-100">
             <ShieldCheck className="size-4 text-sky-700" aria-hidden="true" />
             {t.footer.licensed}
-            {agency.licenseNumber && <span className="text-ink-muted">· {agency.licenseNumber}</span>}
+            {contact.licenseNumber && <span className="text-ink-muted">· {contact.licenseNumber}</span>}
           </p>
         </div>
         <nav aria-label={t.footer.services}>
@@ -78,19 +93,32 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
           <p className={heading}>{bar}{t.footer.help}</p>
           <ul className="mt-5 grid gap-3.5 text-navy">
             <ContactLine Icon={Phone}>
-              {agency.phones.map((p) => (
+              {contact.phones.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} className="block font-semibold hover:text-sky-700" dir="ltr">{p.display}</a>
               ))}
             </ContactLine>
             <ContactLine Icon={Mail}>
-              <a href={`mailto:${agency.email}`} className="break-all hover:text-sky-700">{agency.email}</a>
+              {contact.emails.map((email) => (
+                <a key={email.address} href={`mailto:${email.address}`} className="block break-all hover:text-sky-700">{email.address}</a>
+              ))}
             </ContactLine>
             <ContactLine Icon={MapPin}>
-              <a href={agency.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700" dir="ltr">
-                {agency.address.join(", ")}
+              <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700" dir="ltr">
+                {contact.address.join(", ")}
               </a>
             </ContactLine>
           </ul>
+          {socials.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {socials.map((network) => (
+                <li key={network.key}>
+                  <a href={contact.socials[network.key]} target="_blank" rel="noopener noreferrer" aria-label={network.name} title={network.name} className="grid size-11 place-items-center rounded-full bg-sky-50 text-navy ring-1 ring-sky-100 hover:bg-sky hover:text-white">
+                    <BrandIcon icon={network.icon} className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 

@@ -7,7 +7,7 @@
 // - Prices are internal (decision D1): the public API uses its own response shapes without any price field.
 // - Enum values are lower-case words and must match the lists in packages/shared (a test compares them).
 // - Integrity rules Prisma cannot express (CHECK constraints) are appended by hand to the first migration.
-// - Sign-in tables (credentials, sessions, two-step codes) are added with the authentication library, in the next step.
+// - Sign-in tables (credentials, sessions, invitation links) are added with the authentication library, in the next step.
 
 generator client {
   provider = "prisma-client"
@@ -38,18 +38,55 @@ enum StaffLanguage {
   ar
 }
 
+/// Two kinds of staff account only (decision D12): the CEO (`admin`) can do everything, `staff` does the daily work.
 enum StaffRole {
   admin
-  manager
-  sales
-  ticketing
-  visa
-  coordinator
-  finance
-  content
+  staff
+}
+
+/// The areas of the Staff Portal an admin switches on or off per staff member (the list in packages/shared `staffAreas`).
+enum StaffArea {
+  customers
+  umrah_hajj
+  payments
+  website
+  reports
+}
+
+/// Gallery filters on the website (the list in packages/shared `galleryCategories`).
+enum GalleryCategory {
+  umrah
+  hajj
+  tours
+  hotels
+  travelers
+  team
+}
+
+/// Trip video groups on the website (the list in packages/shared `videoCategories`).
+enum VideoCategory {
+  umrah
+  hajj
+  tours
+  story
+}
+
+/// Where a website video lives (the list in packages/shared `videoProviders`): youtube and tiktok videos play on our pages, a link opens its own website.
+enum VideoProvider {
+  youtube
+  tiktok
+  link
 }
 
 /// Where a customer or a request came from.
+/// How staff reached a customer.
+enum ContactVia {
+  call
+  whatsapp
+  telegram
+  other
+}
+
 enum ContactSource {
   web
   phone
@@ -95,6 +132,15 @@ enum DepartureStatus {
   few_seats
   full
   closed
+}
+
+/// What a departure includes, as the website's departure cards show it (the list in packages/shared `packageIncludes`).
+enum PackageInclude {
+  visa
+  flights
+  hotels
+  transport
+  guide
 }
 
 enum RoomType {
@@ -273,33 +319,95 @@ enum NotificationStatus {
 // ───────────────────────────── People ─────────────────────────────
 
 model StaffUser {
-  id             String        @id @default(uuid(7)) @db.Uuid
-  name           String
+  id          String        @id @default(uuid(7)) @db.Uuid
+  name        String
   /// Lower case; the sign-in identity.
-  email          String        @unique
-  phone          String?
-  /// One person can hold several roles (permissions are checked per action, roles are presets).
-  roles          StaffRole[]
-  language       StaffLanguage @default(en)
-  twoStepEnabled Boolean       @default(false)
-  active         Boolean       @default(true)
-  lastLoginAt    DateTime?     @db.Timestamptz(3)
-  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
-  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+  email       String        @unique
+  phone       String?
+  /// `admin` is the CEO (opens everything, adds people); `staff` is everyone else (the daily work, plus the choosable `areas` below).
+  role        StaffRole     @default(staff)
+  /// The choosable areas this person may open (only read for `staff`; an admin opens everything). New staff start with customers, umrah_hajj and website.
+  areas       StaffArea[]   @default([customers, umrah_hajj, website])
+  language    StaffLanguage @default(en)
+  active      Boolean       @default(true)
+  lastLoginAt DateTime?     @db.Timestamptz(3)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
 
-  assignedBookings  Booking[]       @relation("BookingAssignee")
+  assignedBookings  Booking[]        @relation("BookingAssignee")
+  contactedBookings Booking[]        @relation("BookingContactedBy")
   timelineEvents    TimelineEvent[]
   quotesSent        Quote[]
-  paymentsRecorded  Payment[]       @relation("PaymentRecordedBy")
-  paymentsVerified  Payment[]       @relation("PaymentVerifiedBy")
-  refundsRequested  Refund[]        @relation("RefundRequestedBy")
-  refundsApproved   Refund[]        @relation("RefundApprovedBy")
-  documentsUploaded Document[]      @relation("DocumentUploadedBy")
-  documentsVerified Document[]      @relation("DocumentVerifiedBy")
+  paymentsRecorded  Payment[]        @relation("PaymentRecordedBy")
+  paymentsVerified  Payment[]        @relation("PaymentVerifiedBy")
+  refundsRequested  Refund[]         @relation("RefundRequestedBy")
+  refundsApproved   Refund[]         @relation("RefundApprovedBy")
+  documentsUploaded Document[]       @relation("DocumentUploadedBy")
+  documentsVerified Document[]       @relation("DocumentVerifiedBy")
   enquiries         Enquiry[]
   auditLogs         AuditLog[]
+  credential        StaffCredential?
+  invites           StaffInvite[]
 
   @@map("staff_users")
+}
+
+// ── Staff sign-in (@nestjs/authentication; src/modules/auth). The user id columns are plain text without a foreign key on
+// purpose: the package's own contract test (test/auth-store.e2e-spec.ts) saves rows for ids that are not staff users.
+// Staff are deactivated, never deleted, so no row is left behind.
+
+/// A link that lets a person choose their own password: sent when an admin adds them, or again when they forget it. Only the
+/// SHA-256 of the token in the link is stored, so a database leak does not leak working links. One use, then it is spent.
+model StaffInvite {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  staffUserId String    @db.Uuid
+  tokenHash   String    @unique
+  expiresAt   DateTime  @db.Timestamptz(3)
+  usedAt      DateTime? @db.Timestamptz(3)
+  /// The admin who sent it (null for the command line).
+  createdById String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  staffUser StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+
+  @@index([staffUserId])
+  @@map("staff_invites")
+}
+
+/// The sign-in secret of a staff user, kept apart from StaffUser so ordinary reads never carry the hash.
+model StaffCredential {
+  staffUserId        String    @id @db.Uuid
+  /// scrypt hash in the self-describing format of the authentication package ("$scrypt$ln=17,r=8,p=1$salt$hash").
+  passwordHash       String
+  passwordChangedAt  DateTime  @default(now()) @db.Timestamptz(3)
+  /// True while the password was chosen by someone else (an administrator, the create command): the person must pick their own at the next sign-in.
+  mustChangePassword Boolean   @default(false)
+  /// Wrong passwords since the last good one; reaching the limit sets lockedUntil.
+  failedAttempts     Int       @default(0)
+  lockedUntil        DateTime? @db.Timestamptz(3)
+
+  staffUser StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+
+  @@map("staff_credentials")
+}
+
+/// One signed-in browser. The id is the SHA-256 of the cookie token, so a copy of this table cannot sign anyone in.
+model StaffSession {
+  id           String   @id
+  userId       String
+  createdAt    DateTime @db.Timestamptz(3)
+  /// Absolute end: activity never extends a session past it.
+  expiresAt    DateTime @db.Timestamptz(3)
+  /// Last activity, for the idle timeout.
+  lastActiveAt DateTime @db.Timestamptz(3)
+  /// A field of the authentication package's session record. Always empty here: there is no second factor.
+  mfa          String?
+  /// User agent and IP of the sign-in, for a "where you are signed in" list.
+  metadata     Json?
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("staff_sessions")
 }
 
 model Customer {
@@ -403,6 +511,11 @@ model Package {
   holdHours   Int           @default(48)
   status      PublishStatus @default(draft)
   featured    Boolean       @default(false)
+  /// The order on the website (the Umrah levels, the tours).
+  position    Int           @default(0)
+  /// Where the subject is in the package's photo, in percent: keeps it visible when the photo is cropped into a card (tours).
+  focusX      Int           @default(50)
+  focusY      Int           @default(50)
   publishedAt DateTime?     @db.Timestamptz(3)
   createdAt   DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
@@ -418,21 +531,25 @@ model Package {
 }
 
 model Departure {
-  id               String          @id @default(uuid(7)) @db.Uuid
-  packageId        String          @db.Uuid
-  departureDate    DateTime        @db.Date
-  returnDate       DateTime?       @db.Date
+  id               String           @id @default(uuid(7)) @db.Uuid
+  packageId        String           @db.Uuid
+  departureDate    DateTime         @db.Date
+  returnDate       DateTime?        @db.Date
   capacity         Int
-  seatsHeld        Int             @default(0)
-  seatsSold        Int             @default(0)
-  bookingDeadline  DateTime?       @db.Date
-  status           DepartureStatus @default(open)
+  seatsHeld        Int              @default(0)
+  seatsSold        Int              @default(0)
+  bookingDeadline  DateTime?        @db.Date
+  status           DepartureStatus  @default(open)
+  /// How far the Makkah hotel of this departure is from the Haram, in metres: shown on the website's departure card.
+  hotelDistanceM   Int?
+  /// What this departure includes (the website's departure card shows an icon and a word for each).
+  includes         PackageInclude[] @default([])
   /// Flights out and back: [{ airline, number, from, to, departsAt, arrivesAt }].
   flightDetails    Json?
   groupLeaderName  String?
   groupLeaderPhone String?
-  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
-  updatedAt        DateTime        @updatedAt @db.Timestamptz(3)
+  createdAt        DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(3)
 
   package      Package       @relation(fields: [packageId], references: [id], onDelete: Cascade)
   priceOptions PriceOption[]
@@ -520,27 +637,32 @@ model Booking {
   source            ContactSource @default(web)
   /// The customer's language for messages.
   language          Language      @default(en)
-  /// The reply timer runs from here until priceSentAt.
+  /// The reply timer runs from here until the customer is contacted (or the price is sent).
   requestReceivedAt DateTime      @default(now()) @db.Timestamptz(3)
   priceSentAt       DateTime?     @db.Timestamptz(3)
+  /// Staff reached the customer (a call, WhatsApp or Telegram): when, how and who. Both of the first two are set, or neither.
+  contactedAt       DateTime?     @db.Timestamptz(3)
+  contactedVia      ContactVia?
+  contactedById     String?       @db.Uuid
   lostReason        LostReason?
   cancelReason      String?
   closedAt          DateTime?     @db.Timestamptz(3)
   createdAt         DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
 
-  service   Service           @relation(fields: [serviceKey], references: [key])
-  customer  Customer          @relation(fields: [customerId], references: [id])
-  package   Package?          @relation(fields: [packageId], references: [id], onDelete: SetNull)
-  departure Departure?        @relation(fields: [departureId], references: [id], onDelete: SetNull)
-  assignee  StaffUser?        @relation("BookingAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
-  travelers BookingTraveler[]
-  quotes    Quote[]
-  payments  Payment[]
-  refunds   Refund[]
-  timeline  TimelineEvent[]
-  documents Document[]
-  vouchers  Voucher[]
+  service     Service           @relation(fields: [serviceKey], references: [key])
+  customer    Customer          @relation(fields: [customerId], references: [id])
+  package     Package?          @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  departure   Departure?        @relation(fields: [departureId], references: [id], onDelete: SetNull)
+  assignee    StaffUser?        @relation("BookingAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  contactedBy StaffUser?        @relation("BookingContactedBy", fields: [contactedById], references: [id], onDelete: SetNull)
+  travelers   BookingTraveler[]
+  quotes      Quote[]
+  payments    Payment[]
+  refunds     Refund[]
+  timeline    TimelineEvent[]
+  documents   Document[]
+  vouchers    Voucher[]
 
   @@index([stage, requestReceivedAt])
   @@index([assigneeId, stage])
@@ -843,8 +965,11 @@ model MediaAsset {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
-  packages PackageMedia[]
-  offers   Offer[]
+  packages     PackageMedia[]
+  offers       Offer[]
+  gallery      GalleryItem[]
+  videos       Video[]
+  testimonials Testimonial[]
 
   @@map("media_assets")
 }
@@ -859,6 +984,56 @@ model PackageMedia {
 
   @@id([packageId, mediaId])
   @@map("package_media")
+}
+
+/// One photo of the website gallery. The caption is also the picture's alternative text.
+model GalleryItem {
+  id         String          @id @default(uuid(7)) @db.Uuid
+  mediaId    String          @db.Uuid
+  category   GalleryCategory
+  /// The service the "Plan a trip like this" button asks for.
+  serviceKey ServiceKey?
+  /// Where the subject is in the picture, in percent from the left and the top: keeps it visible when the photo is cropped into a tile.
+  focusX     Int             @default(50)
+  focusY     Int             @default(50)
+  /// Translated.
+  caption    Json
+  featured   Boolean         @default(false)
+  position   Int             @default(0)
+  published  Boolean         @default(false)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@index([published, position])
+  @@map("gallery_items")
+}
+
+/// A trip video on the website: a YouTube or TikTok video (only the platform's id is kept; the player loads when a visitor plays it) or a link to any other website
+/// (opens there), and a cover picture saved in our own storage (taken from YouTube automatically, added by staff for the others).
+model Video {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  provider   VideoProvider @default(youtube)
+  /// The platform's own id of the video, set exactly when the provider is youtube (11 characters) or tiktok (digits).
+  externalId String?
+  /// Where the video lives, for the "Open on ..." link (always kept, whatever the provider).
+  url        String
+  category   VideoCategory
+  /// As shown on the card, for example "3:13".
+  duration   String?
+  /// Translated.
+  title      Json
+  coverId    String?       @db.Uuid
+  position   Int           @default(0)
+  published  Boolean       @default(false)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime      @updatedAt @db.Timestamptz(3)
+
+  cover MediaAsset? @relation(fields: [coverId], references: [id], onDelete: SetNull)
+
+  @@index([published, position])
+  @@map("videos")
 }
 
 model Page {
@@ -934,17 +1109,28 @@ model Faq {
 }
 
 model Testimonial {
-  id           String      @id @default(uuid(7)) @db.Uuid
-  name         String
-  serviceKey   ServiceKey?
+  id            String         @id @default(uuid(7)) @db.Uuid
+  name          String
+  serviceKey    ServiceKey?
   /// Translated.
-  text         Json
+  text          Json
   /// Published only with the traveler's consent.
-  consentGiven Boolean     @default(false)
-  position     Int         @default(0)
-  published    Boolean     @default(false)
-  createdAt    DateTime    @default(now()) @db.Timestamptz(3)
-  updatedAt    DateTime    @updatedAt @db.Timestamptz(3)
+  consentGiven  Boolean        @default(false)
+  /// A traveler story can be a video interview: where it lives and how it plays (see Video: a YouTube or TikTok video, or a link), its length and a
+  /// cover picture in our storage. All three are empty for a story without a video.
+  videoProvider VideoProvider?
+  videoId       String?
+  videoUrl      String?
+  duration      String?
+  /// Translated, for example "Addis Ababa · Umrah".
+  detail        Json?
+  coverId       String?        @db.Uuid
+  position      Int            @default(0)
+  published     Boolean        @default(false)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+
+  cover MediaAsset? @relation(fields: [coverId], references: [id], onDelete: SetNull)
 
   @@map("testimonials")
 }
@@ -958,6 +1144,8 @@ model SiteSettings {
   mapUrl          String?
   hours           Json     @default("{}")
   socials         Json     @default("{}")
+  /// The other places the tours page lists besides the tour cards: names of places, kept in Latin letters, in the order they are shown.
+  tourPlaces      Json     @default("[]")
   /// Bank and mobile-money accounts shown at the payment step: [{ kind, bank, accountName, number }].
   paymentAccounts Json     @default("[]")
   licenseNumber   String?
@@ -965,6 +1153,18 @@ model SiteSettings {
   updatedAt       DateTime @updatedAt @db.Timestamptz(3)
 
   @@map("site_settings")
+}
+
+/// A text of the public website that staff edit in the Website area (the home page's About / why us / how it works, the About page,
+/// the legal pages): `key` is its place in the website's dictionaries (see `pageTextGroups` in @jebel/shared), `value` the translated text.
+/// A key without a row shows the website's built-in wording.
+model SiteText {
+  key       String   @id
+  /// Translated: { en, om?, am?, ar?, so?, ti? }.
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("site_texts")
 }
 
 /// A message from the contact form, or a call-back request.

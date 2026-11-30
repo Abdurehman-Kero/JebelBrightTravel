@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./video-link": {
+      "types": "./dist/video-link.d.ts",
+      "default": "./dist/video-link.js"
     }
   },
   "files": [

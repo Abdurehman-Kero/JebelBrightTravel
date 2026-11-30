@@ -30,7 +30,63 @@ describe('validateEnv', () => {
     expect(() => validateEnv({ NODE_ENV: 'production', DATABASE_URL: DEVELOPMENT_DATABASE_URL })).toThrow(
       /DATABASE_URL/,
     );
-    const env = validateEnv({ NODE_ENV: 'production', DATABASE_URL: 'postgresql://app:secret@db.internal:5432/jebel' });
+    const env = validateEnv({
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgresql://app:secret@db.internal:5432/jebel',
+      STAFF_PORTAL_URL: 'https://staff.example.com',
+      STORAGE_ROOT: '/var/lib/jebel',
+    });
     expect(env.DATABASE_URL).toBe('postgresql://app:secret@db.internal:5432/jebel');
+  });
+
+  describe('staff sign-in settings', () => {
+    const production = { NODE_ENV: 'production', DATABASE_URL: 'postgresql://app:secret@db.internal:5432/jebel' };
+
+    it('defaults to the Staff Portal on port 3100 and a Secure cookie', () => {
+      const env = validateEnv({});
+      expect(env.STAFF_ORIGINS).toEqual(['http://localhost:3100']);
+      expect(env.AUTH_COOKIE_SECURE).toBe(true);
+    });
+
+    it('defaults the portal address for invitation links, trims a trailing slash, and sends no email without SMTP_URL', () => {
+      const env = validateEnv({});
+      expect(env.STAFF_PORTAL_URL).toBe('http://localhost:3100');
+      expect(env.SMTP_URL).toBeUndefined();
+      expect(validateEnv({ STAFF_PORTAL_URL: 'https://staff.example.com/' }).STAFF_PORTAL_URL).toBe('https://staff.example.com');
+      expect(() => validateEnv({ STAFF_PORTAL_URL: 'not a url' })).toThrow(/STAFF_PORTAL_URL/);
+      expect(validateEnv({ SMTP_URL: 'smtp://user:pass@smtp.example.com:587' }).SMTP_URL).toContain('smtp.example.com');
+    });
+
+    it('refuses production with invitation links that would point at localhost', () => {
+      expect(() => validateEnv(production)).toThrow(/STAFF_PORTAL_URL must be set in production/);
+    });
+
+    it('refuses production with an insecure cookie, and needs no encryption key (there are no authenticator secrets to seal)', () => {
+      const ready = { ...production, STAFF_PORTAL_URL: 'https://staff.example.com', STORAGE_ROOT: '/var/lib/jebel' };
+      expect(validateEnv(ready).AUTH_COOKIE_SECURE).toBe(true);
+      expect(() => validateEnv({ ...ready, AUTH_COOKIE_SECURE: 'false' })).toThrow(/AUTH_COOKIE_SECURE/);
+      expect(validateEnv({ AUTH_ENCRYPTION_KEYS: 'left-over-setting' })).not.toHaveProperty('AUTH_ENCRYPTION_KEYS');
+    });
+
+    it('keeps uploaded photos in a folder in development, and in production needs a persistent folder or a bucket', () => {
+      expect(validateEnv({}).STORAGE_DRIVER).toBe('local');
+      expect(validateEnv({}).STORAGE_ROOT).toBeUndefined();
+      const ready = { ...production, STAFF_PORTAL_URL: 'https://staff.example.com' };
+      expect(() => validateEnv(ready)).toThrow(/STORAGE_ROOT/);
+      expect(validateEnv({ ...ready, STORAGE_ROOT: '/var/lib/jebel' }).STORAGE_ROOT).toBe('/var/lib/jebel');
+      expect(() => validateEnv({ ...ready, STORAGE_DRIVER: 's3' })).toThrow(/S3_BUCKET/);
+      const s3 = { ...ready, STORAGE_DRIVER: 's3', S3_BUCKET: 'jebel-photos', S3_REGION: 'auto', S3_ENDPOINT: 'https://acct.r2.cloudflarestorage.com' };
+      // Customers' documents never share the public bucket.
+      expect(() => validateEnv(s3)).toThrow(/S3_PRIVATE_BUCKET/);
+      expect(() => validateEnv({ ...s3, S3_PRIVATE_BUCKET: 'jebel-photos' })).toThrow(/S3_PRIVATE_BUCKET/);
+      expect(validateEnv({ ...s3, S3_PRIVATE_BUCKET: 'jebel-documents' }).S3_BUCKET).toBe('jebel-photos');
+    });
+
+    it('knows where the website is, and keeps its refresh secret optional but long', () => {
+      expect(validateEnv({}).FRONTEND_URL).toBe('http://localhost:3000');
+      expect(validateEnv({ FRONTEND_URL: 'https://jebelbrighttravel.com/' }).FRONTEND_URL).toBe('https://jebelbrighttravel.com');
+      expect(validateEnv({}).REVALIDATE_SECRET).toBeUndefined();
+      expect(() => validateEnv({ REVALIDATE_SECRET: 'short' })).toThrow(/REVALIDATE_SECRET/);
+    });
   });
 });

@@ -49,7 +49,7 @@ Document needs differ per service and can change, so the Staff Portal keeps a **
 | **Family booker / diaspora relative** | Books and pays for parents or relatives, sometimes from abroad | Book for others, pay remotely, follow progress, receive the documents |
 | **Quick traveler** | Needs a flight ticket or a Dubai visa soon | Fast request on a phone, a fast reply with the price, call or chat |
 | **Local explorer** | Weekend or holiday trip in Ethiopia | Browse tours and dates, simple request, share with friends |
-| **Staff** | Sales, ticketing, visas, Umrah/Hajj coordination, cashier, manager, content | See what needs action today, find any customer fast, never enter the same data twice, work in their own language |
+| **Staff** | Sales, ticketing, visas, Umrah/Hajj coordination, cashier (all one "staff" account type; the CEO has a second, wider one) | See what needs action today, find any customer fast, never enter the same data twice, work in their own language |
 
 ## The customer journey
 

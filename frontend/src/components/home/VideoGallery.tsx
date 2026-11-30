@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play, Wifi } from "lucide-react";
-import { TripPlayer } from "./TripPlayer";
-import type { VideoCategory } from "@/content/home-sample";
+import { ArrowRight, ExternalLink, Play, Wifi } from "lucide-react";
+import { playsHere, VideoPlayer } from "./VideoPlayer";
+import type { VideoCategory, VideoRef } from "@/lib/content";
 import { SampleBadge } from "@/components/ui/SampleBadge";
 import { btn, flipRtl } from "@/components/ui/styles";
 
@@ -15,11 +15,29 @@ export type GalleryVideo = {
   category: VideoCategory;
   categoryLabel: string;
   duration: string;
-  youtubeId: string | null;
+  /** Where the video lives and how it plays (YouTube and TikTok play here, any other link opens its own website). */
+  video: VideoRef | null;
+  /** The cover picture, saved in our own storage when the video was added in the Staff Portal; the gradient is used when there is none. */
+  thumbnail: StaticImageData | null;
   sample: boolean;
 };
 
-type Labels = { play: string; sampleNotice: string; sample: string; cta: string; pause: string; resume: string; soundOn: string; soundOff: string; fullscreen: string; exitFullscreen: string; dataNote: string; list: string };
+type Labels = {
+  play: string;
+  sampleNotice: string;
+  sample: string;
+  cta: string;
+  pause: string;
+  resume: string;
+  soundOn: string;
+  soundOff: string;
+  fullscreen: string;
+  exitFullscreen: string;
+  openOn: string;
+  playerProblem: string;
+  dataNote: string;
+  list: string;
+};
 
 // Poster tones per category, all from the brand palette (used until real thumbnails exist).
 const tones: Record<VideoCategory, string> = {
@@ -30,15 +48,17 @@ const tones: Record<VideoCategory, string> = {
 };
 
 function Poster({ video, large }: { video: GalleryVideo; large?: boolean }) {
-  if (video.youtubeId) {
+  // A TikTok video is vertical: its player box is a narrow portrait, so its picture is never asked for at the full width of the card.
+  const portrait = large && video.video?.provider === "tiktok" && video.video.id !== null;
+  if (video.thumbnail) {
     return (
       <Image
-        // 16:9 thumbnails without the black bars of the default 4:3 one: large for the player, small for the list.
-        src={`https://i.ytimg.com/vi/${video.youtubeId}/${large ? "maxresdefault" : "mqdefault"}.jpg`}
+        // The same picture for the player and the list; next/image serves each in the right size.
+        src={video.thumbnail}
         alt=""
         fill
-        sizes={large ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 1024px) 160px, 240px"}
-        className="object-cover"
+        sizes={portrait ? "(min-width: 640px) 360px, 90vw" : large ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 1024px) 160px, 240px"}
+        className="object-cover object-[50%_30%]"
       />
     );
   }
@@ -51,9 +71,10 @@ function Poster({ video, large }: { video: GalleryVideo; large?: boolean }) {
 }
 
 /**
- * Trip videos (owner request): a featured player plus a playlist. The featured video starts by itself, quietly,
+ * Trip videos (owner request): a featured player plus a playlist. A featured YouTube video starts by itself, quietly,
  * when the visitor scrolls to it (see TripPlayer); every other video loads only when tapped, so no mobile data
- * is spent on videos nobody watches.
+ * is spent on videos nobody watches. A video can be from YouTube or TikTok (both play here, see VideoPlayer) or any other
+ * website (a card that opens it there); every one also has its "Open on ..." address.
  */
 export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo[]; labels: Labels; ctaHref: string }) {
   const [activeId, setActiveId] = useState(videos[0]?.id);
@@ -71,20 +92,19 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
 
   return (
     <>
-    <div className="mt-10 grid gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
-      <div className="relative self-start">
+    {/* grid-cols-1 and min-w-0: a wide row of playlist cards must never stretch the player (and the page) on a phone. */}
+    <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
+      <div className="relative min-w-0 self-start">
         {/* A soft sky glow behind the player: a plain gradient, no blur. */}
         <div aria-hidden="true" className="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-[radial-gradient(70%_70%_at_25%_15%,rgb(22_170_218/0.16),transparent_70%)]" />
       <div ref={playerRef} className="overflow-hidden rounded-3xl bg-navy-950 text-white shadow-pop ring-1 ring-navy/20">
-        {active.youtubeId ? (
-          <TripPlayer
+        {active.video ? (
+          <VideoPlayer
             key={active.id}
-            youtubeId={active.youtubeId}
+            video={active.video}
             title={active.title}
             poster={<Poster video={active} large />}
-            overlay={
-              <span className="absolute bottom-3 end-3 rounded-md bg-navy-950/80 px-2 py-0.5 text-sm font-semibold" dir="ltr">{active.duration}</span>
-            }
+            overlay={active.duration ? <span className="absolute bottom-3 end-3 rounded-md bg-navy-950/80 px-2 py-0.5 text-sm font-semibold" dir="ltr">{active.duration}</span> : undefined}
             auto={!chosen}
             chosen={chosen}
             onChoose={() => setChosen(true)}
@@ -106,6 +126,13 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
               {active.sample && <SampleBadge label={labels.sample} tone="dark" />}
             </p>
             <p className="mt-0.5 text-lg font-bold">{active.title}</p>
+            {/* The address always works: a video that plays here can also be opened where it lives. */}
+            {active.video && playsHere(active.video) && (
+              <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky hover:underline">
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {labels.openOn.replace("{platform}", active.video.platform)}
+              </a>
+            )}
           </div>
           <Link href={ctaHref} className={`${btn("accent", "md")} shrink-0`}>
             {labels.cta}
@@ -116,10 +143,10 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
       </div>
 
       {/* Phones: a row that swipes sideways. Desktop: a column exactly as tall as the player, scrolling up and down when there are more videos than fit. */}
-      <div className="relative min-h-0 lg:min-w-0">
+      <div className="relative min-h-0 min-w-0">
       <ul
         aria-label={labels.list}
-        className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:absolute lg:inset-0 lg:mx-0 lg:grid lg:snap-none lg:content-start lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-0 lg:pe-2 lg:pb-0 lg:[scrollbar-color:var(--color-line)_transparent] lg:[scrollbar-width:thin]"
+        className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 sm:scroll-px-6 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:absolute lg:inset-0 lg:mx-0 lg:grid lg:snap-none lg:content-start lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-0 lg:pe-2 lg:pb-0 lg:[scrollbar-color:var(--color-line)_transparent] lg:[scrollbar-width:thin]"
       >
         {videos.map((video) => {
           const current = video.id === active.id;
@@ -139,7 +166,8 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
                       <Play className="ms-0.5 size-4 fill-current" aria-hidden="true" />
                     </span>
                   </span>
-                  <span className="absolute bottom-1.5 end-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white" dir="ltr">{video.duration}</span>
+                  {video.duration && <span className="absolute bottom-1.5 end-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white" dir="ltr">{video.duration}</span>}
+                  {video.video && video.video.provider !== "youtube" && <span className="absolute start-1.5 top-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white">{video.video.platform}</span>}
                 </span>
                 <span className="min-w-0 px-1 lg:px-0">
                   <span className="block text-xs font-semibold text-sky-700">{video.categoryLabel}</span>

@@ -6,6 +6,7 @@ import logoReverse from "@/assets/brand/logo-reverse.png";
 import { agency } from "@/content/agency";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { getContact } from "@/lib/contact";
 import { btn } from "@/components/ui/styles";
 import { mainNav } from "./nav";
 import { HeaderShell } from "./HeaderShell";
@@ -17,7 +18,8 @@ import { NavLink } from "./NavLink";
 // Scrolling changes it through CSS scroll-linked animations (see .site-header-* in globals.css): the bar shrinks,
 // and on the home page it starts see-through over the hero (white text, white logo) and turns white. No scroll
 // listener. Colours come from the bar's own `color`, so links, the menu button and the border follow it.
-export function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
+export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
+  const { mainPhone } = await getContact();
   const href = (path: string) => `/${locale}/${path}`;
   const logoSize = "h-[3.75rem] w-auto lg:h-[4.6rem] [grid-area:1/1]";
   return (
@@ -37,8 +39,8 @@ export function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
                 <li key={item.key}>
                   <NavLink
                     href={href(item.path)}
-                    className="relative rounded-lg px-3 py-2 text-[0.95rem] font-medium hover:bg-current/10"
-                    activeClassName="after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky"
+                    className="relative whitespace-nowrap rounded-lg px-2 py-2 text-[0.95rem] font-medium hover:bg-current/10 2xl:px-3"
+                    activeClassName="after:absolute after:inset-x-2 2xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky"
                   >
                     {t.nav[item.key]}
                   </NavLink>
@@ -47,7 +49,7 @@ export function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
             </ul>
           </nav>
 
-          <a href={`tel:${agency.mainPhone.tel}`} className={`site-header-cta ${btn("primary", "sm")} ms-auto hidden border border-transparent sm:inline-flex xl:ms-3`}>
+          <a href={`tel:${mainPhone.tel}`} className={`site-header-cta ${btn("primary", "sm")} ms-auto hidden whitespace-nowrap border border-transparent sm:inline-flex xl:ms-3`}>
             <Phone className="size-4" aria-hidden="true" />
             {t.common.callUs}
           </a>
@@ -77,7 +79,7 @@ export function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
                     <Search className="size-4" aria-hidden="true" />
                     {t.common.trackBooking}
                   </Link>
-                  <a href={`tel:${agency.mainPhone.tel}`} className={btn("primary")}>
+                  <a href={`tel:${mainPhone.tel}`} className={btn("primary")}>
                     <Phone className="size-4" aria-hidden="true" />
                     {t.common.callUs}
                   </a>

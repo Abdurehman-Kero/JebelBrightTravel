@@ -1,6 +1,6 @@
 import Image from "next/image";
 import backdrop from "@/assets/hero/flights-madinah.jpg";
-import { sampleStories } from "@/content/home-sample";
+import { getStories, pickText } from "@/lib/content";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,11 +8,13 @@ import { StoryPlayer, type Story } from "./StoryPlayer";
 
 /**
  * Traveler stories: video interviews with pilgrims and travelers who used the service. The videos live on the
- * agency's YouTube channel (so the site stores and streams nothing itself); staff add each one in the Staff
- * Portal with the traveler's name, trip and a short quote per language. The first story plays by itself when scrolled
- * into view (silent first, then the sound rises from quiet); nothing from YouTube loads before that.
+ * agency's YouTube channel or TikTok (or any other website: then the card opens it there), so the site stores and streams
+ * nothing itself; staff add each one in the Staff Portal (Website > Traveler stories) with the traveler's name, trip and a
+ * short quote per language, only with the traveler's consent. A first YouTube story plays by itself when scrolled into view
+ * (silent first, then the sound rises from quiet); a TikTok story plays only when tapped; nothing from YouTube or TikTok loads
+ * before that. Stories without a video link are not shown here; with none, the section is left out.
  */
-export function TravelerStories({
+export async function TravelerStories({
   t,
   common,
   videos,
@@ -23,15 +25,10 @@ export function TravelerStories({
   videos: Dictionary["videos"];
   locale: Locale;
 }) {
-  const stories: Story[] = sampleStories.map((s) => ({
-    id: s.id,
-    youtubeId: s.youtubeId,
-    duration: s.duration,
-    sample: s.sample,
-    quote: t.items[s.id].quote,
-    name: t.items[s.id].name,
-    detail: t.items[s.id].detail,
-  }));
+  const stories: Story[] = (await getStories()).flatMap((s) =>
+    s.video ? [{ id: s.id, video: s.video, thumbnail: s.cover, duration: s.duration, sample: false, quote: pickText(s.quote, locale), name: s.name, detail: pickText(s.detail, locale) }] : [],
+  );
+  if (stories.length === 0) return null;
 
   return (
     <section aria-labelledby="stories-title" className="cv-auto relative isolate overflow-hidden bg-surface py-16 sm:py-24">
@@ -44,7 +41,7 @@ export function TravelerStories({
       />
       <div className="page-container">
         <SectionHeading id="stories-title" eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
-        <StoryPlayer stories={stories} labels={{ play: t.watch, sample: common.sample, cta: videos.cta, pause: videos.pause, resume: videos.resume, soundOn: videos.soundOn, soundOff: videos.soundOff, fullscreen: videos.fullscreen, exitFullscreen: videos.exitFullscreen }} ctaHref={`/${locale}/request`} />
+        <StoryPlayer stories={stories} labels={{ play: t.watch, sample: common.sample, cta: videos.cta, pause: videos.pause, resume: videos.resume, soundOn: videos.soundOn, soundOff: videos.soundOff, fullscreen: videos.fullscreen, exitFullscreen: videos.exitFullscreen, openOn: videos.openOn, playerProblem: videos.playerProblem }} ctaHref={`/${locale}/request`} />
       </div>
     </section>
   );

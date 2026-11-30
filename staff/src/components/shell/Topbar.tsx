@@ -2,17 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, FileText, Inbox, Plus, Search, TriangleAlert } from "lucide-react";
 import logo from "@/assets/brand/logo-reverse.png";
-import { notifications } from "@/data/sample";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fmt } from "@/i18n/format";
 
 const notificationIcon = { request: Inbox, receipt: FileText, expiring: TriangleAlert } as const;
 
+export type Notification = { id: string; key: keyof typeof notificationIcon; ref: string };
+
 /**
  * The top bar. Wide screens: white, with the search field that searches every booking (name, phone, reference), the
  * bell and "New booking". Phones: navy, with the logo and icon buttons; the search icon opens the bookings search.
  */
-export function Topbar({ t }: { t: Dictionary }) {
+export function Topbar({ t, notifications }: { t: Dictionary; notifications: Notification[] }) {
   const icon = "grid size-11 place-items-center rounded-xl hover:bg-white/10 lg:hover:bg-surface";
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-1 bg-navy-950 px-3 text-white sm:gap-2 sm:px-4 lg:gap-4 lg:border-b lg:border-line lg:bg-white lg:px-8 lg:text-navy">
@@ -41,11 +42,12 @@ export function Topbar({ t }: { t: Dictionary }) {
         <details data-popover className="relative">
           <summary aria-label={t.common.notifications} className={`${icon} relative`}>
             <Bell className="size-5" aria-hidden="true" />
-            <span aria-hidden="true" className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-sky ring-2 ring-navy-950 lg:ring-white" />
+            {notifications.length > 0 && <span aria-hidden="true" className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-sky ring-2 ring-navy-950 lg:ring-white" />}
           </summary>
           <div className="absolute end-0 top-full z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-white p-2 text-navy shadow-pop">
             <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t.common.notifications}</p>
             <ul className="grid gap-0.5">
+              {notifications.length === 0 && <li className="px-3 py-3 text-sm text-ink-muted">{t.notifications.empty}</li>}
               {notifications.map((n) => {
                 const Icon = notificationIcon[n.key];
                 return (

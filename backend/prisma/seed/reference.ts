@@ -1,5 +1,8 @@
 import { serviceKeys, serviceSaleModes, type ServiceKey } from '@jebel/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
+import { seedFaq } from './faq.js';
+import { seedPageTexts } from './page-texts.js';
+import { seedUmrahLevels } from './umrah-levels.js';
 
 // Reference data: what the system needs to work, safe for every environment. It is created once and never overwritten
 // (staff edit it afterwards in the Staff Portal). Everything here comes from the agreed answers in
@@ -49,6 +52,8 @@ const siteSettings = {
   emails: [{ label: 'General', address: 'jebelbrighttravel@gmail.com' }],
   address: { lines: ['Jemo 1, Kelela Building', '4th floor, office no. 4', 'Addis Ababa, Ethiopia'], city: 'Addis Ababa', country: 'ET' },
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kelela+Building+Jemo+1+Addis+Ababa',
+  /** The owner's list of other places of the tours page (names of places, in Latin letters). */
+  tourPlaces: ['Dinsho', 'Wendo', 'Hawassa', 'Beynuna Village', 'Doho Lodge', 'Arba Minch', 'Sannate', 'Qondodo', 'Asgori', 'Wenchi', 'Langano', 'Bishoftu', 'Nejashi Mosque'],
 };
 
 export async function seedReferenceData(prisma: PrismaClient): Promise<void> {
@@ -79,4 +84,10 @@ export async function seedReferenceData(prisma: PrismaClient): Promise<void> {
   }
 
   await prisma.siteSettings.upsert({ where: { id: 'site' }, update: {}, create: { id: 'site', ...siteSettings } });
+
+  // The website's starting questions and answers and the levels of Umrah (both need the services above: they belong to one).
+  await seedFaq(prisma);
+  await seedUmrahLevels(prisma);
+  // The page texts (About, why us, how it works): the wording the website already has, for staff to edit.
+  await seedPageTexts(prisma);
 }

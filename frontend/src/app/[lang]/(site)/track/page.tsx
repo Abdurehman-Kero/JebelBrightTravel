@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Headset } from "lucide-react";
-import { agency } from "@/content/agency";
-import { sampleDepartures } from "@/content/home-sample";
+import { getContact } from "@/lib/contact";
+import { getDepartures, pickText } from "@/lib/content";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
 import { LetterheadTop } from "@/components/brand/Letterhead";
@@ -19,11 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
 // Tracking page (milestone M1 preview). Static; the form only looks the sample booking up in the browser.
 export default async function TrackPage() {
   const { locale, t } = await getDictionary();
-  const first = sampleDepartures[0];
+  const { mainPhone } = await getContact();
+  const first = (await getDepartures())[0];
   const sample = {
     reference: "JB-DEMO",
     phone: "+251 91 123 4567",
-    title: [t.nav.umrah, t.departures.levels[first.level], formatDate(first.date, locale)].join(" · "),
+    // The demo booking is for the next departure, when there is one.
+    title: [t.nav.umrah, first && pickText(first.level, locale), first && formatDate(first.date, locale)].filter(Boolean).join(" · "),
     sampleLabel: t.common.sample,
   };
 
@@ -44,8 +46,8 @@ export default async function TrackPage() {
             t={t.track}
             req={{ phone: t.request.phone, errors: { required: t.request.errors.required, phone: t.request.errors.phone } }}
             sample={sample}
-            tel={agency.mainPhone.tel}
-            telLabel={agency.mainPhone.display}
+            tel={mainPhone.tel}
+            telLabel={mainPhone.display}
           />
           <aside className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
             <h2 className="flex items-center gap-2 text-xl font-bold text-navy">

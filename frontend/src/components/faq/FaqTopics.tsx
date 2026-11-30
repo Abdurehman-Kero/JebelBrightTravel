@@ -1,13 +1,15 @@
 import { ChevronDown } from "lucide-react";
 
-export type FaqTopic = { id: string; title: string; items: { q: string; a: string }[] };
+/** One section of the FAQ page: its anchor, its heading and its questions. */
+export type FaqGroup = { id: string; title: string; items: { q: string; a: string }[] };
 
 /**
  * All questions, grouped by topic: a row of chips that jump to each topic, then one section per topic with the
  * questions as an accordion (<details>, no JavaScript). Topics alternate white and light grey; the first answer of
  * the first topic is open so the page never starts as a wall of closed boxes.
  */
-export function FaqTopics({ label, topics }: { label: string; topics: FaqTopic[] }) {
+export function FaqTopics({ label, topics }: { label: string; topics: FaqGroup[] }) {
+  if (topics.length === 0) return null;
   return (
     <>
       <section id="topics" className="cv-auto pt-14 sm:pt-20">

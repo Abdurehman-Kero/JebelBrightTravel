@@ -1,41 +1,49 @@
-import type { BookingStage, ContactSource, Language, LostReason, PaymentStatus, ServiceKey, StaffRole } from '@jebel/shared';
+import type { BookingStage, ContactSource, Language, LostReason, PaymentStatus, ServiceKey, StaffArea, StaffRole } from '@jebel/shared';
 
 // SAMPLE DATA for development: invented people, fake phone numbers (+251 91 000 xxxx) and example prices. It mirrors the
 // Staff Portal preview (staff/src/data/sample.ts), so the portal can be built against the same story. It is never
 // seeded in production, and must never hold real customer data.
 
-export type SampleStaff = { key: string; name: string; email: string; roles: StaffRole[] };
+/** `areas`: what an admin switched on for this staff member (default: customers and umrah_hajj). */
+export type SampleStaff = { key: string; name: string; email: string; role: StaffRole; areas?: StaffArea[] };
 
 export const sampleStaff: SampleStaff[] = [
-  { key: 'admin', name: 'Admin Example', email: 'admin@example.test', roles: ['admin'] },
-  { key: 'manager', name: 'Manager Example', email: 'manager@example.test', roles: ['manager'] },
-  { key: 'hanan', name: 'Hanan Abdi', email: 'hanan@example.test', roles: ['sales'] },
-  { key: 'yusuf', name: 'Yusuf Kedir', email: 'yusuf@example.test', roles: ['visa'] },
-  { key: 'selam', name: 'Selam Tesfaye', email: 'selam@example.test', roles: ['finance'] },
-  { key: 'abdulaziz', name: 'Abdulaziz Nuru', email: 'abdulaziz@example.test', roles: ['coordinator'] },
-  { key: 'mulu', name: 'Mulu Bekele', email: 'mulu@example.test', roles: ['ticketing'] },
-  { key: 'content', name: 'Content Example', email: 'content@example.test', roles: ['content'] },
+  { key: 'admin', name: 'CEO Example', email: 'admin@example.test', role: 'admin' },
+  { key: 'hanan', name: 'Hanan Abdi', email: 'hanan@example.test', role: 'staff' },
+  { key: 'yusuf', name: 'Yusuf Kedir', email: 'yusuf@example.test', role: 'staff' },
+  { key: 'selam', name: 'Selam Tesfaye', email: 'selam@example.test', role: 'staff', areas: ['customers', 'umrah_hajj', 'payments'] }, // the one who confirms payments when the CEO is away
+  { key: 'abdulaziz', name: 'Abdulaziz Nuru', email: 'abdulaziz@example.test', role: 'staff' },
+  { key: 'mulu', name: 'Mulu Bekele', email: 'mulu@example.test', role: 'staff' },
 ];
 
-/** Packages, their departures and the INTERNAL price list (birr per person), all marked "(sample)". */
+const everything = ['visa', 'flights', 'hotels', 'transport', 'guide'] as const;
+
+/**
+ * Packages, their departures and the INTERNAL price list (birr per person), all marked "(sample)". The departures are also what the
+ * development website lists (date, length, seats, hotel distance, what is included): the last one is sold out, to show how a full
+ * departure looks.
+ */
 export const samplePackages = [
   {
     slug: 'umrah-standard',
     title: 'Standard Umrah (sample)',
     lengthDays: 14,
-    departures: [{ date: '2027-01-12', returnDate: '2027-01-26', capacity: 40, held: 0, sold: 10, prices: { quad: 185_000, triple: 205_000, double: 235_000, child: 150_000, infant: 30_000 } }],
+    departures: [
+      { date: '2027-01-12', returnDate: '2027-01-26', capacity: 40, held: 0, sold: 10, hotelDistanceM: 600, includes: everything, prices: { quad: 185_000, triple: 205_000, double: 235_000, child: 150_000, infant: 30_000 } },
+      { date: '2027-04-10', returnDate: '2027-04-24', capacity: 40, held: 0, sold: 40, hotelDistanceM: 600, includes: everything, prices: { quad: 185_000, triple: 205_000, double: 235_000, child: 150_000, infant: 30_000 } },
+    ],
   },
   {
     slug: 'umrah-ramadan',
     title: 'Ramadan Umrah (sample)',
     lengthDays: 15,
-    departures: [{ date: '2027-02-24', returnDate: '2027-03-11', capacity: 30, held: 2, sold: 0, prices: { quad: 210_000, triple: 235_000, double: 265_000, child: 170_000, infant: 30_000 } }],
+    departures: [{ date: '2027-02-24', returnDate: '2027-03-11', capacity: 30, held: 2, sold: 0, hotelDistanceM: 300, includes: everything, prices: { quad: 210_000, triple: 235_000, double: 265_000, child: 170_000, infant: 30_000 } }],
   },
   {
     slug: 'umrah-economy',
     title: 'Economy Umrah (sample)',
     lengthDays: 10,
-    departures: [{ date: '2027-03-20', returnDate: '2027-03-30', capacity: 25, held: 1, sold: 0, prices: { quad: 150_000, triple: 165_000, double: 190_000, child: 120_000, infant: 25_000 } }],
+    departures: [{ date: '2027-03-20', returnDate: '2027-03-30', capacity: 25, held: 1, sold: 0, hotelDistanceM: 900, includes: ['visa', 'flights', 'hotels', 'transport'], prices: { quad: 150_000, triple: 165_000, double: 190_000, child: 120_000, infant: 25_000 } }],
   },
 ] as const;
 
@@ -70,6 +78,13 @@ export type SampleBooking = {
 const trav = (name: string, o: Partial<Traveler> = {}): Traveler => ({ name, passport: 'ok', docs: 'verified', ...o });
 const fresh = (name: string): Traveler => ({ name, passport: 'missing', docs: 'missing' });
 const phone = (n: number) => `+2519100${String(n).padStart(5, '0')}`;
+
+/** Payments recorded and still waiting for someone else to verify them (the Payments area's queue). Invented, like everything here. */
+export const samplePendingPayments = [
+  { reference: 'JB-26-512377', birr: 80_000, method: 'bank_transfer', channel: 'CBE', payer: 'Hawa Usman', transactionRef: 'SAMPLE-FT26331A1', by: 'hanan', ago: 95 },
+  { reference: 'JB-26-529131', birr: 50_000, method: 'mobile_money', channel: 'Telebirr', payer: 'Zeynu Ali', transactionRef: 'SAMPLE-TB26331B2', by: 'yusuf', ago: 40 },
+  { reference: 'JB-26-466640', birr: 12_500.5, method: 'cash', channel: 'Office', payer: 'Nuredin Shifa', transactionRef: 'SAMPLE-CASH-0007', by: 'hanan', ago: 15 },
+] as const;
 
 export const sampleBookings: SampleBooking[] = [
   {

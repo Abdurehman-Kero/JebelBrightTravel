@@ -1,17 +1,20 @@
-import { ClipboardList, Inbox, LayoutDashboard, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { NavItem } from "./NavItem";
+import { bottomBarKeys, navGroups } from "./nav";
 
 /**
- * Phones: the four places staff use all day, in the thumb's reach. "More" opens the Menu page with everything else and
- * the language choice. The sidebar takes over from `lg`.
+ * Phones: the places staff use all day (`bottomBarKeys`, the same for every role), in the thumb's reach. "More" opens the
+ * Menu page with everything else for the signed-in role and the language choice. The sidebar takes over from `lg`.
  */
 export function BottomNav({ t, inboxCount }: { t: Dictionary; inboxCount: number }) {
+  const all = navGroups.flatMap((group) => group.items);
   const items = [
-    { href: "/", label: t.nav.today, Icon: LayoutDashboard },
-    { href: "/inbox", label: t.nav.inbox, Icon: Inbox, badge: inboxCount },
-    { href: "/bookings", label: t.nav.bookings, Icon: ClipboardList },
-    { href: "/menu", label: t.nav.more, Icon: Menu },
+    ...bottomBarKeys.map((key) => {
+      const { href, Icon } = all.find((item) => item.key === key)!;
+      return { href, label: t.nav[key], Icon, badge: key === "inbox" ? inboxCount : 0 };
+    }),
+    { href: "/menu", label: t.nav.more, Icon: Menu, badge: 0 },
   ];
   return (
     <nav aria-label={t.nav.quick} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">

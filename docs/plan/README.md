@@ -19,7 +19,7 @@ Jebel Bright Travel Agency (Addis Ababa) focuses on Umrah and Hajj. It also sell
 | 1 | [Business and services](01-business.md) | What the agency sells, to whom, and how each service is sold |
 | 2 | [Brand and UX](02-brand-and-ux.md) | Colors, fonts, logo use, which supplied files to use, UX rules |
 | 3 | [Website](03-website.md) | Pages, request flows, tracking, languages |
-| 4 | [Staff Portal](04-staff-portal.md) | Modules, screens, roles, daily workflows |
+| 4 | [Staff Portal](04-staff-portal.md) | Modules, screens, the two roles (CEO and staff), daily workflows |
 | 5 | [Architecture](05-architecture.md) | Apps, data model, integrations, security, speed budgets |
 | 6 | [Roadmap](06-roadmap.md) | Milestones, what we need from the owner, risks |
 | 7 | [Questions and answers](07-questions.md) | Every question with the agreed answer |
@@ -41,6 +41,7 @@ The owner's brand files (selected) are in [docs/brand/](../brand/).
 | D9 | Hajj starts as **information + pre-registration**, until the agency's Hajj process is confirmed. | Agreed |
 | D10 | No live airline seat search at launch; staff send fares. | Agreed |
 | D11 | Order: designed mockups for the owner first, then data, website, requests, Staff Portal, operations, editing, launch. | Agreed |
+| D12 | **Two account types only:** the CEO (everything, adds people and chooses what each can open) and staff (the daily work, plus the areas the CEO switches on: customers and Umrah & Hajj by default; payments, website and reports on request). New people choose their own password through a link emailed to them. No authenticator app or codes: sign-in is email and password. Visas and tickets are views of the bookings, not separate screens. | Agreed |
 
 ## Information still needed from the owner
 

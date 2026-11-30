@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, Pencil, Phone } from "lucide-react";
-import { siTelegram, siWhatsapp } from "simple-icons";
+import { ArrowLeft, ArrowRight, CircleCheck, LoaderCircle, Pencil, Phone } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fmt } from "@/i18n/format";
-import { BrandIcon } from "@/components/ui/icons";
 import { isValidPhone } from "./phone";
 import { btn, flipRtl } from "@/components/ui/styles";
 
@@ -19,7 +17,8 @@ type Props = {
   /** Example text per service, shown as the placeholder of the details field. */
   examples: Record<string, string>;
   defaultLanguage: string;
-  contact: { whatsapp: string; telegram: string; tel: string };
+  /** The main phone number, for "call us instead". */
+  contact: { tel: string };
 };
 
 const subscribeNever = () => () => {};
@@ -51,9 +50,9 @@ function Field({ id, title, help, error, children }: { id: string; title: string
 }
 
 /**
- * Request page, M1 preview: a short three-step form (what you need, how to reach you, review). Nothing is stored
- * yet: the last step hands the finished message to WhatsApp or Telegram, until the request API (milestone M4)
- * exists. The hero search bar and the service cards open this page with ?service= and ?details= filled in.
+ * The request form: a short three-step form (what you need, how to reach you, review). The last step sends the request to our own API
+ * (`/api/requests`), where it becomes a request in the Staff Portal's Inbox, and shows the visitor its reference number; nothing goes through
+ * WhatsApp or Telegram. The hero search bar and the service cards open this page with ?service= and ?details= filled in.
  */
 export function RequestForm({ t, services, languages, examples, defaultLanguage, contact }: Props) {
   const query = useQuery();
@@ -73,24 +72,20 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
   const [email, setEmail] = useState("");
   const [language, setLanguage] = useState(defaultLanguage);
   const [time, setTime] = useState("any");
+  // How the visitor would like us to reach them: a call, WhatsApp or Telegram (the Staff Portal shows it on the request).
+  const [via, setVia] = useState<"call" | "whatsapp" | "telegram">("call");
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [reference, setReference] = useState("");
+  const [problem, setProblem] = useState<string>();
+  // A box no person sees: programs that fill every box fill it, and their request is quietly dropped by the API.
+  const [trap, setTrap] = useState("");
 
   const serviceValue = service ?? prefill.service;
   const detailsValue = details ?? prefill.details;
   const labelOf = (list: Option[], value: string) => list.find((o) => o.value === value)?.label ?? value;
   const timeOptions: Option[] = (Object.keys(t.times) as (keyof T["times"])[]).map((k) => ({ value: k, label: t.times[k] }));
-
-  const message = fmt(t.message, {
-    service: labelOf(services, serviceValue),
-    details: detailsValue.trim(),
-    name: name.trim(),
-    phone: phone.trim(),
-    time: labelOf(timeOptions, time),
-    language: labelOf(languages, language),
-  });
 
   const validate = (): Record<string, string> => {
     const e: Record<string, string> = {};
@@ -116,21 +111,33 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
     return true;
   };
 
-  const sendWhatsApp = (event: FormEvent) => {
-    if (!goNext(event)) return;
-    window.open(`${contact.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    setSent(true);
-  };
-  const sendTelegram = async (event: FormEvent) => {
-    if (!goNext(event)) return;
+  /** Sends the request to our own API: it becomes a request in the Staff Portal's Inbox and the visitor gets its reference number. */
+  const send = async () => {
+    setStatus("sending");
+    setProblem(undefined);
     try {
-      await navigator.clipboard.writeText(message); // Telegram's chat link cannot carry text
-      setCopied(true);
+      const response = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ service: serviceValue, details: detailsValue.trim(), name: name.trim(), phone: phone.trim(), email: email.trim(), language, callTime: time, preferred: via, consent, website: trap }),
+      });
+      if (response.ok) {
+        const data = (await response.json()) as { reference?: string };
+        setReference(data.reference ?? "");
+        setStatus("done");
+        return;
+      }
+      setProblem(response.status === 429 ? t.errors.tooMany : response.status === 400 ? t.errors.invalid : t.errors.server);
     } catch {
-      setCopied(false);
+      setProblem(t.errors.network);
     }
-    window.open(contact.telegram, "_blank", "noopener,noreferrer");
-    setSent(true);
+    setStatus("idle");
+  };
+
+  const submit = (event: FormEvent) => {
+    const last = step === 3;
+    if (status === "sending" || !goNext(event) || !last) return;
+    void send();
   };
 
   const bar = (n: number) => (n < step ? "bg-sky" : n === step ? "bg-sky/60" : "bg-line");
@@ -149,8 +156,31 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
     </div>
   );
 
+  if (status === "done") {
+    return (
+      <div role="status" className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+        <CircleCheck className="size-12 text-success" aria-hidden="true" />
+        <h2 className="mt-4 text-2xl font-bold text-navy">{t.doneTitle}</h2>
+        <p className="mt-2 text-lg text-ink-muted">{t.doneText}</p>
+        {reference && (
+          <div className="mt-6 rounded-2xl bg-surface px-5 py-4 ring-1 ring-line">
+            <p className="text-sm text-ink-muted">{t.doneReference}</p>
+            <p dir="ltr" className="mt-1 text-start text-2xl font-bold tracking-wide text-navy">
+              {reference}
+            </p>
+          </div>
+        )}
+        <a href={`tel:${contact.tel}`} className="mt-6 inline-flex items-center gap-2 font-semibold text-sky-700 hover:text-navy">
+          <Phone className="size-4" aria-hidden="true" />
+          {t.call}
+        </a>
+      </div>
+    );
+  }
+
   return (
-    <form noValidate onSubmit={goNext} className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+    <form noValidate onSubmit={submit} className="relative rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} className="sr-only" />
       <p className="text-sm font-semibold text-sky-700">{fmt(t.stepLabel, { n: step, total: 3 })}</p>
       <ol className="mt-3 grid grid-cols-3 gap-2" aria-label={t.steps.need + " / " + t.steps.contact + " / " + t.steps.review}>
         {([1, 2, 3] as const).map((n) => (
@@ -197,6 +227,17 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
             <Field id="rq-phone" title={t.phone} help={t.phoneHelp} error={errors.phone}>
               <input {...invalid("phone")} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className={`${field} text-start`} />
             </Field>
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold text-navy sm:text-base">{t.via}</legend>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {(["call", "whatsapp", "telegram"] as const).map((value) => (
+                  <label key={value} className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-semibold ring-1 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-sky-700 sm:text-base ${via === value ? "bg-navy text-white ring-navy" : "bg-white text-navy ring-line hover:ring-sky"}`}>
+                    <input type="radio" name="via" value={value} checked={via === value} onChange={() => setVia(value)} className="sr-only" />
+                    {t.vias[value]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <Field id="rq-email" title={t.email}>
               <input id="rq-email" type="email" autoComplete="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${field} text-start`} />
             </Field>
@@ -226,21 +267,16 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
         {step === 3 && (
           <>
             <div>
-              <h2 className="text-xl font-bold text-navy">{sent ? t.sentTitle : t.reviewTitle}</h2>
-              <p className="mt-1 text-ink-muted">{sent ? t.sentText : t.reviewHelp}</p>
+              <h2 className="text-xl font-bold text-navy">{t.reviewTitle}</h2>
+              <p className="mt-1 text-ink-muted">{t.reviewHelp}</p>
             </div>
-            {sent && copied && (
-              <p role="status" className="flex items-center gap-2 rounded-xl bg-success-50 px-4 py-3 text-sm font-semibold text-success">
-                <Check className="size-4 shrink-0" aria-hidden="true" />
-                {t.copied}
-              </p>
-            )}
             <dl className="divide-y divide-line rounded-2xl bg-surface px-4 ring-1 ring-line">
               {row(t.service, labelOf(services, serviceValue), 1)}
               {row(t.details, detailsValue.trim(), 1)}
               {row(t.name, name.trim(), 2)}
               {row(t.phone, phone.trim(), 2)}
               {email.trim() && row(t.email, email.trim(), 2)}
+              {row(t.via, t.vias[via], 2)}
               {row(t.language, labelOf(languages, language), 2)}
               {row(t.time, labelOf(timeOptions, time), 2)}
             </dl>
@@ -255,16 +291,11 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
                 </p>
               )}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <button type="button" onClick={sendWhatsApp} className={`${btn("primary", "lg")} rounded-full`}>
-                <BrandIcon icon={siWhatsapp} className="size-5" />
-                {t.whatsapp}
-              </button>
-              <button type="button" onClick={sendTelegram} className={`${btn("outline", "lg")} rounded-full`}>
-                <BrandIcon icon={siTelegram} className="size-5 text-[#229ED9]" />
-                {t.telegram}
-              </button>
-            </div>
+            {problem && (
+              <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                {problem}
+              </p>
+            )}
             <a href={`tel:${contact.tel}`} className="inline-flex items-center gap-2 font-semibold text-sky-700 hover:text-navy">
               <Phone className="size-4" aria-hidden="true" />
               {t.call}
@@ -283,10 +314,15 @@ export function RequestForm({ t, services, languages, examples, defaultLanguage,
         ) : (
           <span />
         )}
-        {step < 3 && (
+        {step < 3 ? (
           <button type="submit" className={`${btn("primary", "lg")} rounded-full`}>
             {t.next}
             <ArrowRight className={`size-5 ${flipRtl}`} aria-hidden="true" />
+          </button>
+        ) : (
+          <button type="submit" disabled={status === "sending"} className={`${btn("accent", "lg")} rounded-full disabled:opacity-70`}>
+            {status === "sending" && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+            {status === "sending" ? t.sending : t.send}
           </button>
         )}
       </div>

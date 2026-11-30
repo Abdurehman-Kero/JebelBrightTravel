@@ -12,5 +12,9 @@ export default defineConfig({
     // The API is started with this database, and the tests that empty tables run one file at a time.
     env: { DATABASE_URL: testDatabaseUrl() },
     fileParallelism: false,
+    // These tests hash passwords and go through real sign-ins, which can take several seconds on a busy machine: the default of
+    // 5 seconds made one of them fail now and then although nothing was wrong.
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
   },
 });

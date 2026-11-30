@@ -3,6 +3,8 @@ import { BadgeCheck, Bell, BedDouble, CarFront, ClipboardList, Clock, Compass, F
 import type { HeroSlideId } from "@/content/hero-slides";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getFaq, type FaqTopic } from "@/lib/content";
+import { faqItems } from "@/lib/faq";
 import { plain } from "@/components/ui/Accent";
 import { ClosingStrip, DocumentsAndPrice } from "@/components/umrah/UmrahSections";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
@@ -29,6 +31,9 @@ const config: Record<ServiceId, Config> = {
   hotels: { nav: "hotelsTransport", requestService: "hotels", slides: ["hotels", "hajj", "umrah", "visa"], icons: [BedDouble, MapPin, Clock, CarFront] },
   visas: { nav: "visas", requestService: "visas", slides: ["visa", "flights", "umrah", "hotels"], icons: [Stamp, Globe, FileCheck, Bell] },
 };
+
+/** The topic of the Staff Portal's questions and answers that each of these pages shows. */
+const faqTopic: Record<ServiceId, FaqTopic> = { hajj: "hajj", flights: "flight", visas: "visa", hotels: "hotel" };
 
 export async function serviceMetadata(id: ServiceId): Promise<Metadata> {
   const { locale, t } = await getDictionary();
@@ -95,7 +100,7 @@ export async function ServicePage({ id }: { id: ServiceId }) {
       <Steps title={shared.stepsTitle} items={page.steps} />
       {extras.node}
       <DocumentsAndPrice docs={{ title: shared.docsTitle, subtitle: shared.docsSubtitle, items: page.docs }} price={shared.price} />
-      <FaqList title={shared.faqTitle} items={[...page.faq, ...extras.faq]} />
+      <FaqList title={shared.faqTitle} items={faqItems(await getFaq(), [faqTopic[id]], locale, [...page.faq, ...extras.faq])} />
       {(id === "hajj" || id === "hotels") && <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={id === "hajj" ? ["hajj", "umrah"] : ["hotels", "umrah"]} tone="surface" />}
       <ClosingStrip t={t.umrah.cta} common={t.common} requestHref={requestHref} />
     </>

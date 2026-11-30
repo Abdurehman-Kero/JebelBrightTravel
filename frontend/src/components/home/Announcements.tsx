@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { sampleAnnouncements, type Announcement } from "@/content/home-sample";
+import { getPosters, pickText, type Poster as PosterItem } from "@/lib/content";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fmt } from "@/i18n/format";
 import { LetterheadTop } from "@/components/brand/Letterhead";
-import { SampleBadge } from "@/components/ui/SampleBadge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { btn, flipRtl } from "@/components/ui/styles";
 
@@ -21,20 +20,17 @@ type Props = {
   locale: Locale;
 };
 
-function Poster({ item, title, href, open, sample }: { item: Announcement; title: string; href: string; open: string; sample: string }) {
+function Poster({ item, title, href, open }: { item: PosterItem; title: string; href: string; open: string }) {
+  const outside = /^https?:\/\//i.test(href);
   return (
     <li className="shrink-0">
       <Link
         href={href}
+        {...(outside ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         aria-label={fmt(open, { title })}
         className="group relative block h-[19rem] overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-pop hover:ring-sky sm:h-[23rem] lg:h-[26rem]"
       >
         <Image src={item.image} alt="" sizes="(min-width: 1024px) 360px, 300px" className="h-full w-auto max-w-none" />
-        {item.sample && (
-          <span className="absolute start-3 top-3">
-            <SampleBadge label={sample} tone="dark" />
-          </span>
-        )}
       </Link>
     </li>
   );
@@ -42,19 +38,19 @@ function Poster({ item, title, href, open, sample }: { item: Announcement; title
 
 /**
  * Announcements from the office: poster graphics that glide slowly past, like the agency's printed rounds.
- * Staff will upload them in the Staff Portal; today they are the owner's sample posters. Framed like the trip
+ * Staff upload them in the Staff Portal (Website > Announcements): the poster, a title per language, the service, an
+ * optional link and the dates it is shown between. With none, the section is left out. Framed like the trip
  * videos: a light page with the letterhead's top corner. All motion is CSS (no scroll or timer code): the strip
  * stops while the pointer rests on it or a poster has keyboard focus, and for visitors who prefer reduced
  * motion it becomes an ordinary swipeable row.
  */
-export function Announcements({ t, common, locale }: Props) {
-  const items = sampleAnnouncements;
+export async function Announcements({ t, locale }: Props) {
+  const items = await getPosters();
   if (items.length === 0) return null;
 
   // One copy of the list, repeated until it is wide enough; the track holds two copies and moves by exactly one.
   const copy = Array.from({ length: Math.ceil(MIN_PER_COPY / items.length) }, () => items).flat();
   const seconds = copy.length * SECONDS_PER_POSTER;
-  const titles: Record<Announcement["id"], string> = t.items;
 
   const list = (hidden: boolean) => (
     <ul
@@ -66,10 +62,9 @@ export function Announcements({ t, common, locale }: Props) {
         <Poster
           key={`${item.id}-${i}`}
           item={item}
-          title={titles[item.id]}
-          href={`/${locale}/request?service=${item.service}`}
+          title={pickText(item.title, locale)}
+          href={item.linkUrl ?? `/${locale}/request?service=${item.service}`}
           open={t.open}
-          sample={common.sample}
         />
       ))}
     </ul>

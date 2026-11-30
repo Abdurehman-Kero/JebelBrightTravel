@@ -1,4 +1,6 @@
-import { getDictionary } from "@/i18n/dictionaries";
+import { getFaq } from "@/lib/content";
+import { getPageDictionary } from "@/lib/page-dictionary";
+import { faqItems } from "@/lib/faq";
 import { About } from "@/components/home/About";
 import { Announcements } from "@/components/home/Announcements";
 import { Departures } from "@/components/home/Departures";
@@ -14,7 +16,9 @@ import { HowItWorks, WhyUs } from "@/components/home/TrustAndSteps";
 // Home page. Order follows how visitors decide: what do you offer → what is new (announcements) → show me (videos) →
 // when can I go → can I trust you → how does it work → help.
 export default async function HomePage() {
-  const { locale, t } = await getDictionary();
+  const { locale, t } = await getPageDictionary(); // the dictionary with the texts staff wrote (About, why us, how it works) put in
+  // The first five general questions (written in the Staff Portal; the dictionaries' own five only if the API cannot be reached).
+  const homeFaq = faqItems(await getFaq(), ["general"], locale, Object.values(t.faq.items)).slice(0, 5);
   return (
     <>
       <Hero t={t} locale={locale} />
@@ -28,7 +32,7 @@ export default async function HomePage() {
       <About t={t.about} pilgrimAlt={t.hero.imageAlt} locale={locale} />
       <Tours t={t.tours} common={t.common} locale={locale} />
       <TravelerStories t={t.testimonials} common={t.common} videos={t.videos} locale={locale} />
-      <FaqPreview t={t.faq} locale={locale} />
+      <FaqPreview t={t.faq} locale={locale} items={homeFaq} />
       <ContactSection t={t.contact} common={t.common} />
     </>
   );

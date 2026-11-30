@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import logo from "@/assets/brand/logo.png";
 import { agency } from "@/content/agency";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getContact } from "@/lib/contact";
 import { LetterheadBottom, LetterheadTop } from "@/components/brand/Letterhead";
 import { ChatLinks } from "@/components/site/ChatLinks";
 import { Accent } from "@/components/ui/Accent";
@@ -12,6 +13,7 @@ import { btn, flipRtl } from "@/components/ui/styles";
 // Pages that are not built yet land here. Styled like the owner's letterhead, and offering help right away.
 export default async function NotFound() {
   const { locale, t } = await getDictionary();
+  const { mainPhone } = await getContact();
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden bg-white">
       <LetterheadTop className={`pointer-events-none absolute end-0 top-0 h-auto w-[90%] sm:w-[60%] ${flipRtl}`} />
@@ -25,7 +27,7 @@ export default async function NotFound() {
           </h1>
           <p className="mt-3 text-lg text-ink-muted">{t.notFound.text}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <a href={`tel:${agency.mainPhone.tel}`} className={btn("primary")}>
+            <a href={`tel:${mainPhone.tel}`} className={btn("primary")}>
               <Phone className="size-4" aria-hidden="true" />
               {t.common.callUs}
             </a>

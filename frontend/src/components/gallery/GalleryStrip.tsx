@@ -1,19 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { galleryPhotos, type GalleryCategory } from "@/content/gallery";
+import { getGallery, pickText, type GalleryCategory } from "@/lib/content";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { SampleBadge } from "@/components/ui/SampleBadge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { btn, flipRtl } from "@/components/ui/styles";
 
 /**
  * A short row of gallery photos with a link to the whole gallery (home page, and the Umrah, Hajj and Tours pages).
  * Pass the categories that fit the page; other photos fill the row when there are not enough. Server component: plain links.
+ * The photos are the published ones of the Staff Portal's Website > Gallery; with none, the section is left out.
  */
-export function GalleryStrip({ t, common, locale, prefer = [], tone = "white" }: { t: Dictionary["galleryPage"]; common: Dictionary["common"]; locale: Locale; prefer?: GalleryCategory[]; tone?: "white" | "surface" }) {
-  const ranked = [...galleryPhotos].sort((a, b) => Number(prefer.includes(b.category)) - Number(prefer.includes(a.category)));
+export async function GalleryStrip({ t, locale, prefer = [], tone = "white" }: { t: Dictionary["galleryPage"]; common?: Dictionary["common"]; locale: Locale; prefer?: GalleryCategory[]; tone?: "white" | "surface" }) {
+  const all = await getGallery();
+  if (all.length === 0) return null;
+  const ranked = [...all].sort((a, b) => Number(prefer.includes(b.category)) - Number(prefer.includes(a.category)));
   const photos = ranked.slice(0, 6);
   const p = t.preview;
   return (
@@ -37,7 +39,7 @@ export function GalleryStrip({ t, common, locale, prefer = [], tone = "white" }:
               <Link href={`/${locale}/gallery#photos`} className="group relative block h-full overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-line">
                 <Image
                   src={photo.image}
-                  alt={t.items[photo.id]}
+                  alt={pickText(photo.caption, locale)}
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 33vw, 100vw" : "(min-width: 1024px) 17vw, (min-width: 768px) 33vw, 50vw"}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -47,10 +49,6 @@ export function GalleryStrip({ t, common, locale, prefer = [], tone = "white" }:
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex items-center gap-2 text-sm text-ink-muted">
-          <SampleBadge label={common.sample} />
-          {t.sampleNote}
-        </p>
       </div>
     </section>
   );

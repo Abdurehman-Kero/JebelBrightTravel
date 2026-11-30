@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Headset, PlayCircle } from "lucide-react";
 import { flipRtl } from "@/components/ui/styles";
 import { HeroProgress } from "./HeroProgress";
-import { HeroSearch } from "./HeroSearch";
 import { useReducedMotion, useSaveData } from "./motion-prefs";
 
 export type SlideView = {
@@ -14,20 +13,15 @@ export type SlideView = {
   image: StaticImageData;
   position: string;
   href: string;
-  service: string;
   label: string;
   word: string;
   caption: string;
-  example: string;
 };
 
 type Labels = {
   eyebrow: string;
   titleBefore: string;
   titleAfter: string;
-  service: string;
-  details: string;
-  getPrice: string;
   hint: string;
   watch: string;
   popularLabel: string;
@@ -37,9 +31,7 @@ type Labels = {
 type Props = {
   slides: SlideView[];
   labels: Labels;
-  options: { value: string; label: string }[];
   chips: { href: string; label: string }[];
-  requestAction: string;
   slideMs: number;
 };
 
@@ -61,26 +53,21 @@ const caps = "caps text-xs font-semibold sm:text-sm";
  * The hero: one slide per main service, photographed in Makkah and Madinah, with the text placed directly
  * on the photo. Timing comes from the CSS progress animation itself (onAnimationEnd), so pausing freezes the
  * bar and the slideshow in exactly the same place, and no JavaScript timer runs. Rotation stops for reduced
- * motion, data saver, a hidden tab, when the hero is off screen, and while the visitor is using the search bar.
+ * motion, data saver, a hidden tab, and when the hero is off screen.
  */
-export function HeroSlideshow({ slides, labels, options, chips, requestAction, slideMs }: Props) {
+export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
   const [index, setIndex] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [changed, setChanged] = useState(false);
-  // True while focus is inside the search bar, so the page never changes under someone who is typing.
-  const [typing, setTyping] = useState(false);
   const [visible, setVisible] = useState(true);
   const [warm, setWarm] = useState(false);
-  const [service, setService] = useState<string | null>(null);
-  const [details, setDetails] = useState("");
   const reduceMotion = useReducedMotion();
   const saveData = useSaveData();
   const sectionRef = useRef<HTMLElement>(null);
   const fadeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const auto = !reduceMotion && !saveData;
-  const running = auto && !typing && visible;
-  const slide = slides[index];
+  const running = auto && visible;
   const next = (index + 1) % slides.length;
 
   useEffect(() => {
@@ -169,7 +156,7 @@ export function HeroSlideshow({ slides, labels, options, chips, requestAction, s
           keeps the content centred in the part of the screen above them. */}
       <div className="hero-inner page-container relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center pb-[calc(var(--action-bar-h)+4rem)] pt-6 sm:pt-12 lg:min-h-[min(calc(100svh-var(--header-h)),56rem)] lg:pb-24 lg:pt-14">
         {/* Phones and tablets: story-style progress at the top, clear of the floating buttons at the bottom. */}
-        <div className="mb-6 sm:mb-8 lg:hidden">{progress()}</div>
+        <div className="mb-4 sm:mb-8 lg:hidden">{progress()}</div>
 
         {/* Text on the start side, on the same left edge as the logo and the search bar. */}
         <div className="max-w-2xl">
@@ -178,7 +165,7 @@ export function HeroSlideshow({ slides, labels, options, chips, requestAction, s
               {labels.eyebrow}
             </p>
 
-          <h1 id="hero-title" className={`mt-6 text-[clamp(2.35rem,10vw,4.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] sm:mt-7 ${shade}`}>
+          <h1 id="hero-title" className={`mt-4 text-[clamp(2.35rem,10vw,4.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] sm:mt-7 ${shade}`}>
             {labels.titleBefore && <>{labels.titleBefore} </>}
             <span className="inline-grid align-top">
               {slides.map((s, i) => (
@@ -198,7 +185,7 @@ export function HeroSlideshow({ slides, labels, options, chips, requestAction, s
             {labels.titleAfter && <span className="block">{labels.titleAfter}</span>}
           </h1>
 
-          <p className={`mt-5 grid max-w-xl text-lg font-normal leading-relaxed text-white/90 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
+          <p className={`mt-4 grid max-w-xl text-lg font-normal leading-relaxed text-white/90 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
             {slides.map((s, i) => (
               <span key={`cap-${role(i)}-${i}`} aria-hidden={role(i) === "in" ? undefined : "true"} className={`[grid-area:1/1] ${fade(i, "animate-fade-up")}`}>
                 {s.caption}
@@ -206,7 +193,7 @@ export function HeroSlideshow({ slides, labels, options, chips, requestAction, s
             ))}
           </p>
 
-          <p className={`${caps} mt-7 flex flex-wrap font-medium items-center gap-x-7 gap-y-2.5 text-white/85 sm:mt-9 ${shade}`}>
+          <p className={`${caps} mt-5 flex flex-wrap font-medium items-center gap-x-7 gap-y-2 text-white/85 sm:mt-9 sm:gap-y-2.5 ${shade}`}>
             <span className="inline-flex items-center gap-2">
               <Headset className="size-4 shrink-0 text-sky" aria-hidden="true" />
               {labels.hint}
@@ -218,27 +205,9 @@ export function HeroSlideshow({ slides, labels, options, chips, requestAction, s
           </p>
         </div>
 
-        {/* The request bar spans the full width, with the popular shortcuts below it. The slideshow waits while
-            someone is using it (focus bubbles up to this wrapper). */}
-        <div onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} className="mt-7 sm:mt-10">
-        <HeroSearch
-          action={requestAction}
-          options={options}
-          service={service ?? slide.service}
-          onService={setService}
-          details={details}
-          onDetails={setDetails}
-          examples={slides.map((s) => s.example)}
-          index={index}
-          prev={prev}
-          changed={changed}
-          labels={{ service: labels.service, details: labels.details, submit: labels.getPrice }}
-        />
-        </div>
-
-        {/* Popular shortcuts on the start side; on wide screens the slide timer sits on the end side, level
-            with them. Phones skip the shortcuts (the service picker above and the services grid cover them). */}
-        <div className="mt-7 hidden items-end justify-between gap-10 sm:flex">
+        {/* Popular shortcuts on the start side, on every screen (they are the hero's way into the services); on wide
+            screens the slide timer sits on the end side, level with them. */}
+        <div className="mt-7 flex items-end justify-between gap-10 sm:mt-10">
           <div>
             <p className={`${caps} font-medium text-white/70 ${shade}`}>{labels.popularLabel}</p>
             <ul className="mt-3 flex flex-wrap gap-2.5">

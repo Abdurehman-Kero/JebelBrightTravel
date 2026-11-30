@@ -12,7 +12,12 @@ const securityHeaders = [
 
 // Where the API runs, as seen from this server. Pictures that staff upload are stored by the API and shown on this site's own
 // address (`/media/<key>`), so no picture ever comes from another website; the same address is used by `src/lib/content.ts`.
-const apiOrigin = process.env.API_ORIGIN ?? "http://127.0.0.1:4000";
+const apiOrigin = (process.env.API_ORIGIN ?? "http://127.0.0.1:4000").replace(/\/+$/, "");
+
+// On Vercel a missing address would silently fall back to the development one and ship a site with no content: stop the build instead.
+if (process.env.VERCEL && (!process.env.API_ORIGIN || !process.env.SITE_URL)) {
+  throw new Error("API_ORIGIN and SITE_URL must be set in the Vercel project's Environment Variables (see docs/deploy-beta.md).");
+}
 
 const nextConfig: NextConfig = {
   // Static shell (Partial Prerendering) served from the CDN; data is cached with `use cache`.

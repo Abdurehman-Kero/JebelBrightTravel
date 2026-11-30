@@ -7,46 +7,52 @@ Names used below: API `https://jebel-api.onrender.com`, site `https://jebel-site
 ## 0. Put the code on GitHub
 Push the whole repository (the three apps are one repo). `.env` files are ignored by git; never commit them.
 
-## 1. Database (Neon, free, does not expire)
-1. neon.tech > new project > copy the **connection string** (it ends with `?sslmode=require`). This is `DATABASE_URL`.
-2. (Render's own free Postgres works too, but it is deleted after 30 days.)
+## 1. Database and files (Neon, free, does not expire)
+One Neon project holds the database and the two file buckets (`photos`, `documents`, declared in `neon.ts`). From the repo folder, signed in with `neon login`: `neon deploy` creates the buckets and writes the values into `.env.local` (git-ignored; never commit it). From it you need `DATABASE_URL` (the pooled one, host contains `-pooler`), `DATABASE_URL_UNPOOLED`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3` and `AWS_REGION`.
 
 ## 2. API on Render
-New > **Web Service** > your repo. Runtime **Node**, plan **Free**, root directory empty (repo root).
+New > **Web Service** > your repo. Runtime **Node**, plan **Free**, **Root Directory empty** (the repo root; with `backend` the build fails with "Missing script: build:shared").
 
 | Setting | Value |
 |---|---|
-| Build command | `npm install --include=dev && npm run build:shared && npm run build -w backend && npm run db:deploy` |
+| Build command | `npm install --include=dev && npm run build:shared && npm run build -w backend && DATABASE_URL=$DATABASE_URL_UNPOOLED npm run db:deploy` |
 | Start command | `npm run start:prod -w backend` |
 | Health check path | `/api/health` |
 
 `db:deploy` creates all tables on every deploy (safe to repeat).
 
-**Environment variables (Render > Environment):**
+**Environment variables (Render > Environment).** Every one of them is needed; a missing one stops the server with a "✖ ..." line in the log naming it (`HOST` missing shows as "No open ports detected"):
 ```
 NODE_VERSION=22
 NODE_ENV=production
 HOST=0.0.0.0
-DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=require
+DATABASE_URL=<DATABASE_URL from .env.local, the pooled one>
+DATABASE_URL_UNPOOLED=<DATABASE_URL_UNPOOLED from .env.local>
 CORS_ORIGINS=https://jebel-site.vercel.app
 STAFF_ORIGINS=https://jebel-staff.vercel.app
 STAFF_PORTAL_URL=https://jebel-staff.vercel.app
 FRONTEND_URL=https://jebel-site.vercel.app
 REVALIDATE_SECRET=<a long random value, at least 16 characters>
-STORAGE_DRIVER=local
-STORAGE_ROOT=/tmp/jebel-storage
 AUTH_COOKIE_SECURE=true
+STORAGE_DRIVER=s3
+S3_BUCKET=photos
+S3_PRIVATE_BUCKET=documents
+S3_REGION=us-east-2
+S3_ENDPOINT=<AWS_ENDPOINT_URL_S3 from .env.local, starting with https://>
+AWS_ACCESS_KEY_ID=<from .env.local>
+AWS_SECRET_ACCESS_KEY=<from .env.local>
 ```
-Render sets `PORT` itself. Optional: `SMTP_URL`, `MAIL_FROM`, `REQUEST_NOTIFY_EMAILS` (emails; without them nothing is emailed and the Inbox still gets every request).
+Render sets `PORT` itself. No quotes, no spaces, no trailing `/` on any address. Optional: `SMTP_URL`, `MAIL_FROM`, `REQUEST_NOTIFY_EMAILS` (emails; without them nothing is emailed and the Inbox still gets every request).
 
-On the free plan the server has **no disk**: pictures and documents uploaded in the portal are lost when it restarts or redeploys. Fine for a beta. For permanent files use a free Cloudflare R2 account with two buckets and set `STORAGE_DRIVER=s3`, `S3_BUCKET`, `S3_PRIVATE_BUCKET` (a different one), `S3_REGION=auto`, `S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
+Pictures and documents live in the Neon buckets, so they survive restarts and redeploys. Check: `https://jebel-api.onrender.com/api/health/ready` shows `{"status":"ok","database":"up"}`.
 
 Free Render servers sleep after 15 minutes without a visit: the first request after that takes about a minute. Open `https://jebel-api.onrender.com/api/health` before a demo.
 
 ## 3. Fill the database (once, from your computer)
-PowerShell, in the repo folder (use the same `DATABASE_URL` as above):
+PowerShell, in the repo folder, with the **direct** address from `.env.local`. `NODE_ENV=development` is needed: in production mode the seed adds no sample accounts. Run it before step 4, because the website's build reads this content from the API.
 ```
-$env:DATABASE_URL="postgresql://USER:PASSWORD@HOST/DB?sslmode=require"
+$env:NODE_ENV="development"
+$env:DATABASE_URL="<DATABASE_URL_UNPOOLED from .env.local>"
 npm install
 npm run db:seed -- --no-pictures
 ```
@@ -58,10 +64,10 @@ This adds the reference data (services, FAQ, Umrah levels, page texts) and the b
 | `hanan@example.test` (Staff) | `jebel-dev-password` | customers, Umrah & Hajj, Website |
 | `selam@example.test` (Staff) | `jebel-dev-password` | same, and Payments |
 
-Everyone who knows the address can sign in with these: share the beta link only with testers, and use **Change password** after the first sign-in. For the real launch skip this step and make the real manager with `npm run staff -- create --email you@example.com --name "Your Name" --role admin` (same `DATABASE_URL`).
+Everyone who knows the address can sign in with these: share the beta link only with testers, and use **Change password** after the first sign-in. For the real launch skip this step and make the real manager with `npm run staff -- create --email you@example.com --name "Your Name" --role admin` (same `DATABASE_URL`, with `NODE_ENV` unset).
 
 ## 4. Website on Vercel (project 1)
-Add New > Project > your repo. **Root Directory: `frontend`** (leave "Include source files outside of the Root Directory" on). Framework Next.js, Node **22.x** (Settings > General).
+Add New > Project > your repo. **Root Directory: `frontend`** (leave "Include source files outside of the Root Directory" on). Framework Next.js, Node **22.x** (Settings > General). Add the variables **before** the first deploy; the build stops with a clear message if `API_ORIGIN` or `SITE_URL` is missing. The API must be awake and seeded (open `/api/health/ready` first), because the build reads the site's content from it.
 
 ```
 API_ORIGIN=https://jebel-api.onrender.com

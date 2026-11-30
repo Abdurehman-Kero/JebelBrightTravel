@@ -13,7 +13,12 @@ const securityHeaders = [
 // The browser only ever talks to this app: `/api/...` is forwarded to the API (src/lib/session.ts reads the same variable).
 // That keeps the session cookie on this app's own address (no cross-site cookies, no CORS), and the sign-in forms need
 // no API address. In production set API_ORIGIN to the API's internal or public address.
-const apiOrigin = process.env.API_ORIGIN ?? "http://127.0.0.1:4000";
+const apiOrigin = (process.env.API_ORIGIN ?? "http://127.0.0.1:4000").replace(/\/+$/, "");
+
+// On Vercel a missing address would silently fall back to the development one and leave the portal unable to sign anyone in: stop the build instead.
+if (process.env.VERCEL && !process.env.API_ORIGIN) {
+  throw new Error("API_ORIGIN must be set in the Vercel project's Environment Variables (see docs/deploy-beta.md).");
+}
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

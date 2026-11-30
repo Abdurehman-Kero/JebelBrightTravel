@@ -43,6 +43,8 @@ export function TripPlayer({ youtubeId, title, poster, overlay, auto, chosen, on
   const unmutedAt = useRef(0);
   const [armed, setArmed] = useState(false);
   const [inView, setInView] = useState(false);
+  // False while the browser tab is hidden (another tab, a minimised window, a locked phone): the video then stops, sound and all.
+  const [pageVisible, setPageVisible] = useState(true);
   const [userPaused, setUserPaused] = useState(false);
   const [wantSound, setWantSound] = useState(false);
   // Fallback: a few seconds after the embed has loaded, the cover picture goes even if no state message arrived.
@@ -109,15 +111,24 @@ export function TripPlayer({ youtubeId, title, poster, overlay, auto, chosen, on
     return () => observer.disconnect();
   }, [mayAutoStart, mounted]);
 
-  // Pause when scrolled away, carry on when back (unless the visitor paused it).
   useEffect(() => {
-    if (!inView && state === YT.playing) {
+    const sync = () => setPageVisible(document.visibilityState === "visible");
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  // It plays (and talks) only while the player is on screen AND the page is the one the visitor is looking at: pause otherwise,
+  // carry on when both are true again (unless the visitor paused it).
+  const active = inView && pageVisible;
+  useEffect(() => {
+    if (!active && state === YT.playing) {
       pausedByUs.current = true;
       command("pauseVideo");
-    } else if (inView && state === YT.paused && !userPaused) {
+    } else if (active && state === YT.paused && !userPaused) {
       command("playVideo");
     }
-  }, [inView, state, userPaused, command]);
+  }, [active, state, userPaused, command]);
 
   // Browsers allow sound only after the visitor has tapped, clicked or pressed a key on the page. While the video
   // plays silently, the first such action anywhere else on the page brings the sound in, rising from quiet.

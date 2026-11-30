@@ -553,6 +553,13 @@ export const so: Dictionary = {
     n3: "Adigaa go'aamiya. Hadda lacag ma jirto.",
     helpTitle: "Ma doorbidaysaa inaad la hadashid?",
   },
+  // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
+  office: {
+    eyebrow: "Xafiiska Addis Ababa",
+    title: "Miis dhab ah *oo aad booqan karto*.",
+    text: "Ku soo gal soo dhawayntayada si aad u hesho qiimeyn, hanuunin iyo tallaabooyin xiga oo cad — kooxda isla tan kuu isku xidha safarkaaga Makkah iyo Madiinah.",
+    alts: ["Miiska soo dhawaynta ee Addis Ababa oo leh calanka Itoobiya iyo Jebel Bright", "Kooxda Jebel Bright oo hor taagan summadda wakaaladda", "Laba xubnood oo kooxda ka tirsan xafiiska gudihiisa"],
+  },
   announcements: {
     eyebrow: "Wararka iyo ogeysiisyada",
     title: "Ogeysiisyo *ka yimid xafiiskeena*",

@@ -553,6 +553,13 @@ export const om: Dictionary = {
     n3: "Isin murteessitu. Amma kaffaltii hin jiru.",
     helpTitle: "Dubbachuu barbaaddu?",
   },
+  // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
+  office: {
+    eyebrow: "Waajjira Finfinnee",
+    title: "Teessoo dhugaa *isin ziyaaran dandeessan*.",
+    text: "Gara simannaa keenyaa dhufaa: gatii, qajeelfama fi tarkaanfii itti aanu ifa ta'e argattu. Garee isin imala Makkaa fi Madiinaa isiniif qindeessu isuma.",
+    alts: ["Teessoon simannaa keenyaa Finfinneetti, ibsaa Itoophiyaa fi Jebel Bright waliin", "Garee Jebel Bright mallattoo waajjiraa duratti", "Miseensonni garee keenyaa lama waajjira keessatti"],
+  },
   announcements: {
     eyebrow: "Oduu fi beeksisa",
     title: "Beeksisa *waajjira keenyaa*",

@@ -553,6 +553,13 @@ export const ar: Dictionary = {
     n3: "أنت تقرر. لا دفع الآن.",
     helpTitle: "تفضّل التحدث؟",
   },
+  // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
+  office: {
+    eyebrow: "مكتب أديس أبابا",
+    title: "مكتب حقيقي *يمكنك زيارته*.",
+    text: "ادخل إلى استقبالنا لتحصل على عروض الأسعار والتوجيه وخطوات واضحة تالية — الفريق نفسه الذي ينسّق رحلتك إلى مكة والمدينة.",
+    alts: ["مكتب الاستقبال في أديس أبابا مع العلمين الإثيوبي وجبل برايت", "فريق جبل برايت أمام لافتة الوكالة", "اثنان من أفراد الفريق في المكتب"],
+  },
   announcements: {
     eyebrow: "أخبار وإعلانات",
     title: "إعلانات *من مكتبنا*",

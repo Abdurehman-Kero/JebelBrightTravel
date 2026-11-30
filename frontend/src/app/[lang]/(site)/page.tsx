@@ -6,6 +6,7 @@ import { Announcements } from "@/components/home/Announcements";
 import { Departures } from "@/components/home/Departures";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
 import { Hero } from "@/components/home/Hero";
+import { OfficeSlides } from "@/components/home/OfficeSlides";
 import { Tours } from "@/components/home/Tours";
 import { ServiceGrid } from "@/components/home/ServiceGrid";
 import { ContactSection, FaqPreview } from "@/components/home/SocialProofAndHelp";
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <Tours t={t.tours} common={t.common} locale={locale} />
       <TravelerStories t={t.testimonials} common={t.common} videos={t.videos} locale={locale} />
       <FaqPreview t={t.faq} locale={locale} items={homeFaq} />
+      <OfficeSlides t={t.office} />
       <ContactSection t={t.contact} common={t.common} />
     </>
   );

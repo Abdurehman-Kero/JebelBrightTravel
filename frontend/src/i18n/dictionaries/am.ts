@@ -553,6 +553,13 @@ export const am: Dictionary = {
     n3: "እርስዎ ይወስናሉ። አሁን ክፍያ የለም።",
     helpTitle: "መነጋገር ይመርጣሉ?",
   },
+  // The Addis Ababa office section of the home page: three photos sliding sideways, and a short line under them.
+  office: {
+    eyebrow: "የአዲስ አበባ ቢሮ",
+    title: "የሚጎበኙት *እውነተኛ ቢሮ*።",
+    text: "ለዋጋ ግምት፣ ለገለጻ እና ለግልጽ ቀጣይ እርምጃዎች ወደ መቀበያችን ይግቡ — የመካና የመዲና ጉዞዎን የሚያስተባብረው ያው ቡድን።",
+    alts: ["በአዲስ አበባ የሚገኘው የመቀበያ ጠረጴዛችን ከኢትዮጵያ እና ከጀበል ብራይት ባንዲራዎች ጋር", "የጀበል ብራይት ቡድን በድርጅቱ ምልክት ፊት", "ሁለት የቡድናችን አባላት በቢሮ ውስጥ"],
+  },
   announcements: {
     eyebrow: "ዜናና ማስታወቂያ",
     title: "ከቢሮአችን *ማስታወቂያዎች*",

@@ -33,7 +33,7 @@ type Props = {
  * our cover picture stays until the player says it is ready (so a blocked or failing player never shows the browser's error page in
  * the card); if it is slow, the visitor is shown the link that opens the video on TikTok next to the cover (and it goes away again
  * if the player does come up); if the player reports that it cannot play the video, it is removed and the link stays.
- * It pauses when scrolled out of view. The iframe is sandboxed: it cannot navigate this page.
+ * It pauses when scrolled out of view and when the browser tab is hidden. The iframe is sandboxed: it cannot navigate this page.
  */
 export function TikTokPlayer({ id, title, poster, overlay, chosen, onChoose, href, platform, labels }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -96,6 +96,16 @@ export function TikTokPlayer({ id, title, poster, overlay, chosen, onChoose, hre
     );
     observer.observe(node);
     return () => observer.disconnect();
+  }, [mounted]);
+
+  // Pause when the browser tab is hidden (another tab, a minimised window, a locked phone); it is not started again by itself.
+  useEffect(() => {
+    if (!mounted) return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden" && playing.current) frame.current?.contentWindow?.postMessage({ type: "pause", "x-tiktok-player": true }, ORIGIN);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [mounted]);
 
   return (

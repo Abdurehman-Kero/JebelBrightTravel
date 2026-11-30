@@ -13,6 +13,7 @@ export const ti: Dictionary = {
     callUs: "24/7 ደውሉልና",
     chat: "መልእኽቲ",
     chatWithUs: "መልእኽቲ ስደዱልና",
+    toggleBar: "ታሕተዋይ መስመር ሕባእ ወይ ኣርኢ",
     request: "ሕተት",
     getPrice: "ዝርዝር ሕተቱ",
     language: "ቋንቋ",

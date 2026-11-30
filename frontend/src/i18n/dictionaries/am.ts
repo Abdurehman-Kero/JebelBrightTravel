@@ -14,6 +14,7 @@ export const am: Dictionary = {
     callUs: "24/7 ይደውሉልን",
     chat: "መልዕክት",
     chatWithUs: "መልዕክት ይላኩልን",
+    toggleBar: "የታችኛውን አሞሌ ደብቅ ወይም አሳይ",
     request: "ይጠይቁ",
     getPrice: "ዝርዝር ይጠይቁ",
     language: "ቋንቋ",

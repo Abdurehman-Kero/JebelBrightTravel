@@ -14,11 +14,11 @@ export type Notification = { id: string; key: keyof typeof notificationIcon; ref
  * bell and "New booking". Phones: navy, with the logo and icon buttons; the search icon opens the bookings search.
  */
 export function Topbar({ t, notifications }: { t: Dictionary; notifications: Notification[] }) {
-  const icon = "grid size-11 place-items-center rounded-xl hover:bg-white/10 lg:hover:bg-surface";
+  const icon = "grid size-9 place-items-center rounded-lg hover:bg-white/10 lg:size-11 lg:rounded-xl lg:hover:bg-surface";
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-1 bg-navy-950 px-3 text-white sm:gap-2 sm:px-4 lg:gap-4 lg:border-b lg:border-line lg:bg-white lg:px-8 lg:text-navy">
+    <header className="z-30 flex h-12 items-center lg:sticky lg:top-0 lg:h-16 gap-1 bg-navy-950 px-3 text-white sm:gap-2 sm:px-4 lg:gap-4 lg:border-b lg:border-line lg:bg-white lg:px-8 lg:text-navy">
       <Link href="/" aria-label={t.common.portal} className="me-auto shrink-0 rounded-lg lg:hidden">
-        <Image src={logo} alt="" className="h-10 w-auto" />
+        <Image src={logo} alt="" className="h-7 w-auto" />
       </Link>
 
       <form action="/bookings" role="search" className="hidden max-w-xl flex-1 lg:block">
@@ -44,7 +44,7 @@ export function Topbar({ t, notifications }: { t: Dictionary; notifications: Not
             <Bell className="size-5" aria-hidden="true" />
             {notifications.length > 0 && <span aria-hidden="true" className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-sky ring-2 ring-navy-950 lg:ring-white" />}
           </summary>
-          <div className="fixed inset-x-3 top-[4.25rem] z-40 rounded-2xl border border-line bg-white p-2 text-navy shadow-pop sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[22rem]">
+          <div className="fixed inset-x-3 top-[3.25rem] z-40 rounded-2xl border border-line bg-white p-2 text-navy shadow-pop sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[22rem]">
             <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t.common.notifications}</p>
             <ul className="grid grid-cols-1 gap-0.5">
               {notifications.length === 0 && <li className="px-3 py-3 text-sm text-ink-muted">{t.notifications.empty}</li>}
@@ -67,7 +67,7 @@ export function Topbar({ t, notifications }: { t: Dictionary; notifications: Not
 
         <Link
           href="/new-booking"
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky px-3 font-semibold text-navy transition-colors hover:bg-sky-300 sm:px-4"
+          className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky px-2.5 lg:h-11 lg:rounded-xl font-semibold text-navy transition-colors hover:bg-sky-300 sm:px-4"
           aria-label={t.common.newBooking}
         >
           <Plus className="size-5" aria-hidden="true" />

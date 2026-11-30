@@ -42,6 +42,7 @@ export const om: Dictionary = {
   nav: {
     main: "Filannoo guddaa",
     quick: "Filannoo saffisaa",
+    toggleBar: "Gabatee gadii dhoksi ykn agarsiisi",
     more: "Kan biroo",
     menu: "Filannoo",
     groups: { work: "Hojii", admin: "Bulchiinsa" },

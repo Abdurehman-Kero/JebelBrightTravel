@@ -12,6 +12,7 @@ export const en = {
     callUs: "Call us 24/7",
     chat: "Chat",
     chatWithUs: "Chat with us",
+    toggleBar: "Hide or show the bottom bar",
     request: "Request",
     getPrice: "Request details",
     language: "Language",

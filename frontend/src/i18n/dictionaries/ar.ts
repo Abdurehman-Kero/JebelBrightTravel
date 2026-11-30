@@ -14,6 +14,7 @@ export const ar: Dictionary = {
     callUs: "اتصل بنا 24/7",
     chat: "محادثة",
     chatWithUs: "راسلنا",
+    toggleBar: "إخفاء الشريط السفلي أو إظهاره",
     request: "اطلب",
     getPrice: "اطلب التفاصيل",
     language: "اللغة",

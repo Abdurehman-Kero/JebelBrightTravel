@@ -13,6 +13,7 @@ export const om: Dictionary = {
     callUs: "Nu bilbilaa 24/7",
     chat: "Ergaa",
     chatWithUs: "Ergaa nuuf ergaa",
+    toggleBar: "Gabatee gadii dhoksi ykn agarsiisi",
     request: "Gaafadhaa",
     getPrice: "Odeeffannoo gaafadhaa",
     language: "Afaan",

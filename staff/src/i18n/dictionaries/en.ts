@@ -41,6 +41,7 @@ export const en = {
   nav: {
     main: "Main navigation",
     quick: "Quick navigation",
+    toggleBar: "Hide or show the bottom bar",
     more: "More",
     menu: "Menu",
     groups: { work: "Work", admin: "Management" },

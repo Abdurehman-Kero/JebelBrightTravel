@@ -13,6 +13,7 @@ export const so: Dictionary = {
     callUs: "Na soo wac 24/7",
     chat: "Fariin",
     chatWithUs: "Noo soo dir fariin",
+    toggleBar: "Qari ama muuji bar-ka hoose",
     request: "Codso",
     getPrice: "Codso faahfaahin",
     language: "Luqadda",

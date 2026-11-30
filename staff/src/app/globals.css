@@ -42,8 +42,37 @@
 }
 
 :root {
-  /* Height of the phone bottom bar; pages keep this much space at the bottom. */
-  --bottom-bar-h: 4.25rem;
+  /* Height of the phone bottom bar, and the space pages keep at the bottom (less when the bar is folded away). */
+  --bottom-bar-h: 3rem;
+  --bottom-pad: var(--bottom-bar-h);
+}
+
+/* The phone bottom bar folds away with its small tab (a checkbox before the bar, so no JavaScript): only the tab stays and the page gets
+   the space back. The checkbox is not remembered between visits. */
+.bottom-nav-body {
+  transition: transform 0.2s ease;
+}
+
+#bottom-nav-hide:checked ~ .bottom-nav .bottom-nav-body {
+  transform: translateY(100%);
+}
+
+#bottom-nav-hide:checked ~ .bottom-nav .bottom-nav-chevron {
+  transform: rotate(180deg);
+}
+
+#bottom-nav-hide:focus-visible ~ .bottom-nav .bottom-nav-tab {
+  outline: 2px solid var(--color-sky);
+}
+
+:root:has(#bottom-nav-hide:checked) {
+  --bottom-pad: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-body {
+    transition: none;
+  }
 }
 
 @layer base {

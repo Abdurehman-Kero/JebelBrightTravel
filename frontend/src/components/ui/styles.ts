@@ -16,7 +16,7 @@ const sizes = {
   sm: "min-h-10 px-4 text-sm",
   md: "min-h-12 px-5 text-[0.95rem]",
   /** The phone action bar: three buttons share one row, so less padding (long words such as "Gaafadhaa" must fit). */
-  bar: "min-h-12 px-2.5 text-[0.95rem]",
+  bar: "min-h-9 rounded-lg px-2 text-sm",
   lg: "min-h-14 px-6 text-base",
 } as const;
 

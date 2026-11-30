@@ -21,7 +21,7 @@ import { NavLink } from "./NavLink";
 export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
   const { mainPhone } = await getContact();
   const href = (path: string) => `/${locale}/${path}`;
-  const logoSize = "h-[3.75rem] w-auto lg:h-[4.6rem] [grid-area:1/1]";
+  const logoSize = "h-10 w-auto sm:h-12 lg:h-[4.6rem] [grid-area:1/1]";
   return (
     <HeaderShell locale={locale}>
       <div className="site-header-bar fixed inset-x-0 top-0 border-b border-line bg-white text-navy">
@@ -55,11 +55,11 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
           </a>
 
           <details data-popover className="group ms-auto sm:ms-0 xl:hidden">
-            <summary aria-label={t.common.menu} className="grid size-11 place-items-center rounded-xl border border-current/25 hover:bg-current/10">
+            <summary aria-label={t.common.menu} className="grid size-9 place-items-center rounded-lg border border-current/25 hover:bg-current/10 sm:size-11 sm:rounded-xl">
               <Menu className="size-5 group-open:hidden" aria-hidden="true" />
               <X className="hidden size-5 group-open:block" aria-hidden="true" />
             </summary>
-            <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-line bg-white text-navy shadow-pop">
+            <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white text-navy shadow-pop">
               <nav aria-label={t.common.menu} className="page-container py-3">
                 <ul className="grid gap-1 sm:grid-cols-2">
                   {mainNav.map((item) => (

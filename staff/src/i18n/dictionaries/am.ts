@@ -43,6 +43,7 @@ export const am: Dictionary = {
   nav: {
     main: "ዋና ማውጫ",
     quick: "ፈጣን ማውጫ",
+    toggleBar: "የታችኛውን አሞሌ ደብቅ ወይም አሳይ",
     more: "ተጨማሪ",
     menu: "ማውጫ",
     groups: { work: "ሥራ", admin: "አስተዳደር" },

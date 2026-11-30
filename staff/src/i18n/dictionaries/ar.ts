@@ -42,6 +42,7 @@ export const ar: Dictionary = {
   nav: {
     main: "التنقل الرئيسي",
     quick: "التنقل السريع",
+    toggleBar: "إخفاء الشريط السفلي أو إظهاره",
     more: "المزيد",
     menu: "القائمة",
     groups: { work: "العمل", admin: "الإدارة" },

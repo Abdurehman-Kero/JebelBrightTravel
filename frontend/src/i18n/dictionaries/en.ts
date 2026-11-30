@@ -555,10 +555,10 @@ export const en = {
   announcements: {
     eyebrow: "News and announcements",
     title: "Announcements *from our office*",
-    subtitle: "New rounds, orientation calls and offers for all our services. Tap a poster to ask about it.",
+    subtitle: "New rounds, orientation calls and offers for all our services. Tap a poster to see it in full.",
     cta: "Register interest",
     more: "See all services",
-    open: "Ask about: {title}",
+    open: "View: {title}",
     items: {
       umrahDec: "Special Umrah package: 3 days in Madinah, 7 days in Makkah. December 2–12",
       umrahOct: "Special Umrah package: 3 days in Madinah, 7 days in Makkah. October 14–24",

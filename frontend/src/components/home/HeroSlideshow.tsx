@@ -148,9 +148,9 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
 
       {/* Below lg the action bar and the language pill float over the bottom of the screen: the bottom padding
           keeps the content centred in the part of the screen above them. */}
-      <div className="hero-inner page-container relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center pb-[calc(var(--action-bar-h)+4rem)] pt-6 sm:pt-12 lg:min-h-[min(calc(100svh-var(--header-h)),56rem)] lg:pb-24 lg:pt-14">
-        {/* Phones: everything centred and short (headline, one line, the shortcuts). From sm: text on the start side, on the same left edge as the logo. */}
-        <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-start">
+      <div className="hero-inner page-container relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-between pb-[calc(var(--action-bar-h)+4.5rem)] pt-8 sm:justify-center sm:pb-[calc(var(--action-bar-h)+4rem)] sm:pt-12 lg:min-h-[min(calc(100svh-var(--header-h)),56rem)] lg:pb-24 lg:pt-14">
+        {/* Phones: the headline and one line sit at the top, on the start side, with the shortcuts at the bottom (the photo shows in between). From sm: text on the start side, on the same left edge as the logo. */}
+        <div className="max-w-2xl">
           <p className={`${caps} hidden items-center gap-2.5 rounded-full font-medium bg-navy-950/40 px-4 py-2 text-white ring-1 ring-white/25 sm:inline-flex`}>
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sky shadow-[0_0_0_4px_rgb(22_170_218/0.28)]" />
               {labels.eyebrow}
@@ -176,7 +176,7 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
             {labels.titleAfter && <span className="block">{labels.titleAfter}</span>}
           </h1>
 
-          <p className={`mx-auto mt-3 grid max-w-xl text-base font-normal leading-relaxed text-white/90 sm:mx-0 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
+          <p className={`mt-3 grid max-w-xl text-base font-normal leading-relaxed text-white/90 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
             {slides.map((s, i) => (
               <span key={`cap-${role(i)}-${i}`} aria-hidden={role(i) === "in" ? undefined : "true"} className={`[grid-area:1/1] ${fade(i, "animate-fade-up")}`}>
                 {s.caption}
@@ -197,10 +197,10 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
         </div>
 
         {/* Popular shortcuts, on every screen (they are the hero's way into the services); the small label is for wider screens. */}
-        <div className="mt-5 flex items-end justify-center sm:mt-10 sm:justify-between sm:gap-10">
+        <div className="mt-5 flex items-end sm:mt-10 sm:justify-between sm:gap-10">
           <div>
             <p className={`${caps} hidden font-medium text-white/70 sm:block ${shade}`}>{labels.popularLabel}</p>
-            <ul className="flex flex-wrap justify-center gap-2 sm:mt-3 sm:justify-start sm:gap-2.5">
+            <ul className="flex flex-wrap gap-2 sm:mt-3 sm:gap-2.5">
               {chips.map((c) => (
                 <li key={c.href + c.label}>
                   <Link

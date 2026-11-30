@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Play, Quote } from "lucide-react";
+import { ArrowRight, Play, Quote } from "lucide-react";
 import type { VideoRef } from "@/lib/content";
 import { SampleBadge } from "@/components/ui/SampleBadge";
 import { btn, flipRtl } from "@/components/ui/styles";
-import { playsHere, VideoPlayer } from "./VideoPlayer";
+import { VideoPlayer } from "./VideoPlayer";
 
 export type Story = {
   id: string;
@@ -114,13 +114,6 @@ export function StoryPlayer({ stories, labels, ctaHref }: Props) {
           {labels.cta}
           <ArrowRight className={`size-4.5 ${flipRtl}`} aria-hidden="true" />
         </Link>
-        {/* The address always works: a story that plays here can also be opened where it lives. */}
-        {playsHere(active.video) && (
-          <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-navy sm:mt-4 sm:text-sm lg:justify-start">
-            <ExternalLink className="size-3.5" aria-hidden="true" />
-            {labels.openOn.replace("{platform}", active.video.platform)}
-          </a>
-        )}
       </div>
 
       <ul ref={listRef} className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 sm:scroll-px-6 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:col-span-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">

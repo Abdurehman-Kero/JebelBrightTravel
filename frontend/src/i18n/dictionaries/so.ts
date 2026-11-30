@@ -556,10 +556,10 @@ export const so: Dictionary = {
   announcements: {
     eyebrow: "Wararka iyo ogeysiisyada",
     title: "Ogeysiisyo *ka yimid xafiiskeena*",
-    subtitle: "Wareegyo cusub, wicitaano hanuunin ah iyo dalabyo u ah dhammaan adeegyadeena. Taabo boostada si aad wax uga weydiiso.",
+    subtitle: "Wareegyo cusub, wicitaano hanuunin ah iyo dalabyo u ah dhammaan adeegyadeena. Taabo boostada si aad si buuxda u aragto.",
     cta: "Diiwaangeli xiisahaaga",
     more: "Eeg dhammaan adeegyada",
-    open: "Weydii: {title}",
+    open: "Eeg: {title}",
     items: {
       umrahDec: "Baakhad Cumro gaar ah: 3 maalmood Madiina, 7 maalmood Makka. Diisembar 2–12",
       umrahOct: "Baakhad Cumro gaar ah: 3 maalmood Madiina, 7 maalmood Makka. Oktoobar 14–24",

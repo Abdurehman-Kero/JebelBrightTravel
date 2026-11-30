@@ -6,6 +6,7 @@ import { getContact } from "@/lib/contact";
 import type { FaqItem } from "@/lib/faq";
 import { LetterheadTop } from "@/components/brand/Letterhead";
 import { ChatLinks } from "@/components/site/ChatLinks";
+import { OfficeMap } from "@/components/site/OfficeMap";
 import { plain } from "@/components/ui/Accent";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { card, flipRtl } from "@/components/ui/styles";
@@ -85,10 +86,6 @@ export async function ContactSection({ t, common, page = false }: { t: Dictionar
                 <span key={line} className="block">{line}</span>
               ))}
             </address>
-            <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:text-navy">
-              {t.openMap}
-              <ArrowRight className={`size-4 ${flipRtl}`} aria-hidden="true" />
-            </a>
             {contact.emails.map((email) => (
               <a key={email.address} href={`mailto:${email.address}`} className="inline-flex items-center gap-2 break-all text-sm text-ink-muted hover:text-navy">
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
@@ -96,6 +93,10 @@ export async function ContactSection({ t, common, page = false }: { t: Dictionar
               </a>
             ))}
           </div>
+        </div>
+        {/* The office on a real map; a tap opens directions to it. */}
+        <div className="mt-5">
+          <OfficeMap title={t.office} openLabel={t.openMap} mapUrl={contact.mapUrl} address={contact.address} />
         </div>
       </div>
     </section>

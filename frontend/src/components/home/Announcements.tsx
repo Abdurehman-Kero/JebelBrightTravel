@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getPosters, pickText, type Poster as PosterItem } from "@/lib/content";
@@ -8,6 +7,7 @@ import { fmt } from "@/i18n/format";
 import { LetterheadTop } from "@/components/brand/Letterhead";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { btn, flipRtl } from "@/components/ui/styles";
+import { PosterViewer } from "./PosterViewer";
 
 /** Seconds each poster takes to pass: slow enough to read, fast enough to feel alive. */
 const SECONDS_PER_POSTER = 7;
@@ -20,18 +20,10 @@ type Props = {
   locale: Locale;
 };
 
-function Poster({ item, title, href, open }: { item: PosterItem; title: string; href: string; open: string }) {
-  const outside = /^https?:\/\//i.test(href);
+function Poster({ item, title, href, labels }: { item: PosterItem; title: string; href: string; labels: { open: string; close: string; cta: string } }) {
   return (
     <li className="shrink-0">
-      <Link
-        href={href}
-        {...(outside ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        aria-label={fmt(open, { title })}
-        className="group relative block h-[19rem] overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-pop hover:ring-sky sm:h-[23rem] lg:h-[26rem]"
-      >
-        <Image src={item.image} alt="" sizes="(min-width: 1024px) 360px, 300px" className="h-full w-auto max-w-none" />
-      </Link>
+      <PosterViewer image={item.image} title={title} href={href} labels={{ ...labels, open: fmt(labels.open, { title }) }} />
     </li>
   );
 }
@@ -44,7 +36,7 @@ function Poster({ item, title, href, open }: { item: PosterItem; title: string; 
  * stops while the pointer rests on it or a poster has keyboard focus, and for visitors who prefer reduced
  * motion it becomes an ordinary swipeable row.
  */
-export async function Announcements({ t, locale }: Props) {
+export async function Announcements({ t, common, locale }: Props) {
   const items = await getPosters();
   if (items.length === 0) return null;
 
@@ -64,7 +56,7 @@ export async function Announcements({ t, locale }: Props) {
           item={item}
           title={pickText(item.title, locale)}
           href={item.linkUrl ?? `/${locale}/request?service=${item.service}`}
-          open={t.open}
+          labels={{ open: t.open, close: common.close, cta: t.cta }}
         />
       ))}
     </ul>

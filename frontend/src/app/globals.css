@@ -448,3 +448,24 @@ html:has(dialog[open]) {
     opacity: 1;
   }
 }
+
+/* The announcement poster viewer (a modal <dialog>): the poster fills the screen on a dark backdrop, and the page behind does not scroll. */
+dialog.poster-viewer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+dialog.poster-viewer::backdrop {
+  background: rgb(10 16 38 / 0.92);
+}
+
+html:has(dialog.poster-viewer[open]) {
+  overflow: hidden;
+}

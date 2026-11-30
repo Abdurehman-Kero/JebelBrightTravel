@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Play, Wifi } from "lucide-react";
-import { playsHere, VideoPlayer } from "./VideoPlayer";
+import { ArrowRight, Play, Wifi } from "lucide-react";
+import { VideoPlayer } from "./VideoPlayer";
 import type { VideoCategory, VideoRef } from "@/lib/content";
 import { SampleBadge } from "@/components/ui/SampleBadge";
 import { btn, flipRtl } from "@/components/ui/styles";
@@ -131,13 +131,6 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
               {active.sample && <SampleBadge label={labels.sample} tone="dark" />}
             </p>
             <p className="mt-0.5 text-base font-bold sm:text-lg">{active.title}</p>
-            {/* The address always works: a video that plays here can also be opened where it lives. */}
-            {active.video && playsHere(active.video) && (
-              <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-sky hover:underline sm:mt-1.5 sm:text-sm">
-                <ExternalLink className="size-3.5" aria-hidden="true" />
-                {labels.openOn.replace("{platform}", active.video.platform)}
-              </a>
-            )}
           </div>
           <Link href={ctaHref} className={`${btn("accent", "md")} shrink-0`}>
             {labels.cta}

@@ -556,10 +556,10 @@ export const om: Dictionary = {
   announcements: {
     eyebrow: "Oduu fi beeksisa",
     title: "Beeksisa *waajjira keenyaa*",
-    subtitle: "Marsaawwan haaraa, waamicha qajeelfamaa fi dhiyeessii tajaajila keenya hundaaf. Beeksisa tuqiitii nu gaafadhaa.",
+    subtitle: "Marsaawwan haaraa, waamicha qajeelfamaa fi dhiyeessii tajaajila keenya hundaaf. Beeksisa tuqiitii guutuu ta'ee ilaalaa.",
     cta: "Fedhii keessan galmeessaa",
     more: "Tajaajila hunda ilaalaa",
-    open: "Waa'ee kanaa gaafadhaa: {title}",
+    open: "Ilaalaa: {title}",
     items: {
       umrahDec: "Paakeejii Umraa addaa: guyyaa 3 Madiinaa, guyyaa 7 Makkaa. Mudde 2–12",
       umrahOct: "Paakeejii Umraa addaa: guyyaa 3 Madiinaa, guyyaa 7 Makkaa. Onkoloolessa 14–24",

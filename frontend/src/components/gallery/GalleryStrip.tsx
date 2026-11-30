@@ -18,6 +18,8 @@ export async function GalleryStrip({ t, locale, prefer = [], tone = "white" }: {
   const ranked = [...all].sort((a, b) => Number(prefer.includes(b.category)) - Number(prefer.includes(a.category)));
   const photos = ranked.slice(0, 6);
   const p = t.preview;
+  // Phones show the photos in pairs (the first one is full width): when one is left over, it sits in the middle of its row.
+  const loneLast = (photos.length - 1) % 2 === 1;
   return (
     <section aria-labelledby="gallery-strip-title" className={`cv-auto py-14 sm:py-20 ${tone === "surface" ? "bg-surface" : ""}`}>
       <div className="page-container">
@@ -33,9 +35,16 @@ export async function GalleryStrip({ t, locale, prefer = [], tone = "white" }: {
             </Link>
           }
         />
-        <ul className="mt-10 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-6 grid auto-rows-[9rem] grid-cols-4 gap-3 sm:mt-10 sm:auto-rows-[11rem] sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {photos.map((photo, i) => (
-            <li key={photo.id} className={i === 0 ? "col-span-2 row-span-2 lg:col-span-2" : ""}>
+            <li
+              key={photo.id}
+              className={
+                i === 0
+                  ? "col-span-4 row-span-2 md:col-span-2"
+                  : `col-span-2 md:col-span-1 ${loneLast && i === photos.length - 1 ? "col-start-2 md:col-start-auto" : ""} ${i === 5 ? "lg:hidden" : ""}`
+              }
+            >
               <Link href={`/${locale}/gallery#photos`} className="group relative block h-full overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-line">
                 <Image
                   src={photo.image}

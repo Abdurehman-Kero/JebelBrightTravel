@@ -40,7 +40,7 @@ export function CustomerEditor({ labels, customer, consentLine }: { labels: Offi
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
       <Field id="customer-name" label={c.fieldName} error={nameProblem}>
         <input id="customer-name" dir="auto" value={values.name} onChange={(event) => set("name", event.target.value)} aria-invalid={nameProblem ? true : undefined} className={`${fieldClass} h-12`} />
       </Field>

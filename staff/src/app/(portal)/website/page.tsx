@@ -52,7 +52,7 @@ export default async function WebsitePage() {
             <li key={key}>
               <Link href={`/website/${key}`} className="group flex h-full flex-col gap-3 rounded-2xl bg-white p-5 shadow-card ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:shadow-pop hover:ring-sky">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="grid size-12 place-items-center rounded-xl bg-sky-50 text-sky-700">
+                  <span className="grid grid-cols-1 size-12 place-items-center rounded-xl bg-sky-50 text-sky-700">
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
                   <ArrowRight className="size-5 text-ink-muted transition-colors group-hover:text-navy rtl:-scale-x-100" aria-hidden="true" />

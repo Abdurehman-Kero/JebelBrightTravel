@@ -119,7 +119,7 @@ export function ItemActions({
 export function FormFooter({ busy, error, onCancel, labels, submitLabel }: { busy: boolean; error?: string; onCancel: () => void; labels: WebsiteLabels; submitLabel?: string }) {
   const c = labels.website.common;
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       {error && (
         <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
           {error}

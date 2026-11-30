@@ -51,7 +51,7 @@ export function DepartureCard({ departure, labels, locale }: { departure: Depart
         </p>
 
         {departure.travelers > 0 && (
-          <div className="grid gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5">
             <ReadyBar label={fmt(d.readyDocuments, { x: departure.ready.documents, n: departure.travelers })} done={departure.ready.documents} total={departure.travelers} />
             <ReadyBar label={fmt(d.readyVisa, { x: departure.ready.visa, n: departure.travelers })} done={departure.ready.visa} total={departure.travelers} />
             <ReadyBar label={fmt(d.readyTickets, { x: departure.ready.tickets, n: departure.travelers })} done={departure.ready.tickets} total={departure.travelers} />

@@ -64,7 +64,7 @@ export function ChangePasswordForm({ t, forced }: { t: Dictionary["auth"]; force
   );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
       {forced && (
         <p className="flex items-start gap-3 rounded-xl bg-sky-50 px-4 py-3 text-sm font-medium text-sky-700">
           <ShieldAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function ChangePasswordForm({ t, forced }: { t: Dictionary["auth"]; force
           onClick={() => setVisible((value) => !value)}
           aria-label={visible ? t.signIn.hidePassword : t.signIn.showPassword}
           aria-pressed={visible}
-          className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
+          className="absolute right-1 top-1/2 grid grid-cols-1 size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
         >
           {visible ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
         </button>,

@@ -18,7 +18,7 @@ export default async function ChangePasswordPage() {
   if (state.status !== "needs-password-change" && state.status !== "ready") redirect(homeFor(state));
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <PageHeader title={t.auth.password.title} subtitle={state.status === "ready" ? t.auth.password.subtitle : undefined} />
       <ChangePasswordForm t={t.auth} forced={state.status === "needs-password-change"} />
     </div>

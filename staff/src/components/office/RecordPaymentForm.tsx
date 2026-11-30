@@ -57,7 +57,7 @@ export function RecordPaymentForm({ labels }: { labels: OfficeLabels }) {
         </span>
         <ChevronDown className="size-5 shrink-0 text-ink-muted transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <form onSubmit={submit} noValidate className="grid gap-5 border-t border-line p-4 sm:p-6">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5 border-t border-line p-4 sm:p-6">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <Field id="pay-reference" label={p.fieldReference} error={problems.reference}>
             <input id="pay-reference" dir="ltr" autoCapitalize="characters" placeholder="JB-26-483920" value={values.reference} onChange={(event) => set("reference", event.target.value)} aria-invalid={problems.reference ? true : undefined} className={`${fieldClass} h-12 text-start`} />

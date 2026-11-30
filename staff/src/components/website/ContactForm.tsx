@@ -59,7 +59,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
   }
 
   const listField = <T,>(items: T[], change: (next: T[]) => void, blank: T, render: (item: T, update: (item: T) => void, index: number) => React.ReactNode, add: string) => (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       {items.map((item, index) => (
         <div key={index} className="flex items-start gap-2">
           <div className="grid flex-1 gap-2 sm:grid-cols-2">{render(item, (next) => change(items.map((entry, i) => (i === index ? next : entry))), index)}</div>
@@ -78,9 +78,9 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
   );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
       <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-700">{k.builtIn}</p>
-      <Card className="grid gap-4 p-4 sm:p-6">
+      <Card className="grid grid-cols-1 gap-4 p-4 sm:p-6">
         <h2 className="text-lg font-bold text-navy">{k.phones}</h2>
         <p className="-mt-2 text-sm text-ink-muted">{k.mainPhone}</p>
         {listField(
@@ -108,7 +108,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
           k.addPhone,
         )}
       </Card>
-      <Card className="grid gap-4 p-4 sm:p-6">
+      <Card className="grid grid-cols-1 gap-4 p-4 sm:p-6">
         <h2 className="text-lg font-bold text-navy">{k.emails}</h2>
         {listField(
           values.emails,
@@ -123,7 +123,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
           k.addEmail,
         )}
       </Card>
-      <Card className="grid gap-5 p-4 sm:p-6">
+      <Card className="grid grid-cols-1 gap-5 p-4 sm:p-6">
         <Field id="address" label={k.address} help={k.addressHelp}>
           <textarea id="address" rows={3} value={values.address} onChange={(event) => set("address", event.target.value)} className={`${fieldClass} py-2.5 text-start`} />
         </Field>
@@ -132,7 +132,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
         </Field>
         <TextFields id="hours" label={k.hours} value={values.hours} onChange={(hours) => set("hours", hours)} labels={labels} />
       </Card>
-      <Card className="grid gap-4 p-4 sm:p-6">
+      <Card className="grid grid-cols-1 gap-4 p-4 sm:p-6">
         <h2 className="text-lg font-bold text-navy">{k.socials}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {socialKeys.map((key) => (

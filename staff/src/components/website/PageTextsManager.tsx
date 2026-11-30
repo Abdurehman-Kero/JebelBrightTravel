@@ -52,7 +52,7 @@ function GroupForm({ group, labels, saved, onSaved }: { group: PageTextGroup; la
   }
 
   return (
-    <form onSubmit={save} noValidate className="grid gap-6 border-t border-line p-4 sm:p-6">
+    <form onSubmit={save} noValidate className="grid grid-cols-1 gap-6 border-t border-line p-4 sm:p-6">
       {group.page === "about" && <p className="text-sm text-ink-muted">{t.aboutStory}</p>}
       {legal && <p className="text-sm text-ink-muted">{t.legalHelp}</p>}
       {group.fields.map((field) => (

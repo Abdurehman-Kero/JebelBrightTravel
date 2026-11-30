@@ -8,12 +8,13 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { postJson, signInErrorMessage } from "./api";
 import dynamic from "next/dynamic";
 
-// DEV ONLY (remove with the test accounts, see lib/dev-accounts.ts): the test-account dropdown. The file is imported ONLY when
-// NODE_ENV is not "production"; `next build` fixes that at build time, so a production build does not contain the dropdown,
-// the sample emails or the test password at all (check: npm run build, then search staff/.next for "jebel-dev-password").
-// Keep the condition exactly this simple: anything the build cannot prove (another variable) makes it keep the file.
+// DEV AND BETA ONLY (remove with the test accounts, see lib/dev-accounts.ts): the test-account dropdown (the manager and two staff). The
+// file is imported ONLY when NODE_ENV is not "production" or the beta switch NEXT_PUBLIC_BETA_ACCOUNTS=true was set when the app was built;
+// without either, a production build does not contain the dropdown, the sample emails or the test password at all (check: npm run build,
+// then search staff/.next for "jebel-dev-password"). Before launch, do not set the switch. Keep the condition this simple: anything the
+// build cannot prove makes it keep the file.
 const DevAccountPicker =
-  process.env.NODE_ENV !== "production" ? dynamic(() => import("./DevAccountPicker").then((module) => module.DevAccountPicker)) : null;
+  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_BETA_ACCOUNTS === "true" ? dynamic(() => import("./DevAccountPicker").then((module) => module.DevAccountPicker)) : null;
 
 export const primaryButton =
   "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70";
@@ -48,7 +49,7 @@ export function SignInForm({ t, notice }: { t: Dictionary["auth"]; notice?: stri
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
       {/* DEV ONLY: the test-account dropdown (never in a production build). */}
       {DevAccountPicker && (
         <DevAccountPicker
@@ -96,7 +97,7 @@ export function SignInForm({ t, notice }: { t: Dictionary["auth"]; notice?: stri
             onClick={() => setVisible((value) => !value)}
             aria-label={visible ? t.signIn.hidePassword : t.signIn.showPassword}
             aria-pressed={visible}
-            className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
+            className="absolute right-1 top-1/2 grid grid-cols-1 size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
           >
             {visible ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
           </button>

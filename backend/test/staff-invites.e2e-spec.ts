@@ -349,7 +349,7 @@ describe('Adding staff and choosing what each can open (e2e)', () => {
         const refused = await as(cookie).patch(`/api/staff/admin/staff/${boss.id}`).send(body);
         expect(refused.status).toBe(400);
         expect(refused.body.error).toBe('last_admin');
-        expect(refused.body.message).toContain('only active CEO');
+        expect(refused.body.message).toContain('only active manager');
       }
       expect((await prisma.staffUser.findUniqueOrThrow({ where: { id: boss.id } })).role).toBe('admin');
 

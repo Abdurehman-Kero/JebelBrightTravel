@@ -10,14 +10,14 @@ import { PopoverBehavior } from "@/components/shell/PopoverBehavior";
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const { locale, t } = await getDictionary();
   return (
-    <div className="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-navy-950 px-4 pb-6 pt-8 sm:px-6">
+    <div className="grid grid-cols-1 min-h-dvh grid-rows-[auto_1fr_auto] bg-navy-950 px-4 pb-6 pt-8 sm:px-6">
       <header className="mx-auto w-full max-w-md">
         <Image src={logo} alt={t.common.portal} priority className="h-16 w-auto" />
       </header>
-      <main id="content" className="mx-auto grid w-full max-w-md content-center py-8">
+      <main id="content" className="mx-auto grid grid-cols-1 w-full max-w-md content-center py-8">
         <div className="rounded-3xl bg-white p-6 shadow-pop sm:p-8">{children}</div>
       </main>
-      <footer className="mx-auto grid w-full max-w-md gap-4">
+      <footer className="mx-auto grid grid-cols-1 w-full max-w-md gap-4">
         <p className="text-sm text-on-navy">{t.auth.signIn.footer}</p>
         <LanguageSwitch locale={locale} label={t.common.language} chooseLabel={t.common.chooseLanguage} variant="pill" />
       </footer>

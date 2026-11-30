@@ -35,7 +35,7 @@ export default async function InvitePage({ params }: Props) {
 
   if (!invite) {
     return (
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <PageHeader title={t.invite.invalidTitle} />
         <p className="flex items-start gap-3 rounded-xl bg-warning-50 px-4 py-3 text-warning">
           <CircleAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default async function InvitePage({ params }: Props) {
   const text = accessText[locale];
   const open = accessSummary(locale, invite);
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <PageHeader title={t.invite.title} subtitle={fmt(t.invite.hello, { name: invite.name })} />
       <p className="text-ink-muted">{t.invite.intro}</p>
 
@@ -61,7 +61,7 @@ export default async function InvitePage({ params }: Props) {
         </h2>
         <p className="mt-1 text-sm text-ink-muted">{text.roles[invite.role].description}</p>
         <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t.invite.canOpen}</p>
-        <ul className="mt-1.5 grid gap-1.5">
+        <ul className="mt-1.5 grid grid-cols-1 gap-1.5">
           {open.map((entry) => (
             <li key={entry.name} className="flex items-start gap-2 text-sm">
               <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />

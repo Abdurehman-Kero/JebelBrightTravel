@@ -44,16 +44,16 @@ export function Topbar({ t, notifications }: { t: Dictionary; notifications: Not
             <Bell className="size-5" aria-hidden="true" />
             {notifications.length > 0 && <span aria-hidden="true" className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-sky ring-2 ring-navy-950 lg:ring-white" />}
           </summary>
-          <div className="absolute end-0 top-full z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-white p-2 text-navy shadow-pop">
+          <div className="fixed inset-x-3 top-[4.25rem] z-40 rounded-2xl border border-line bg-white p-2 text-navy shadow-pop sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[22rem]">
             <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t.common.notifications}</p>
-            <ul className="grid gap-0.5">
+            <ul className="grid grid-cols-1 gap-0.5">
               {notifications.length === 0 && <li className="px-3 py-3 text-sm text-ink-muted">{t.notifications.empty}</li>}
               {notifications.map((n) => {
                 const Icon = notificationIcon[n.key];
                 return (
                   <li key={n.id}>
                     <Link href={`/bookings/${n.ref}`} className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 hover:bg-surface">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
+                      <span className="grid grid-cols-1 size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
                         <Icon className="size-4.5" aria-hidden="true" />
                       </span>
                       <span className="text-sm font-medium">{fmt(t.notifications.items[n.key], { ref: n.ref })}</span>

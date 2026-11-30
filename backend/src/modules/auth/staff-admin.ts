@@ -116,11 +116,11 @@ export class StaffAdmin {
     return user;
   }
 
-  /** The last active CEO account must stay: without it nobody could confirm payments, edit the website or add staff. */
+  /** The last active manager account must stay: without it nobody could confirm payments, edit the website or add staff. */
   private async assertNotLastCeo(user: { id: string; role: string; active: boolean }, what: string) {
     if (user.role !== 'admin' || !user.active) return;
     if ((await this.prisma.staffUser.count({ where: { role: 'admin', active: true } })) <= 1) {
-      throw new StaffAdminError('last_admin', `This is the only active CEO account, so it cannot be ${what}. Make someone else the CEO first`);
+      throw new StaffAdminError('last_admin', `This is the only active manager account, so it cannot be ${what}. Make someone else the manager first`);
     }
   }
 
@@ -273,8 +273,8 @@ export class StaffAdmin {
   }
 
   /**
-   * Makes a person the CEO (`admin`) or ordinary `staff` (the command line; the Staff Portal uses `update`). Their
-   * sessions end so the change is clear at the next sign-in. The last active CEO cannot be turned into staff.
+   * Makes a person the manager (`admin`) or ordinary `staff` (the command line; the Staff Portal uses `update`). Their
+   * sessions end so the change is clear at the next sign-in. The last active manager cannot be turned into staff.
    */
   async setRole(email: string, role: string) {
     const parsed = staffRoleSchema.safeParse(role);

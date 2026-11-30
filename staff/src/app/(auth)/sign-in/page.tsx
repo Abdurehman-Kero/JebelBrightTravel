@@ -17,7 +17,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   if (state.status === "ready" || state.status === "needs-password-change") redirect(homeFor(state));
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <PageHeader title={t.auth.signIn.title} subtitle={t.auth.signIn.subtitle} />
       <SignInForm t={t.auth} notice={e === "unavailable" || state.status === "unavailable" ? t.auth.errors.unavailable : undefined} />
     </div>

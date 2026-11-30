@@ -36,7 +36,7 @@ export function DepartureOpsForm({ labels, departure }: { labels: OfficeLabels; 
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-4">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="ops-leader" label={d.leaderName}>
           <input id="ops-leader" dir="auto" value={values.groupLeaderName} onChange={(event) => set("groupLeaderName", event.target.value)} className={`${fieldClass} h-12`} />

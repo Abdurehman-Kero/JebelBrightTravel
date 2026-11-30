@@ -57,7 +57,7 @@ export default async function DeparturePage({ params }: Props) {
       <p className="-mt-2 max-w-3xl text-sm text-ink-muted">{d.manifestHelp}</p>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-        <Card className="grid content-start gap-3 p-5">
+        <Card className="grid grid-cols-1 content-start gap-3 p-5">
           <h2 className="font-bold text-navy">{seats}</h2>
           <SeatsBar sold={departure.seatsSold} held={departure.seatsHeld} capacity={departure.capacity} label={seats} />
           <p className="text-sm text-ink-muted">
@@ -71,12 +71,12 @@ export default async function DeparturePage({ params }: Props) {
             </Link>
           )}
         </Card>
-        <Card className="grid content-start gap-3 p-5">
+        <Card className="grid grid-cols-1 content-start gap-3 p-5">
           <h2 className="font-bold text-navy">{fmt(d.travelers, { n: people })}</h2>
           {people === 0 ? (
             <p className="text-sm text-ink-muted">{d.noTravelers}</p>
           ) : (
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <ReadyBar label={fmt(d.readyDocuments, { x: departure.ready.documents, n: people })} done={departure.ready.documents} total={people} />
               <ReadyBar label={fmt(d.readyVisa, { x: departure.ready.visa, n: people })} done={departure.ready.visa} total={people} />
               <ReadyBar label={fmt(d.readyTickets, { x: departure.ready.tickets, n: people })} done={departure.ready.tickets} total={people} />
@@ -128,13 +128,13 @@ export default async function DeparturePage({ params }: Props) {
         </Card>
       </div>
 
-      <section aria-labelledby="dep-bookings" className="grid gap-3">
+      <section aria-labelledby="dep-bookings" className="grid grid-cols-1 gap-3">
         <h2 id="dep-bookings" className="text-lg font-bold text-navy">
           {d.bookingsTitle} <span className="font-medium text-ink-muted">({departure.bookings.length})</span>
         </h2>
         <BookingsOnDeparture bookings={departure.bookings} labels={labels} locale={locale} />
       </section>
-      <section aria-labelledby="dep-travelers" className="grid gap-3">
+      <section aria-labelledby="dep-travelers" className="grid grid-cols-1 gap-3">
         <h2 id="dep-travelers" className="text-lg font-bold text-navy">
           {d.travelersTitle} <span className="font-medium text-ink-muted">({people})</span>
         </h2>

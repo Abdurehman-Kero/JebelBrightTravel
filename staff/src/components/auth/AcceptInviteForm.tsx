@@ -47,7 +47,7 @@ export function AcceptInviteForm({ t, token, email }: { t: { invite: Dictionary[
       onClick={() => setVisible((value) => !value)}
       aria-label={visible ? t.auth.signIn.hidePassword : t.auth.signIn.showPassword}
       aria-pressed={visible}
-      className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
+      className="absolute right-1 top-1/2 grid grid-cols-1 size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-muted hover:text-navy"
     >
       {visible ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
     </button>
@@ -71,7 +71,7 @@ export function AcceptInviteForm({ t, token, email }: { t: { invite: Dictionary[
   );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
       <Field id="invite-email" label={t.invite.email}>
         <input id="invite-email" value={email} readOnly dir="ltr" autoComplete="username" className={`${fieldClass} h-12 bg-surface text-start`} />
       </Field>

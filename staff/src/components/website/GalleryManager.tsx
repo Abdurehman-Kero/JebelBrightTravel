@@ -35,7 +35,7 @@ function GalleryForm({ labels, initial, busy, error, onSubmit, onCancel }: { lab
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : g.add}</h3>
         <PictureField label={c.photo} image={values.image} onChange={(image) => set("image", image)} labels={labels} error={problem.image} />
         {values.image && <FocusPicker image={values.image} x={values.focusX} y={values.focusY} onChange={(x, y) => setValues((current) => ({ ...current, focusX: x, focusY: y }))} labels={labels} />}
@@ -105,7 +105,7 @@ export function GalleryManager({ labels, initial }: { labels: WebsiteLabels; ini
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {content.items.map((item, index) => {
           const title = item.caption.en;
           return (

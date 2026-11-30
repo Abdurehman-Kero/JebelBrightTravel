@@ -44,7 +44,7 @@ function OfferForm({ labels, initial, busy, error, onSubmit, onCancel }: { label
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : o.add}</h3>
         <PictureField label={o.poster} image={values.poster} onChange={(poster) => set("poster", poster)} labels={labels} error={problem.poster} />
         <TextFields id={`title-${id}`} label={o.offerTitle} value={values.title} onChange={(title) => set("title", title)} labels={labels} error={problem.title} />
@@ -122,7 +122,7 @@ export function OffersManager({ labels, locale, initial }: { labels: WebsiteLabe
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {content.items.map((item, index) => {
           const shown = state(item);
           return (

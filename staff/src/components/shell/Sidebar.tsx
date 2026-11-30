@@ -35,7 +35,7 @@ export function Sidebar({ t, locale, me, inboxCount }: { t: Dictionary; locale: 
           {navFor(me).map(({ group, items }) => (
             <div key={group}>
               <p className="caps px-3 pb-1 pt-3.5 text-[0.7rem] font-semibold text-on-navy/60">{t.nav.groups[group]}</p>
-              <ul className="grid gap-0.5">
+              <ul className="grid grid-cols-1 gap-0.5">
                 {items.map(({ key, href, Icon }) => (
                   <li key={key}>
                     <NavItem href={href} className={item} activeClassName={active}>
@@ -63,7 +63,7 @@ export function Sidebar({ t, locale, me, inboxCount }: { t: Dictionary; locale: 
               <p className="text-xs text-on-navy">{t.roles[me.role]}</p>
             </div>
           </div>
-          <div className="mt-2 grid gap-0.5">
+          <div className="mt-2 grid grid-cols-1 gap-0.5">
             <Link href="/password/change" className="flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-[0.95rem] font-medium text-on-navy transition-colors hover:bg-white/5 hover:text-white">
               <KeyRound className="size-5 shrink-0" aria-hidden="true" />
               {t.auth.password.link}

@@ -15,10 +15,7 @@ export const DEV_PASSWORD = "jebel-dev-password";
 export type DevAccount = { name: string; email: string; role: string };
 
 export const devAccounts: DevAccount[] = [
-  { name: "CEO Example", email: "admin@example.test", role: "CEO: opens everything" },
+  { name: "Manager Example", email: "admin@example.test", role: "Manager: opens everything" },
   { name: "Hanan Abdi", email: "hanan@example.test", role: "Staff: default access" },
-  { name: "Yusuf Kedir", email: "yusuf@example.test", role: "Staff: default access" },
   { name: "Selam Tesfaye", email: "selam@example.test", role: "Staff: also Payments" },
-  { name: "Abdulaziz Nuru", email: "abdulaziz@example.test", role: "Staff: default access" },
-  { name: "Mulu Bekele", email: "mulu@example.test", role: "Staff: default access" },
 ];

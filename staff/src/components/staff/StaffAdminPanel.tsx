@@ -47,7 +47,7 @@ export function StaffAdminPanel({ t, locale, areaText, initial, selfId }: { t: S
         </div>
       )}
 
-      <section aria-labelledby="people-title" className="grid gap-3">
+      <section aria-labelledby="people-title" className="grid grid-cols-1 gap-3">
         <div>
           <h2 id="people-title" className="text-lg font-bold text-navy">
             {s.list.title} ({people.length})
@@ -57,7 +57,7 @@ export function StaffAdminPanel({ t, locale, areaText, initial, selfId }: { t: S
         {people.length === 0 ? (
           <p className="text-ink-muted">{s.list.empty}</p>
         ) : (
-          <ul className="grid gap-3">
+          <ul className="grid grid-cols-1 gap-3">
             {people.map((person) => (
               <li key={person.id}>
                 <PersonCard

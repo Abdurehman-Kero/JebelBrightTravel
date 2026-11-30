@@ -11,8 +11,8 @@ const sample = [...seed.matchAll(/email: '([^']+)', role: '([a-z]+)'/g)].map((ma
 
 describe("the development test accounts", () => {
   it("are exactly the sample staff of the seed script", () => {
-    expect(sample.length).toBeGreaterThan(3);
-    expect(sample.filter((entry) => entry.role === "admin")).toHaveLength(1); // one CEO account, the rest are staff
+    expect(sample.length).toBe(3);
+    expect(sample.filter((entry) => entry.role === "admin")).toHaveLength(1); // one manager account and two staff
     expect(devAccounts.map((account) => account.email).sort()).toEqual(sample.map((entry) => entry.email).sort());
   });
 
@@ -20,12 +20,12 @@ describe("the development test accounts", () => {
     expect(readFileSync(join(root, "backend", "prisma", "seed", "sample.ts"), "utf8")).toContain(`DEVELOPMENT_STAFF_PASSWORD = '${DEV_PASSWORD}'`);
   });
 
-  it("say what kind of account each is: the CEO for the admin, Staff for the rest, and Payments for the staff member given that area", () => {
+  it("say what kind of account each is: the manager for the admin, Staff for the rest, and Payments for the staff member given that area", () => {
     const withPayments = [...seed.matchAll(/email: '([^']+)'[^}\n]*areas: \[[^\]]*'payments'/g)].map((match) => match[1]!);
     expect(withPayments.length).toBeGreaterThan(0);
     for (const { email, role } of sample) {
       const label = devAccounts.find((account) => account.email === email)?.role ?? "";
-      expect(label.startsWith(role === "admin" ? "CEO" : "Staff"), email).toBe(true);
+      expect(label.startsWith(role === "admin" ? "Manager" : "Staff"), email).toBe(true);
       expect(label.includes("Payments"), email).toBe(withPayments.includes(email));
     }
   });

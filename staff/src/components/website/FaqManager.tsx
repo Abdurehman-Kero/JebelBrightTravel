@@ -33,7 +33,7 @@ function FaqForm({ labels, initial, startTopic, busy, error, onSubmit, onCancel 
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : f.add}</h3>
         <Field id={`topic-${id}`} label={f.topic} help={f.topicHelp}>
           <select id={`topic-${id}`} value={values.topic} onChange={(event) => set("topic", event.target.value as FaqTopic)} className={`${fieldClass} h-12`}>
@@ -114,13 +114,13 @@ export function FaqManager({ labels, initial }: { labels: WebsiteLabels; initial
         const list = content.items.filter((item) => item.topic === topic);
         if (filter === "all" && list.length === 0) return null;
         return (
-          <section key={topic} aria-labelledby={`faq-topic-${topic}`} className="grid gap-3">
+          <section key={topic} aria-labelledby={`faq-topic-${topic}`} className="grid grid-cols-1 gap-3">
             <h3 id={`faq-topic-${topic}`} className="text-base font-bold text-navy">
               {f.topics[topic]} <span className="font-medium text-ink-muted">({list.length})</span>
             </h3>
             {topic === "general" && list.length > 0 && <p className="-mt-1 text-sm text-ink-muted">{f.homeNote}</p>}
             {list.length === 0 && <p className="text-sm text-ink-muted">{f.emptyTopic}</p>}
-            <ul className="grid gap-3">
+            <ul className="grid grid-cols-1 gap-3">
               {list.map((item, index) => (
                 <li key={item.id}>
                   {mode === item.id ? (

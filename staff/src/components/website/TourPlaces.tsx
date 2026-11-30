@@ -34,7 +34,7 @@ export function TourPlaces({ labels, initial }: { labels: WebsiteLabels; initial
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={save} noValidate className="grid gap-3">
+      <form onSubmit={save} noValidate className="grid grid-cols-1 gap-3">
         <div>
           <label htmlFor="tour-places" className="text-lg font-bold text-navy">
             {t.placesTitle}

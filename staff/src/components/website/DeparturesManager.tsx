@@ -34,7 +34,7 @@ function DepartureForm({ labels, levels, initial, busy, error, onSubmit, onCance
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : d.add}</h3>
         <Field id={`level-${id}`} label={d.level} error={problem.level}>
           <select id={`level-${id}`} value={values.levelId} onChange={(event) => set("levelId", event.target.value)} aria-invalid={problem.level ? true : undefined} className={`${fieldClass} h-12`}>
@@ -99,7 +99,7 @@ export function DeparturesManager({ labels, locale, levels, initial }: { labels:
 
   if (levels.length === 0) {
     return (
-      <Card className="grid gap-3 p-5">
+      <Card className="grid grid-cols-1 gap-3 p-5">
         <p className="text-navy">{d.noLevels}</p>
         <Link href="/website/levels" className={`${buttonOutline} w-fit`}>
           {d.goLevels}
@@ -125,7 +125,7 @@ export function DeparturesManager({ labels, locale, levels, initial }: { labels:
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {sorted.map((item, index) => {
           // The date first: the list is in date order, and a line that starts with the date takes its direction from it in every language.
           const title = `${formatDate(item.date, locale)} · ${item.level.en}`;

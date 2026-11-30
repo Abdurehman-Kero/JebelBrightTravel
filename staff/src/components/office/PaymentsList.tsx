@@ -43,13 +43,13 @@ export function PaymentsList({ items, labels, locale, meId }: { items: PaymentIt
   }
 
   return (
-    <ul className="grid gap-3">
+    <ul className="grid grid-cols-1 gap-3">
       {items.map((item) => {
         const own = item.status === "submitted" && item.recordedById === meId;
         const working = busy === item.id;
         return (
           <li key={item.id}>
-            <Card className="grid gap-3 p-4 sm:p-5">
+            <Card className="grid grid-cols-1 gap-3 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -90,7 +90,7 @@ export function PaymentsList({ items, labels, locale, meId }: { items: PaymentIt
 
               {item.status === "submitted" &&
                 (rejecting === item.id ? (
-                  <div className="grid gap-3 rounded-xl bg-surface p-3">
+                  <div className="grid grid-cols-1 gap-3 rounded-xl bg-surface p-3">
                     <label htmlFor={`reason-${item.id}`} className="text-sm font-semibold text-navy">
                       {p.rejectReason}
                     </label>

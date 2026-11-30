@@ -17,7 +17,7 @@ function Panel({ title, children, tone = "info" }: { title: string; children: Re
   return (
     <div className={`mt-4 rounded-2xl p-4 ring-1 ${tone === "danger" ? "bg-danger-50 ring-danger/25" : "bg-sky-50 ring-sky-100"}`}>
       <h3 className="font-bold text-navy">{title}</h3>
-      <div className="mt-3 grid gap-4">{children}</div>
+      <div className="mt-3 grid grid-cols-1 gap-4">{children}</div>
     </div>
   );
 }

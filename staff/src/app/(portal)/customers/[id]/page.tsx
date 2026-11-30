@@ -59,8 +59,8 @@ export default async function CustomerPage({ params }: Props) {
       </PageHeader>
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-6">
-        <div className="grid min-w-0 gap-5 lg:gap-6">
-          <section aria-labelledby="travelers-title" className="grid gap-3">
+        <div className="grid grid-cols-1 min-w-0 gap-5 lg:gap-6">
+          <section aria-labelledby="travelers-title" className="grid grid-cols-1 gap-3">
             <div>
               <h2 id="travelers-title" className="text-lg font-bold text-navy">
                 {c.travelers} <span className="font-medium text-ink-muted">({customer.travelers.length})</span>
@@ -97,14 +97,14 @@ export default async function CustomerPage({ params }: Props) {
             )}
           </section>
 
-          <section aria-labelledby="bookings-title" className="grid gap-3">
+          <section aria-labelledby="bookings-title" className="grid grid-cols-1 gap-3">
             <h2 id="bookings-title" className="text-lg font-bold text-navy">
               {c.bookings} <span className="font-medium text-ink-muted">({customer.bookings.length})</span>
             </h2>
             {customer.bookings.length === 0 ? (
               <Card className="p-5 text-ink-muted">{c.noBookings}</Card>
             ) : (
-              <ul className="grid gap-3">
+              <ul className="grid grid-cols-1 gap-3">
                 {customer.bookings.map((booking) => (
                   <li key={booking.reference}>
                     <Card className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">

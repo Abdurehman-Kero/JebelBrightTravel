@@ -76,7 +76,7 @@ export function InboxCards({ items, tab, t, locale, meId, isAdmin }: Props) {
         return (
           <li key={item.id}>
             <Card className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
+              <span className="grid grid-cols-1 size-11 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 self-center">
@@ -116,7 +116,7 @@ export function InboxCards({ items, tab, t, locale, meId, isAdmin }: Props) {
               </div>
 
               {open?.id === item.id && open.form === "price" && (
-                <div className="col-span-full grid gap-3 rounded-xl bg-surface p-3 sm:col-span-2 sm:col-start-2">
+                <div className="col-span-full grid grid-cols-1 gap-3 rounded-xl bg-surface p-3 sm:col-span-2 sm:col-start-2">
                   <label htmlFor={`amount-${item.id}`} className="text-sm font-semibold text-navy">
                     {o.amount}
                     <span className="block font-normal text-ink-muted">{o.priceHelp}</span>
@@ -134,7 +134,7 @@ export function InboxCards({ items, tab, t, locale, meId, isAdmin }: Props) {
                 </div>
               )}
               {open?.id === item.id && open.form === "lost" && (
-                <div className="col-span-full grid gap-3 rounded-xl bg-surface p-3 sm:col-span-2 sm:col-start-2">
+                <div className="col-span-full grid grid-cols-1 gap-3 rounded-xl bg-surface p-3 sm:col-span-2 sm:col-start-2">
                   <label htmlFor={`reason-${item.id}`} className="text-sm font-semibold text-navy">
                     {o.lostWhy}
                   </label>

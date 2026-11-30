@@ -59,7 +59,7 @@ export function TaskList({
                   href={`/bookings/${task.reference}`}
                   className="group -mx-2 grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-3 transition-colors hover:bg-surface sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
+                  <span className="grid grid-cols-1 size-10 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
                     <Icon className="size-[1.15rem]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -126,7 +126,7 @@ export function ActivityFeed({
       {events.length === 0 ? (
         <p className="mt-4 text-ink-muted">{t.today.activity.empty}</p>
       ) : (
-        <ol className="mt-4 grid gap-4">
+        <ol className="mt-4 grid grid-cols-1 gap-4">
           {events.map((event) => (
             <li key={event.id} className="flex gap-3">
               <Avatar

@@ -15,10 +15,10 @@ export function BookingsOnDeparture({ bookings, labels, locale }: { bookings: De
   if (bookings.length === 0) return <Card className="p-5 text-ink-muted">{d.noBookings}</Card>;
   return (
     <>
-      <ul className="grid gap-3 md:hidden">
+      <ul className="grid grid-cols-1 gap-3 md:hidden">
         {bookings.map((booking) => (
           <li key={booking.reference}>
-            <Card className="grid gap-2 p-4">
+            <Card className="grid grid-cols-1 gap-2 p-4">
               <p className="flex flex-wrap items-baseline justify-between gap-2">
                 <Link href={`/bookings/${booking.reference}`} dir="ltr" className="font-semibold text-sky-700 hover:underline">
                   {booking.reference}
@@ -89,10 +89,10 @@ export function TravelersOnDeparture({ travelers, labels, locale }: { travelers:
   if (travelers.length === 0) return <Card className="p-5 text-ink-muted">{d.noTravelers}</Card>;
   return (
     <>
-      <ul className="grid gap-3 md:hidden">
+      <ul className="grid grid-cols-1 gap-3 md:hidden">
         {travelers.map((traveler) => (
           <li key={traveler.id}>
-            <Card className="grid gap-2 p-4">
+            <Card className="grid grid-cols-1 gap-2 p-4">
               <p className="flex flex-wrap items-baseline justify-between gap-2">
                 <span dir="auto" className="break-words font-semibold text-navy">
                   {traveler.fullName}

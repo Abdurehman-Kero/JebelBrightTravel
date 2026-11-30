@@ -8,12 +8,9 @@ import type { BookingStage, ContactSource, Language, LostReason, PaymentStatus, 
 export type SampleStaff = { key: string; name: string; email: string; role: StaffRole; areas?: StaffArea[] };
 
 export const sampleStaff: SampleStaff[] = [
-  { key: 'admin', name: 'CEO Example', email: 'admin@example.test', role: 'admin' },
+  { key: 'admin', name: 'Manager Example', email: 'admin@example.test', role: 'admin' },
   { key: 'hanan', name: 'Hanan Abdi', email: 'hanan@example.test', role: 'staff' },
-  { key: 'yusuf', name: 'Yusuf Kedir', email: 'yusuf@example.test', role: 'staff' },
-  { key: 'selam', name: 'Selam Tesfaye', email: 'selam@example.test', role: 'staff', areas: ['customers', 'umrah_hajj', 'payments'] }, // the one who confirms payments when the CEO is away
-  { key: 'abdulaziz', name: 'Abdulaziz Nuru', email: 'abdulaziz@example.test', role: 'staff' },
-  { key: 'mulu', name: 'Mulu Bekele', email: 'mulu@example.test', role: 'staff' },
+  { key: 'selam', name: 'Selam Tesfaye', email: 'selam@example.test', role: 'staff', areas: ['customers', 'umrah_hajj', 'payments'] }, // the one who confirms payments when the manager is away
 ];
 
 const everything = ['visa', 'flights', 'hotels', 'transport', 'guide'] as const;
@@ -82,7 +79,7 @@ const phone = (n: number) => `+2519100${String(n).padStart(5, '0')}`;
 /** Payments recorded and still waiting for someone else to verify them (the Payments area's queue). Invented, like everything here. */
 export const samplePendingPayments = [
   { reference: 'JB-26-512377', birr: 80_000, method: 'bank_transfer', channel: 'CBE', payer: 'Hawa Usman', transactionRef: 'SAMPLE-FT26331A1', by: 'hanan', ago: 95 },
-  { reference: 'JB-26-529131', birr: 50_000, method: 'mobile_money', channel: 'Telebirr', payer: 'Zeynu Ali', transactionRef: 'SAMPLE-TB26331B2', by: 'yusuf', ago: 40 },
+  { reference: 'JB-26-529131', birr: 50_000, method: 'mobile_money', channel: 'Telebirr', payer: 'Zeynu Ali', transactionRef: 'SAMPLE-TB26331B2', by: 'selam', ago: 40 },
   { reference: 'JB-26-466640', birr: 12_500.5, method: 'cash', channel: 'Office', payer: 'Nuredin Shifa', transactionRef: 'SAMPLE-CASH-0007', by: 'hanan', ago: 15 },
 ] as const;
 
@@ -95,7 +92,7 @@ export const sampleBookings: SampleBooking[] = [
     events: [
       { kind: 'created', ago: 2880 }, { kind: 'price', ago: 2860, by: 'hanan', birr: 555_000, days: 2 },
       { kind: 'call', ago: 2400, by: 'hanan', text: 'Abdi accepted the price by phone. He will pay the deposit tomorrow.' },
-      { kind: 'stage', ago: 2395, by: 'hanan', stage: 'pending_payment' }, { kind: 'payment', ago: 1500, by: 'selam', birr: 185_000 },
+      { kind: 'stage', ago: 2395, by: 'hanan', stage: 'pending_payment' }, { kind: 'payment', ago: 1500, by: 'admin', birr: 185_000 },
       { kind: 'stage', ago: 1495, by: 'selam', stage: 'confirmed' },
       { kind: 'message', ago: 320, by: 'hanan', text: 'SMS sent: passport copy needed for Kedir, vaccination certificate needed for Fatuma.' },
       { kind: 'stage', ago: 25, by: 'hanan', stage: 'in_progress' },
@@ -109,11 +106,11 @@ export const sampleBookings: SampleBooking[] = [
   },
   {
     reference: 'JB-26-529104', service: 'flight', summary: 'Addis Ababa to Jeddah, 12 January, 1 adult', customer: { name: 'Mustefa Jemal', phone: phone(103), language: 'en', source: 'web' },
-    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'mulu', travelers: [fresh('Mustefa Jemal')], documents: [], events: [{ kind: 'created', ago: 34 }],
+    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'hanan', travelers: [fresh('Mustefa Jemal')], documents: [], events: [{ kind: 'created', ago: 34 }],
   },
   {
     reference: 'JB-26-529118', service: 'visa', summary: 'Dubai visit visa, 30 days, 2 people', customer: { name: 'Rahma Suleiman', phone: phone(104), language: 'ar', source: 'telegram' },
-    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'yusuf', travelers: [fresh('Rahma Suleiman'), fresh('Nasir Suleiman')], documents: [], events: [{ kind: 'created', ago: 12 }],
+    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'selam', travelers: [fresh('Rahma Suleiman'), fresh('Nasir Suleiman')], documents: [], events: [{ kind: 'created', ago: 12 }],
   },
   {
     reference: 'JB-26-529131', service: 'umrah', summary: 'Umrah, economy, 10 days, 20 March', customer: { name: 'Zeynu Ali', phone: phone(105), language: 'om', source: 'web' },
@@ -125,43 +122,43 @@ export const sampleBookings: SampleBooking[] = [
   },
   {
     reference: 'JB-26-471002', service: 'umrah', summary: 'Umrah, standard, 14 days, 4 travelers', customer: { name: 'Amina Yasin', phone: phone(107), language: 'am', source: 'office' },
-    stage: 'confirmed', payment: 'partly_paid', totalBirr: 740_000, assignee: 'abdulaziz', package: 'umrah-standard', departure: '2027-01-12',
+    stage: 'confirmed', payment: 'partly_paid', totalBirr: 740_000, assignee: 'hanan', package: 'umrah-standard', departure: '2027-01-12',
     travelers: [trav('Amina Yasin'), trav('Yasin Idris'), trav('Nasra Yasin', { docs: 'received' }), trav('Ilyas Yasin')],
     documents: [{ type: 'passport', owner: 'Amina Yasin', status: 'verified' }, { type: 'receipt', owner: 'Amina Yasin', status: 'received' }],
     events: [
-      { kind: 'created', ago: 4300 }, { kind: 'price', ago: 4280, by: 'abdulaziz', birr: 740_000, days: 3 }, { kind: 'stage', ago: 3000, by: 'abdulaziz', stage: 'pending_payment' },
-      { kind: 'payment', ago: 700, by: 'selam', birr: 200_000 }, { kind: 'stage', ago: 695, by: 'selam', stage: 'confirmed' },
+      { kind: 'created', ago: 4300 }, { kind: 'price', ago: 4280, by: 'hanan', birr: 740_000, days: 3 }, { kind: 'stage', ago: 3000, by: 'hanan', stage: 'pending_payment' },
+      { kind: 'payment', ago: 700, by: 'admin', birr: 200_000 }, { kind: 'stage', ago: 695, by: 'selam', stage: 'confirmed' },
     ],
   },
   {
     reference: 'JB-26-466640', service: 'umrah', summary: 'Umrah, standard, 14 days', customer: { name: 'Nuredin Shifa', phone: phone(108), language: 'en', source: 'web' },
-    stage: 'in_progress', payment: 'paid', totalBirr: 185_000, assignee: 'yusuf', package: 'umrah-standard', departure: '2027-01-12',
+    stage: 'in_progress', payment: 'paid', totalBirr: 185_000, assignee: 'selam', package: 'umrah-standard', departure: '2027-01-12',
     travelers: [trav('Nuredin Shifa', { visa: 'submitted' })],
     documents: [{ type: 'passport', owner: 'Nuredin Shifa', status: 'verified' }, { type: 'photo', owner: 'Nuredin Shifa', status: 'verified' }, { type: 'receipt', owner: 'Nuredin Shifa', status: 'verified' }],
-    events: [{ kind: 'created', ago: 7200 }, { kind: 'price', ago: 7150, by: 'hanan', birr: 185_000, days: 2 }, { kind: 'payment', ago: 5000, by: 'selam', birr: 185_000 }, { kind: 'stage', ago: 90, by: 'yusuf', stage: 'in_progress' }],
+    events: [{ kind: 'created', ago: 7200 }, { kind: 'price', ago: 7150, by: 'hanan', birr: 185_000, days: 2 }, { kind: 'payment', ago: 5000, by: 'admin', birr: 185_000 }, { kind: 'stage', ago: 90, by: 'selam', stage: 'in_progress' }],
   },
   {
     reference: 'JB-26-455911', service: 'flight', summary: 'Addis Ababa to Dubai, return, 2 adults', customer: { name: 'Sara Tadesse', phone: phone(109), language: 'en', source: 'phone' },
-    stage: 'in_progress', payment: 'paid', totalBirr: 62_000, assignee: 'mulu', departure: '2027-01-20',
+    stage: 'in_progress', payment: 'paid', totalBirr: 62_000, assignee: 'hanan', departure: '2027-01-20',
     travelers: [trav('Sara Tadesse', { ticket: 'issued' }), trav('Dawit Tadesse')],
     documents: [{ type: 'passport', owner: 'Sara Tadesse', status: 'verified' }, { type: 'passport', owner: 'Dawit Tadesse', status: 'verified' }],
     events: [
-      { kind: 'created', ago: 9000 }, { kind: 'price', ago: 8950, by: 'mulu', birr: 62_000, days: 2 }, { kind: 'payment', ago: 6000, by: 'selam', birr: 62_000 },
-      { kind: 'message', ago: 200, by: 'mulu', text: "E-ticket sent for Sara. Dawit's ticket is waiting for the airline confirmation." },
+      { kind: 'created', ago: 9000 }, { kind: 'price', ago: 8950, by: 'hanan', birr: 62_000, days: 2 }, { kind: 'payment', ago: 6000, by: 'admin', birr: 62_000 },
+      { kind: 'message', ago: 200, by: 'hanan', text: "E-ticket sent for Sara. Dawit's ticket is waiting for the airline confirmation." },
     ],
   },
   {
     reference: 'JB-26-441270', service: 'umrah', summary: 'Umrah, standard, 14 days, 2 travelers', customer: { name: 'Yasin Omer', phone: phone(110), language: 'ar', source: 'web' },
-    stage: 'ready_to_travel', payment: 'paid', totalBirr: 370_000, assignee: 'abdulaziz', package: 'umrah-standard', departure: '2027-01-12',
+    stage: 'ready_to_travel', payment: 'paid', totalBirr: 370_000, assignee: 'hanan', package: 'umrah-standard', departure: '2027-01-12',
     travelers: [trav('Yasin Omer', { visa: 'approved', ticket: 'issued' }), trav('Hanifa Omer', { visa: 'approved', ticket: 'issued' })],
     documents: [{ type: 'passport', owner: 'Yasin Omer', status: 'verified' }, { type: 'passport', owner: 'Hanifa Omer', status: 'verified' }],
-    events: [{ kind: 'created', ago: 20000 }, { kind: 'payment', ago: 15000, by: 'selam', birr: 370_000 }, { kind: 'stage', ago: 600, by: 'abdulaziz', stage: 'ready_to_travel' }],
+    events: [{ kind: 'created', ago: 20000 }, { kind: 'payment', ago: 15000, by: 'admin', birr: 370_000 }, { kind: 'stage', ago: 600, by: 'hanan', stage: 'ready_to_travel' }],
   },
   {
     reference: 'JB-26-498822', service: 'visa', summary: 'Umrah visa, 1 person', customer: { name: 'Kedir Ahmed', phone: phone(111), language: 'om', source: 'web' },
-    stage: 'pending_payment', payment: 'unpaid', totalBirr: 95_000, assignee: 'yusuf', travelers: [trav('Kedir Ahmed', { docs: 'received' })],
+    stage: 'pending_payment', payment: 'unpaid', totalBirr: 95_000, assignee: 'selam', travelers: [trav('Kedir Ahmed', { docs: 'received' })],
     documents: [{ type: 'receipt', owner: 'Kedir Ahmed', status: 'received' }],
-    events: [{ kind: 'created', ago: 3000 }, { kind: 'price', ago: 2950, by: 'yusuf', birr: 95_000, days: 3 }, { kind: 'stage', ago: 600, by: 'yusuf', stage: 'pending_payment' }],
+    events: [{ kind: 'created', ago: 3000 }, { kind: 'price', ago: 2950, by: 'selam', birr: 95_000, days: 3 }, { kind: 'stage', ago: 600, by: 'selam', stage: 'pending_payment' }],
   },
   {
     reference: 'JB-26-402310', service: 'tour', summary: 'Harar, 2 days, 5 people', customer: { name: 'Ahmed Seid', phone: phone(112), language: 'en', source: 'web' },
@@ -170,11 +167,11 @@ export const sampleBookings: SampleBooking[] = [
   },
   {
     reference: 'JB-26-531001', service: 'hajj', summary: 'Hajj pre-registration, 3 people', customer: { name: 'Hussein Abdella', phone: phone(204), language: 'om', source: 'web' },
-    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'abdulaziz', details: { people: 3 }, travelers: [fresh('Hussein Abdella')], documents: [], events: [{ kind: 'created', ago: 1200 }],
+    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'hanan', details: { people: 3 }, travelers: [fresh('Hussein Abdella')], documents: [], events: [{ kind: 'created', ago: 1200 }],
   },
   {
     reference: 'JB-26-531002', service: 'hajj', summary: 'Hajj pre-registration, 2 people', customer: { name: 'Mebrat Girma', phone: phone(205), language: 'am', source: 'phone' },
-    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'abdulaziz', details: { people: 2 }, travelers: [fresh('Mebrat Girma')], documents: [], events: [{ kind: 'created', ago: 2900 }],
+    stage: 'new_request', payment: 'unpaid', totalBirr: null, assignee: 'hanan', details: { people: 2 }, travelers: [fresh('Mebrat Girma')], documents: [], events: [{ kind: 'created', ago: 2900 }],
   },
 ];
 

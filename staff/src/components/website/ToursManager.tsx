@@ -41,7 +41,7 @@ function TourForm({ labels, initial, busy, error, onSubmit, onCancel }: { labels
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : t.add}</h3>
         <PictureField label={c.photo} help={t.photoHelp} image={values.photo} onChange={(photo) => set("photo", photo)} labels={labels} error={problem.photo} />
         {values.photo && <FocusPicker image={values.photo} x={values.focusX} y={values.focusY} onChange={(x, y) => setValues((current) => ({ ...current, focusX: x, focusY: y }))} labels={labels} />}
@@ -94,7 +94,7 @@ export function ToursManager({ labels, initial }: { labels: WebsiteLabels; initi
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {content.items.map((item, index) => (
           <li key={item.id}>
             {mode === item.id ? (

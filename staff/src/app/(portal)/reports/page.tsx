@@ -54,7 +54,7 @@ export default async function ReportsPage({ searchParams }: Props) {
         )}
       </PageHeader>
 
-      <Card className="grid gap-4 p-4 sm:p-5">
+      <Card className="grid grid-cols-1 gap-4 p-4 sm:p-5">
         <nav aria-label={r.period} className="flex flex-wrap gap-2">
           {presets.map((preset) => (
             <Link key={preset.label} href={`/reports?from=${preset.from}&to=${preset.to}`} aria-current={shown && shown.from === preset.from && shown.to === preset.to ? "page" : undefined} className={pill(!!shown && shown.from === preset.from && shown.to === preset.to)}>

@@ -58,7 +58,7 @@ export function AddPersonForm({
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h2 className="text-lg font-bold text-navy">{s.add.title}</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="add-name" label={s.add.name} error={error?.field === "name" ? error.text : undefined}>

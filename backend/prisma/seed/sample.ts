@@ -12,7 +12,7 @@ const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00
 
 /**
  * The password of every sample staff account, for development only (the sample data is never seeded in production).
- * The CEO account (admin@example.test) must still set up an authenticator on its first sign-in, as in production.
+ * The manager account (admin@example.test) must still set up an authenticator on its first sign-in, as in production.
  */
 export const DEVELOPMENT_STAFF_PASSWORD = 'jebel-dev-password';
 

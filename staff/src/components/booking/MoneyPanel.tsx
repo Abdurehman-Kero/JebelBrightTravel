@@ -74,7 +74,7 @@ export function MoneyPanel({ booking, labels, locale, panel, busy, canRecordPaym
         </div>
       )}
 
-      <dl className="mt-4 grid gap-2.5">
+      <dl className="mt-4 grid grid-cols-1 gap-2.5">
         {row(m.quote, total !== null ? <Birr santim={total} locale={locale} /> : <span className="font-medium text-ink-muted">{m.notSent}</span>)}
         {money.depositSantim !== null && row(m.deposit, <Birr santim={money.depositSantim} locale={locale} />)}
         {row(m.paid, <Birr santim={money.paidSantim} locale={locale} />)}
@@ -119,7 +119,7 @@ export function MoneyPanel({ booking, labels, locale, panel, busy, canRecordPaym
       {booking.payments.length > 0 && (
         <div className="mt-6 border-t border-line pt-4">
           <h3 className="text-sm font-bold text-navy">{m.payments}</h3>
-          <ul className="mt-2 grid gap-2.5">
+          <ul className="mt-2 grid grid-cols-1 gap-2.5">
             {booking.payments.map((payment) => (
               <li key={payment.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
                 <span className="font-semibold text-navy">

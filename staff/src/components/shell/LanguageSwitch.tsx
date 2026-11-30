@@ -29,7 +29,7 @@ export function LanguageSwitch({ locale, label, chooseLabel, variant }: Props) {
   if (variant === "list") {
     return (
       <form action={setLanguage} aria-label={label}>
-        <ul className="grid gap-1 rounded-2xl bg-white p-2 shadow-card ring-1 ring-line">{buttons}</ul>
+        <ul className="grid grid-cols-1 gap-1 rounded-2xl bg-white p-2 shadow-card ring-1 ring-line">{buttons}</ul>
       </form>
     );
   }
@@ -48,7 +48,7 @@ export function LanguageSwitch({ locale, label, chooseLabel, variant }: Props) {
         <p dir="auto" className="px-3 pb-1 pt-1.5 text-start text-xs font-semibold uppercase tracking-wider text-ink-muted">
           {chooseLabel}
         </p>
-        <ul className="grid gap-0.5">{buttons}</ul>
+        <ul className="grid grid-cols-1 gap-0.5">{buttons}</ul>
       </form>
     </details>
   );

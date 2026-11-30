@@ -63,7 +63,7 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
     <Card className={`p-4 sm:p-6 ${className}`}>
       <h2 className="text-lg font-bold text-navy">{h.title}</h2>
 
-      <form noValidate onSubmit={submit} className="mt-4 grid gap-3 rounded-2xl bg-surface p-3 sm:p-4">
+      <form noValidate onSubmit={submit} className="mt-4 grid grid-cols-1 gap-3 rounded-2xl bg-surface p-3 sm:p-4">
         <div role="group" aria-label={h.add} className="flex w-full gap-1 rounded-xl bg-line/60 p-1 sm:w-fit">
           {tab("note", h.note)}
           {tab("call", h.call)}
@@ -91,13 +91,13 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
         </div>
       </form>
 
-      <ol aria-live="polite" aria-relevant="additions" className="mt-6 grid gap-5">
+      <ol aria-live="polite" aria-relevant="additions" className="mt-6 grid grid-cols-1 gap-5">
         {entries.map((entry) => (
           <li key={entry.id} className="flex gap-3">
             {entry.who ? (
               <Avatar size="md" initials={initialsOf(entry.who.name)} />
             ) : (
-              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
+              <span aria-hidden="true" className="grid grid-cols-1 size-9 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700">
                 <UserRound className="size-4.5" />
               </span>
             )}

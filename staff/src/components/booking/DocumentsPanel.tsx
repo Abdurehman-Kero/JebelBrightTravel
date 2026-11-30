@@ -74,7 +74,7 @@ export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRe
       <h2 className="text-lg font-bold text-navy">{d.title}</h2>
 
       {open && (
-        <form noValidate onSubmit={submit} className="mt-4 grid gap-3 rounded-2xl bg-surface p-3 sm:p-4">
+        <form noValidate onSubmit={submit} className="mt-4 grid grid-cols-1 gap-3 rounded-2xl bg-surface p-3 sm:p-4">
           <p className="font-semibold text-navy">{d.upload.title}</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field id="doc-type" label={d.upload.type}>
@@ -124,7 +124,7 @@ export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRe
             return (
               <li key={doc.id} className="grid grid-cols-1 gap-2.5 py-3.5">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface text-ink-muted">
+                  <span className="grid grid-cols-1 size-10 shrink-0 place-items-center rounded-xl bg-surface text-ink-muted">
                     <FileText className="size-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -182,7 +182,7 @@ export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRe
                 </div>
 
                 {refusing === doc.id && (
-                  <div className="grid gap-2 rounded-xl bg-danger-50 p-3 ring-1 ring-danger/25 sm:ms-[3.25rem]">
+                  <div className="grid grid-cols-1 gap-2 rounded-xl bg-danger-50 p-3 ring-1 ring-danger/25 sm:ms-[3.25rem]">
                     <label htmlFor={`refuse-${doc.id}`} className="text-sm font-semibold text-navy">
                       {d.rejectWhy}
                     </label>

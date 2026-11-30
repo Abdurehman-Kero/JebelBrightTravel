@@ -36,7 +36,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
   const methods = (Object.keys(labels.office.methods) as PaymentMethod[]).filter((method) => report.revenue.byMethod[method] > 0);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Stat title={r.requests} value={formatNumber(report.requests, locale)} />
         <Stat title={r.won} value={formatNumber(report.won, locale)} />
@@ -54,11 +54,11 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
       </div>
 
       {lostEntries.length > 0 && (
-        <section aria-labelledby="lost-title" className="grid gap-3">
+        <section aria-labelledby="lost-title" className="grid grid-cols-1 gap-3">
           <h2 id="lost-title" className="text-lg font-bold text-navy">
             {r.lostReasons}
           </h2>
-          <Card className="grid gap-3 p-5">
+          <Card className="grid grid-cols-1 gap-3 p-5">
             {lostEntries.map(([reason, count]) => (
               <div key={reason}>
                 <p className="flex items-baseline justify-between gap-3 text-sm">
@@ -77,7 +77,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
       )}
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <section aria-labelledby="service-title" className="grid gap-3">
+        <section aria-labelledby="service-title" className="grid grid-cols-1 gap-3">
           <h2 id="service-title" className="text-lg font-bold text-navy">
             {r.byService}
           </h2>
@@ -113,7 +113,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
           )}
         </section>
 
-        <section aria-labelledby="month-title" className="grid gap-3">
+        <section aria-labelledby="month-title" className="grid grid-cols-1 gap-3">
           <h2 id="month-title" className="text-lg font-bold text-navy">
             {r.byMonth}
           </h2>
@@ -151,7 +151,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <section aria-labelledby="load-title" className="grid gap-3">
+        <section aria-labelledby="load-title" className="grid grid-cols-1 gap-3">
           <h2 id="load-title" className="text-lg font-bold text-navy">
             {r.load}
           </h2>
@@ -163,7 +163,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
                 const seats = fmt(r.seatsOf, { sold: departure.seatsSold, held: departure.seatsHeld, total: departure.capacity });
                 const title = `${textIn(departure.level, locale)} · ${formatDate(departure.date, locale)}`;
                 return (
-                  <div key={departure.id} className="grid gap-1.5 p-4">
+                  <div key={departure.id} className="grid grid-cols-1 gap-1.5 p-4">
                     {canOpenDepartures ? (
                       <Link href={`/umrah-hajj/${departure.id}`} className="font-semibold text-navy hover:underline">
                         {title}
@@ -180,7 +180,7 @@ export function ReportView({ report, labels, locale, canOpenDepartures }: { repo
           )}
         </section>
 
-        <section aria-labelledby="work-title" className="grid gap-3">
+        <section aria-labelledby="work-title" className="grid grid-cols-1 gap-3">
           <h2 id="work-title" className="text-lg font-bold text-navy">
             {r.workload}
           </h2>

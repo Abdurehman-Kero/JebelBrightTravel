@@ -130,7 +130,7 @@ export function PersonCard({
       )}
 
       {editing && (
-        <form onSubmit={save} noValidate className="mt-4 grid gap-5 border-t border-line pt-4">
+        <form onSubmit={save} noValidate className="mt-4 grid grid-cols-1 gap-5 border-t border-line pt-4">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field id={`name-${person.id}`} label={s.add.name}>
               <input id={`name-${person.id}`} value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" className={`${fieldClass} h-12`} />

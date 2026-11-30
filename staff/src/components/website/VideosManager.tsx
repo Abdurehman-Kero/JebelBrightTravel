@@ -40,7 +40,7 @@ function VideoForm({ labels, initial, busy, error, onSubmit, onCancel }: { label
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : v.add}</h3>
         <VideoLinkField
           id={`link-${id}`}
@@ -104,7 +104,7 @@ export function VideosManager({ labels, initial }: { labels: WebsiteLabels; init
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {content.items.map((item, index) => (
           <li key={item.id}>
             {mode === item.id ? (
@@ -112,7 +112,7 @@ export function VideosManager({ labels, initial }: { labels: WebsiteLabels; init
             ) : (
               <ItemCard
                 thumb={
-                  <span className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-navy text-white sm:size-24">
+                  <span className="relative grid grid-cols-1 size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-navy text-white sm:size-24">
                     {item.cover ? <Image src={pictureUrl(item.cover.key)} alt="" width={96} height={96} unoptimized className="size-full object-cover" /> : null}
                     <Play className="absolute size-7 drop-shadow" aria-hidden="true" />
                   </span>

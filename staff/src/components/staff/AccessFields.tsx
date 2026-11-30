@@ -32,14 +32,14 @@ export function AccessFields({
   ];
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <fieldset>
         <legend className="text-sm font-semibold text-navy">{t.add.account}</legend>
         <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
           {roles.map(({ value, label, help, Icon }) => (
             <label key={value} className={choice}>
               <input type="radio" name={`${idPrefix}-role`} value={value} checked={role === value} onChange={() => onChange({ role: value, areas })} className="mt-1 size-4 accent-navy" />
-              <span className="grid gap-0.5">
+              <span className="grid grid-cols-1 gap-0.5">
                 <span className="flex items-center gap-2 font-semibold text-navy">
                   <Icon className="size-4 text-sky-700" aria-hidden="true" />
                   {label}
@@ -58,10 +58,10 @@ export function AccessFields({
         ) : (
           <>
             <p className="mt-1 text-sm text-ink-muted">{t.add.accessHelp}</p>
-            <div className="mt-2 grid gap-2">
+            <div className="mt-2 grid grid-cols-1 gap-2">
               <div className="flex min-h-14 items-start gap-3 rounded-xl bg-surface p-3">
                 <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-                <span className="grid gap-0.5">
+                <span className="grid grid-cols-1 gap-0.5">
                   <span className="font-semibold text-navy">
                     {areaText.work.name} <span className="ms-1 text-xs font-medium text-ink-muted">· {t.add.always}</span>
                   </span>
@@ -78,7 +78,7 @@ export function AccessFields({
                     onChange={(event) => onChange({ role, areas: event.target.checked ? [...areas, area] : areas.filter((entry) => entry !== area) })}
                     className="mt-1 size-4 accent-navy"
                   />
-                  <span className="grid gap-0.5">
+                  <span className="grid grid-cols-1 gap-0.5">
                     <span className="font-semibold text-navy">{areaText[area].name}</span>
                     <span className="text-sm text-ink-muted">{areaText[area].hint}</span>
                   </span>

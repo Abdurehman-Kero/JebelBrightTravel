@@ -45,8 +45,8 @@ export function ContactBar({ contact, labels, busy, onMark, onUndo, linksOnly = 
   ];
 
   return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
+      <div className="flex min-w-0 flex-wrap gap-2">
         {links.map(({ key, href, Icon, text, external }) => (
           <a
             key={key}
@@ -63,7 +63,7 @@ export function ContactBar({ contact, labels, busy, onMark, onUndo, linksOnly = 
       {contact.preferred && <p className="text-sm text-ink-muted">{fmt(c.prefers, { via: c.vias[contact.preferred] })}</p>}
 
       {!linksOnly && onMark && (
-        <div className="rounded-xl bg-surface p-3">
+        <div className="min-w-0 rounded-xl bg-surface p-3">
           {contact.contactedAt && contact.contactedVia ? (
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-success">
@@ -79,9 +79,9 @@ export function ContactBar({ contact, labels, busy, onMark, onUndo, linksOnly = 
               )}
             </div>
           ) : (
-            <div className="grid gap-2">
+            <div className="grid min-w-0 grid-cols-1 gap-2">
               <p className="text-sm text-ink-muted">{c.notYet}</p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <label className="sr-only" htmlFor={`contact-via-${number}`}>
                   {c.via}
                 </label>

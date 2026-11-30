@@ -12,7 +12,7 @@ function Totals({ title, summary, labels, locale }: { title: string; summary: Mo
         <Birr santim={summary.totalSantim} locale={locale} />
       </p>
       {methods.length > 0 && (
-        <dl className="mt-3 grid gap-1 text-sm">
+        <dl className="mt-3 grid grid-cols-1 gap-1 text-sm">
           {methods.map((method) => (
             <div key={method} className="flex items-baseline justify-between gap-3">
               <dt className="text-ink-muted">{labels.office.methods[method]}</dt>

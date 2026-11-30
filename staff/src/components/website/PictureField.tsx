@@ -33,10 +33,10 @@ export function PictureField({ label, help, image, onChange, labels, error }: { 
     <div>
       <p className="text-sm font-semibold text-navy">{label}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-3">
-        <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-surface ring-1 ring-line">
+        <div className="grid grid-cols-1 size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-surface ring-1 ring-line">
           {image ? <Image src={pictureUrl(image.key)} alt="" width={96} height={96} unoptimized className="size-full object-cover" /> : <ImagePlus className="size-7 text-ink-muted" aria-hidden="true" />}
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid grid-cols-1 gap-1.5">
           <button type="button" onClick={() => input.current?.click()} disabled={busy} className={buttonOutline}>
             {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <ImagePlus className="size-4" aria-hidden="true" />}
             {busy ? c.uploading : image ? c.changePhoto : c.choosePhoto}

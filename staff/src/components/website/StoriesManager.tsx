@@ -56,7 +56,7 @@ function StoryForm({ labels, initial, busy, error, onSubmit, onCancel }: { label
 
   return (
     <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid gap-5">
+      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
         <h3 className="text-lg font-bold text-navy">{initial ? c.edit : s.add}</h3>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id={`name-${id}`} label={s.name} error={problem.name}>
@@ -145,7 +145,7 @@ export function StoriesManager({ labels, initial }: { labels: WebsiteLabels; ini
       )}
       {mode !== "add" && <ListError message={content.error} />}
       {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {content.items.map((item, index) => (
           <li key={item.id}>
             {mode === item.id ? (
@@ -153,7 +153,7 @@ export function StoriesManager({ labels, initial }: { labels: WebsiteLabels; ini
             ) : (
               <ItemCard
                 thumb={
-                  <span className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-navy text-white sm:size-24">
+                  <span className="relative grid grid-cols-1 size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-navy text-white sm:size-24">
                     {item.cover ? <Image src={pictureUrl(item.cover.key)} alt="" width={96} height={96} unoptimized className="size-full object-cover" /> : null}
                     {item.video ? <Play className="absolute size-7 drop-shadow" aria-hidden="true" /> : <MessageSquareQuote className="size-7 opacity-80" aria-hidden="true" />}
                   </span>

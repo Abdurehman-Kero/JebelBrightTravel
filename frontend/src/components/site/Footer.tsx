@@ -25,7 +25,7 @@ const socialNetworks: { key: SocialKey; name: string; icon: SimpleIcon }[] = [
 /** Contact line in the letterhead style: text next to a small sky square with a white icon. */
 function ContactLine({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <li className="flex items-start gap-3">
+    <li className="flex items-start gap-3 text-start">
       <span className="grid size-9 shrink-0 place-items-center rounded-md bg-sky text-white">
         <Icon className="size-4" aria-hidden="true" />
       </span>
@@ -55,19 +55,19 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
     { label: t.footer.faq, path: "faq" },
     { label: t.common.trackBooking, path: "track" },
   ];
-  const heading = "flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider text-navy";
+  const heading = "flex items-center justify-center gap-2.5 text-xs font-bold uppercase tracking-wider text-navy md:justify-start md:text-sm";
   const bar = <span aria-hidden="true" className="h-1 w-6 rounded-full bg-sky" />;
   const link = "text-ink-muted hover:text-navy";
 
   return (
     <footer className="relative border-t border-line bg-white">
-      <div className="page-container grid gap-10 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr]">
-        <div>
+      <div className="page-container grid grid-cols-2 gap-x-4 gap-y-8 pb-8 pt-10 text-center md:grid-cols-2 md:gap-10 md:pb-10 md:pt-14 md:text-start lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr]">
+        <div className="col-span-2 md:col-span-1">
           <Link href={`/${locale}`} className="inline-block rounded-lg" aria-label={agency.name}>
-            <Image src={logo} alt={agency.name} sizes="180px" className="h-24 w-auto" />
+            <Image src={logo} alt={agency.name} sizes="180px" className="h-16 w-auto md:h-24" />
           </Link>
-          <p className="mt-5 max-w-xs text-ink-muted">{t.footer.tagline}</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-sky-100">
+          <p className="mx-auto mt-3 max-w-xs text-[0.95rem] text-ink-muted md:mx-0 md:mt-5 md:text-base">{t.footer.tagline}</p>
+          <p className="mt-4 inline-flex items-center gap-2 md:mt-5 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-sky-100">
             <ShieldCheck className="size-4 text-sky-700" aria-hidden="true" />
             {t.footer.licensed}
             {contact.licenseNumber && <span className="text-ink-muted">· {contact.licenseNumber}</span>}
@@ -75,7 +75,7 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
         </div>
         <nav aria-label={t.footer.services}>
           <p className={heading}>{bar}{t.footer.services}</p>
-          <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-3 grid gap-2 text-[0.95rem] md:mt-5 md:gap-2.5 md:text-base">
             {services.map((s) => (
               <li key={s.path}><Link href={href(s.path)} className={link}>{s.label}</Link></li>
             ))}
@@ -83,15 +83,15 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
         </nav>
         <nav aria-label={t.footer.company}>
           <p className={heading}>{bar}{t.footer.company}</p>
-          <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-3 grid gap-2 text-[0.95rem] md:mt-5 md:gap-2.5 md:text-base">
             {company.map((c) => (
               <li key={c.path}><Link href={href(c.path)} className={link}>{c.label}</Link></li>
             ))}
           </ul>
         </nav>
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className={heading}>{bar}{t.footer.help}</p>
-          <ul className="mt-5 grid gap-3.5 text-navy">
+          <ul className="mt-3 grid justify-items-center gap-3 text-[0.95rem] text-navy md:mt-5 md:justify-items-start md:gap-3.5 md:text-base">
             <ContactLine Icon={Phone}>
               {contact.phones.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} className="block font-semibold hover:text-sky-700" dir="ltr">{p.display}</a>
@@ -109,10 +109,10 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
             </ContactLine>
           </ul>
           {socials.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap justify-center gap-2 md:mt-5 md:justify-start">
               {socials.map((network) => (
                 <li key={network.key}>
-                  <a href={contact.socials[network.key]} target="_blank" rel="noopener noreferrer" aria-label={network.name} title={network.name} className="grid size-11 place-items-center rounded-full bg-sky-50 text-navy ring-1 ring-sky-100 hover:bg-sky hover:text-white">
+                  <a href={contact.socials[network.key]} target="_blank" rel="noopener noreferrer" aria-label={network.name} title={network.name} className="grid size-10 place-items-center rounded-full bg-sky-50 text-navy ring-1 ring-sky-100 hover:bg-sky hover:text-white md:size-11">
                     <BrandIcon icon={network.icon} className="size-5" />
                   </a>
                 </li>
@@ -122,14 +122,14 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
         </div>
       </div>
 
-      <div className="page-container grid gap-5 border-t border-line py-6 pb-16 lg:pb-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="page-container grid gap-4 border-t border-line py-5 text-center md:gap-5 md:py-6 md:text-start lg:pb-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start">
           <span className="text-sm font-semibold text-navy">{t.footer.languages}:</span>
           <LanguageSwitcher locale={locale} variant="list" labels={{ language: t.footer.languages, chooseLanguage: t.common.chooseLanguage }} />
         </div>
-        <div className="flex flex-col gap-3 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 text-[0.8rem] text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
           <p>{t.footer.rights}</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start">
             <li><Link href={href("terms")} className="hover:text-navy">{t.footer.terms}</Link></li>
             <li><Link href={href("privacy")} className="hover:text-navy">{t.footer.privacy}</Link></li>
             <li><Link href={href("refunds")} className="hover:text-navy">{t.footer.refunds}</Link></li>
@@ -137,7 +137,7 @@ export async function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
         </div>
       </div>
 
-      <LetterheadBottom className={`block h-24 w-full sm:h-32 lg:h-44 ${flipRtl}`} />
+      <LetterheadBottom className={`block h-14 w-full sm:h-32 lg:h-44 ${flipRtl}`} />
       {/* Phones: room for the fixed action bar, so it never covers the band. */}
       <div aria-hidden="true" className="h-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] bg-white lg:hidden" />
     </footer>

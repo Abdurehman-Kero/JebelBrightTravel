@@ -16,16 +16,16 @@ type Props = {
 export function SectionHeading({ eyebrow, title, subtitle, tone = "light", aside, id }: Props) {
   const dark = tone === "dark";
   return (
-    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
-        <p className={`flex items-center gap-3 text-sm font-semibold uppercase tracking-wider ${dark ? "text-sky" : "text-sky-700"}`}>
+    <div className="flex flex-col items-center gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-2xl text-center md:text-start">
+        <p className={`flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-wider sm:text-sm md:justify-start ${dark ? "text-sky" : "text-sky-700"}`}>
           <span aria-hidden="true" className="h-1 w-10 rounded-full bg-sky" />
           {eyebrow}
         </p>
-        <h2 id={id} className={`mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-[2.6rem] ${dark ? "text-white" : "text-navy"}`}>
+        <h2 id={id} className={`mt-2 text-[1.6rem] font-bold leading-tight tracking-tight sm:mt-3 sm:text-[2.6rem] ${dark ? "text-white" : "text-navy"}`}>
           <Accent text={title} className={dark ? "text-sky" : "text-sky-600"} />
         </h2>
-        {subtitle && <p className={`mt-3 text-lg ${dark ? "text-on-navy" : "text-ink-muted"}`}>{subtitle}</p>}
+        {subtitle && <p className={`mt-2 text-[0.95rem] sm:mt-3 sm:text-lg ${dark ? "text-on-navy" : "text-ink-muted"}`}>{subtitle}</p>}
       </div>
       {aside}
     </div>

@@ -45,7 +45,7 @@ export function LanguageSwitcher({ locale, labels, variant }: Props) {
   if (variant === "list") {
     return (
       <nav aria-label={labels.language}>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">{links}</ul>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">{links}</ul>
       </nav>
     );
   }

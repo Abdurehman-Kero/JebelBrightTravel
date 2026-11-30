@@ -1,4 +1,4 @@
-// Shared class recipes. Buttons are 48 px tall by default (easy to tap) and follow the brand
+// Shared class recipes. Buttons are compact on phones (36 to 44 px) and 48 px tall by default from sm up, and follow the brand
 // readability rules: accent (sky) buttons always carry navy text.
 
 const base =
@@ -13,11 +13,11 @@ const variants = {
 } as const;
 
 const sizes = {
-  sm: "min-h-10 px-4 text-sm",
-  md: "min-h-12 px-5 text-[0.95rem]",
+  sm: "min-h-9 px-3.5 text-sm sm:min-h-10 sm:px-4",
+  md: "min-h-10 px-4 text-sm sm:min-h-12 sm:px-5 sm:text-[0.95rem]",
   /** The phone action bar: three buttons share one row, so less padding (long words such as "Gaafadhaa" must fit). */
   bar: "min-h-9 rounded-lg px-2 text-sm",
-  lg: "min-h-14 px-6 text-base",
+  lg: "min-h-11 px-5 text-[0.95rem] sm:min-h-14 sm:px-6 sm:text-base",
 } as const;
 
 export function btn(variant: keyof typeof variants = "primary", size: keyof typeof sizes = "md"): string {

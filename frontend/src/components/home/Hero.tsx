@@ -43,7 +43,6 @@ export function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
         hint: `${h.cardSupportTitle} · ${h.cardSupportText}`,
         watch: h.secondary,
         popularLabel: h.popularLabel,
-        showSlide: h.showSlide,
       }}
       chips={[
         { href: href("umrah"), label: t.nav.umrah },

@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Headset, PlayCircle } from "lucide-react";
 import { flipRtl } from "@/components/ui/styles";
-import { HeroProgress } from "./HeroProgress";
 import { useReducedMotion, useSaveData } from "./motion-prefs";
 
 export type SlideView = {
@@ -25,7 +24,6 @@ type Labels = {
   hint: string;
   watch: string;
   popularLabel: string;
-  showSlide: string;
 };
 
 type Props = {
@@ -51,9 +49,8 @@ const caps = "caps text-xs font-semibold sm:text-sm";
 
 /**
  * The hero: one slide per main service, photographed in Makkah and Madinah, with the text placed directly
- * on the photo. Timing comes from the CSS progress animation itself (onAnimationEnd), so pausing freezes the
- * bar and the slideshow in exactly the same place, and no JavaScript timer runs. Rotation stops for reduced
- * motion, data saver, a hidden tab, and when the hero is off screen.
+ * on the photo. One timer moves to the next slide every `slideMs`; there is no progress bar or dots (owner request).
+ * Rotation stops for reduced motion, data saver, a hidden tab, and when the hero is off screen.
  */
 export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
   const [index, setIndex] = useState(0);
@@ -87,14 +84,24 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
     };
   }, []);
 
-  const go = (target: number) => {
-    if (target === index) return;
-    setPrev(index);
-    setIndex(target);
-    setChanged(true);
-    clearTimeout(fadeTimer.current);
-    fadeTimer.current = setTimeout(() => setPrev(null), 1500);
-  };
+  const go = useCallback(
+    (target: number) => {
+      if (target === index) return;
+      setPrev(index);
+      setIndex(target);
+      setChanged(true);
+      clearTimeout(fadeTimer.current);
+      fadeTimer.current = setTimeout(() => setPrev(null), 1500);
+    },
+    [index],
+  );
+
+  // The slideshow's only timer: it restarts after every change and stays off while the hero is not running.
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => go(next), slideMs);
+    return () => clearTimeout(timer);
+  }, [running, next, slideMs, go]);
 
   const mounted = [...new Set([index, ...(prev !== null ? [prev] : []), ...(warm && auto ? [next] : [])])];
   const playState = { animationPlayState: running ? "running" : "paused" } as const;
@@ -103,19 +110,6 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
   const role = (i: number) => (i === index ? "in" : i === prev ? "out" : "idle");
   const fade = (i: number, inClass: string) =>
     role(i) === "out" ? "animate-word-out" : role(i) === "in" ? (changed ? inClass : "") : "invisible";
-
-  const progress = () => (
-    <HeroProgress
-      slides={slides}
-      index={index}
-      auto={auto}
-      running={running}
-      slideMs={slideMs}
-      labels={labels}
-      onSelect={go}
-      onEnd={() => go(next)}
-    />
-  );
 
   return (
     <section ref={sectionRef} aria-labelledby="hero-title" aria-roledescription="carousel" className="hero-top relative isolate overflow-hidden bg-navy-950 text-white">
@@ -155,17 +149,14 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
       {/* Below lg the action bar and the language pill float over the bottom of the screen: the bottom padding
           keeps the content centred in the part of the screen above them. */}
       <div className="hero-inner page-container relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center pb-[calc(var(--action-bar-h)+4rem)] pt-6 sm:pt-12 lg:min-h-[min(calc(100svh-var(--header-h)),56rem)] lg:pb-24 lg:pt-14">
-        {/* Phones and tablets: story-style progress at the top, clear of the floating buttons at the bottom. */}
-        <div className="mb-4 sm:mb-8 lg:hidden">{progress()}</div>
-
-        {/* Text on the start side, on the same left edge as the logo and the search bar. */}
-        <div className="max-w-2xl">
-          <p className={`${caps} inline-flex items-center gap-2.5 rounded-full font-medium bg-navy-950/40 px-4 py-2 text-white ring-1 ring-white/25`}>
+        {/* Phones: everything centred and short (headline, one line, the shortcuts). From sm: text on the start side, on the same left edge as the logo. */}
+        <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-start">
+          <p className={`${caps} hidden items-center gap-2.5 rounded-full font-medium bg-navy-950/40 px-4 py-2 text-white ring-1 ring-white/25 sm:inline-flex`}>
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sky shadow-[0_0_0_4px_rgb(22_170_218/0.28)]" />
               {labels.eyebrow}
             </p>
 
-          <h1 id="hero-title" className={`mt-4 text-[clamp(2.35rem,10vw,4.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] sm:mt-7 ${shade}`}>
+          <h1 id="hero-title" className={`text-[clamp(1.9rem,8.4vw,4.6rem)] font-semibold leading-[1.12] tracking-[-0.02em] sm:mt-7 sm:text-[clamp(2.35rem,6vw,4.6rem)] ${shade}`}>
             {labels.titleBefore && <>{labels.titleBefore} </>}
             <span className="inline-grid align-top">
               {slides.map((s, i) => (
@@ -185,7 +176,7 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
             {labels.titleAfter && <span className="block">{labels.titleAfter}</span>}
           </h1>
 
-          <p className={`mt-4 grid max-w-xl text-lg font-normal leading-relaxed text-white/90 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
+          <p className={`mx-auto mt-3 grid max-w-xl text-base font-normal leading-relaxed text-white/90 sm:mx-0 sm:mt-6 sm:text-xl lg:text-[1.5rem] lg:leading-[1.55] ${shade}`}>
             {slides.map((s, i) => (
               <span key={`cap-${role(i)}-${i}`} aria-hidden={role(i) === "in" ? undefined : "true"} className={`[grid-area:1/1] ${fade(i, "animate-fade-up")}`}>
                 {s.caption}
@@ -193,7 +184,7 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
             ))}
           </p>
 
-          <p className={`${caps} mt-5 flex flex-wrap font-medium items-center gap-x-7 gap-y-2 text-white/85 sm:mt-9 sm:gap-y-2.5 ${shade}`}>
+          <p className={`${caps} mt-9 hidden flex-wrap items-center gap-x-7 gap-y-2.5 font-medium text-white/85 sm:flex ${shade}`}>
             <span className="inline-flex items-center gap-2">
               <Headset className="size-4 shrink-0 text-sky" aria-hidden="true" />
               {labels.hint}
@@ -205,17 +196,16 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
           </p>
         </div>
 
-        {/* Popular shortcuts on the start side, on every screen (they are the hero's way into the services); on wide
-            screens the slide timer sits on the end side, level with them. */}
-        <div className="mt-7 flex items-end justify-between gap-10 sm:mt-10">
+        {/* Popular shortcuts, on every screen (they are the hero's way into the services); the small label is for wider screens. */}
+        <div className="mt-5 flex items-end justify-center sm:mt-10 sm:justify-between sm:gap-10">
           <div>
-            <p className={`${caps} font-medium text-white/70 ${shade}`}>{labels.popularLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2.5">
+            <p className={`${caps} hidden font-medium text-white/70 sm:block ${shade}`}>{labels.popularLabel}</p>
+            <ul className="flex flex-wrap justify-center gap-2 sm:mt-3 sm:justify-start sm:gap-2.5">
               {chips.map((c) => (
                 <li key={c.href + c.label}>
                   <Link
                     href={c.href}
-                    className="inline-flex min-h-10 items-center rounded-full bg-navy-950/35 px-4 text-sm font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-navy-950/55 hover:ring-sky"
+                    className="inline-flex min-h-8 items-center rounded-full bg-navy-950/35 px-3 text-[0.8rem] font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-navy-950/55 hover:ring-sky sm:min-h-10 sm:px-4 sm:text-sm"
                   >
                     {c.label}
                   </Link>
@@ -223,7 +213,6 @@ export function HeroSlideshow({ slides, labels, chips, slideMs }: Props) {
               ))}
             </ul>
           </div>
-          <div className="hidden w-80 shrink-0 lg:block">{progress()}</div>
         </div>
       </div>
     </section>

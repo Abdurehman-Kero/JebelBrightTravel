@@ -59,14 +59,14 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
               <Menu className="size-5 group-open:hidden" aria-hidden="true" />
               <X className="hidden size-5 group-open:block" aria-hidden="true" />
             </summary>
-            <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white text-navy shadow-pop">
-              <nav aria-label={t.common.menu} className="page-container py-3">
-                <ul className="grid gap-1 sm:grid-cols-2">
+            <div className="absolute inset-x-0 top-full max-h-[50dvh] overflow-y-auto border-b border-line bg-white text-navy shadow-pop">
+              <nav aria-label={t.common.menu} className="page-container py-2 sm:py-3">
+                <ul className="grid grid-cols-2 gap-1">
                   {mainNav.map((item) => (
                     <li key={item.key}>
                       <NavLink
                         href={href(item.path)}
-                        className="flex min-h-12 items-center rounded-xl px-3 text-lg font-semibold hover:bg-surface"
+                        className="flex min-h-10 items-center rounded-lg px-3 text-[0.9rem] font-semibold hover:bg-surface sm:min-h-12 sm:rounded-xl sm:text-lg"
                         activeClassName="bg-sky-50 text-sky-700 ring-1 ring-sky-100"
                       >
                         {t.nav[item.key]}
@@ -74,12 +74,12 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 grid gap-2 border-t border-line pt-3 sm:grid-cols-2">
-                  <Link href={href("track")} className={btn("outline")}>
+                <div className="mt-2 grid grid-cols-1 gap-2 border-t border-line pt-2 sm:mt-3 sm:grid-cols-2 sm:pt-3">
+                  <Link href={href("track")} className={btn("outline", "sm")}>
                     <Search className="size-4" aria-hidden="true" />
                     {t.common.trackBooking}
                   </Link>
-                  <a href={`tel:${mainPhone.tel}`} className={btn("primary")}>
+                  <a href={`tel:${mainPhone.tel}`} className={`${btn("primary", "sm")} hidden sm:inline-flex`}>
                     <Phone className="size-4" aria-hidden="true" />
                     {t.common.callUs}
                   </a>

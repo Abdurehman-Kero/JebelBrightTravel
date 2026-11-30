@@ -48,7 +48,6 @@
   --animate-word-out: word-out 550ms cubic-bezier(0.4, 0, 0.6, 1) both;
   --animate-hero-zoom: hero-zoom 12s ease-out both;
   --animate-underline: underline 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 450ms both;
-  --animate-progress: progress var(--slide-ms, 6500ms) linear both;
   /* Announcement strip: glides by one half of the track (one full copy of the list), then repeats.
      The component sets animation-duration itself, because a var() here would be resolved at the root. */
   --animate-marquee: marquee 60s linear infinite;
@@ -84,10 +83,6 @@
   @keyframes hero-zoom {
     from { transform: scale(1); }
     to { transform: scale(1.04); }
-  }
-  @keyframes progress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
   }
 }
 

@@ -25,8 +25,8 @@ export async function TripVideos({ t, common, locale }: { t: Dictionary["videos"
 
   return (
     <section id="videos" aria-labelledby="videos-title" className="cv-auto relative overflow-hidden bg-white">
-      <LetterheadTop className={`pointer-events-none absolute end-0 top-0 h-auto w-[62%] sm:w-[46%] lg:w-[38%] ${flipRtl}`} />
-      <div className="page-container relative pb-12 pt-20 sm:pb-16 sm:pt-28">
+      <LetterheadTop className={`pointer-events-none absolute end-0 top-0 h-auto w-[40%] sm:w-[46%] lg:w-[38%] ${flipRtl}`} />
+      <div className="page-container relative pb-10 pt-12 sm:pb-16 sm:pt-28">
         <SectionHeading
           id="videos-title"
           eyebrow={t.eyebrow}
@@ -54,7 +54,7 @@ export async function TripVideos({ t, common, locale }: { t: Dictionary["videos"
           }}
         />
       </div>
-      <LetterheadBottom className={`block h-16 w-full sm:h-24 lg:h-32 ${flipRtl}`} />
+      <LetterheadBottom className={`block h-10 w-full sm:h-24 lg:h-32 ${flipRtl}`} />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Play, Wifi } from "lucide-react";
@@ -81,7 +81,14 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
   // True once the visitor has tapped a video: from then on the featured video no longer starts by itself.
   const [chosen, setChosen] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const active = videos.find((v) => v.id === activeId) ?? videos[0];
+
+  // On a phone the playlist is a swipe row: once the visitor picks a video, keep that card in the middle of the row.
+  useEffect(() => {
+    if (!chosen) return;
+    listRef.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [activeId, chosen]);
   if (!active) return null;
 
   const choose = (id: string) => {
@@ -93,11 +100,9 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
   return (
     <>
     {/* grid-cols-1 and min-w-0: a wide row of playlist cards must never stretch the player (and the page) on a phone. */}
-    <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
       <div className="relative min-w-0 self-start">
-        {/* A soft sky glow behind the player: a plain gradient, no blur. */}
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-[radial-gradient(70%_70%_at_25%_15%,rgb(22_170_218/0.16),transparent_70%)]" />
-      <div ref={playerRef} className="overflow-hidden rounded-3xl bg-navy-950 text-white shadow-pop ring-1 ring-navy/20">
+      <div ref={playerRef} className="overflow-hidden rounded-2xl bg-navy-950 text-white shadow-pop ring-1 ring-navy/20 sm:rounded-3xl">
         {active.video ? (
           <VideoPlayer
             key={active.id}
@@ -119,16 +124,16 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
             </div>
           </div>
         )}
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col items-center gap-3 p-4 text-center sm:flex-row sm:justify-between sm:gap-4 sm:p-6 sm:text-start">
           <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-sky">
+            <p className="flex items-center justify-center gap-2 text-xs font-semibold text-sky sm:justify-start sm:text-sm">
               {active.categoryLabel}
               {active.sample && <SampleBadge label={labels.sample} tone="dark" />}
             </p>
-            <p className="mt-0.5 text-lg font-bold">{active.title}</p>
+            <p className="mt-0.5 text-base font-bold sm:text-lg">{active.title}</p>
             {/* The address always works: a video that plays here can also be opened where it lives. */}
             {active.video && playsHere(active.video) && (
-              <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky hover:underline">
+              <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-sky hover:underline sm:mt-1.5 sm:text-sm">
                 <ExternalLink className="size-3.5" aria-hidden="true" />
                 {labels.openOn.replace("{platform}", active.video.platform)}
               </a>
@@ -145,13 +150,14 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
       {/* Phones: a row that swipes sideways. Desktop: a column exactly as tall as the player, scrolling up and down when there are more videos than fit. */}
       <div className="relative min-h-0 min-w-0">
       <ul
+        ref={listRef}
         aria-label={labels.list}
         className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 sm:scroll-px-6 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:absolute lg:inset-0 lg:mx-0 lg:grid lg:snap-none lg:content-start lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-0 lg:pe-2 lg:pb-0 lg:[scrollbar-color:var(--color-line)_transparent] lg:[scrollbar-width:thin]"
       >
         {videos.map((video) => {
           const current = video.id === active.id;
           return (
-            <li key={video.id} className="w-60 shrink-0 snap-start lg:w-auto">
+            <li key={video.id} className="w-40 shrink-0 snap-start sm:w-60 lg:w-auto">
               <button
                 type="button"
                 onClick={() => choose(video.id)}
@@ -162,25 +168,31 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
                 <span className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-lg lg:w-40">
                   <Poster video={video} />
                   <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid size-10 place-items-center rounded-full bg-white/90 text-navy">
-                      <Play className="ms-0.5 size-4 fill-current" aria-hidden="true" />
+                    <span className="grid size-8 place-items-center rounded-full bg-white/90 text-navy sm:size-10">
+                      <Play className="ms-0.5 size-3.5 fill-current sm:size-4" aria-hidden="true" />
                     </span>
                   </span>
                   {video.duration && <span className="absolute bottom-1.5 end-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white" dir="ltr">{video.duration}</span>}
                   {video.video && video.video.provider !== "youtube" && <span className="absolute start-1.5 top-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white">{video.video.platform}</span>}
                 </span>
                 <span className="min-w-0 px-1 lg:px-0">
-                  <span className="block text-xs font-semibold text-sky-700">{video.categoryLabel}</span>
-                  <span className="mt-0.5 block font-semibold leading-snug text-navy">{video.title}</span>
+                  <span className="block text-[0.7rem] font-semibold text-sky-700 sm:text-xs">{video.categoryLabel}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[0.8rem] font-semibold leading-snug text-navy sm:text-base">{video.title}</span>
                 </span>
               </button>
             </li>
           );
         })}
       </ul>
+      {/* Phones: one dot per video, the current one longer (only a hint of where you are in the row; the cards are the buttons). */}
+      <div aria-hidden="true" className="mt-2 flex items-center justify-center gap-1.5 lg:hidden">
+        {videos.map((video) => (
+          <span key={video.id} className={`h-1.5 rounded-full transition-all ${video.id === active.id ? "w-5 bg-sky" : "w-1.5 bg-line"}`} />
+        ))}
+      </div>
       </div>
     </div>
-    <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-ink-muted">
+    <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[0.7rem] text-ink-muted sm:mt-6 sm:text-xs">
       {videos.some((v) => v.sample) && <SampleBadge label={labels.sample} />}
       <Wifi className="size-3.5 shrink-0 text-sky-600" aria-hidden="true" />
       {labels.dataNote}

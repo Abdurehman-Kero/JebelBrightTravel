@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Play, Quote } from "lucide-react";
@@ -39,7 +39,14 @@ export function StoryPlayer({ stories, labels, ctaHref }: Props) {
   const [activeId, setActiveId] = useState(stories[0]?.id);
   // True once the visitor has tapped a story: from then on stories no longer start by themselves.
   const [chosen, setChosen] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
   const active = stories.find((s) => s.id === activeId) ?? stories[0];
+
+  // On a phone the story list is a swipe row: once the visitor picks one, keep that card in the middle of the row.
+  useEffect(() => {
+    if (!chosen) return;
+    listRef.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [activeId, chosen]);
   if (!active) return null;
 
   const choose = (id: string) => {
@@ -50,10 +57,9 @@ export function StoryPlayer({ stories, labels, ctaHref }: Props) {
   const playLabels = { ...labels, play: labels.play.replace("{name}", "{title}") };
 
   return (
-    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-12">
+    <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-12">
       <div className="relative min-w-0">
-        <div aria-hidden="true" className="absolute -bottom-2 -end-2 size-full rounded-3xl border-2 border-sky/60 sm:-bottom-4 sm:-end-4" />
-        <div className="relative overflow-hidden rounded-3xl bg-navy-950 shadow-[0_28px_50px_-24px_rgb(16_26_58/0.55)] ring-1 ring-navy/10">
+        <div className="relative overflow-hidden rounded-2xl bg-navy-950 shadow-pop ring-1 ring-navy/10 sm:rounded-3xl">
           <VideoPlayer
             key={active.id}
             video={active.video}
@@ -90,46 +96,46 @@ export function StoryPlayer({ stories, labels, ctaHref }: Props) {
         </div>
       </div>
 
-      <div>
+      <div className="text-center lg:text-start">
         <figure>
-          <Quote className={`size-10 fill-sky-100 text-sky ${flipRtl}`} aria-hidden="true" />
-          <blockquote className="mt-3 text-xl leading-relaxed text-navy sm:text-2xl">{active.quote}</blockquote>
-          <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-5">
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-sky text-lg font-bold text-navy">
+          <Quote className={`mx-auto size-7 fill-sky-100 text-sky sm:size-10 lg:mx-0 ${flipRtl}`} aria-hidden="true" />
+          <blockquote className="mt-2 text-base leading-relaxed text-navy sm:mt-3 sm:text-2xl">{active.quote}</blockquote>
+          <figcaption className="mt-4 flex items-center justify-center gap-3 border-t border-line pt-4 text-start sm:mt-5 sm:pt-5 lg:justify-start">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-sky text-base font-bold text-navy sm:size-11 sm:text-lg">
               {Array.from(active.name)[0]}
             </span>
             <span>
-              <span className="block font-bold text-navy">{active.name}</span>
-              <span className="block text-sm text-ink-muted">{active.detail}</span>
+              <span className="block text-[0.95rem] font-bold text-navy sm:text-base">{active.name}</span>
+              <span className="block text-xs text-ink-muted sm:text-sm">{active.detail}</span>
             </span>
           </figcaption>
         </figure>
-        <Link href={ctaHref} className={`${btn("primary", "md")} mt-6`}>
+        <Link href={ctaHref} className={`${btn("primary", "md")} mt-4 sm:mt-6`}>
           {labels.cta}
           <ArrowRight className={`size-4.5 ${flipRtl}`} aria-hidden="true" />
         </Link>
         {/* The address always works: a story that plays here can also be opened where it lives. */}
         {playsHere(active.video) && (
-          <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-navy">
+          <a href={active.video.url} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-navy sm:mt-4 sm:text-sm lg:justify-start">
             <ExternalLink className="size-3.5" aria-hidden="true" />
             {labels.openOn.replace("{platform}", active.video.platform)}
           </a>
         )}
       </div>
 
-      <ul className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 sm:scroll-px-6 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:col-span-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+      <ul ref={listRef} className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 sm:scroll-px-6 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:col-span-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
         {stories.map((story) => {
           const current = story.id === active.id;
           return (
-            <li key={story.id} className="w-64 shrink-0 snap-start lg:w-auto">
+            <li key={story.id} className="w-52 shrink-0 snap-start sm:w-64 lg:w-auto">
               <button
                 type="button"
                 onClick={() => choose(story.id)}
                 aria-label={labels.play.replace("{name}", story.name)}
                 aria-current={current ? "true" : undefined}
-                className="group flex w-full items-center gap-3 rounded-2xl bg-white p-2 text-start shadow-card ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-sky aria-[current]:bg-sky-50 aria-[current]:ring-sky"
+                className="group flex w-full items-center gap-2.5 rounded-xl bg-white p-1.5 text-start sm:gap-3 sm:rounded-2xl sm:p-2 shadow-card ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-sky aria-[current]:bg-sky-50 aria-[current]:ring-sky"
               >
-                <span className="relative block aspect-video w-28 shrink-0 overflow-hidden rounded-xl">
+                <span className="relative block aspect-video w-24 shrink-0 overflow-hidden rounded-lg sm:w-28 sm:rounded-xl">
                   {story.thumbnail ? (
                     <Image src={story.thumbnail} alt="" fill sizes="112px" className="object-cover" />
                   ) : (
@@ -143,14 +149,20 @@ export function StoryPlayer({ stories, labels, ctaHref }: Props) {
                   {story.video.provider !== "youtube" && <span className="absolute start-1 top-1 rounded bg-navy-950/80 px-1 text-[0.65rem] font-semibold text-white">{story.video.platform}</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="line-clamp-2 block font-semibold leading-snug text-navy">{story.name}</span>
-                  <span className="block truncate text-sm text-ink-muted">{story.detail}</span>
+                  <span className="line-clamp-2 block text-[0.85rem] font-semibold leading-snug text-navy sm:text-base">{story.name}</span>
+                  <span className="block truncate text-xs text-ink-muted sm:text-sm">{story.detail}</span>
                 </span>
               </button>
             </li>
           );
         })}
       </ul>
+      {/* Phones: one dot per story, the current one longer (a hint of where you are in the row). */}
+      <div aria-hidden="true" className="-mt-2 flex items-center justify-center gap-1.5 lg:hidden">
+        {stories.map((story) => (
+          <span key={story.id} className={`h-1.5 rounded-full transition-all ${story.id === active.id ? "w-5 bg-sky" : "w-1.5 bg-line"}`} />
+        ))}
+      </div>
     </div>
   );
 }

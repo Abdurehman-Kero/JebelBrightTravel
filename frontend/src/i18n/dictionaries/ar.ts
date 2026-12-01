@@ -4,7 +4,7 @@ import type { Dictionary } from "./en";
 
 export const ar: Dictionary = {
   meta: {
-    title: "Jebel Bright Travel Agency | عمرة، حج، تذاكر طيران وتأشيرات",
+    title: "Jebel Bright Travel Agency | عمرة، حج، تذاكر طيران وتأشيرات في أديس أبابا",
     description:
       "وكالة سفر مرخصة في أديس أبابا. باقات العمرة والحج، تذاكر الطيران، تأشيرة العمرة وتأشيرة دبي، جولات داخل إثيوبيا، فنادق ومواصلات. دعم على مدار الساعة.",
   },
@@ -552,6 +552,20 @@ export const ar: Dictionary = {
     n2: "نتواصل معك بالتفاصيل",
     n3: "أنت تقرر. لا دفع الآن.",
     helpTitle: "تفضّل التحدث؟",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "باقات العمرة من أديس أبابا، إثيوبيا | Jebel Bright Travel", description: "احجز عمرتك من أديس أبابا: تأشيرة وطيران وفنادق قريبة من الحرم ومواصلات ومرشد، كلها تنظمها Jebel Bright Travel Agency." },
+    hajj: { title: "تسجيل الحج وباقاته من إثيوبيا | Jebel Bright Travel", description: "سجّل اهتمامك بالحج مبكرًا. ترافقك Jebel Bright Travel Agency في أديس أبابا في كل مرحلة عند فتح الموسم." },
+    flights: { title: "تذاكر طيران من أديس أبابا إلى جدة والمدينة ودبي | Jebel Bright", description: "تذاكر طيران داخلية ودولية من أديس أبابا إلى جدة والمدينة ودبي وغيرها مع Jebel Bright Travel Agency." },
+    visas: { title: "تأشيرة العمرة وتأشيرة دبي من إثيوبيا | Jebel Bright Travel", description: "نجهّز لك تأشيرة العمرة وتأشيرة زيارة دبي: نراجع وثائقك ونوضح لك كل خطوة، وفريق واحد في أديس أبابا." },
+    hotels: { title: "فنادق مكة والمدينة ودبي ونقل من المطار | Jebel Bright", description: "غرف فندقية في مكة والمدينة ودبي وأديس أبابا، مع النقل من المطار وسيارات بسائق، ينظمها Jebel Bright Travel Agency." },
+    tours: { title: "جولات سياحية داخل إثيوبيا مع مرشد | Jebel Bright Travel", description: "رحلات قصيرة مع مرشد داخل إثيوبيا مع المواصلات والوجبات الحلال، انطلاقًا من أديس أبابا. شاهد الأماكن واسأل عن المواعيد." },
+    gallery: { title: "صور عمرتنا وحجنا وجولاتنا | Jebel Bright Travel", description: "لحظات حقيقية من العمرة والحج والجولات مع Jebel Bright Travel Agency، يشاركها فريقنا ومسافرونا." },
+    about: { title: "عن Jebel Bright Travel Agency في أديس أبابا", description: "تعرّف على فريق Jebel Bright Travel Agency في أديس أبابا: شركة سفر عصرية تخدم المسافرين إلى الخارج وداخل إثيوبيا." },
+    faq: { title: "أسئلة شائعة عن العمرة والحج والتأشيرات والطيران | Jebel Bright", description: "إجابات عن الأسئلة الشائعة حول العمرة والحج والتأشيرات والطيران والفنادق والمواصلات من أديس أبابا." },
+    contact: { title: "اتصل بنا وزر مكتبنا في أديس أبابا | Jebel Bright Travel", description: "اتصل بنا أو راسلنا عبر واتساب أو تيليجرام، أو زر مكتبنا في جيمو 1، أديس أبابا. نرد على مدار الساعة." },
+    request: { title: "اطلب تفاصيل العمرة أو الحج أو الطيران أو التأشيرة | Jebel Bright", description: "شاركنا بعض تفاصيل رحلتك وسيتواصل معك فريقنا في أديس أبابا عادةً خلال 30 دقيقة (8:00-20:00)." },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

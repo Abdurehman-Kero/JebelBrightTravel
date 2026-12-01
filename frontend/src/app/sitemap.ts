@@ -7,8 +7,10 @@ import { locales } from "@/i18n/config";
 const pages = ["", "/umrah", "/hajj", "/flights", "/visas", "/hotels", "/tours", "/gallery", "/about", "/faq", "/contact", "/request"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // The pages are rebuilt with every deployment, so "now" (the build) is the last time they changed.
+  const lastModified = new Date();
   return pages.flatMap((path) => {
     const languages = Object.fromEntries(locales.map((l) => [l, `${agency.url}/${l}${path}`]));
-    return locales.map((l) => ({ url: `${agency.url}/${l}${path}`, alternates: { languages } }));
+    return locales.map((l) => ({ url: `${agency.url}/${l}${path}`, lastModified, alternates: { languages } }));
   });
 }

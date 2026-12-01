@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 
 export const om: Dictionary = {
   meta: {
-    title: "Jebel Bright Travel Agency | Umraa, Hajjii, tikeetii xiyyaaraa fi viizaa",
+    title: "Jebel Bright Travel Agency | Umraa, Hajjii, Xiyyaaraa fi Viizaa Finfinnee",
     description:
       "Dhaabbata imalaa hayyama qabu Finfinnee keessatti argamu. Paakeejii Umraa fi Hajjii, tikeetii xiyyaaraa, viizaa Umraa fi Dubai, daawwannaa Itoophiyaa keessaa, hoteela fi geejjiba. Deeggarsa 24/7.",
   },
@@ -552,6 +552,20 @@ export const om: Dictionary = {
     n2: "Odeeffannoo waliin isin quunnamna",
     n3: "Isin murteessitu. Amma kaffaltii hin jiru.",
     helpTitle: "Dubbachuu barbaaddu?",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "Paakeejii Umraa Finfinneerraa | Jebel Bright Travel", description: "Umraa keessan Finfinneerraa ajajaa: viizaa, xiyyaara, hoteela Haramatti dhiyoo, geejjiba fi qajeelchaa. Hunda Jebel Bright Travel Agency qopheessa." },
+    hajj: { title: "Galmee Hajjii fi Paakeejii Itoophiyaarraa | Jebel Bright Travel", description: "Fedhii Hajjii keessan duraan galmeessaa. Jebel Bright Travel Agency Finfinnee keessatti yeroo eegaluu tarkaanfii hunda irratti isin qajeelcha." },
+    flights: { title: "Tikeetii Xiyyaaraa Finfinneerraa: Jeddaa, Madiinaa, Dubaayi | Jebel Bright", description: "Tikeetii xiyyaaraa Finfinneerraa gara Jeddaa, Madiinaa, Dubaayi fi bakka biraa deemtanii; keessaa fi alaa. Jebel Bright Travel Agency." },
+    visas: { title: "Viizaa Umraa fi Viizaa Dubaayi Itoophiyaarraa | Jebel Bright Travel", description: "Viizaa Umraa fi viizaa daawwannaa Dubaayi isiniif qopheessina: sanadoota keessan ilaalla, haala hunda isiniif ibsina." },
+    hotels: { title: "Hoteela Makkaa, Madiinaa fi Dubaayi, Geejjiba Buufata Xiyyaaraa | Jebel Bright", description: "Kutaa hoteelaa Makkaa, Madiinaa, Dubaayi fi Finfinnee keessatti, geejjiba buufata xiyyaaraa fi konkolaataa konkolaachisaa waliin. Jebel Bright Travel Agency." },
+    tours: { title: "Daawwannaa Itoophiyaa Qajeelchaan Finfinneerraa | Jebel Bright Travel", description: "Imala gabaabaa Itoophiyaa keessatti qajeelchaa, geejjiba fi nyaata halaalaa waliin, Finfinneerraa. Iddoowwan ilaalaa, guyyoota gaafadhaa." },
+    gallery: { title: "Suuraa Umraa, Hajjii fi Daawwannaa Keenya | Jebel Bright Travel", description: "Yeroowwan dhugaa Umraa, Hajjii fi daawwannaa Jebel Bright Travel Agency irraa, garee keenyaa fi imaltoota keenyaan qooddataman." },
+    about: { title: "Waa'ee Jebel Bright Travel Agency, Finfinnee", description: "Garee Jebel Bright Travel Agency Finfinnee keessa jiru beekaa: dhaabbata imalaa ammayyaa imaltoota biyya alaa fi Itoophiyaa keessaaf tajaajilu." },
+    faq: { title: "Gaaffilee Umraa, Hajjii, Viizaa fi Xiyyaaraa | Jebel Bright Travel", description: "Deebii gaaffilee baay'ee gaafataman Umraa, Hajjii, viizaa, xiyyaara, hoteela fi geejjiba Finfinneerraa." },
+    contact: { title: "Nu Quunnamaa fi Waajjira Finfinnee Daawwadhaa | Jebel Bright Travel", description: "Bilbilaa, WhatsApp ykn Telegram irratti nu quunnamaa, ykn waajjira keenya Jemo 1, Finfinnee dhufaa. Sa'aatii 24 deebii kenna." },
+    request: { title: "Odeeffannoo Umraa, Hajjii, Xiyyaaraa ykn Viizaa Gaafadhaa | Jebel Bright", description: "Odeeffannoo muraasa imala keessanii nuuf qoodaa; gareen keenya Finfinnee jiru yeroo baay'ee daqiiqaa 30 keessatti (sa'aatii 8:00-20:00) isin quunnama." },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

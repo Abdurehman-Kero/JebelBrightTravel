@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getContact } from "@/lib/contact";
 import { getDepartures, getFaq, pickText } from "@/lib/content";
 import { faqItems } from "@/lib/faq";
-import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fmt, formatDate, formatEthiopianDate, formatHijriMonth } from "@/i18n/format";
-import { plain } from "@/components/ui/Accent";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import Link from "next/link";
 import { ArrowRight, Headset, Moon, Phone, ShieldCheck, UserRound } from "lucide-react";
@@ -19,14 +18,7 @@ import { FaqList } from "@/components/service/ServiceSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.umrah.title),
-    description: t.umrah.subtitle,
-    alternates: {
-      canonical: `/${locale}/umrah`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/umrah`])), "x-default": "/en/umrah" },
-    },
-  };
+  return pageMetadata({ locale, path: "/umrah", title: t.seo.umrah.title, description: t.seo.umrah.description });
 }
 
 // Umrah page (milestone M1 preview): the agency's main service. Static; the planner is the only client part.

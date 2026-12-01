@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 
 export const so: Dictionary = {
   meta: {
-    title: "Jebel Bright Travel Agency | Cumrad, Xaj, tigidhada diyaaradda iyo fiisooyin",
+    title: "Jebel Bright Travel Agency | Cumrad, Xaj, Tigidhada Diyaaradda iyo Fiisooyin Addis Ababa",
     description:
       "Wakaalad safar oo shati leh oo ku taal Addis Ababa. Xirmooyinka Cumrada iyo Xajka, tigidhada diyaaradda, fiisaha Cumrada iyo Dubai, socdaallo gudaha Itoobiya, hudheello iyo gaadiid. Taageero 24/7.",
   },
@@ -552,6 +552,20 @@ export const so: Dictionary = {
     n2: "Waxaan kula soo xiriiraynaa faahfaahin",
     n3: "Adigaa go'aamiya. Hadda lacag ma jirto.",
     helpTitle: "Ma doorbidaysaa inaad la hadashid?",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "Xirmooyinka Cumrada Addis Ababa, Itoobiya | Jebel Bright Travel", description: "Ka dalbo Cumradaada Addis Ababa: fiisaha, duulimaadka, hudheello Xaramka u dhow, gaadiid iyo hage, dhammaan waxaa abaabula Jebel Bright Travel Agency." },
+    hajj: { title: "Diiwaangelinta Xajka iyo Xirmooyinka Itoobiya | Jebel Bright Travel", description: "Xiisahaaga Xajka goor hore diiwaangeli. Jebel Bright Travel Agency oo ku taal Addis Ababa ayaa ku hagi doonta marxalad kasta marka xilligu furmo." },
+    flights: { title: "Tigidhada Diyaaradda Addis Ababa: Jeddah, Madiinah, Dubai | Jebel Bright", description: "Tigidhada diyaaradda gudaha iyo dibadda Addis Ababa una socda Jeddah, Madiinah, Dubai iyo meelo kale oo kaga hel Jebel Bright Travel Agency." },
+    visas: { title: "Fiisaha Cumrada iyo Fiisaha Dubai Itoobiya | Jebel Bright Travel", description: "Waxaan kuu diyaarinaa fiisaha Cumrada iyo fiisaha booqashada Dubai: waraaqahaaga waan hubinaa, tallaabo kasta waan kuu sharaxaynaa." },
+    hotels: { title: "Hudheellada Makkah, Madiinah iyo Dubai, Gaadiidka Garoonka | Jebel Bright", description: "Qolal hudheel ah oo ku yaal Makkah, Madiinah, Dubai iyo Addis Ababa, iyo gaadiid garoonka laga qaado iyo baabuur darawal leh; waxaa abaabula Jebel Bright Travel Agency." },
+    tours: { title: "Socdaallo Itoobiya Gudaheeda Hage La Socda | Jebel Bright Travel", description: "Safarro gaaban oo hage leh gudaha Itoobiya, gaadiid iyo cunto xalaal ah, laga bilaabo Addis Ababa. Fiiri meelaha oo weydii taariikhaha." },
+    gallery: { title: "Sawirrada Cumradeena, Xajkeena iyo Socdaallada | Jebel Bright Travel", description: "Wakhtiyo dhab ah oo Cumrad, Xaj iyo socdaallo ah oo Jebel Bright Travel Agency kala wadaagay kooxdeena iyo socotadayada." },
+    about: { title: "Annaga: Jebel Bright Travel Agency, Addis Ababa", description: "La kulan kooxda Jebel Bright Travel Agency ee Addis Ababa: shirkad safar oo casri ah oo u adeegta socotada dibadda iyo gudaha Itoobiya." },
+    faq: { title: "Su'aalaha Cumrada, Xajka, Fiisaha iyo Duulimaadka | Jebel Bright", description: "Jawaabo su'aalaha badanaa la weydiiyo ee ku saabsan Cumrada, Xajka, fiisooyinka, duulimaadyada, hudheellada iyo gaadiidka Addis Ababa." },
+    contact: { title: "Nala Soo Xiriir oo Booqo Xafiiskayaga Addis Ababa | Jebel Bright", description: "Wac, nagala soo xiriir WhatsApp ama Telegram, ama booqo xafiiskayaga Jemo 1, Addis Ababa. Waxaan ka jawaabnaa 24 saac." },
+    request: { title: "Weydii Faahfaahinta Cumrada, Xajka, Duulimaadka ama Fiisaha | Jebel Bright", description: "Nala wadaag faahfaahin yar oo safarkaaga ah; kooxdayada Addis Ababa ayaa kula soo xiriiri doonta inta badan 30 daqiiqo gudahood (8:00-20:00)." },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

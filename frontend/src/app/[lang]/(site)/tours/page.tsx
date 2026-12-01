@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
-import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFaq, getTours } from "@/lib/content";
 import { faqItems } from "@/lib/faq";
 import { Tours } from "@/components/home/Tours";
 import { PageHero, TrustBar } from "@/components/service/PageHero";
 import { tourSlides } from "@/content/hero-slides";
-import { plain } from "@/components/ui/Accent";
 import { ClosingStrip } from "@/components/umrah/UmrahSections";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
 import { AnchorBar, ToursExtras, toursAnchors } from "@/components/service/ServiceExtras";
@@ -15,14 +14,7 @@ import { FaqList } from "@/components/service/ServiceSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.tours.title),
-    description: t.tours.subtitle,
-    alternates: {
-      canonical: `/${locale}/tours`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/tours`])), "x-default": "/en/tours" },
-    },
-  };
+  return pageMetadata({ locale, path: "/tours", title: t.seo.tours.title, description: t.seo.tours.description });
 }
 
 // All destinations: the "view all" page behind the home section. The trips with a photo card and the other places (pills) are

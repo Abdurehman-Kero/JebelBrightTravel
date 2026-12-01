@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 
 export const ti: Dictionary = {
   meta: {
-    title: "Jebel Bright Travel Agency | ዑምራ፣ ሓጅ፣ ቲኬት ነፈርቲ ከምኡውን ቪዛ",
+    title: "Jebel Bright Travel Agency | ዑምራ፣ ሓጅ፣ ቲኬት ነፈርቲ ከምኡውን ቪዛ ኣብ ኣዲስ ኣበባ",
     description:
       "ኣብ ኣዲስ ኣበባ ዝርከብ ፍቓድ ዘለዎ ትካል ጉዕዞ። ናይ ዑምራን ሓጅን ፓኬጃት፣ ቲኬት ነፈርቲ፣ ቪዛ ዑምራን ዱባይን፣ ኣብ ውሽጢ ኢትዮጵያ ዑደታት፣ ሆቴላትን መጓዓዝያን። ደገፍ 24/7።",
   },
@@ -551,6 +551,20 @@ export const ti: Dictionary = {
     n2: "ብዝርዝር ንራኸበኩም",
     n3: "ንስኻትኩም ትውስኑ። ሕጂ ክፍሊት የለን።",
     helpTitle: "ምዝራብ ትመርጹ ዶ?",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "ፓኬጃት ዑምራ ካብ ኣዲስ ኣበባ፣ ኢትዮጵያ | Jebel Bright Travel", description: "ዑምራኹም ካብ ኣዲስ ኣበባ ሓዙ፦ ቪዛ፣ ነፈርቲ፣ ኣብ ጥቓ ሓራም ሆቴላት፣ መጓዓዝያን መምርሒን፤ ኩሉ ብ Jebel Bright Travel Agency ይዳሎ።" },
+    hajj: { title: "ምምዝጋብ ሓጅን ፓኬጃትን ካብ ኢትዮጵያ | Jebel Bright Travel", description: "ድሌትኩም ሓጅ ቅድሚ ግዜኡ ኣመዝግቡ። Jebel Bright Travel Agency ኣብ ኣዲስ ኣበባ እቲ ወቅቲ ምስ ተኸፍተ ኣብ ነፍሲ ወከፍ ደረጃ ይመርሕኩም።" },
+    flights: { title: "ቲኬት ነፈርቲ ካብ ኣዲስ ኣበባ፦ ጅዳ፣ መዲና፣ ዱባይ | Jebel Bright", description: "ካብ ኣዲስ ኣበባ ናብ ጅዳ፣ መዲና፣ ዱባይን ካልኦት ቦታታትን ናይ ውሽጥን ወጻኢን ቲኬት ነፈርቲ ምስ Jebel Bright Travel Agency።" },
+    visas: { title: "ቪዛ ዑምራን ቪዛ ዱባይን ካብ ኢትዮጵያ | Jebel Bright Travel", description: "ቪዛ ዑምራን ቪዛ ጉብኝት ዱባይን ነዳልወልኩም፦ ሰነዳትኩም ንምርምር፣ ኩነታቱ ድማ ነፍልጠኩም።" },
+    hotels: { title: "ሆቴላት መካ፣ መዲናን ዱባይን፣ መጓዓዝያ ካብ ነፋሪት ማረፊያ | Jebel Bright", description: "ኣብ መካ፣ መዲና፣ ዱባይን ኣዲስ ኣበባን ክፍልታት ሆቴል፣ ከምኡውን መጓዓዝያ ካብ ነፋሪት ማረፊያን መካይን ምስ ሹፌርን፤ ብ Jebel Bright Travel Agency።" },
+    tours: { title: "ዑደት ኣብ ውሽጢ ኢትዮጵያ ምስ መምርሒ | Jebel Bright Travel", description: "ካብ ኣዲስ ኣበባ ኣብ ውሽጢ ኢትዮጵያ ሓጸርቲ ዑደታት፣ ምስ መምርሒ፣ መጓዓዝያን ሓላል መግብን። ቦታታት ርኣዩ፣ ዕለታት ሕተቱ።" },
+    gallery: { title: "ፎቶታት ዑምራና ሓጅናን ዑደታትናን | Jebel Bright Travel", description: "ሓቀኛ ህሞታት ዑምራ፣ ሓጅን ዑደታትን ካብ Jebel Bright Travel Agency፣ ብጋንታናን ተጓዓዝትናን ዝተመቐሉ።" },
+    about: { title: "ብዛዕባ Jebel Bright Travel Agency፣ ኣዲስ ኣበባ", description: "ኣብ ኣዲስ ኣበባ ዘሎ ጋንታ Jebel Bright Travel Agency ፍለጡ፦ ንተጓዓዝቲ ወጻኢን ውሽጢ ኢትዮጵያን ዘገልግል ዘመናዊ ትካል ጉዕዞ።" },
+    faq: { title: "ሕቶታት ዑምራ፣ ሓጅ፣ ቪዛን በረራን | Jebel Bright Travel", description: "ብዛዕባ ዑምራ፣ ሓጅ፣ ቪዛ፣ ነፈርቲ፣ ሆቴልን መጓዓዝያን ካብ ኣዲስ ኣበባ ዝተደጋገሙ ሕቶታት መልስታት።" },
+    contact: { title: "ርኸቡና ከምኡውን ቤት ጽሕፈትና ኣዲስ ኣበባ ብጽሑ | Jebel Bright Travel", description: "ደውሉ፣ ብዋትስኣፕ ወይ ቴሌግራም ርኸቡና፣ ወይ ኣብ ጀሞ 1 ኣዲስ ኣበባ ዘሎ ቤት ጽሕፈትና ብጽሑ። ብ24 ሰዓት ንምልስ።" },
+    request: { title: "ዝርዝር ዑምራ፣ ሓጅ፣ በረራ ወይ ቪዛ ሕተቱ | Jebel Bright Travel", description: "ብዛዕባ ጉዕዞኹም ውሑዳት ዝርዝራት ኣካፍሉና፤ ኣብ ኣዲስ ኣበባ ዘሎ ጋንታና ብብዝሒ ኣብ 30 ደቒቕ (ካብ 8:00-20:00) የራኽበኩም።" },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

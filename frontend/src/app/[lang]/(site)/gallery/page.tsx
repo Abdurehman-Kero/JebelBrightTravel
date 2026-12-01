@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Camera, Headset, Moon, ShieldCheck } from "lucide-react";
 import { galleryCategories, getGallery, pickText } from "@/lib/content";
-import { localeInfo, locales } from "@/i18n/config";
+import { localeInfo } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
 import { GalleryShell } from "@/components/gallery/GalleryShell";
 import { TripVideos } from "@/components/home/TripVideos";
 import { heroPhotos, PageHero, TrustBar } from "@/components/service/PageHero";
-import { plain } from "@/components/ui/Accent";
 import { ClosingStrip } from "@/components/umrah/UmrahSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.galleryPage.title),
-    description: t.galleryPage.subtitle,
-    alternates: {
-      canonical: `/${locale}/gallery`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/gallery`])), "x-default": "/en/gallery" },
-    },
-  };
+  return pageMetadata({ locale, path: "/gallery", title: t.seo.gallery.title, description: t.seo.gallery.description });
 }
 
 // Gallery (owner request): photos from Umrah, Hajj, tours and the office, in categories, with a viewer. The photos are the

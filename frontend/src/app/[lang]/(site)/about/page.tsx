@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
-import { locales } from "@/i18n/config";
 import { getPageDictionary } from "@/lib/page-dictionary";
 import { MissionVision, QuoteBand, Story, WhatWeDo } from "@/components/about/AboutSections";
 import { TeamSlides } from "@/components/about/TeamSlides";
@@ -14,14 +14,7 @@ import { plain } from "@/components/ui/Accent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getPageDictionary();
-  return {
-    title: t.nav.about,
-    description: t.aboutPage.subtitle,
-    alternates: {
-      canonical: `/${locale}/about`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/about`])), "x-default": "/en/about" },
-    },
-  };
+  return pageMetadata({ locale, path: "/about", title: t.seo.about.title, description: t.seo.about.description });
 }
 
 // About page (milestone M1 preview). Everything comes from the agency's own brochure (docs/plan/01-business.md):

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Headset } from "lucide-react";
 import { locales, localeInfo } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -6,19 +7,12 @@ import { getContact } from "@/lib/contact";
 import { LetterheadTop } from "@/components/brand/Letterhead";
 import { RequestForm } from "@/components/request/RequestForm";
 import { ChatLinks } from "@/components/site/ChatLinks";
-import { Accent, plain } from "@/components/ui/Accent";
+import { Accent } from "@/components/ui/Accent";
 import { flipRtl } from "@/components/ui/styles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.request.title),
-    description: t.request.subtitle,
-    alternates: {
-      canonical: `/${locale}/request`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/request`])), "x-default": "/en/request" },
-    },
-  };
+  return pageMetadata({ locale, path: "/request", title: t.seo.request.title, description: t.seo.request.description });
 }
 
 // Request page. Static: the form reads ?service= and ?details= in the browser after load, and sends the request to our own API, where staff

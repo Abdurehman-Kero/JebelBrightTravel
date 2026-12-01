@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { BadgeCheck, Bell, BedDouble, CarFront, ClipboardList, Clock, Compass, FileCheck, Globe, Headset, MapPin, Moon, ShieldCheck, Stamp, UserRound, type LucideIcon } from "lucide-react";
 import type { HeroSlideId } from "@/content/hero-slides";
-import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFaq, type FaqTopic } from "@/lib/content";
 import { faqItems } from "@/lib/faq";
-import { plain } from "@/components/ui/Accent";
+import { pageMetadata } from "@/lib/seo";
 import { ClosingStrip, DocumentsAndPrice } from "@/components/umrah/UmrahSections";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
 import { heroPhotos, PageHero, TrustBar } from "./PageHero";
@@ -37,15 +36,7 @@ const faqTopic: Record<ServiceId, FaqTopic> = { hajj: "hajj", flights: "flight",
 
 export async function serviceMetadata(id: ServiceId): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  const page = t.servicePages[id];
-  return {
-    title: plain(page.title),
-    description: page.subtitle,
-    alternates: {
-      canonical: `/${locale}/${id}`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/${id}`])), "x-default": `/en/${id}` },
-    },
-  };
+  return pageMetadata({ locale, path: `/${id}`, title: t.seo[id].title, description: t.seo[id].description });
 }
 
 /** A service page: hero, trust strip, four reasons, how it works, documents and price, FAQ, contact strip. */

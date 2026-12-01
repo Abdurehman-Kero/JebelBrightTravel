@@ -2,7 +2,7 @@
 // Placeholders such as {n} are filled with fmt() from i18n/format.ts.
 export const en = {
   meta: {
-    title: "Jebel Bright Travel Agency | Umrah, Hajj, flights and visas",
+    title: "Jebel Bright Travel Agency | Umrah, Hajj, Flights and Visas in Addis Ababa",
     description:
       "Licensed travel agency in Addis Ababa. Umrah and Hajj packages, flight tickets, Umrah and Dubai visas, tours in Ethiopia, hotels and transport. Support 24/7.",
   },
@@ -551,6 +551,20 @@ export const en = {
     n2: "We contact you with the details",
     n3: "You decide. No payment now.",
     helpTitle: "Prefer to talk?",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "Umrah Packages from Addis Ababa, Ethiopia | Jebel Bright Travel", description: "Book your Umrah from Addis Ababa: visa, flights, hotels near the Haram, transport and a guide, all arranged by Jebel Bright Travel Agency. Ask for your dates." },
+    hajj: { title: "Hajj Registration and Packages from Ethiopia | Jebel Bright Travel", description: "Register your interest in Hajj early. Jebel Bright Travel Agency in Addis Ababa guides you through every stage once the season opens." },
+    flights: { title: "Flight Tickets from Addis Ababa: Jeddah, Madinah, Dubai | Jebel Bright", description: "Domestic and international flight tickets from Addis Ababa to Jeddah, Madinah, Dubai and more, booked with Jebel Bright Travel Agency." },
+    visas: { title: "Umrah Visa and Dubai Visa from Ethiopia | Jebel Bright Travel", description: "We prepare your Umrah visa and Dubai visit visa: your documents checked and every step explained, by one team in Addis Ababa." },
+    hotels: { title: "Hotels in Makkah, Madinah and Dubai, Airport Transfers | Jebel Bright", description: "Hotel rooms in Makkah, Madinah, Dubai and Addis Ababa, plus airport transfers and cars with a driver, arranged by Jebel Bright Travel Agency." },
+    tours: { title: "Guided Tours in Ethiopia from Addis Ababa | Jebel Bright Travel", description: "Short guided trips across Ethiopia with transport and halal meals, from Addis Ababa. See the places and ask for dates." },
+    gallery: { title: "Photos of Our Umrah, Hajj and Ethiopia Tours | Jebel Bright Travel", description: "Real moments from Umrah, Hajj and tours with Jebel Bright Travel Agency, shared by our team and our travelers." },
+    about: { title: "About Jebel Bright Travel Agency, Addis Ababa", description: "Meet the team behind Jebel Bright Travel Agency in Addis Ababa: a modern travel company serving travelers abroad and across Ethiopia." },
+    faq: { title: "Umrah, Hajj, Visa and Flight Questions Answered | Jebel Bright Travel", description: "Answers to common questions about Umrah, Hajj, visas, flights, hotels and transport from Addis Ababa." },
+    contact: { title: "Contact and Visit Our Office in Addis Ababa | Jebel Bright Travel", description: "Call, chat on WhatsApp or Telegram, or visit our office in Jemo 1, Addis Ababa. We answer 24/7." },
+    request: { title: "Request Umrah, Hajj, Flight or Visa Details | Jebel Bright Travel", description: "Share a few details about your trip and our team in Addis Ababa will contact you, usually within 30 minutes (8:00-20:00)." },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

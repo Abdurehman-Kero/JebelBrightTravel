@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
-import { locales } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFaq, type FaqTopic } from "@/lib/content";
 import { faqItems, type FaqItem } from "@/lib/faq";
 import { FaqTopics, type FaqGroup } from "@/components/faq/FaqTopics";
 import { heroPhotos, PageHero } from "@/components/service/PageHero";
-import { plain } from "@/components/ui/Accent";
 import { ClosingStrip } from "@/components/umrah/UmrahSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.faq.title),
-    description: t.faqPage.subtitle,
-    alternates: {
-      canonical: `/${locale}/faq`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/faq`])), "x-default": "/en/faq" },
-    },
-  };
+  return pageMetadata({ locale, path: "/faq", title: t.seo.faq.title, description: t.seo.faq.description });
 }
 
 // FAQ page: every question the site answers, by topic. The questions are written in the Staff Portal (Website > Questions and

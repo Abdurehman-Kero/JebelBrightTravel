@@ -6,6 +6,7 @@ import { heroSlides, type HeroSlideId } from "@/content/hero-slides";
 import { SampleBadge } from "@/components/ui/SampleBadge";
 import { Accent } from "@/components/ui/Accent";
 import { btn, flipRtl } from "@/components/ui/styles";
+import { breadcrumbJsonLd, jsonLdText } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -46,6 +47,7 @@ export function PageHero({ eyebrow, title, subtitle, common, pageName, locale, p
 
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(breadcrumbJsonLd(locale, common.home, pageName)) }} />
       <div aria-hidden="true" className="absolute inset-0">
         {slides.map((s, i) => (
           <div

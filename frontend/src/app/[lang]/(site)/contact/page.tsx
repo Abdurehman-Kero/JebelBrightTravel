@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
-import { locales } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pickText } from "@/lib/content";
 import { getContact } from "@/lib/contact";
 import { ContactSection } from "@/components/home/SocialProofAndHelp";
 import { heroPhotos, PageHero } from "@/components/service/PageHero";
-import { plain } from "@/components/ui/Accent";
 import { ContactExtras } from "@/components/service/ServiceExtras";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return {
-    title: plain(t.contact.title),
-    description: t.contact.subtitle,
-    alternates: {
-      canonical: `/${locale}/contact`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/contact`])), "x-default": "/en/contact" },
-    },
-  };
+  return pageMetadata({ locale, path: "/contact", title: t.seo.contact.title, description: t.seo.contact.description });
 }
 
 // Contact page (milestone M1 preview): the same three contact cards as the home page, under the inner-page hero.

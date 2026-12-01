@@ -3,6 +3,7 @@ import { Noto_Kufi_Arabic, Noto_Sans_Ethiopic, Poppins } from "next/font/google"
 import { agency } from "@/content/agency";
 import { localeInfo, locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { shareCard } from "@/lib/seo";
 import "../globals.css";
 
 // Poppins matches the logo lettering. Ethiopic (Amharic, Tigrinya) and Arabic fonts are not preloaded:
@@ -25,7 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: `/${locale}`,
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/en" },
     },
-    openGraph: { type: "website", siteName: agency.name, locale: localeInfo[locale].og, title: t.meta.title, description: t.meta.description },
+    openGraph: { type: "website", siteName: agency.name, locale: localeInfo[locale].og, title: t.meta.title, description: t.meta.description, url: `/${locale}`, images: [shareCard] },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [shareCard] },
+    // Large previews and full snippets are allowed in search results.
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    // Proof of ownership for Google Search Console and Bing Webmaster Tools: the codes they give (see docs/seo.md), set as environment variables.
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    },
   };
 }
 

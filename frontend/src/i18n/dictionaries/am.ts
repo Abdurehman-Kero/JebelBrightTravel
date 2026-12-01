@@ -4,7 +4,7 @@ import type { Dictionary } from "./en";
 
 export const am: Dictionary = {
   meta: {
-    title: "Jebel Bright Travel Agency | ዑምራ፣ ሐጅ፣ የአውሮፕላን ትኬት እና ቪዛ",
+    title: "Jebel Bright Travel Agency | ዑምራ፣ ሐጅ፣ የአውሮፕላን ትኬት እና ቪዛ በአዲስ አበባ",
     description:
       "በአዲስ አበባ የሚገኝ ፈቃድ ያለው የጉዞ ወኪል። የዑምራ እና የሐጅ ፓኬጆች፣ የአውሮፕላን ትኬቶች፣ የዑምራ እና የዱባይ ቪዛ፣ በኢትዮጵያ ውስጥ ጉብኝቶች፣ ሆቴሎች እና ትራንስፖርት። የ24/7 ድጋፍ።",
   },
@@ -552,6 +552,20 @@ export const am: Dictionary = {
     n2: "በዝርዝር እናገኝዎታለን",
     n3: "እርስዎ ይወስናሉ። አሁን ክፍያ የለም።",
     helpTitle: "መነጋገር ይመርጣሉ?",
+  },
+  // What search engines show for each page (title and description), written with the words people search for; the brand ends every title.
+  seo: {
+    umrah: { title: "የዑምራ ፓኬጆች ከአዲስ አበባ | Jebel Bright Travel", description: "ዑምራዎን ከአዲስ አበባ ይያዙ፦ ቪዛ፣ በረራ፣ ከሐረም አቅራቢያ ሆቴሎች፣ ትራንስፖርት እና አስጎብኚ፤ ሁሉንም Jebel Bright Travel Agency ያዘጋጃል።" },
+    hajj: { title: "የሐጅ ምዝገባ እና ፓኬጆች ከኢትዮጵያ | Jebel Bright Travel", description: "ለሐጅ ፍላጎትዎን ቀድመው ያስመዝግቡ። Jebel Bright Travel Agency በአዲስ አበባ ወቅቱ ሲከፈት በእያንዳንዱ ደረጃ ይመራዎታል።" },
+    flights: { title: "የአውሮፕላን ትኬት ከአዲስ አበባ፦ ጅዳ፣ መዲና፣ ዱባይ | Jebel Bright", description: "ከአዲስ አበባ ወደ ጅዳ፣ መዲና፣ ዱባይ እና ሌሎች መዳረሻዎች የሀገር ውስጥ እና ዓለም አቀፍ የአውሮፕላን ትኬቶች ከ Jebel Bright Travel Agency።" },
+    visas: { title: "የዑምራ ቪዛ እና የዱባይ ቪዛ ከኢትዮጵያ | Jebel Bright Travel", description: "የዑምራ ቪዛ እና የዱባይ የጉብኝት ቪዛ እናዘጋጃለን፦ ሰነዶችዎን እንፈትሻለን፣ ሁኔታውን እናሳውቅዎታለን።" },
+    hotels: { title: "በመካ፣ መዲና እና ዱባይ ሆቴሎች እና የአየር ማረፊያ ትራንስፖርት | Jebel Bright", description: "በመካ፣ መዲና፣ ዱባይ እና አዲስ አበባ የሆቴል ክፍሎች፣ እንዲሁም የአየር ማረፊያ ትራንስፖርት እና ከሾፌር ጋር መኪና፤ በ Jebel Bright Travel Agency።" },
+    tours: { title: "በኢትዮጵያ ውስጥ ከአስጎብኚ ጋር ጉብኝቶች | Jebel Bright Travel", description: "ከአዲስ አበባ በኢትዮጵያ ውስጥ አጫጭር ጉብኝቶች፤ አስጎብኚ፣ ትራንስፖርት እና ሐላል ምግብ ጋር። ቦታዎቹን ይመልከቱ፣ ቀኑን ይጠይቁ።" },
+    gallery: { title: "የዑምራ፣ የሐጅ እና የጉብኝት ፎቶዎቻችን | Jebel Bright Travel", description: "የዑምራ፣ የሐጅ እና የጉብኝት እውነተኛ ጊዜያት ከ Jebel Bright Travel Agency፣ በቡድናችን እና በተጓዦቻችን የተጋሩ።" },
+    about: { title: "ስለ Jebel Bright Travel Agency፣ አዲስ አበባ", description: "በአዲስ አበባ የሚገኘውን የ Jebel Bright Travel Agency ቡድን ይተዋወቁ፦ በውጭ እና በኢትዮጵያ ውስጥ ላሉ ተጓዦች የሚያገለግል ዘመናዊ የጉዞ ኩባንያ።" },
+    faq: { title: "የዑምራ፣ ሐጅ፣ ቪዛ እና በረራ ጥያቄዎች | Jebel Bright Travel", description: "ስለ ዑምራ፣ ሐጅ፣ ቪዛ፣ በረራ፣ ሆቴል እና ትራንስፖርት ከአዲስ አበባ ተደጋግመው ለሚጠየቁ ጥያቄዎች መልሶች።" },
+    contact: { title: "ያግኙን እና አዲስ አበባ ቢሯችንን ይጎብኙ | Jebel Bright Travel", description: "ይደውሉ፣ በዋትስአፕ ወይም ቴሌግራም ያናግሩን፣ ወይም ጀሞ 1 አዲስ አበባ የሚገኘውን ቢሯችንን ይጎብኙ። በ24 ሰዓት እንመልሳለን።" },
+    request: { title: "የዑምራ፣ ሐጅ፣ በረራ ወይም ቪዛ ዝርዝር ይጠይቁ | Jebel Bright Travel", description: "ስለ ጉዞዎ ጥቂት ዝርዝሮችን ያጋሩን፤ በአዲስ አበባ ያለው ቡድናችን አብዛኛውን ጊዜ በ30 ደቂቃ ውስጥ (ከ8:00-20:00) ያነጋግርዎታል።" },
   },
   // The team section of the About page: the photos of the whole team sliding sideways, and a short line under them.
   team: {

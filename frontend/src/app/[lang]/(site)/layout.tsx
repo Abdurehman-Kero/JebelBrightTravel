@@ -1,4 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
+import { getContact } from "@/lib/contact";
+import { businessJsonLd, jsonLdText } from "@/lib/seo";
 import { Footer } from "@/components/site/Footer";
 import { ChatButton, MobileActionBar } from "@/components/site/FloatingActions";
 import { Header } from "@/components/site/Header";
@@ -9,8 +11,11 @@ import { PopoverBehavior } from "@/components/site/PopoverBehavior";
 // Only two tiny client parts here: the language pill (needs the current path) and the menu closer.
 export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale, t } = await getDictionary();
+  const contact = await getContact();
   return (
     <>
+      {/* The agency for search engines (name, address, phones, social pages): read from the contact details saved in the Staff Portal. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(businessJsonLd(contact, locale, t.meta.description)) }} />
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"

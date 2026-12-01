@@ -14,6 +14,8 @@ const arabic = Noto_Kufi_Arabic({ subsets: ["arabic"], variable: "--font-arabic"
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
   return {
+    // Where the link-preview picture (opengraph-image.jpg) is served from: the portal's own address. Vercel provides it, and a developer's machine uses its own.
+    metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3100"),
     title: { default: `${t.meta.title} | Jebel Bright`, template: `%s | ${t.meta.title}` },
     description: t.meta.description,
     // Internal app: never in search results (also sent as a header, see next.config.ts).

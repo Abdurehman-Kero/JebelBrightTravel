@@ -31,6 +31,7 @@ function inviteResponse(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the API forward, Next's own files and the icon.
-  matcher: ["/((?!api|_next/static|_next/image|icon.svg).*)"],
+  // Everything except the API forward, Next's own files, the icon and the link-preview pictures (WhatsApp, Telegram and the like fetch
+  // them without a session: the picture is the same for everyone and holds nothing private).
+  matcher: ["/((?!api|_next/static|_next/image|icon.svg|opengraph-image|twitter-image).*)"],
 };

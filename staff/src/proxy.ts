@@ -33,6 +33,7 @@ function inviteResponse(request: NextRequest) {
 export const config = {
   // Everything except the API forward, Next's own files, the icon, the link-preview pictures (WhatsApp, Telegram and the like fetch them
   // without a session) and the app manifest with its icons (the browser fetches them without a session to decide whether the portal can be
-  // installed). All of these are the same for everyone and hold nothing private.
-  matcher: ["/((?!api|_next/static|_next/image|icon.svg|apple-icon|opengraph-image|twitter-image|manifest.webmanifest|icons/).*)"],
+  // installed). All of these are the same for everyone and hold nothing private. `robots.txt` is left out too, so it answers "not found" (no
+  // rules) like a site without one, instead of redirecting a crawler to the sign-in page.
+  matcher: ["/((?!api|_next/static|_next/image|icon.svg|apple-icon|opengraph-image|twitter-image|manifest.webmanifest|icons/|robots.txt).*)"],
 };

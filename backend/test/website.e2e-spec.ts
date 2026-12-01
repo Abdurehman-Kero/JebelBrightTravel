@@ -98,6 +98,17 @@ describe('The website content API (e2e)', () => {
     });
   });
 
+  describe('where the website is', () => {
+    it('tells the portal the address the API refreshes the website at, to people with the Website area only', async () => {
+      await request(server).get('/api/staff/admin/website/site-address').expect(401);
+      const staff = await person('staff@jebel.test', 'staff');
+      const without = await person('without@jebel.test', 'staff', ['customers']);
+      const answer = await as(staff).get('site-address').expect(200);
+      expect(answer.body).toEqual({ url: expect.stringMatching(/^https?:\/\/[^/]+$/) });
+      expect((await as(without).get('site-address')).status).toBe(403);
+    });
+  });
+
   describe('pictures', () => {
     it('turns an upload into a small, upright WebP with no metadata, named by its content, and serves it for a year', async () => {
       const cookie = await person('staff@jebel.test', 'staff');

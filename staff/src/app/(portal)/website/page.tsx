@@ -6,6 +6,7 @@ import { canAccess } from "@jebel/shared";
 import { getDictionary } from "@/i18n/get";
 import { fmt } from "@/i18n/format";
 import { requireSession, staffApiGet } from "@/lib/session";
+import { getSiteUrl } from "@/lib/site-address";
 import { PageHeader } from "@/components/ui/primitives";
 import { buttonOutline } from "@/components/staff/styles";
 
@@ -33,7 +34,7 @@ const sections: { key: "departures" | "levels" | "tours" | "gallery" | "videos" 
 export default async function WebsitePage() {
   const [{ locale, t }, { user }] = await Promise.all([getDictionary(), requireSession()]);
   if (!canAccess(user, "website")) notFound();
-  const siteUrl = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  const siteUrl = await getSiteUrl();
   const counts = await Promise.all(sections.map(async ({ list }) => (list ? ((await staffApiGet<Counted[]>(`/api/staff/admin/website/${list}`)) ?? []) : null)));
 
   return (

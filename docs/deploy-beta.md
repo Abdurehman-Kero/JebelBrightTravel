@@ -80,9 +80,9 @@ Add New > Project > the same repo again. **Root Directory: `staff`**, Node 22.x.
 
 ```
 API_ORIGIN=https://jebel-api.onrender.com
-SITE_URL=https://jebel-site.vercel.app
 NEXT_PUBLIC_BETA_ACCOUNTS=true
 ```
+The portal's "See it on the website" buttons open the address the API has as `FRONTEND_URL` (step 2), so there is nothing to keep right here. (`SITE_URL` here is only a fallback for when the API does not answer.)
 `NEXT_PUBLIC_BETA_ACCOUNTS=true` shows the "Test account" list on the sign-in page (Manager + 2 staff). It is read when the app is **built**: change it, then redeploy. Leave it out for the real launch.
 
 ## 6. Order and checks

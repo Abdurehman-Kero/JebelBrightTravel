@@ -7,8 +7,12 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "same-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-  { key: "X-Robots-Tag", value: "noindex, nofollow" },
 ];
+
+// Search engines are told to keep every page out of their results. The link-preview picture, the app icons and the app manifest are the
+// exception: the same for everyone, nothing private, and a crawler that makes the preview (Telegram, WhatsApp, Facebook, Slack...) may treat a
+// picture marked "noindex" as one it should not show. `proxy.ts` leaves the same files outside the sign-in check.
+const openFiles = "opengraph-image|twitter-image|apple-icon|manifest[.]webmanifest|icons/|icon[.]svg";
 
 // The browser only ever talks to this app: `/api/...` is forwarded to the API (src/lib/session.ts reads the same variable).
 // That keeps the session cookie on this app's own address (no cross-site cookies, no CORS), and the sign-in forms need
@@ -25,7 +29,10 @@ const nextConfig: NextConfig = {
   // The floating Next.js badge of `npm run dev` sat on top of the sidebar's Sign out button. Errors still show as an overlay.
   devIndicators: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: `/((?!${openFiles}).*)`, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
   },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }];

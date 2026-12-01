@@ -1,9 +1,11 @@
 import { BadRequestException, Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-node';
 import { CurrentUser } from '@nestjs/authentication';
+import { ConfigService } from '@nestjs/config';
 import type { z } from 'zod';
 import { RequiresArea, StaffAccessGuard } from '../auth/staff-access.guard.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
+import type { Env } from '../../config/env.js';
 import { FaqContentService } from './faq-content.service.js';
 import { MAX_UPLOAD_BYTES, MediaService } from './media.service.js';
 import { WebsiteContentService } from './website-content.service.js';
@@ -38,7 +40,18 @@ export class WebsiteAdminController {
     private readonly content: WebsiteContentService,
     private readonly faq: FaqContentService,
     private readonly media: MediaService,
+    private readonly config: ConfigService<Env, true>,
   ) {}
+
+  // ── Where the website is ──────────────────────────────────────────────────────────────────────────────────────────
+  /**
+   * The public website's address: the API's `FRONTEND_URL`, the same one it refreshes the site at after a change. The portal's "See it on the
+   * website" buttons open it, so there is one setting for the address (here) and no second copy to keep right in the portal.
+   */
+  @Get('site-address')
+  siteAddress() {
+    return { url: this.config.get('FRONTEND_URL', { infer: true }) };
+  }
 
   // ── Pictures ──────────────────────────────────────────────────────────────────────────────────────────────────────
   /** Uploads one picture (JPEG, PNG, WebP or AVIF, at most 12 MB) and returns its id: items then refer to it by that id. */

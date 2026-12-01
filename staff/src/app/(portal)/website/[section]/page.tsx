@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { canAccess, pageTextGroups } from "@jebel/shared";
 import { getDictionary } from "@/i18n/get";
 import { requireSession, staffApiGet } from "@/lib/session";
+import { getSiteUrl } from "@/lib/site-address";
 import { ContactForm } from "@/components/website/ContactForm";
 import { DeparturesManager } from "@/components/website/DeparturesManager";
 import { FaqManager } from "@/components/website/FaqManager";
@@ -41,7 +42,7 @@ export default async function WebsiteSectionPage({ params }: Props) {
   const [{ section }, { locale, t }, { user }] = await Promise.all([params, getDictionary(), requireSession()]);
   if (!isSection(section) || !canAccess(user, "website")) notFound();
   const labels: WebsiteLabels = { website: t.website, services: t.services, auth: { errors: t.auth.errors } };
-  const siteUrl = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  const siteUrl = await getSiteUrl();
   const get = <T,>(path: string, fallback: T) => staffApiGet<T>(`/api/staff/admin/website/${path}`).then((data) => data ?? fallback);
 
   return (

@@ -7,6 +7,7 @@ import { SignOutButton } from "@/components/auth/SignOutButton";
 import type { StaffArea, StaffRole } from "@/lib/session-state";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { InstallButton } from "./InstallButton";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { NavItem } from "./NavItem";
 import { navFor } from "./nav";
@@ -64,6 +65,7 @@ export function Sidebar({ t, locale, me, inboxCount }: { t: Dictionary; locale: 
             </div>
           </div>
           <div className="mt-2 grid grid-cols-1 gap-0.5">
+            <InstallButton label={t.common.installApp} tipIos={t.common.installTip} tipOther={t.common.installOther} variant="dark" />
             <Link href="/password/change" className="flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-[0.95rem] font-medium text-on-navy transition-colors hover:bg-white/5 hover:text-white">
               <KeyRound className="size-5 shrink-0" aria-hidden="true" />
               {t.auth.password.link}

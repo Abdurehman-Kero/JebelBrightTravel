@@ -7,6 +7,7 @@ import { initialsOf } from "@/lib/session-state";
 import { requireSession } from "@/lib/session";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { KeyRound } from "lucide-react";
+import { InstallButton } from "@/components/shell/InstallButton";
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
 import { menuFor } from "@/components/shell/nav";
 import { Avatar, PageHeader } from "@/components/ui/primitives";
@@ -65,6 +66,8 @@ export default async function MenuPage() {
         </h2>
         <LanguageSwitch locale={locale} label={t.menu.languages} chooseLabel={t.common.chooseLanguage} variant="list" />
       </section>
+
+      <InstallButton label={t.common.installApp} tipIos={t.common.installTip} tipOther={t.common.installOther} variant="light" />
 
       <Link href="/password/change" className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-white px-3 text-[0.95rem] font-medium text-navy shadow-card ring-1 ring-line hover:bg-surface">
         <KeyRound className="size-5 shrink-0 text-sky-700" aria-hidden="true" />

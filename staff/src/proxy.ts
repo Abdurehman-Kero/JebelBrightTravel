@@ -31,7 +31,8 @@ function inviteResponse(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the API forward, Next's own files, the icon and the link-preview pictures (WhatsApp, Telegram and the like fetch
-  // them without a session: the picture is the same for everyone and holds nothing private).
-  matcher: ["/((?!api|_next/static|_next/image|icon.svg|opengraph-image|twitter-image).*)"],
+  // Everything except the API forward, Next's own files, the icon, the link-preview pictures (WhatsApp, Telegram and the like fetch them
+  // without a session) and the app manifest with its icons (the browser fetches them without a session to decide whether the portal can be
+  // installed). All of these are the same for everyone and hold nothing private.
+  matcher: ["/((?!api|_next/static|_next/image|icon.svg|apple-icon|opengraph-image|twitter-image|manifest.webmanifest|icons/).*)"],
 };

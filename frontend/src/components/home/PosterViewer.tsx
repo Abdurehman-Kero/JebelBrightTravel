@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
@@ -18,10 +18,17 @@ type Props = {
  * One announcement poster: a small picture in the sliding row that opens the whole poster full screen (a native
  * <dialog>: the page behind cannot be used, Esc and the X close it). Tapping the dark area closes it too. The big picture
  * is lazy: nothing more is downloaded until the poster is opened. The poster's own button (ask about it) sits under it.
+ * The dialog closes itself when that button is tapped and whenever the page it belongs to is left or hidden (Next.js keeps visited
+ * pages alive in the background): an open modal dialog locks the page's scrolling (see `html:has(dialog.poster-viewer[open])` in
+ * globals.css), so one left open behind the next page would make that page impossible to scroll.
  */
 export function PosterViewer({ image, title, href, labels }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const outside = /^https?:\/\//i.test(href);
+  useEffect(() => {
+    const node = dialog.current;
+    return () => node?.close();
+  }, []);
   const closeOnBackdrop = (event: React.MouseEvent) => {
     if (event.target === event.currentTarget) dialog.current?.close();
   };
@@ -51,6 +58,7 @@ export function PosterViewer({ image, title, href, labels }: Props) {
           </div>
           <Link
             href={href}
+            onClick={() => dialog.current?.close()}
             {...(outside ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="inline-flex min-h-10 items-center gap-2 rounded-full bg-sky px-5 text-sm font-semibold text-navy shadow-pop hover:bg-sky-300"
           >

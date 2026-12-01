@@ -10,6 +10,7 @@ import { getContact } from "@/lib/contact";
 import { btn } from "@/components/ui/styles";
 import { mainNav } from "./nav";
 import { HeaderShell } from "./HeaderShell";
+import { InstallMenuItem } from "./InstallMenuItem";
 import { NavLink } from "./NavLink";
 
 // Server component (its two small client parts only read the current address: HeaderShell and NavLink).
@@ -87,6 +88,8 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
                     <Search className="size-4" aria-hidden="true" />
                     {t.common.trackBooking}
                   </Link>
+                  {/* Always reachable here, even after the floating pill was closed or where the browser offered no install prompt. */}
+                  <InstallMenuItem label={t.common.installApp} tipIos={t.common.installTip} tipOther={t.common.installOther} />
                   <a href={`tel:${mainPhone.tel}`} className={`${btn("primary", "sm")} hidden sm:inline-flex`}>
                     <Phone className="size-4" aria-hidden="true" />
                     {t.common.callUs}

@@ -1,73 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Download, X } from "lucide-react";
-
-/** The browser's own install prompt (Chrome, Edge, Samsung Internet): it hands the page an event to keep until the visitor taps. */
-type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
+import { promptInstall, useInstall } from "./install-store";
 
 const DISMISSED = "jb-install-dismissed";
+
+const wasDismissed = () => {
+  try {
+    return localStorage.getItem(DISMISSED) === "1";
+  } catch {
+    return false; // storage blocked: the pill just shows again next time
+  }
+};
 
 /**
  * "Install Jebel app": a small pill beside the language pill that adds the website to the home screen as an app (the manifest is
  * `app/manifest.ts`). On Chrome and Edge a tap opens the browser's own install dialog. iPhone and iPad have no such dialog, so a tap
  * shows how to do it by hand (Share, then Add to Home Screen). It shows only where installing is possible, never inside the installed app
- * itself, and the X hides it for good on this device (kept in the browser; if the browser refuses storage it simply comes back next
- * visit). Nothing is downloaded for it and there is no scroll or timer code.
+ * itself, and the X hides it for good on this device (the phone menu keeps an "Install Jebel app" entry, see InstallMenuItem). Nothing is
+ * downloaded for it and there is no scroll or timer code.
  */
 export function InstallApp({ label, tip, close }: { label: string; tip: string; close: string }) {
-  const [event, setEvent] = useState<InstallEvent | null>(null);
-  const [ios, setIos] = useState(false);
-  const [gone, setGone] = useState(true);
+  const { event, installed, ready, standalone, safariIos } = useInstall();
+  // Read from the browser's storage on the first browser render; nothing is drawn until `ready`, so the server's page still matches.
+  const [dismissed, setDismissed] = useState(() => typeof window !== "undefined" && wasDismissed());
   const [showTip, setShowTip] = useState(false);
 
-  useEffect(() => {
-    // The checks run in a timer, not inside the effect itself: the first render is the same on the server and in the browser (nothing),
-    // and the pill appears only once the browser has said it can install.
-    const detect = () => {
-      const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-      let dismissed = false;
-      try {
-        dismissed = localStorage.getItem(DISMISSED) === "1";
-      } catch {
-        // storage blocked: the pill just shows again next time
-      }
-      if (standalone || dismissed) return;
-      setGone(false);
-      // Safari on iPhone and iPad (also iPadOS, which says it is a Mac): no install event exists there.
-      const ua = navigator.userAgent;
-      const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-      if (apple && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua)) setIos(true);
-    };
-    const timer = window.setTimeout(detect, 0);
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setEvent(e as InstallEvent);
-    };
-    const onInstalled = () => setGone(true);
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
-  }, []);
-
-  if (gone || (!event && !ios)) return null;
+  if (!ready || standalone || installed || dismissed || (!event && !safariIos)) return null;
 
   const install = async () => {
-    if (event) {
-      await event.prompt();
-      const { outcome } = await event.userChoice;
-      setEvent(null);
-      if (outcome === "accepted") setGone(true);
-    } else {
-      setShowTip((open) => !open);
-    }
+    if (event) await promptInstall();
+    else setShowTip((open) => !open);
   };
   const hide = () => {
-    setGone(true);
+    setDismissed(true);
     try {
       localStorage.setItem(DISMISSED, "1");
     } catch {

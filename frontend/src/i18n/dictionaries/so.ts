@@ -16,6 +16,7 @@ export const so: Dictionary = {
     toggleBar: "Qari ama muuji bar-ka hoose",
     installApp: "Ku rar abka Jebel",
     installTip: "Si aad ugu rartid: taabo Share, kadibna Add to Home Screen.",
+    installOther: "Rakibaadu waxay ka shaqaysaa Chrome (Android) ama Safari (iPhone). Halkaas ku fur boggan, kadibna dooro Install app ama Add to Home Screen.",
     readyToGo: "Diyaar u tahay safar?",
     planMyTrip: "Ku qorsheyso safarkayga",
     request: "Codso",

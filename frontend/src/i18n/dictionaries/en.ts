@@ -15,6 +15,7 @@ export const en = {
     toggleBar: "Hide or show the bottom bar",
     installApp: "Install Jebel app",
     installTip: "To install: tap Share, then Add to Home Screen.",
+    installOther: "Installing works in Chrome (Android) or Safari (iPhone). Open this page there, then choose Install app or Add to Home Screen.",
     readyToGo: "Ready to go?",
     planMyTrip: "Plan my trip",
     request: "Request",

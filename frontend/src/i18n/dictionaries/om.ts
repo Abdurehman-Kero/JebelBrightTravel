@@ -16,6 +16,7 @@ export const om: Dictionary = {
     toggleBar: "Gabatee gadii dhoksi ykn agarsiisi",
     installApp: "Appii Jebel buufadhaa",
     installTip: "Buusuuf: Share tuqaa, ittis Add to Home Screen filadhaa.",
+    installOther: "Buusuun Chrome (Android) ykn Safari (iPhone) irratti hojjata. Fuula kana achi baneetanii Install app ykn Add to Home Screen filadhaa.",
     readyToGo: "Qophiidhaa?",
     planMyTrip: "Imala koo qopheessaa",
     request: "Gaafadhaa",

@@ -17,6 +17,7 @@ export const am: Dictionary = {
     toggleBar: "የታችኛውን አሞሌ ደብቅ ወይም አሳይ",
     installApp: "የጀበል መተግበሪያን ይጫኑ",
     installTip: "ለመጫን፦ አጋራ ይንኩ፣ ከዚያ «ወደ መነሻ ማያ ገጽ ያክሉ» ይምረጡ።",
+    installOther: "መጫን በChrome (አንድሮይድ) ወይም Safari (አይፎን) ይሰራል። ይህን ገጽ እዚያ ከፍተው «መተግበሪያ ጫን» ወይም «ወደ መነሻ ማያ ገጽ ያክሉ» ይምረጡ።",
     readyToGo: "ለጉዞ ዝግጁ ነዎት?",
     planMyTrip: "ጉዞዬን ያቅዱ",
     request: "ይጠይቁ",

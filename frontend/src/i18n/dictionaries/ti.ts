@@ -16,6 +16,7 @@ export const ti: Dictionary = {
     toggleBar: "ታሕተዋይ መስመር ሕባእ ወይ ኣርኢ",
     installApp: "ኣፕ ጀበል ጸዓኑ",
     installTip: "ንምጽዓን፦ ሸር (Share) ጠውቑ፣ ድሕሪኡ «ናብ መበገሲ ገጽ ወስኹ» ምረጹ።",
+    installOther: "ምጽዓን ኣብ Chrome (ኣንድሮይድ) ወይ Safari (ኣይፎን) ይሰርሕ። ነዚ ገጽ ኣብኡ ከፊትኩም «ኣፕ ጸዓኑ» ወይ «ናብ መበገሲ ገጽ ወስኹ» ምረጹ።",
     readyToGo: "ንጉዕዞ ድሉዋት?",
     planMyTrip: "ጉዕዞይ ኣዳልዉ",
     request: "ሕተት",

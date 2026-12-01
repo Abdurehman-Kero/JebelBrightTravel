@@ -1,62 +1,64 @@
-import { ChevronDown, MessageCircle, Phone, Send } from "lucide-react";
+import { Phone, Send, X } from "lucide-react";
+import { siTelegram, siWhatsapp } from "simple-icons";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { getContact } from "@/lib/contact";
-import { btn } from "@/components/ui/styles";
-import { ChatLinks } from "./ChatLinks";
+import { getContact, whatsappLink } from "@/lib/contact";
+import { BrandIcon } from "@/components/ui/icons";
 
-const popover = "absolute bottom-full mb-3 w-64 rounded-2xl border border-line bg-white p-2 shadow-pop";
-
-/** Phones: a fixed bar with the three actions that matter most (decision: help is one tap away). */
-export async function MobileActionBar({ t, requestHref }: { t: Dictionary["common"]; requestHref: string }) {
+/**
+ * "Ready to go?": a small floating pill (and, on phones, a round call button) that slides in once the visitor has scrolled a little (CSS
+ * scroll-linked animation, see `.plan-dock` in globals.css: no scroll code; browsers without it simply show it from the start). There is
+ * no bar behind it: only the buttons themselves are solid, so the page shows through between them and the screen is used in full. The X
+ * hides it for the rest of the visit (a checkbox before it, so no JavaScript). The wrapper lets touches through everywhere except on the
+ * buttons.
+ */
+export async function PlanDock({ t, requestHref }: { t: Dictionary["common"]; requestHref: string }) {
   const { mainPhone } = await getContact();
   return (
     <>
-      <input id="action-bar-hide" type="checkbox" className="sr-only lg:hidden" />
-      <div className="action-bar fixed inset-x-0 bottom-0 z-40 lg:hidden">
-        <div className="action-bar-body relative border-t border-line bg-white pb-[env(safe-area-inset-bottom)]">
-          <label
-            htmlFor="action-bar-hide"
-            className="action-bar-tab absolute bottom-full left-1/2 grid h-6 w-12 -translate-x-1/2 cursor-pointer place-items-center rounded-t-lg border border-b-0 border-line bg-white text-ink-muted"
-          >
-            <span className="sr-only">{t.toggleBar}</span>
-            <ChevronDown className="action-bar-chevron size-4 transition-transform" aria-hidden="true" />
+      <input id="dock-hide" type="checkbox" className="sr-only" />
+      <div className="plan-dock pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-2 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] lg:pb-6">
+        <a
+          href={`tel:${mainPhone.tel}`}
+          aria-label={t.callUs}
+          className="pointer-events-auto grid size-11 shrink-0 place-items-center rounded-full bg-navy text-white shadow-pop ring-1 ring-white/10 hover:bg-navy-800 lg:hidden"
+        >
+          <Phone className="size-5" aria-hidden="true" />
+        </a>
+        <div className="pointer-events-auto flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full bg-white ps-4 pe-1 shadow-pop ring-1 ring-line lg:flex-none lg:gap-4">
+          <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-navy">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
+            <span className="truncate">{t.readyToGo}</span>
+          </span>
+          <a href={requestHref} className="ms-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-sky px-3.5 text-sm font-semibold text-navy hover:bg-sky-300 lg:ms-0">
+            {t.planMyTrip}
+            <Send className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+          </a>
+          <label htmlFor="dock-hide" aria-label={t.close} className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-ink-muted hover:bg-surface">
+            <X className="size-4" aria-hidden="true" />
           </label>
-          <div className="grid h-[var(--action-bar-h)] grid-cols-[1fr_1fr_1.25fr] items-center gap-2 px-3">
-            <a href={`tel:${mainPhone.tel}`} className={btn("outline", "bar")}>
-              <Phone className="size-4" aria-hidden="true" />
-              {t.call}
-            </a>
-            <details data-popover className="relative">
-              <summary className={`${btn("outline", "bar")} w-full`}>
-                <MessageCircle className="size-4" aria-hidden="true" />
-                {t.chat}
-              </summary>
-              <div className={`${popover} start-1/2 -translate-x-1/2 rtl:translate-x-1/2`}>
-                <ChatLinks t={t} />
-              </div>
-            </details>
-            <a href={requestHref} className={btn("accent", "bar")}>
-              <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-              {t.request}
-            </a>
-          </div>
         </div>
       </div>
     </>
   );
 }
 
-/** Wide screens: a chat button in the bottom-right corner (the language pill sits bottom-left). */
-export function ChatButton({ t }: { t: Dictionary["common"] }) {
+/** The two chat apps as plain round icons (Telegram, WhatsApp), on every screen; an app the agency does not use is left out. */
+export async function ChatIcons({ t }: { t: Dictionary["common"] }) {
+  const contact = await getContact();
+  const icon = "grid size-11 place-items-center rounded-full text-white shadow-pop ring-1 ring-white/20 transition-transform hover:scale-105 lg:size-12";
+  if (!contact.telegramUrl && !contact.whatsappNumber) return null;
   return (
-    <details data-popover dir="ltr" className="fixed bottom-6 right-6 z-40 hidden lg:block">
-      <summary className="flex h-12 items-center gap-2 rounded-full bg-navy ps-4 pe-5 font-semibold text-white shadow-pop ring-1 ring-white/10 hover:bg-navy-800">
-        <MessageCircle className="size-5 text-sky" aria-hidden="true" />
-        {t.chatWithUs}
-      </summary>
-      <div className={`${popover} right-0`} dir="auto">
-        <ChatLinks t={t} withCall />
-      </div>
-    </details>
+    <div className="fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] right-4 z-40 flex flex-col gap-3 lg:bottom-6 lg:right-6">
+      {contact.telegramUrl && (
+        <a href={contact.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label={t.telegram} className={`${icon} bg-[#229ED9]`}>
+          <BrandIcon icon={siTelegram} className="size-6" />
+        </a>
+      )}
+      {contact.whatsappNumber && (
+        <a href={whatsappLink(contact.whatsappNumber, t.whatsappGreeting)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp} className={`${icon} bg-[#25D366]`}>
+          <BrandIcon icon={siWhatsapp} className="size-6" />
+        </a>
+      )}
+    </div>
   );
 }

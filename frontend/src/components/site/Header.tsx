@@ -49,12 +49,20 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
             </ul>
           </nav>
 
-          <a href={`tel:${mainPhone.tel}`} className={`site-header-cta ${btn("primary", "sm")} ms-auto hidden whitespace-nowrap border border-transparent sm:inline-flex xl:ms-3`}>
+          {/* Phones: just a round phone button (it takes no room); from sm the full "Call us 24/7". Both follow the see-through-to-solid change of the bar. */}
+          <a
+            href={`tel:${mainPhone.tel}`}
+            aria-label={t.common.callUs}
+            className="site-header-cta ms-auto grid size-9 place-items-center rounded-full border border-transparent bg-navy text-white sm:hidden"
+          >
+            <Phone className="size-4" aria-hidden="true" />
+          </a>
+          <a href={`tel:${mainPhone.tel}`} className={`site-header-cta ${btn("primary", "sm")} ms-auto whitespace-nowrap border border-transparent max-sm:hidden xl:ms-3`}>
             <Phone className="size-4" aria-hidden="true" />
             {t.common.callUs}
           </a>
 
-          <details data-popover className="group ms-auto sm:ms-0 xl:hidden">
+          <details data-popover className="group sm:ms-0 xl:hidden">
             <summary aria-label={t.common.menu} className="grid size-9 place-items-center rounded-lg border border-current/25 hover:bg-current/10 sm:size-11 sm:rounded-xl">
               <Menu className="size-5 group-open:hidden" aria-hidden="true" />
               <X className="hidden size-5 group-open:block" aria-hidden="true" />

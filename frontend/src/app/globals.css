@@ -87,36 +87,45 @@
 }
 
 :root {
-  /* Height of the phone action bar; pages keep this much space at the bottom. */
-  --action-bar-h: 3rem;
+  /* The room the floating buttons need at the bottom of a phone screen (the dock, 44 px, and its margin); pages keep this much space. */
+  --action-bar-h: 3.75rem;
 }
 
-/* The phone action bar folds away with its small tab (a checkbox before the bar, so no JavaScript): only the tab stays, and the pages
-   give back the space. The checkbox is not remembered between visits. */
-.action-bar-body {
-  transition: transform 0.2s ease;
+/* "Ready to go?" slides in once the page has been scrolled a little: a CSS scroll-linked animation, no scroll code (like the header's).
+   Browsers without it, and visitors who prefer reduced motion, simply see it from the start. The X hides it (a checkbox before it). */
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
-#action-bar-hide:checked ~ .action-bar .action-bar-body {
-  transform: translateY(100%);
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plan-dock {
+      animation: dock-in linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 60px 180px;
+    }
+  }
 }
 
-#action-bar-hide:checked ~ .action-bar .action-bar-chevron {
-  transform: rotate(180deg);
+#dock-hide:checked ~ .plan-dock {
+  display: none;
 }
 
-#action-bar-hide:focus-visible ~ .action-bar .action-bar-tab {
+#dock-hide:focus-visible ~ .plan-dock label[for="dock-hide"] {
   outline: 2px solid var(--color-sky);
 }
 
-:root:has(#action-bar-hide:checked) {
-  --action-bar-h: 1.5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .action-bar-body {
-    transition: none;
-  }
+:root:has(#dock-hide:checked) {
+  --action-bar-h: 1.25rem;
 }
 
 @layer base {

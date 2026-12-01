@@ -2,7 +2,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getContact } from "@/lib/contact";
 import { businessJsonLd, jsonLdText } from "@/lib/seo";
 import { Footer } from "@/components/site/Footer";
-import { ChatButton, MobileActionBar } from "@/components/site/FloatingActions";
+import { ChatIcons, PlanDock } from "@/components/site/FloatingActions";
+import { InstallApp } from "@/components/site/InstallApp";
 import { Header } from "@/components/site/Header";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { PopoverBehavior } from "@/components/site/PopoverBehavior";
@@ -25,8 +26,9 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
       <Header t={t} locale={locale} />
       <main id="content">{children}</main>
       <Footer t={t} locale={locale} />
-      <MobileActionBar t={t.common} requestHref={`/${locale}/request`} />
-      <ChatButton t={t.common} />
+      <PlanDock t={t.common} requestHref={`/${locale}/request`} />
+      <ChatIcons t={t.common} />
+      <InstallApp label={t.common.installApp} tip={t.common.installTip} close={t.common.close} />
       <LanguageSwitcher locale={locale} variant="pill" labels={{ language: t.common.language, chooseLanguage: t.common.chooseLanguage }} />
       <PopoverBehavior />
     </>

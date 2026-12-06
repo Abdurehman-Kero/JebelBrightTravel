@@ -56,7 +56,7 @@ describe('Staff accounts: the command, password change, reset, deactivation (e2e
 
       const created = await cli('create', '--email', 'Owner@Jebel.Test', '--name', 'Kero Owner', '--role', 'admin');
       expect(created.code).toBe(0);
-      expect(created.text).toContain('Created Kero Owner <owner@jebel.test> (manager / admin).');
+      expect(created.text).toContain('Created Kero Owner <owner@jebel.test> (Super Admin).');
       const temporary = temporaryPasswordIn(created.text);
       expect(temporary).toMatch(/^[A-Za-z2-9]{4}(-[A-Za-z2-9]{4}){3}$/);
 
@@ -70,7 +70,7 @@ describe('Staff accounts: the command, password change, reset, deactivation (e2e
       expect(JSON.stringify(log)).not.toContain(temporary);
       expect(log.summary).toMatchObject({ email: 'owner@jebel.test', via: 'command line' });
 
-      expect((await cli('list')).text).toMatch(/owner@jebel\.test\s+manager \(admin\)\s+active, must change password/);
+      expect((await cli('list')).text).toMatch(/owner@jebel\.test\s+Super Admin\s+active, must change password/);
     });
 
     it('refuses what makes no sense, and says why', async () => {
@@ -103,7 +103,7 @@ describe('Staff accounts: the command, password change, reset, deactivation (e2e
 
       const promoted = await cli('set-role', '--email', 'sara@jebel.test', '--role', 'admin');
       expect(promoted.code).toBe(0);
-      expect(promoted.text).toContain('is now the manager');
+      expect(promoted.text).toContain('is now the Super Admin');
       await me(cookie).expect(401); // the old session ended, the new role applies at the next sign-in
       expect((await prisma.staffUser.findUniqueOrThrow({ where: { email: 'sara@jebel.test' } })).role).toBe('admin');
       expect((await prisma.auditLog.findFirstOrThrow({ where: { action: 'staff.role_changed' } })).summary).toMatchObject({ from: 'staff', to: 'admin' });
@@ -116,7 +116,7 @@ describe('Staff accounts: the command, password change, reset, deactivation (e2e
       expect((await cli('set-role', '--email', 'sara@jebel.test', '--role', 'staff')).code).toBe(0);
       const demote = await cli('set-role', '--email', 'owner@jebel.test', '--role', 'staff');
       expect(demote.code).toBe(1);
-      expect(demote.text).toContain('only active manager');
+      expect(demote.text).toContain('only active Super Admin');
       expect((await cli('deactivate', '--email', 'owner@jebel.test')).code).toBe(1);
       expect((await prisma.staffUser.findUniqueOrThrow({ where: { email: 'owner@jebel.test' } })).active).toBe(true);
     });

@@ -4,11 +4,18 @@ import type { BookingStage, ContactSource, Language, LostReason, PaymentStatus, 
 // Staff Portal preview (staff/src/data/sample.ts), so the portal can be built against the same story. It is never
 // seeded in production, and must never hold real customer data.
 
-/** `areas`: what an admin switched on for this staff member (default: customers and umrah_hajj). */
-export type SampleStaff = { key: string; name: string; email: string; role: StaffRole; areas?: StaffArea[] };
+/** `areas`: what an admin switched on for this staff member (default: customers and umrah_hajj). `password`: only the super admin has one of their own. */
+export type SampleStaff = { key: string; name: string; email: string; role: StaffRole; areas?: StaffArea[]; password?: string };
+
+/** The email the development database's super admin signs in with (the agency's real manager). */
+export const SUPER_ADMIN_EMAIL = 'abbajabal@gmail.com';
+/** The development password of that account (set only in a database on this computer, never in an online one: see `seedStaff`). */
+export const DEVELOPMENT_SUPER_ADMIN_PASSWORD = 'abbajabal@0974';
+/** The sample manager this account replaced: its row is renamed in place, so everything it owns stays. */
+export const LEGACY_SAMPLE_ADMIN_EMAIL = 'admin@example.test';
 
 export const sampleStaff: SampleStaff[] = [
-  { key: 'admin', name: 'Manager Example', email: 'admin@example.test', role: 'admin' },
+  { key: 'admin', name: 'Super Admin', email: SUPER_ADMIN_EMAIL, role: 'admin', password: DEVELOPMENT_SUPER_ADMIN_PASSWORD },
   { key: 'hanan', name: 'Hanan Abdi', email: 'hanan@example.test', role: 'staff' },
   { key: 'selam', name: 'Selam Tesfaye', email: 'selam@example.test', role: 'staff', areas: ['customers', 'umrah_hajj', 'payments'] }, // the one who confirms payments when the manager is away
 ];

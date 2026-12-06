@@ -1,7 +1,8 @@
 import { PasswordHasher } from '@nestjs/authentication';
 import { birrToSantim, santimToBigInt, serviceSaleModes, type BookingStage } from '@jebel/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
-import { sampleBookings, sampleChat, sampleEnquiries, samplePackages, samplePendingPayments, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
+import { DEVELOPMENT_DATABASE_URL } from '../../src/config/env.js';
+import { LEGACY_SAMPLE_ADMIN_EMAIL, sampleBookings, sampleChat, sampleEnquiries, samplePackages, samplePendingPayments, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
 
 type Database = Pick<PrismaClient, 'booking' | 'customer' | 'traveler' | 'bookingTraveler' | 'document' | 'payment' | 'quote' | 'timelineEvent'>;
 type Ids = Map<string, string>;
@@ -12,22 +13,46 @@ const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00
 
 /**
  * The password of every sample staff account, for development only (the sample data is never seeded in production).
- * The manager account (admin@example.test) must still set up an authenticator on its first sign-in, as in production.
+ * The super admin (abbajabal@gmail.com) has a password of their own, set only when the database is on this computer: the sample data
+ * can also be put into a shared beta database (docs/deploy-beta.md), and a known password must never become the real manager's there.
  */
 export const DEVELOPMENT_STAFF_PASSWORD = 'jebel-dev-password';
 
-/** Staff accounts with the development password. Returns key -> id. An account that already has a password keeps it. */
+/** True when the database is on this computer (not an online one that other people use). */
+export function isLocalDatabase(url: string | undefined = process.env.DATABASE_URL): boolean {
+  try {
+    return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url ?? DEVELOPMENT_DATABASE_URL).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Staff accounts with the development password. Returns key -> id. An account that already has a password keeps it. The sample manager of
+ * earlier seeds (admin@example.test) becomes the super admin in place when there is one, so what it owns (bookings, chat) stays.
+ */
 async function seedStaff(prisma: PrismaClient): Promise<Ids> {
   const ids: Ids = new Map();
+  const local = isLocalDatabase();
   // A light setting, so seeding is quick; the first real sign-in stores a hash with the full-strength setting instead.
-  const hash = await new PasswordHasher({ logN: 12 }).hash(DEVELOPMENT_STAFF_PASSWORD);
+  const hasher = new PasswordHasher({ logN: 12 });
+  const shared = await hasher.hash(DEVELOPMENT_STAFF_PASSWORD);
   for (const person of sampleStaff) {
-    const row = await prisma.staffUser.upsert({
-      where: { email: person.email },
-      update: {},
-      create: { name: person.name, email: person.email, role: person.role, ...(person.areas ? { areas: person.areas } : {}) },
-    });
-    await prisma.staffCredential.upsert({ where: { staffUserId: row.id }, update: {}, create: { staffUserId: row.id, passwordHash: hash } });
+    // A super admin with a password of their own gets it only in a local database; elsewhere no password is set (the invitation or `npm run staff` makes one).
+    const hash = person.password ? (local ? await hasher.hash(person.password) : null) : shared;
+    const legacy = person.key === 'admin' && local ? await prisma.staffUser.findUnique({ where: { email: LEGACY_SAMPLE_ADMIN_EMAIL } }) : null;
+    const taken = legacy ? await prisma.staffUser.findUnique({ where: { email: person.email } }) : null;
+    const row =
+      legacy && !taken
+        ? await prisma.staffUser.update({ where: { id: legacy.id }, data: { name: person.name, email: person.email } })
+        : await prisma.staffUser.upsert({
+            where: { email: person.email },
+            update: {},
+            create: { name: person.name, email: person.email, role: person.role, ...(person.areas ? { areas: person.areas } : {}) },
+          });
+    if (hash) {
+      await prisma.staffCredential.upsert({ where: { staffUserId: row.id }, update: legacy && !taken ? { passwordHash: hash, mustChangePassword: false } : {}, create: { staffUserId: row.id, passwordHash: hash } });
+    }
     ids.set(person.key, row.id);
   }
   return ids;

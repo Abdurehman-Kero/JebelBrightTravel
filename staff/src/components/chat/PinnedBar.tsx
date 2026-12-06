@@ -1,4 +1,5 @@
 import { Pin, PinOff } from "lucide-react";
+import { previewText } from "./chat-format";
 import type { ChatLabels, ChatPinned } from "./types";
 
 /** The pinned message under the person's name: the text (a tap goes to it in the conversation) and a button to unpin it. */
@@ -9,7 +10,7 @@ export function PinnedBar({ pinned, t, onGo, onUnpin }: { pinned: ChatPinned; t:
         <Pin className="size-4 shrink-0 text-royal-badge" aria-hidden="true" />
         <span className="min-w-0 border-s-4 border-royal-badge ps-2">
           <span className="block text-xs font-bold text-royal-badge">{t.pinnedMessage}</span>
-          <span dir="auto" className="block truncate text-sm text-navy">{pinned.body}</span>
+          <span dir="auto" className="block truncate text-sm text-navy">{previewText(pinned, t)}</span>
         </span>
       </button>
       <button type="button" onClick={() => onUnpin(pinned.id)} aria-label={t.unpin} title={t.unpin} className="grid size-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-surface">

@@ -135,9 +135,9 @@ describe('Chat actions (e2e)', () => {
     const pinnedFor = async (who: { cookie: string }, other: { id: string }) => ((await get(who, `/people/${other.id}/messages`).expect(200)).body as { pinned: { id: string; mine: boolean; body: string } | null }).pinned;
     expect(await pinnedFor(hanan, selam)).toBeNull();
     await post(hanan, `/messages/${one.id}/pin`).expect(200);
-    expect(await pinnedFor(selam, hanan)).toEqual({ id: one.id, mine: false, body: 'important one' });
+    expect(await pinnedFor(selam, hanan)).toEqual({ id: one.id, mine: false, body: 'important one', attachment: null });
     await post(selam, `/messages/${two.id}/pin`).expect(200);
-    expect(await pinnedFor(hanan, selam)).toEqual({ id: two.id, mine: false, body: 'important two' });
+    expect(await pinnedFor(hanan, selam)).toEqual({ id: two.id, mine: false, body: 'important two', attachment: null });
     expect(await prisma.chatMessage.count({ where: { pinnedAt: { not: null } } })).toBe(1);
     await del(hanan, `/messages/${two.id}/pin`).expect(200);
     expect(await pinnedFor(selam, hanan)).toBeNull();

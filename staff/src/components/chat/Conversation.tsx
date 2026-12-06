@@ -91,8 +91,8 @@ export function Conversation({ person, people, state, now, locale, t, onClose, a
 
   const messageItems = (message: ChatMessage): MenuItem[] => [
     { key: "reply", label: t.reply, Icon: CornerUpLeft, onSelect: () => startReply(message) },
-    { key: "copy", label: t.copy, Icon: Copy, onSelect: () => void copyText(message.body).then((ok) => say(ok ? t.copied : t.actionFailed)) },
-    ...(message.mine ? [{ key: "edit", label: t.edit, Icon: Pencil, onSelect: () => (setReplyTo(null), setEditing(message)) }] : []),
+    ...(message.body ? [{ key: "copy", label: t.copy, Icon: Copy, onSelect: () => void copyText(message.body).then((ok) => say(ok ? t.copied : t.actionFailed)) }] : []),
+    ...(message.mine && message.attachment?.kind !== "voice" ? [{ key: "edit", label: t.edit, Icon: Pencil, onSelect: () => (setReplyTo(null), setEditing(message)) }] : []),
     message.pinned
       ? { key: "pin", label: t.unpin, Icon: PinOff, onSelect: () => void run(actions.pin(message.id, false)) }
       : { key: "pin", label: t.pin, Icon: Pin, onSelect: () => void run(actions.pin(message.id, true)) },
@@ -194,6 +194,14 @@ export function Conversation({ person, people, state, now, locale, t, onClose, a
         onCancelReply={() => setReplyTo(null)}
         editing={editing}
         onCancelEdit={() => setEditing(null)}
+        onSendFile={async (file, options) => {
+          stick.current = true;
+          const reply = replyTo;
+          setReplyTo(null);
+          const result = await actions.sendFile(file, { ...options, replyTo: reply });
+          if (result !== "ok") setReplyTo(reply);
+          return result;
+        }}
         onSend={async (body) => {
           if (editing) {
             const ok = await actions.edit(editing, body);

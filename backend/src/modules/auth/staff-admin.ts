@@ -120,7 +120,7 @@ export class StaffAdmin {
   private async assertNotLastCeo(user: { id: string; role: string; active: boolean }, what: string) {
     if (user.role !== 'admin' || !user.active) return;
     if ((await this.prisma.staffUser.count({ where: { role: 'admin', active: true } })) <= 1) {
-      throw new StaffAdminError('last_admin', `This is the only active manager account, so it cannot be ${what}. Make someone else the manager first`);
+      throw new StaffAdminError('last_admin', `This is the only active Super Admin account, so it cannot be ${what}. Make someone else the Super Admin first`);
     }
   }
 

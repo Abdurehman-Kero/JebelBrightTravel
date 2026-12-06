@@ -135,7 +135,7 @@ describe('Chat (e2e)', () => {
     const ceo = await person('ceo', 'admin');
     const first = (await say(hanan, selam, 'Can you check JB-26-512377?')).body as { id: string };
     const reply = (await say(selam, hanan, 'Done', { replyToId: first.id }).expect(201)).body as { replyTo: { id: string; mine: boolean; body: string } };
-    expect(reply.replyTo).toEqual({ id: first.id, mine: false, body: 'Can you check JB-26-512377?' });
+    expect(reply.replyTo).toEqual({ id: first.id, mine: false, body: 'Can you check JB-26-512377?', attachment: null });
     const elsewhere = (await say(ceo, hanan, 'Another talk')).body as { id: string };
     await say(selam, hanan, 'Wrong place', { replyToId: elsewhere.id }).expect(400);
   });

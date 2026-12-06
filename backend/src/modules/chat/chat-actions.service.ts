@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { bad, missing } from '../../common/errors.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
+import { StorageFileNotFoundError } from '@nestjs/storage';
+import { ChatFilesService } from './chat-files.service.js';
 import { between, findPeer, toDto, visibleTo, withReply } from './chat.shared.js';
 
 /**
@@ -11,7 +13,10 @@ import { between, findPeer, toDto, visibleTo, withReply } from './chat.shared.js
  */
 @Injectable()
 export class ChatActionsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly files: ChatFilesService,
+  ) {}
 
   /** A message the person can still see (not deleted "for me" on their side), or `not_found`. */
   private async visible(me: StaffPrincipal, id: string) {
@@ -23,6 +28,7 @@ export class ChatActionsService {
   async edit(me: StaffPrincipal, id: string, body: string) {
     const row = await this.visible(me, id);
     if (row.senderId !== me.id) bad('not_yours', 'Only the person who wrote a message can edit it');
+    if (row.attachmentKind === 'voice') bad('not_editable', 'A voice message cannot be edited');
     if (row.body === body) return toDto(row, me.id);
     const saved = await this.prisma.chatMessage.update({ where: { id }, data: { body, editedAt: new Date() }, include: withReply });
     return toDto(saved, me.id);
@@ -37,12 +43,15 @@ export class ChatActionsService {
     if (scope === 'everyone') {
       if (row.senderId !== me.id) bad('not_yours', 'Only the person who wrote a message can delete it for everyone');
       await this.prisma.chatMessage.delete({ where: { id } });
+      await this.files.discard([row.attachmentKey]);
       return { deleted: true };
     }
     const mine = row.senderId === me.id;
     const otherHidden = mine ? row.hiddenByRecipient : row.hiddenBySender;
-    if (otherHidden) await this.prisma.chatMessage.delete({ where: { id } });
-    else await this.prisma.chatMessage.update({ where: { id }, data: mine ? { hiddenBySender: true } : { hiddenByRecipient: true } });
+    if (otherHidden) {
+      await this.prisma.chatMessage.delete({ where: { id } });
+      await this.files.discard([row.attachmentKey]);
+    } else await this.prisma.chatMessage.update({ where: { id }, data: mine ? { hiddenBySender: true } : { hiddenByRecipient: true } });
     return { deleted: true };
   }
 
@@ -51,15 +60,23 @@ export class ChatActionsService {
     await findPeer(this.prisma, me, peerId);
     const pair = between(me.id, peerId);
     if (alsoThem) {
+      const keys = await this.prisma.chatMessage.findMany({ where: { AND: [pair, { attachmentKey: { not: null } }] }, select: { attachmentKey: true } });
       const { count } = await this.prisma.chatMessage.deleteMany({ where: pair });
+      await this.files.discard(keys.map((row) => row.attachmentKey));
       return { cleared: count };
     }
+    // The files of what the other side had already deleted go with it (nobody can open them any more).
+    const unreachable = await this.prisma.chatMessage.findMany({
+      where: { AND: [pair, { attachmentKey: { not: null } }, { OR: [{ senderId: me.id, hiddenByRecipient: true }, { recipientId: me.id, hiddenBySender: true }] }] },
+      select: { attachmentKey: true },
+    });
     const [sent, received] = await this.prisma.$transaction([
       this.prisma.chatMessage.updateMany({ where: { senderId: me.id, recipientId: peerId, hiddenBySender: false }, data: { hiddenBySender: true } }),
       this.prisma.chatMessage.updateMany({ where: { senderId: peerId, recipientId: me.id, hiddenByRecipient: false }, data: { hiddenByRecipient: true } }),
       // what both sides have hidden is of no use to anyone
       this.prisma.chatMessage.deleteMany({ where: { AND: [pair, { hiddenBySender: true, hiddenByRecipient: true }] } }),
     ]);
+    await this.files.discard(unreachable.map((row) => row.attachmentKey));
     return { cleared: sent.count + received.count };
   }
 
@@ -86,10 +103,20 @@ export class ChatActionsService {
   async forward(me: StaffPrincipal, peerId: string, messageId: string) {
     await findPeer(this.prisma, me, peerId);
     const source = await this.visible(me, messageId);
-    const row = await this.prisma.chatMessage.create({
-      data: { senderId: me.id, recipientId: peerId, body: source.body, forwardedFrom: source.forwardedFrom ?? source.sender.name },
-      include: withReply,
-    });
-    return toDto(row, me.id);
+    // A file is copied, so the forwarded message and the first one can be deleted separately.
+    const copy = source.attachmentKey ? await this.files.copy(source.attachmentKey).catch((error: unknown) => (error instanceof StorageFileNotFoundError ? missing('file') : Promise.reject(error))) : null;
+    const attachment = copy
+      ? { attachmentKey: copy, attachmentKind: source.attachmentKind, attachmentName: source.attachmentName, attachmentMime: source.attachmentMime, attachmentSize: source.attachmentSize, attachmentSeconds: source.attachmentSeconds }
+      : {};
+    try {
+      const row = await this.prisma.chatMessage.create({
+        data: { senderId: me.id, recipientId: peerId, body: source.body, forwardedFrom: source.forwardedFrom ?? source.sender.name, ...attachment },
+        include: withReply,
+      });
+      return toDto(row, me.id);
+    } catch (error) {
+      await this.files.discard([copy]);
+      throw error;
+    }
   }
 }

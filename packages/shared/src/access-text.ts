@@ -3,7 +3,7 @@ import type { StaffLanguage } from './vocabulary.js';
 
 // What each role and each area of the Staff Portal means, in the four Staff Portal languages. One definition for the
 // invitation email (written by the API) and the screens that choose and show a person's access (the Staff Portal), so the
-// description a person receives is the same one the CEO saw when choosing it. The non-English texts are AI drafts until a
+// description a person receives is the same one the Super Admin saw when choosing it. The non-English texts are AI drafts until a
 // native speaker reviews them (the same rule as the rest of the interface); Afaan Oromoo uses the formal plural.
 
 /** `work` is what every staff member can always open (Today, Inbox, Bookings); `settings` is for admins only. */
@@ -18,14 +18,14 @@ export const accessText: Record<StaffLanguage, AccessText> = {
   en: {
     roles: {
       admin: {
-        name: 'CEO (admin)',
+        name: 'Super Admin',
         description:
           'Full access. You can do everything staff can do, confirm payments, edit the website, see reports, add people, choose what each person can open, and add other admins.',
       },
       staff: {
         name: 'Staff',
         description:
-          'You do the daily work: requests, bookings, documents and payment records. The CEO decides which other areas you can open; the ones you can open are listed below.',
+          'You do the daily work: requests, bookings, documents and payment records. The Super Admin decides which other areas you can open; the ones you can open are listed below.',
       },
     },
     areas: {
@@ -41,7 +41,7 @@ export const accessText: Record<StaffLanguage, AccessText> = {
   om: {
     roles: {
       admin: {
-        name: 'Hogganaa Olaanaa (CEO)',
+        name: 'Bulchaa Olaanaa (Super Admin)',
         description:
           "Hayyama guutuu qabdu. Wanta hojjettoonni hojjetan hunda hojjechuu, kaffaltii mirkaneessuu, marsariitii gulaaluu, gabaasa ilaaluu, namoota dabaluu, wanta tokkoon tokkoon isaanii banuu danda'an murteessuu fi bulchitoota biroo dabaluu dandeessu.",
       },
@@ -64,14 +64,14 @@ export const accessText: Record<StaffLanguage, AccessText> = {
   am: {
     roles: {
       admin: {
-        name: 'ዋና ሥራ አስፈጻሚ (CEO)',
+        name: 'ዋና አስተዳዳሪ (Super Admin)',
         description:
           'ሙሉ መብት አለዎት። ሠራተኞች የሚሠሩትን ሁሉ መሥራት፣ ክፍያዎችን ማረጋገጥ፣ ድረ ገጹን ማስተካከል፣ ሪፖርቶችን ማየት፣ ሰዎችን ማከል፣ እያንዳንዳቸው ምን መክፈት እንደሚችሉ መወሰንና ሌሎች አስተዳዳሪዎችን ማከል ይችላሉ።',
       },
       staff: {
         name: 'ሠራተኛ',
         description:
-          'የዕለት ተዕለት ሥራ ይሠራሉ፦ ጥያቄዎች፣ ምዝገባዎች፣ ሰነዶችና የክፍያ መዝገቦች። ሌሎች ክፍሎችን መክፈት ይችሉ እንደሆነ ዋና ሥራ አስፈጻሚው ይወስናል፤ መክፈት የሚችሉት ከታች ተዘርዝረዋል።',
+          'የዕለት ተዕለት ሥራ ይሠራሉ፦ ጥያቄዎች፣ ምዝገባዎች፣ ሰነዶችና የክፍያ መዝገቦች። ሌሎች ክፍሎችን መክፈት ይችሉ እንደሆነ ዋና አስተዳዳሪው ይወስናል፤ መክፈት የሚችሉት ከታች ተዘርዝረዋል።',
       },
     },
     areas: {
@@ -87,14 +87,14 @@ export const accessText: Record<StaffLanguage, AccessText> = {
   ar: {
     roles: {
       admin: {
-        name: 'المدير التنفيذي (CEO)',
+        name: 'المشرف العام (Super Admin)',
         description:
           'لديك صلاحيات كاملة: يمكنك فعل كل ما يفعله الموظفون، وتأكيد المدفوعات، وتعديل الموقع، وعرض التقارير، وإضافة الأشخاص، وتحديد ما يمكن لكل شخص فتحه، وإضافة مديرين آخرين.',
       },
       staff: {
         name: 'موظف',
         description:
-          'تقوم بالعمل اليومي: الطلبات والحجوزات والوثائق وتسجيل المدفوعات. يحدد المدير التنفيذي الأقسام الأخرى التي يمكنك فتحها، وما يمكنك فتحه مذكور أدناه.',
+          'تقوم بالعمل اليومي: الطلبات والحجوزات والوثائق وتسجيل المدفوعات. يحدد المشرف العام الأقسام الأخرى التي يمكنك فتحها، وما يمكنك فتحه مذكور أدناه.',
       },
     },
     areas: {

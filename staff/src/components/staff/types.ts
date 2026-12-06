@@ -22,7 +22,8 @@ export type Person = {
 };
 
 /** What happened to an invitation: the link is always there, the email may not have gone out. */
-export type Delivery = { link: string; expiresAt: string; emailed: boolean; emailProblem?: "not_configured" | "send_failed" };
+/** `link` only when the email could not be sent: the API never hands the admin the link of an email that went out. */
+export type Delivery = { link?: string; expiresAt: string; emailed: boolean; emailProblem?: "not_configured" | "send_failed" };
 
 /** The areas an admin can switch on or off for a staff member, in the order of the screen. */
 export const choosableAreas: StaffArea[] = ["customers", "umrah_hajj", "payments", "website", "reports"];

@@ -23,6 +23,7 @@ export function ChatApp({ initialPeople, locale, t }: { initialPeople: ChatPerso
   const go = (id: string | null) => window.history.pushState(null, "", id ? `/chat?with=${id}` : "/chat");
   const actions: ChatActions | null = open && {
     send: (body, reply) => chat.send(open.id, body, reply),
+    sendFile: (file, options) => chat.sendFile(open.id, file, options),
     older: () => void chat.loadOlder(open.id),
     until: (target) => chat.loadUntil(open.id, target),
     edit: (message, body) => chat.edit(open.id, message, body),

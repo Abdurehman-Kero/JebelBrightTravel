@@ -10,7 +10,8 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { seedSampleContent } from './seed/content.js';
 import { runSeed } from './seed/index.js';
 import { seedSampleDocumentFiles } from './seed/sample-documents.js';
-import { DEVELOPMENT_STAFF_PASSWORD } from './seed/sample.js';
+import { SUPER_ADMIN_EMAIL } from './seed/sample-data.js';
+import { DEVELOPMENT_STAFF_PASSWORD, isLocalDatabase } from './seed/sample.js';
 import { seedTours } from './seed/tours.js';
 
 const connectionString = process.env.DATABASE_URL ?? DEVELOPMENT_DATABASE_URL;
@@ -26,7 +27,10 @@ try {
   if (content > 0) console.log(`Seeded ${content} items of sample website content (gallery photos, videos, stories, announcements, tours) and their pictures.`);
   const files = pictures ? await seedSampleDocumentFiles(prisma) : 0;
   if (files > 0) console.log(`Wrote ${files} sample document files (one-page PDFs marked SAMPLE) to the private documents folder.`);
-  if (result.sample) console.log(`Sample staff sign in with their @example.test email and the password "${DEVELOPMENT_STAFF_PASSWORD}" (development only).`);
+  if (result.sample) {
+    console.log(`Sample staff sign in with their @example.test email and the password "${DEVELOPMENT_STAFF_PASSWORD}" (development only).`);
+    console.log(isLocalDatabase(connectionString) ? `The super admin signs in with ${SUPER_ADMIN_EMAIL} and the development password in prisma/seed/sample-data.ts.` : `This database is online: the super admin ${SUPER_ADMIN_EMAIL} has no password yet. Make it with: npm run staff -- reset-password`);
+  }
 } finally {
   await prisma.$disconnect();
 }

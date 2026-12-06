@@ -6,7 +6,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "same-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=()" },
 ];
 
 // Search engines are told to keep every page out of their results. The link-preview picture, the app icons and the app manifest are the
@@ -26,6 +26,9 @@ if (process.env.VERCEL && !process.env.API_ORIGIN) {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // `proxy.ts` (the sign-in check) makes Next keep a copy of each request body, 10 MB at most by default: a file of almost 10 MB sent in the Chat or on
+  // a booking would reach the API cut short. The API's own limit (10 MB per file) decides what is too big.
+  experimental: { proxyClientMaxBodySize: "12mb" },
   // The floating Next.js badge of `npm run dev` sat on top of the sidebar's Sign out button. Errors still show as an overlay.
   devIndicators: false,
   // `npm run dev` prints a line per request. Screens are worth seeing; the icons, the manifest and the pictures of the

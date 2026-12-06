@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { dayAndMonth, formatDate } from "@/i18n/format";
-import type { ChatLabels, ChatMessage } from "./types";
+import type { ChatAttachment, ChatLabels, ChatMessage, ChatPreviewFile } from "./types";
 
 // Times are shown on the agency's clock (Addis Ababa, UTC+3, no daylight saving), the same on every device, in 24 hours with digits 0-9
 // (the same in all four languages, and no 12-hour clock to confuse with the Ethiopian one).
@@ -65,4 +65,33 @@ export function presenceText(person: { online: boolean; lastSeenAt: string | nul
   if (person.online) return t.online;
   if (!person.lastSeenAt) return t.neverSeen;
   return fill(t.lastSeen, ago(Math.max(0, Math.floor((now - Date.parse(person.lastSeenAt)) / 60_000))));
+}
+
+/** The most a file or a voice note may weigh (the API refuses more, so the screen says so before sending). */
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+/** The longest recording; it is sent by itself when it gets there. */
+export const MAX_RECORD_SECONDS = 5 * 60;
+
+/** "340 B", "12.4 KB", "3.1 MB": digits 0-9 in every language, like the clock. */
+export function fileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** "0:07", "12:30": the length of a voice note or the time of a recording. */
+export function clock(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.floor(totalSeconds));
+  return `${Math.floor(seconds / 60)}:${pad(seconds % 60)}`;
+}
+
+/** A message's file as the one-line preview names it (the quote of a reply and the people list use the same words). */
+export const previewFile = (attachment: ChatAttachment | null): ChatPreviewFile | null => (attachment ? { kind: attachment.kind === "voice" ? "voice" : attachment.image ? "image" : "file", name: attachment.name } : null);
+
+/** What a message is in one line: its text, or for a voice note, a picture or a file the word for it (a file shows its name). */
+export function previewText(preview: { body: string; attachment: ChatPreviewFile | null }, t: Pick<ChatLabels, "voiceMessage" | "photoLabel">): string {
+  if (preview.body) return preview.body;
+  const file = preview.attachment;
+  if (!file) return "";
+  return file.kind === "voice" ? t.voiceMessage : file.kind === "image" ? t.photoLabel : file.name;
 }

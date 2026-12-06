@@ -32,6 +32,17 @@ export async function uploadDocument(reference: string, file: File, fields: { ty
   return send(`/api/staff/bookings/${reference}/documents`, { method: "POST", credentials: "same-origin", body });
 }
 
+/** Sends a file or a voice note to one person in the Chat (multipart). The API checks the first bytes and keeps the file private to the two of them. */
+export async function uploadChatFile(personId: string, file: File, fields: { kind: "file" | "voice"; seconds?: number; caption?: string; replyToId?: string }): Promise<ApiResult<unknown>> {
+  const body = new FormData();
+  body.append("kind", fields.kind);
+  if (fields.seconds !== undefined) body.append("seconds", String(fields.seconds));
+  if (fields.caption) body.append("body", fields.caption);
+  if (fields.replyToId) body.append("replyToId", fields.replyToId);
+  body.append("file", file);
+  return send(`/api/staff/chat/people/${personId}/attachments`, { method: "POST", credentials: "same-origin", body });
+}
+
 /** Sends one picture to the Website area's upload (multipart). The API checks the bytes, strips metadata and resizes it. */
 export async function uploadPicture(file: File): Promise<ApiResult<{ id: string; key: string; width: number; height: number }>> {
   const body = new FormData();

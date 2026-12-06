@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getJson, postJson, requestJson } from "@/components/auth/api";
-import { firstUnreadId, mergeMessages } from "./chat-format";
-import type { ChatMessage, ChatPerson, ChatPinned } from "./types";
+import { getJson, postJson, requestJson, uploadChatFile } from "@/components/auth/api";
+import { firstUnreadId, mergeMessages, previewFile } from "./chat-format";
+import type { ChatMessage, ChatPerson, ChatPinned, SendFileOptions, SendFileResult } from "./types";
 import { setChatUnread } from "./unread-store";
 
 const EVERY_MS = 4000;
@@ -94,7 +94,7 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
   const send = useCallback(
     async (id: string, body: string, replyTo: ChatMessage | null): Promise<boolean> => {
       const tempId = `sending-${(counter.current += 1)}`;
-      const local: ChatMessage = { id: tempId, mine: true, body, createdAt: new Date().toISOString(), read: false, pending: true, edited: false, pinned: false, forwardedFrom: null, replyTo: replyTo ? { id: replyTo.id, mine: replyTo.mine, body: replyTo.body } : null };
+      const local: ChatMessage = { id: tempId, mine: true, body, createdAt: new Date().toISOString(), read: false, pending: true, edited: false, pinned: false, forwardedFrom: null, attachment: null, replyTo: replyTo ? { id: replyTo.id, mine: replyTo.mine, body: replyTo.body, attachment: previewFile(replyTo.attachment) } : null };
       setConversation((c) => (c && c.id === id ? { ...c, messages: [...c.messages, local] } : c));
       const result = await postJson<ChatMessage>(`/api/staff/chat/people/${id}/messages`, { body, ...(replyTo && !replyTo.pending ? { replyToId: replyTo.id } : {}) });
       setConversation((c) => {
@@ -105,6 +105,36 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
       });
       if (result.kind === "ok") void loadPeople();
       return result.kind === "ok";
+    },
+    [loadPeople],
+  );
+
+  /** Shows a file or a voice note at once (not yet openable), sends it, and swaps in the saved message. Says what went wrong when it could not be sent. */
+  const sendFile = useCallback(
+    async (id: string, file: File, options: SendFileOptions): Promise<SendFileResult> => {
+      const { replyTo } = options;
+      const tempId = `sending-${(counter.current += 1)}`;
+      const local: ChatMessage = {
+        id: tempId, mine: true, body: options.caption, createdAt: new Date().toISOString(), read: false, pending: true, edited: false, pinned: false, forwardedFrom: null,
+        attachment: { kind: options.kind, name: file.name, mime: file.type, size: file.size, seconds: options.seconds ?? null, image: false },
+        replyTo: replyTo ? { id: replyTo.id, mine: replyTo.mine, body: replyTo.body, attachment: previewFile(replyTo.attachment) } : null,
+      };
+      setConversation((c) => (c && c.id === id ? { ...c, messages: [...c.messages, local] } : c));
+      const result = await uploadChatFile(id, file, { kind: options.kind, seconds: options.seconds, caption: options.caption, ...(replyTo && !replyTo.pending ? { replyToId: replyTo.id } : {}) });
+      const saved = result.kind === "ok" ? (result.data as ChatMessage) : null;
+      setConversation((c) => {
+        if (!c || c.id !== id) return c;
+        const rest = c.messages.filter((message) => message.id !== tempId);
+        if (!saved) return { ...c, messages: rest };
+        return { ...c, messages: rest.some((message) => message.id === saved.id) ? rest : [...rest, saved] };
+      });
+      if (saved) {
+        void loadPeople();
+        return "ok";
+      }
+      if (result.kind === "error" && result.status === 413) return "too_big";
+      if (result.kind === "error" && result.code === "unsupported_file") return "unsupported";
+      return "failed";
     },
     [loadPeople],
   );
@@ -196,5 +226,5 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
 
   // Someone just opened: show an empty "loading" conversation at once, and the real one when it has been read.
   const current = openId ? (conversation && conversation.id === openId ? conversation : ({ id: openId, loading: true, failed: false, hasMore: false, messages: [], unreadFrom: null, pinned: null } satisfies Conversation)) : null;
-  return { people, conversation: current, now, send, loadOlder, loadUntil, edit, remove, clear, pin, forward };
+  return { people, conversation: current, now, send, sendFile, loadOlder, loadUntil, edit, remove, clear, pin, forward };
 }

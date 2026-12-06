@@ -390,6 +390,15 @@ model ChatMessage {
   pinnedAt          DateTime? @db.Timestamptz(3)
   /// A forwarded copy: the name of the person who first wrote it.
   forwardedFrom     String?
+  /// A file or a voice note: where it is kept (the PRIVATE disk, never public), what it was called, its type and size, and for a voice note how long it is.
+  /// `body` is then the caption and may be empty.
+  attachmentKey     String?
+  /// `file` or `voice`.
+  attachmentKind    String?
+  attachmentName    String?
+  attachmentMime    String?
+  attachmentSize    Int?
+  attachmentSeconds Int?
 
   sender    StaffUser     @relation("ChatSender", fields: [senderId], references: [id], onDelete: Cascade)
   recipient StaffUser     @relation("ChatRecipient", fields: [recipientId], references: [id], onDelete: Cascade)

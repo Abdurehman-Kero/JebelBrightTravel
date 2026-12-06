@@ -1,6 +1,7 @@
 import { Check, CheckCheck, Clock, CornerUpLeft, Forward, MoreVertical, Pin } from "lucide-react";
 import { fmt } from "@/i18n/format";
-import { timeOfDay } from "./chat-format";
+import { Attachment } from "./Attachment";
+import { previewText, timeOfDay } from "./chat-format";
 import type { MenuPoint } from "./ActionMenu";
 import type { ChatLabels, ChatMessage } from "./types";
 
@@ -38,10 +39,11 @@ export function MessageBubble({ message, peerName, t, onReply, onJump, onMenu }:
             className={`mb-1.5 block w-full min-w-0 rounded-md border-s-4 px-2 py-1 text-start text-sm ${mine ? "border-sky-300 bg-white/10" : "border-royal-badge bg-surface"}`}
           >
             <span className={`block truncate text-xs font-bold ${mine ? "text-sky-300" : "text-royal-badge"}`}>{replyTo.mine ? t.you : peerName}</span>
-            <span dir="auto" className={`block truncate ${mine ? "text-white/85" : "text-ink-muted"}`}>{replyTo.body}</span>
+            <span dir="auto" className={`block truncate ${mine ? "text-white/85" : "text-ink-muted"}`}>{previewText(replyTo, t)}</span>
           </button>
         )}
-        <p dir="auto" className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{message.body}</p>
+        {message.attachment && <Attachment messageId={message.id} attachment={message.attachment} mine={mine} pending={message.pending === true} t={t} />}
+        {message.body && <p dir="auto" className={`whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${message.attachment ? "mt-1.5" : ""}`}>{message.body}</p>}
         <p className={`mt-1 flex items-center justify-end gap-1 text-[0.7rem] leading-none ${mine ? "text-white/75" : "text-ink-muted"}`}>
           {message.pinned && <Pin className="size-3 shrink-0" aria-label={t.pinnedMessage} />}
           {message.edited && <span>{t.edited}</span>}

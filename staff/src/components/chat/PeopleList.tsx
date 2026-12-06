@@ -6,7 +6,7 @@ import { Check, CheckCheck, Search } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { fmt, initialsOf } from "@/i18n/format";
 import { Avatar } from "@/components/ui/primitives";
-import { listTime } from "./chat-format";
+import { listTime, previewText } from "./chat-format";
 import type { ChatLabels, ChatPerson } from "./types";
 
 type Props = { people: ChatPerson[]; openId: string | null; now: number | null; locale: Locale; t: ChatLabels; onOpen: (id: string) => void };
@@ -64,7 +64,7 @@ export function PeopleList({ people, openId, now, locale, t, onOpen }: Props) {
                         {last ? (
                           <>
                             {last.mine && <span className="text-navy group-aria-[current=true]:text-white">{t.you}: </span>}
-                            {last.body}
+                            {previewText(last, t)}
                           </>
                         ) : (
                           t.roles[person.role]

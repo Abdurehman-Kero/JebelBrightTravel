@@ -39,7 +39,8 @@ export const envSchema = z
       .transform((value) => value.replace(/\/+$/, ''))
       .default(DEVELOPMENT_STAFF_PORTAL_URL),
     // Staff emails (invitations): sent through this SMTP server, for example smtp://user:password@smtp.example.com:587.
-    // Without it nothing is sent (development logs the message; the admin still sees the link and can send it by hand).
+    // Without it nothing is sent: the admin is shown the invitation link instead and passes it on by hand (development also logs it).
+    // With it, the link goes only in the email to the new person (the admin never sees it).
     SMTP_URL: z.string().url().optional(),
     // Emails (comma separated) of the people who get an alert when a request arrives from the website (optional: the Staff Portal's Inbox
     // always has the request; this only saves keeping it open). Needs SMTP_URL.

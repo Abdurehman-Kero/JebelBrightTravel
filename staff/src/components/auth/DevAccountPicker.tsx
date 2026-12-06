@@ -3,7 +3,7 @@
 // DEVELOPMENT ONLY (see lib/dev-accounts.ts for how to remove it). English text on purpose: it is a developer tool, not a screen.
 
 import { FlaskConical } from "lucide-react";
-import { DEV_PASSWORD, devAccounts } from "@/lib/dev-accounts";
+import { devAccounts } from "@/lib/dev-accounts";
 
 /** A dropdown of the sample staff: choosing one fills in the email and password; then press "Sign in". */
 export function DevAccountPicker({ onPick }: { onPick: (email: string, password: string) => void }) {
@@ -18,7 +18,7 @@ export function DevAccountPicker({ onPick }: { onPick: (email: string, password:
         defaultValue=""
         onChange={(event) => {
           const account = devAccounts.find((entry) => entry.email === event.target.value);
-          if (account) onPick(account.email, DEV_PASSWORD);
+          if (account) onPick(account.email, account.password);
         }}
         dir="ltr"
         className="mt-2 h-11 w-full rounded-xl border border-line bg-white px-3 text-start text-[0.95rem] font-medium text-navy"

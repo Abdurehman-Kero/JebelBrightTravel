@@ -96,6 +96,41 @@ describe('Seed script (e2e)', () => {
     expect(await prisma.staffCredential.count()).toBe(0);
   });
 
+  it('makes the agency manager the Super Admin of the development database, with their own password', async () => {
+    const { PasswordHasher } = await import('@nestjs/authentication');
+    await runSeed(prisma, { sample: true });
+    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'abbajabal@gmail.com' }, include: { credential: true } });
+    expect(admin).toMatchObject({ name: 'Super Admin', role: 'admin', active: true });
+    expect(admin.credential?.mustChangePassword).toBe(false);
+    const hasher = new PasswordHasher({ logN: 12 });
+    expect(await hasher.verify('abbajabal@0974', admin.credential!.passwordHash)).toBe(true);
+    expect(await hasher.verify('jebel-dev-password', admin.credential!.passwordHash)).toBe(false);
+    expect(await prisma.staffUser.count({ where: { role: 'admin' } })).toBe(1);
+    expect(await prisma.staffUser.findUnique({ where: { email: 'admin@example.test' } })).toBeNull();
+    expect(await prisma.staffUser.count({ where: { name: { contains: 'Manager Example' } } })).toBe(0);
+  });
+
+  it('turns the sample manager of an older seed into the Super Admin in place, so what it owns stays', async () => {
+    const { PasswordHasher } = await import('@nestjs/authentication');
+    const old = await prisma.staffUser.create({ data: { name: 'Manager Example', email: 'admin@example.test', role: 'admin', credential: { create: { passwordHash: await new PasswordHasher({ logN: 12 }).hash('jebel-dev-password') } } } });
+    await runSeed(prisma, { sample: true });
+    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'abbajabal@gmail.com' } });
+    expect(admin.id).toBe(old.id); // the same record: its bookings, chat and history are still its own
+    expect(admin.name).toBe('Super Admin');
+    expect(await prisma.staffUser.count({ where: { role: 'admin' } })).toBe(1);
+    const credential = await prisma.staffCredential.findUniqueOrThrow({ where: { staffUserId: old.id } });
+    expect(await new PasswordHasher({ logN: 12 }).verify('abbajabal@0974', credential.passwordHash)).toBe(true);
+  });
+
+  it('knows an online database from one on this computer, so the development password of the super admin never goes online', async () => {
+    const { isLocalDatabase } = await import('../prisma/seed/sample.js');
+    expect(isLocalDatabase('postgresql://u:p@127.0.0.1:5440/jebel_dev')).toBe(true);
+    expect(isLocalDatabase('postgresql://u:p@localhost/jebel_dev')).toBe(true);
+    expect(isLocalDatabase(undefined)).toBe(true); // the development default
+    expect(isLocalDatabase('postgresql://u:p@ep-sparkling-block.us-east-2.aws.neon.tech/neondb')).toBe(false);
+    expect(isLocalDatabase('not a url')).toBe(false);
+  });
+
   it('keeps the existing reference data when staff have edited it', async () => {
     await runSeed(prisma, { sample: false });
     await prisma.service.update({ where: { key: 'umrah' }, data: { title: { en: 'Umrah packages', om: 'Paakeejii Umraa' } } });

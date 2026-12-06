@@ -9,15 +9,17 @@ import { INVITE_DAYS, StaffAdmin, StaffAdminError, type CreateStaffInput, type I
 import type { StaffPrincipal } from './staff-principal.js';
 
 /**
- * The invitation as the admin's screen gets it. The link is always returned, even when the email went out, so the admin can
- * send it by hand (Telegram, WhatsApp) when email is not set up or the message does not arrive; it is shown to that admin
- * only and works once, for a few days.
+ * The invitation as the admin's screen gets it. When the email went out, that is all the admin learns: the link travels only in the
+ * email to the person's own address (so the admin never holds a key to someone else's account). Only when the email could not be sent
+ * (no mail server is set up, or it refused the message) is the link returned, so the admin can pass it on by hand (Telegram,
+ * WhatsApp); it works once, for a few days.
  */
 export interface InviteDelivery {
-  link: string;
+  /** Only when the email was not sent. */
+  link?: string;
   expiresAt: Date;
   emailed: boolean;
-  /** Why it was not emailed: no mail server is configured (development), or the mail server refused it. */
+  /** Why it was not emailed: no mail server is configured, or the mail server refused it. */
   emailProblem?: 'not_configured' | 'send_failed';
 }
 
@@ -31,7 +33,12 @@ export class StaffInvitations {
     private readonly hasher: PasswordHasher,
     private readonly config: ConfigService<Env, true>,
     private readonly mailer: Mailer,
-  ) {}
+  ) {
+    // Without a mail server nobody gets their invitation by email: the admin would have to pass each link on by hand.
+    if (config.get('NODE_ENV', { infer: true }) === 'production' && !config.get('SMTP_URL', { infer: true })) {
+      this.logger.warn('SMTP_URL is not set: invitations to new staff cannot be emailed (the admin is shown the link instead). See docs/deploy-beta.md, "Email".');
+    }
+  }
 
   /** The rules, recorded in the audit log as done by this admin. */
   private admin(actor: StaffPrincipal | null) {
@@ -115,6 +122,7 @@ export class StaffInvitations {
       const email = buildInviteEmail({ language: user.language, name: user.name, role: user.role, areas: user.areas, link, days: INVITE_DAYS });
       await this.mailer.send({ to: { name: user.name, address: user.email }, subject: email.subject, text: email.text, html: email.html });
       result.emailed = true;
+      delete result.link;
     } catch (error) {
       // The address (not the link) goes in the log: the admin has the link on screen and can send it by hand.
       this.logger.error(`The invitation email to ${user.email} was not sent: ${error instanceof Error ? error.message : String(error)}`);

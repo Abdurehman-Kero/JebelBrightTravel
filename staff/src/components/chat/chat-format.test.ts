@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { addisDay, dayHeading, firstUnreadId, groupByDay, listTime, mergeMessages, presenceText, timeOfDay } from "./chat-format";
+import { addisDay, clock, dayHeading, fileSize, firstUnreadId, groupByDay, listTime, mergeMessages, presenceText, previewText, timeOfDay } from "./chat-format";
 import type { ChatMessage } from "./types";
 
 const words = { today: "Today", yesterday: "Yesterday" };
-const message = (id: string, createdAt: string, extra: Partial<ChatMessage> = {}): ChatMessage => ({ id, mine: false, body: id, createdAt, read: true, replyTo: null, edited: false, pinned: false, forwardedFrom: null, ...extra });
+const message = (id: string, createdAt: string, extra: Partial<ChatMessage> = {}): ChatMessage => ({ id, mine: false, body: id, createdAt, read: true, replyTo: null, edited: false, pinned: false, forwardedFrom: null, attachment: null, ...extra });
 // 2026-12-06 11:42 UTC is 14:42 in Addis Ababa.
 const noon = Date.parse("2026-12-06T09:00:00Z");
 
@@ -61,5 +61,26 @@ describe("who is online", () => {
     expect(presenceText({ online: false, lastSeenAt: "2026-12-06T08:55:00Z" }, noon, t, ago, fill)).toBe("last seen 5 min ago");
     expect(presenceText({ online: false, lastSeenAt: null }, noon, t, ago, fill)).toBe("not seen yet");
     expect(presenceText({ online: true, lastSeenAt: null }, null, t, ago, fill)).toBeNull();
+  });
+});
+
+describe("files and voice", () => {
+  it("writes sizes and times the same way in every language", () => {
+    expect(fileSize(340)).toBe("340 B");
+    expect(fileSize(1536)).toBe("1.5 KB");
+    expect(fileSize(200 * 1024)).toBe("200 KB");
+    expect(fileSize(3.14 * 1024 * 1024)).toBe("3.1 MB");
+    expect(clock(0)).toBe("0:00");
+    expect(clock(7.9)).toBe("0:07");
+    expect(clock(750)).toBe("12:30");
+  });
+
+  it("previews a message by its text, or by what kind of file it is", () => {
+    const t = { voiceMessage: "Voice message", photoLabel: "Photo" };
+    expect(previewText({ body: "see this", attachment: { kind: "file", name: "a.pdf" } }, t)).toBe("see this");
+    expect(previewText({ body: "", attachment: { kind: "voice", name: "voice.webm" } }, t)).toBe("Voice message");
+    expect(previewText({ body: "", attachment: { kind: "image", name: "a.png" } }, t)).toBe("Photo");
+    expect(previewText({ body: "", attachment: { kind: "file", name: "visa.pdf" } }, t)).toBe("visa.pdf");
+    expect(previewText({ body: "", attachment: null }, t)).toBe("");
   });
 });

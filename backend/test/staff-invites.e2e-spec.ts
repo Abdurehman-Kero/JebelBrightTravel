@@ -147,16 +147,37 @@ describe('Adding staff and choosing what each can open (e2e)', () => {
       const added = await add(cookie, { name: 'Selam Tesfaye', email: 'selam@jebel.test', language: 'am', areas: ['customers', 'payments'] }).expect(201);
       expect(added.body.invite.emailed).toBe(true);
       expect(added.body.invite.emailProblem).toBeUndefined();
+      // The link travels only in the email: the admin's screen never gets a key to someone else's account.
+      expect(added.body.invite.link).toBeUndefined();
+      expect(JSON.stringify(added.body)).not.toContain('/invite/');
       expect(send).toHaveBeenCalledTimes(1);
       const message = send.mock.calls[0]![0] as { to: { name: string; address: string }; subject: string; text: string; html: string };
       expect(message.to).toEqual({ name: 'Selam Tesfaye', address: 'selam@jebel.test' });
+      const link = /http:\/\/localhost:3100\/invite\/[A-Za-z0-9_-]{43}\?lang=am/.exec(message.text)![0];
+      const emailedToken = tokenOf(link);
+      expect((await prisma.staffInvite.findFirstOrThrow()).tokenHash).toBe(createHash('sha256').update(emailedToken).digest('hex'));
       for (const body of [message.text, message.html]) {
-        expect(body).toContain(added.body.invite.link);
+        expect(body).toContain(link);
         expect(body).toContain('ደንበኞች'); // Customers, in Amharic
         expect(body).toContain('ክፍያዎች'); // Payments
         expect(body).not.toContain('ሪፖርቶች'); // Reports: not given
       }
       expect(message.text).toContain('ሠራተኛ'); // the role: Staff
+    });
+
+    it('emails a new link when the admin asks for one, and the old link stops working', async () => {
+      await start({ smtp: true });
+      await createPerson('ceo@jebel.test', 'admin');
+      const cookie = await cookieFor('ceo@jebel.test');
+      const added = await add(cookie, { name: 'Selam Tesfaye', email: 'selam@jebel.test' }).expect(201);
+      const resent = await request(server).post(`/api/staff/admin/staff/${added.body.user.id}/invite`).set('Cookie', cookie).expect(200);
+      expect(resent.body.invite).toMatchObject({ emailed: true });
+      expect(resent.body.invite.link).toBeUndefined();
+      expect(send).toHaveBeenCalledTimes(2);
+      const links = send.mock.calls.map((call) => /\/invite\/([A-Za-z0-9_-]{43})/.exec((call[0] as { text: string }).text)![1]!);
+      expect(links[0]).not.toBe(links[1]);
+      await request(server).get(`/api/staff/auth/invite/${links[0]}`).expect(404);
+      await request(server).get(`/api/staff/auth/invite/${links[1]}`).expect(200);
     });
 
     it('still returns the link when the email cannot be sent, so the admin can pass it on by hand', async () => {
@@ -349,7 +370,7 @@ describe('Adding staff and choosing what each can open (e2e)', () => {
         const refused = await as(cookie).patch(`/api/staff/admin/staff/${boss.id}`).send(body);
         expect(refused.status).toBe(400);
         expect(refused.body.error).toBe('last_admin');
-        expect(refused.body.message).toContain('only active manager');
+        expect(refused.body.message).toContain('only active Super Admin');
       }
       expect((await prisma.staffUser.findUniqueOrThrow({ where: { id: boss.id } })).role).toBe('admin');
 

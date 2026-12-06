@@ -6,6 +6,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
 import type { customerUpdateSchema, customersQuerySchema } from './customers.schemas.js';
+import { phoneSearchDigits } from '../../common/phone-search.js';
 
 export const PAGE_SIZE = 25;
 
@@ -20,9 +21,9 @@ export class CustomersService {
 
   async list(query: z.output<typeof customersQuerySchema>) {
     const q = query.q?.trim();
-    const digits = q?.replace(/[^\d+]/g, '');
+    const phone = q ? phoneSearchDigits(q) : [];
     const where: Prisma.CustomerWhereInput = q
-      ? { OR: [{ name: { contains: q, mode: 'insensitive' } }, { email: { contains: q, mode: 'insensitive' } }, ...(digits && digits.length >= 3 ? [{ phone: { contains: digits } }] : [])] }
+      ? { OR: [{ name: { contains: q, mode: 'insensitive' } }, { email: { contains: q, mode: 'insensitive' } }, ...phone.map((piece) => ({ phone: { contains: piece } }))] }
       : {};
     const [rows, total] = await Promise.all([
       this.prisma.customer.findMany({

@@ -1,6 +1,7 @@
 import type { BookingStage } from '@jebel/shared';
 import type { Prisma } from '../../generated/prisma/client.js';
 import type { BookingView } from './bookings.schemas.js';
+import { phoneSearchDigits } from '../../common/phone-search.js';
 
 /** Stages where the booking still has work in it (not lost, cancelled or completed). */
 export const openStages: BookingStage[] = ['new_request', 'price_sent', 'pending_payment', 'confirmed', 'in_progress', 'ready_to_travel', 'traveling'];
@@ -36,11 +37,11 @@ export function viewWhere(view: BookingView, userId: string, now: Date = new Dat
   }
 }
 
-/** The search box: reference, customer name or phone (digits), a traveler's name, or what was asked for. */
+/** The search box: reference, customer name or phone (typed as 0922 200 001 or +251 922 200 001), a traveler's name, or what was asked for. */
 export function searchWhere(q: string): Prisma.BookingWhereInput | null {
   const text = q.trim();
   if (!text) return null;
-  const digits = text.replace(/\D/g, '');
+  const phone = phoneSearchDigits(text);
   const or: Prisma.BookingWhereInput[] = [
     { reference: { contains: text, mode: 'insensitive' } },
     { customer: { name: { contains: text, mode: 'insensitive' } } },
@@ -48,6 +49,6 @@ export function searchWhere(q: string): Prisma.BookingWhereInput | null {
     // A JSON text filter is case-sensitive, so the usual spellings of what was typed are tried.
     ...[...new Set([text, text.toLowerCase(), text.toUpperCase(), text.charAt(0).toUpperCase() + text.slice(1).toLowerCase()])].map((variant): Prisma.BookingWhereInput => ({ details: { path: ['summary'], string_contains: variant } })),
   ];
-  if (digits.length >= 3) or.push({ customer: { phone: { contains: digits } } });
+  for (const piece of phone) or.push({ customer: { phone: { contains: piece } } });
   return { OR: or };
 }

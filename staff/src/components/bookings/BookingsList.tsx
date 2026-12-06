@@ -146,30 +146,44 @@ function Assignee({ booking, t, meId }: { booking: BookingListItem; t: Dictionar
 /** Desktop: a table whose whole row opens the booking, in a window over the list. Phones: one card per booking. */
 export function BookingsResults({ t, locale, data, filters, meId }: { t: Dictionary; locale: Locale; data: BookingList; filters: Filters; meId: string }) {
   const labels = officeLabels(t);
-  if (data.items.length === 0) return <p className="rounded-2xl bg-white p-6 text-ink-muted shadow-card ring-1 ring-line">{t.bookings.empty}</p>;
+  if (data.items.length === 0) {
+    const narrowed = filters.view !== "all" || filters.q !== "" || filters.service !== "all";
+    return (
+      <div className="rounded-2xl bg-white p-6 text-ink-muted shadow-card ring-1 ring-line">
+        <p>{t.bookings.empty}</p>
+        {narrowed && (
+          <Link href={bookingsHref({ view: "all", q: "", service: "all", page: 1 })} className="mt-3 inline-flex min-h-11 items-center font-semibold text-sky-700 hover:underline">
+            {t.bookings.clear}
+          </Link>
+        )}
+      </div>
+    );
+  }
   const c = t.bookings.columns;
-  const head = "px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-ink-muted";
+  const head = "px-3 py-3 text-start text-xs font-semibold uppercase tracking-wider text-ink-muted";
   const detail = (b: BookingListItem) => (
     <>
       {fmt(t.common.travelers, { n: b.travelerCount })}
       {b.departureDate && <> · {formatDate(b.departureDate, locale)}</>}
     </>
   );
+  const departure = (b: BookingListItem) => (b.departureDate ? formatDate(b.departureDate, locale) : null);
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line md:block">
-        <table className="w-full text-sm">
+      <div className="relative hidden min-w-0 overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-line md:block">
+        <table className="w-full min-w-[56rem] text-sm">
           <thead className="border-b border-line bg-surface">
             <tr>
               <th scope="col" className={head}>{c.ref}</th>
               <th scope="col" className={head}>{c.customer}</th>
               <th scope="col" className={head}>{c.trip}</th>
+              <th scope="col" className={head}>{c.travelers}</th>
               <th scope="col" className={head}>{c.stage}</th>
               <th scope="col" className={head}>{c.payment}</th>
-              <th scope="col" className={`${head} hidden xl:table-cell`}>{c.assignee}</th>
-              <th scope="col" className={`${head} hidden 2xl:table-cell`}>{c.updated}</th>
-              <th scope="col" className="w-12 px-3 py-3">
+              <th scope="col" className={head}>{c.assignee}</th>
+              <th scope="col" className={head}>{c.updated}</th>
+              <th scope="col" className="w-10 px-2 py-3">
                 <span className="sr-only">{t.common.open}</span>
               </th>
             </tr>
@@ -179,33 +193,36 @@ export function BookingsResults({ t, locale, data, filters, meId }: { t: Diction
               const Icon = serviceIcon[b.service];
               return (
                 <tr key={b.reference} className="group relative cursor-pointer transition-colors hover:bg-sky-50 focus-within:bg-sky-50">
-                  <td className="whitespace-nowrap px-4 py-3.5 font-semibold text-navy">
+                  <td className="whitespace-nowrap px-3 py-3.5 font-semibold text-navy">
                     <Link href={`/bookings/${b.reference}`} scroll={false} className={`${rowLink} group-hover:text-sky-700 group-hover:underline`} dir="ltr">
                       {b.reference}
                     </Link>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-3 py-3.5">
                     <p dir="auto" className="font-semibold text-navy">{b.customer.name}</p>
                     <p className="text-xs text-ink-muted" dir="ltr">{b.customer.phone}</p>
                   </td>
-                  <td className="max-w-xs px-4 py-3.5">
+                  <td className="max-w-[13rem] px-3 py-3.5">
                     <p dir="auto" className="flex items-center gap-2 text-navy">
                       <Icon className="size-4 shrink-0 text-sky-700" aria-hidden="true" />
                       <span className="truncate">{b.summary}</span>
                     </p>
-                    <p className="text-xs text-ink-muted">{detail(b)}</p>
+                    {departure(b) && <p className="text-xs text-ink-muted">{departure(b)}</p>}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-3 py-3.5 text-navy" dir="ltr">
+                    {b.travelerCount}
+                  </td>
+                  <td className="px-3 py-3.5">
                     <StageBadge stage={b.stage} labels={labels} />
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-3 py-3.5">
                     <PaymentBadge status={b.paymentStatus} labels={labels} />
                   </td>
-                  <td className="hidden px-4 py-3.5 xl:table-cell">
+                  <td className="px-3 py-3.5">
                     <Assignee booking={b} t={t} meId={meId} />
                   </td>
-                  <td className="hidden whitespace-nowrap px-4 py-3.5 text-ink-muted 2xl:table-cell">{ago(minutesSinceIso(b.updatedAt), t.common.time)}</td>
-                  <td className="px-3 py-3.5">
+                  <td className="whitespace-nowrap px-3 py-3.5 text-ink-muted">{ago(minutesSinceIso(b.updatedAt), t.common.time)}</td>
+                  <td className="px-2 py-3.5">
                     <ChevronRight className={rowArrow} aria-hidden="true" />
                   </td>
                 </tr>

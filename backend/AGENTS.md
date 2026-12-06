@@ -87,6 +87,7 @@ The API behind the Staff Portal's Customers, Umrah & Hajj, Payments and Reports 
 - `@jebel/shared` has `displayStage`, `preparationStep` and `checklistComplete` (documents, then visa, then tickets). Tests: `test/bookings.e2e-spec.ts`.
 
 - **Contacted tick:** `bookings.contactedAt/contactedVia/contactedById` (`ContactVia`: call, whatsapp, telegram, other; both of the first two or neither). `POST /api/staff/bookings/:reference/contacted` and `POST /api/staff/inbox/requests/:id/contacted` (`{ via, done }`; `done: false` takes it back; an unassigned request goes to who contacted it; closed bookings: `not_open`). Inbox tabs `price|hajj` hold only uncontacted requests, `followup` the contacted ones; `counts.waiting` = uncontacted + messages. The public request form sends `preferred` (call, whatsapp or telegram; stored in `details.preferred`).
+- **Searching by phone** (Bookings and Customers): phones are saved as `+251922200001` but people type `0922 200 001`, so `phoneSearchDigits` (`src/common/phone-search.ts`, tested) gives the digits as typed and also without the one leading zero, and both are looked for inside the saved number; a piece of the number typed from the middle or the end still matches.
 
 ## Chat (`src/modules/chat/`)
 

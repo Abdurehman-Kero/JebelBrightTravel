@@ -210,6 +210,10 @@ describe('Bookings (e2e)', () => {
     expect((await get(hanan.cookie, '?q=RAHMA%20SULEIMAN').expect(200)).body.total).toBe(1); // a traveler's name
     const digits = (await prisma.customer.findFirstOrThrow({ where: { name: 'Rahma Suleiman' } })).phone.slice(-7);
     expect((await get(hanan.cookie, `?q=${digits}`).expect(200)).body.items[0].reference).toBe(b.reference);
+    const nine = (await prisma.customer.findFirstOrThrow({ where: { name: 'Rahma Suleiman' } })).phone.slice(-9);
+    for (const typed of [`0${nine}`, `0${nine.slice(0, 3)}%20${nine.slice(3, 6)}%20${nine.slice(6)}`, `%2B251${nine}`, nine]) {
+      expect((await get(hanan.cookie, `?q=${typed}`).expect(200)).body.items.map((item: { reference: string }) => item.reference)).toEqual([b.reference]); // a phone typed the way people write it
+    }
     expect((await get(hanan.cookie, '?q=nobody').expect(200)).body.total).toBe(0);
     expect((await get(hanan.cookie, '?view=nonsense&page=abc').expect(200)).body).toMatchObject({ view: 'all', page: 1 }); // unknown values fall back
     expect((await get(hanan.cookie, '?page=2').expect(200)).body.items).toEqual([]);

@@ -22,6 +22,14 @@
   --color-ink: #1f2f63;
   --color-ink-muted: #5b6478;
   --color-on-navy: #b9c3dc;
+  /* The Dashboard and the frame around every screen: the deep navy of the sidebar and its buttons, and a royal blue for the page you are on, links and counts. */
+  --color-night: #0f1f3f;
+  --color-night-btn: #01194d;
+  --color-royal: #0b47c2;
+  --color-royal-badge: #0157c8;
+  --color-royal-fill: #1a489d;
+  /* Explanations under headings on the Website screen: the same navy family, lighter. */
+  --color-night-soft: #46598f;
   --color-success: #0f6e44;
   --color-success-50: #e6f5ed;
   --color-warning: #85540a;
@@ -123,6 +131,11 @@
 
   [id] {
     scroll-margin-top: 5rem;
+  }
+
+  /* The page behind an open modal window stays where it is. */
+  html:has(dialog:modal) {
+    overflow: hidden;
   }
 }
 

@@ -84,7 +84,7 @@ export async function getGallery(): Promise<GalleryItem[]> {
  * A `youtube` or `tiktok` video with an `id` plays on our pages (loaded only when a visitor taps it); a `link` (Instagram, Facebook,
  * a TikTok short link we could not look up...) is a card that opens its own website.
  */
-export type VideoRef = { provider: "youtube" | "tiktok" | "link"; id: string | null; url: string; platform: string };
+export type VideoRef = { provider: "youtube" | "tiktok" | "link"; id: string | null; url: string; shape?: "wide" | "phone"; platform: string };
 
 export type VideoCategory = "umrah" | "hajj" | "tours" | "story";
 export type TripVideo = { id: string; video: VideoRef; category: VideoCategory; duration: string; title: Texts; cover: Pic | null };
@@ -158,21 +158,50 @@ export async function getDepartures(): Promise<Departure[]> {
 }
 
 // ── Tours in Ethiopia ────────────────────────────────────────────────────────────────────────────────────────────────
-export type Tour = { id: string; title: Texts; text: Texts; days: number | null; image: Pic; /** `object-position` that keeps the subject visible in the card. */ position: string };
-type ApiTours = { tours: { id: string; title: Texts; text: Texts; days: number | null; photo: ApiImage; focusX: number; focusY: number }[]; places: string[] };
+/** The groups the Tours page filters by (the API's list). */
+export const tourThemes = ["nature", "wildlife", "culture", "relax"] as const;
+export type TourTheme = (typeof tourThemes)[number];
+/** A list of short lines in every language that has them. */
+export type Lines = { en: string[] } & Partial<Record<Locale, string[]>>;
+export const pickLines = (lines: Lines | null, locale: Locale): string[] => (lines ? (lines[locale]?.length ? lines[locale] : lines.en) : []);
 
-/** The tours with a photo, in the order staff set, and the other places the tours page names. Empty when the API cannot be reached. */
+/** One tour package: what its card shows and what its page tells. Only the name and short description are always there. */
+export type Tour = {
+  id: string;
+  /** The end of its page's address: `/<language>/tours/<slug>`. */
+  slug: string;
+  title: Texts;
+  text: Texts;
+  location: Texts | null;
+  category: Texts | null;
+  theme: TourTheme | null;
+  days: number | null;
+  nights: number | null;
+  rating: number | null;
+  details: Texts | null;
+  includes: Lines | null;
+  highlight: Texts | null;
+  /** Null until a photo of the place is uploaded: the page then shows a plain brand card. */
+  image: Pic | null;
+  credit: string | null;
+  /** `object-position` that keeps the subject visible when the photo is cropped. */
+  position: string;
+  featured: boolean;
+};
+type ApiTour = Omit<Tour, "image" | "credit" | "position"> & { photo: ApiImage | null; photoCredit: string | null; focusX: number; focusY: number };
+
+/** The tour packages in the order staff set, and the other places the Tours page names. Empty when the API cannot be reached. */
 export async function getTours(): Promise<{ tours: Tour[]; places: string[] }> {
   "use cache";
   cacheTag("tours");
-  const data = await read<ApiTours>("/api/public/tours");
+  const data = await read<{ tours: ApiTour[]; places: string[] }>("/api/public/tours");
   if (!data) {
     cacheLife({ stale: 300, revalidate: 15, expire: 86400 });
     return { tours: [], places: [] };
   }
   cacheLife({ stale: 300, revalidate: 120, expire: 86400 });
   return {
-    tours: data.tours.map((tour) => ({ id: tour.id, title: tour.title, text: tour.text, days: tour.days, image: pic(tour.photo)!, position: `${tour.focusX}% ${tour.focusY}%` })),
+    tours: data.tours.map(({ photo, photoCredit, focusX, focusY, ...tour }) => ({ ...tour, image: pic(photo), credit: photoCredit, position: `${focusX}% ${focusY}%` })),
     places: data.places,
   };
 }

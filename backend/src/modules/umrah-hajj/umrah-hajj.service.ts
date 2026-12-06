@@ -18,6 +18,18 @@ const startOfToday = () => {
 
 type FlightDetails = { outbound?: string | null; inbound?: string | null; notes?: string | null };
 
+type Paperwork = { documentsState: string; visaState: string; ticketState: string; traveler: { passportNumber: string | null; passportExpiry: Date | null } };
+
+/** What a traveler still needs before they can go: a valid passport, checked documents, a visa and a ticket (or none needed). Empty when ready. */
+function stillNeeded(entry: Paperwork) {
+  const needs: ('passport' | 'documents' | 'visa' | 'ticket')[] = [];
+  if (passportStatus(entry.traveler) !== 'ok') needs.push('passport');
+  if (entry.documentsState !== 'verified') needs.push('documents');
+  if (entry.visaState !== 'approved' && entry.visaState !== 'not_needed') needs.push('visa');
+  if (entry.ticketState !== 'issued' && entry.ticketState !== 'not_needed') needs.push('ticket');
+  return needs;
+}
+
 /**
  * The Umrah & Hajj area of the Staff Portal: the operations behind each departure. Which departures are coming and how full they are,
  * who is on one (bookings and travelers, with their documents, visa, ticket and passport state), the internal prices per room type (only
@@ -28,21 +40,12 @@ type FlightDetails = { outbound?: string | null; inbound?: string | null; notes?
 export class UmrahHajjService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Whether a traveler's paperwork is done: documents checked, visa approved (or not needed), ticket issued (or not needed). */
-  private readiness(travelers: { documentsState: string; visaState: string; ticketState: string }[]) {
-    return {
-      documents: travelers.filter((traveler) => traveler.documentsState === 'verified').length,
-      visa: travelers.filter((traveler) => traveler.visaState === 'approved' || traveler.visaState === 'not_needed').length,
-      tickets: travelers.filter((traveler) => traveler.ticketState === 'issued' || traveler.ticketState === 'not_needed').length,
-    };
-  }
-
   async listDepartures(query: z.output<typeof departuresQuerySchema>) {
     const today = startOfToday();
     const rows = await this.prisma.departure.findMany({
       where: { package: { serviceKey: { in: ['umrah', 'hajj'] } }, departureDate: query.scope === 'upcoming' ? { gte: today } : { lt: today } },
       orderBy: { departureDate: query.scope === 'upcoming' ? 'asc' : 'desc' },
-      include: { package: { select: { title: true, serviceKey: true } }, bookings: { where: ACTIVE, select: { travelers: { select: { documentsState: true, visaState: true, ticketState: true } } } } },
+      include: { package: { select: { title: true, serviceKey: true } }, bookings: { where: ACTIVE, select: { travelers: { select: { documentsState: true, visaState: true, ticketState: true, traveler: { select: { passportNumber: true, passportExpiry: true } } } } } } },
     });
     return rows.map((row) => {
       const travelers = row.bookings.flatMap((booking) => booking.travelers);
@@ -59,7 +62,7 @@ export class UmrahHajjService {
         seatsLeft: Math.max(0, row.capacity - row.seatsHeld - row.seatsSold),
         bookings: row.bookings.length,
         travelers: travelers.length,
-        ready: this.readiness(travelers),
+        readyTravelers: travelers.filter((entry) => stillNeeded(entry).length === 0).length,
         groupLeaderName: row.groupLeaderName,
       };
     });
@@ -97,7 +100,7 @@ export class UmrahHajjService {
       outbound: flight.outbound ?? null,
       inbound: flight.inbound ?? null,
       flightNotes: flight.notes ?? null,
-      ready: this.readiness(travelers.map(({ entry }) => entry)),
+      readyTravelers: travelers.filter(({ entry }) => stillNeeded(entry).length === 0).length,
       // Internal prices (decision D1: never on the public website). Only people who may open this area get them.
       prices: row.priceOptions.map((option) => ({ roomType: option.roomType, adultSantim: santimFromBigInt(option.adultSantim), childSantim: option.childSantim === null ? null : santimFromBigInt(option.childSantim), infantSantim: option.infantSantim === null ? null : santimFromBigInt(option.infantSantim) })),
       bookings: row.bookings.map((booking) => {
@@ -118,6 +121,7 @@ export class UmrahHajjService {
         documents: entry.documentsState,
         visa: entry.visaState,
         ticket: entry.ticketState,
+        needs: stillNeeded(entry),
       })),
     };
   }

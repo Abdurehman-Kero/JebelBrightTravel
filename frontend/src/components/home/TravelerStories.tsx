@@ -8,8 +8,8 @@ import { StoryPlayer, type Story } from "./StoryPlayer";
  * Traveler stories: video interviews with pilgrims and travelers who used the service. The videos live on the
  * agency's YouTube channel or TikTok (or any other website: then the card opens it there), so the site stores and streams
  * nothing itself; staff add each one in the Staff Portal (Website > Traveler stories) with the traveler's name, trip and a
- * short quote per language, only with the traveler's consent. A first YouTube story plays by itself when scrolled into view
- * (silent first, then the sound rises from quiet); a TikTok story plays only when tapped; nothing from YouTube or TikTok loads
+ * short quote per language, only with the traveler's consent. The first story plays by itself when scrolled into view (YouTube:
+ * silent first, then the sound rises from quiet; TikTok: silent until its speaker is tapped); nothing from YouTube or TikTok loads
  * before that. Stories without a video link are not shown here; with none, the section is left out.
  */
 export async function TravelerStories({

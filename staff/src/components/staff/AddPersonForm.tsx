@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { LoaderCircle, Mail } from "lucide-react";
 import { Field, fieldClass } from "@/components/ui/Field";
-import { Card } from "@/components/ui/primitives";
+import { FormWindow, windowFooter } from "@/components/ui/FormWindow";
 import { requestJson, staffAdminErrorMessage } from "@/components/auth/api";
 import type { Locale } from "@/i18n/config";
 import type { StaffArea, StaffRole } from "@/lib/session-state";
@@ -57,9 +57,8 @@ export function AddPersonForm({
   }
 
   return (
-    <Card className="p-4 sm:p-6">
+    <FormWindow title={s.add.title} closeLabel={s.add.cancel} busy={busy} onClose={onCancel}>
       <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
-        <h2 className="text-lg font-bold text-navy">{s.add.title}</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="add-name" label={s.add.name} error={error?.field === "name" ? error.text : undefined}>
             <input id="add-name" name="name" autoComplete="off" placeholder={s.add.namePlaceholder} value={name} onChange={(event) => setName(event.target.value)} aria-invalid={error?.field === "name" ? true : undefined} className={`${fieldClass} h-12`} />
@@ -99,22 +98,23 @@ export function AddPersonForm({
           {s.add.note}
         </p>
 
-        {error && !error.field && (
-          <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
-            {error.text}
-          </p>
-        )}
-
-        <div className="flex flex-wrap gap-3">
-          <button type="submit" disabled={busy} className={buttonPrimary}>
-            {busy && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-            {busy ? s.add.sending : s.add.submit}
-          </button>
-          <button type="button" onClick={onCancel} className={buttonQuiet}>
-            {s.add.cancel}
-          </button>
+        <div className={`grid grid-cols-1 gap-3 ${windowFooter}`}>
+          {error && !error.field && (
+            <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
+              {error.text}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" disabled={busy} className={buttonPrimary}>
+              {busy && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+              {busy ? s.add.sending : s.add.submit}
+            </button>
+            <button type="button" onClick={onCancel} className={buttonQuiet}>
+              {s.add.cancel}
+            </button>
+          </div>
         </div>
       </form>
-    </Card>
+    </FormWindow>
   );
 }

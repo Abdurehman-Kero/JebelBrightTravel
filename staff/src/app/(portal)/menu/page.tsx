@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/get";
 import { initialsOf } from "@/lib/session-state";
 import { requireSession } from "@/lib/session";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { newBookingLabels } from "@/components/bookings/new-booking-labels";
+import { NewBookingButton } from "@/components/bookings/NewBookingButton";
 import { KeyRound } from "lucide-react";
 import { InstallButton } from "@/components/shell/InstallButton";
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch";
@@ -36,10 +38,10 @@ export default async function MenuPage() {
         </div>
       </div>
 
-      <Link href="/new-booking" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800">
+      <NewBookingButton t={newBookingLabels(t)} defaultLanguage={locale} label={t.common.newBooking} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800">
         <Plus className="size-5" aria-hidden="true" />
         {t.common.newBooking}
-      </Link>
+      </NewBookingButton>
 
       {menuFor(me).map(({ group, items }) => (
           <section key={group} aria-labelledby={`menu-${group}`}>

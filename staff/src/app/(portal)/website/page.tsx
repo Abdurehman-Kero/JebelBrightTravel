@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, CircleHelp, ExternalLink, FileText, Images, Layers, Map as MapIcon, Megaphone, MessageSquareQuote, Phone, Video, type LucideIcon } from "lucide-react";
+import { CalendarDays, CircleHelp, ExternalLink, FileText, Images, Layers, Map as MapIcon, Megaphone, MessageSquareQuote, Phone, Video, type LucideIcon } from "lucide-react";
 import { canAccess } from "@jebel/shared";
 import { getDictionary } from "@/i18n/get";
 import { fmt } from "@/i18n/format";
 import { requireSession, staffApiGet } from "@/lib/session";
 import { getSiteUrl } from "@/lib/site-address";
-import { PageHeader } from "@/components/ui/primitives";
-import { buttonOutline } from "@/components/staff/styles";
+import { pillOutline } from "@/components/inbox/styles";
+import { SectionCard } from "@/components/website/SectionCard";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -38,32 +37,24 @@ export default async function WebsitePage() {
   const counts = await Promise.all(sections.map(async ({ list }) => (list ? ((await staffApiGet<Counted[]>(`/api/staff/admin/website/${list}`)) ?? []) : null)));
 
   return (
-    <div className="grid max-w-4xl grid-cols-1 gap-5 lg:gap-6">
-      <PageHeader title={t.website.title} subtitle={t.website.subtitle}>
-        <a href={`${siteUrl}/${locale}`} target="_blank" rel="noopener noreferrer" className={buttonOutline}>
-          <ExternalLink className="size-4" aria-hidden="true" />
-          {t.website.open}
-        </a>
-      </PageHeader>
-      <ul className="grid gap-4 sm:grid-cols-2">
+    <div className="grid max-w-[76rem] grid-cols-1 gap-5 lg:-mt-1">
+      <div className="border-b border-line pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <h1 className="text-3xl font-bold tracking-tight text-night sm:text-[2.5rem] sm:leading-tight">{t.website.title}</h1>
+          <a href={`${siteUrl}/${locale}`} target="_blank" rel="noopener noreferrer" className={pillOutline}>
+            <ExternalLink className="size-4" aria-hidden="true" />
+            {t.website.open}
+          </a>
+        </div>
+        <p className="mt-1 text-night-soft sm:text-[1.05rem]">{t.website.subtitle}</p>
+      </div>
+      <ul className="grid grid-cols-1 gap-x-3 gap-y-4 md:grid-cols-2">
         {sections.map(({ key, Icon }, index) => {
           const items = counts[index];
           const shown = items ? items.filter((item) => item.published === true || item.shown === true || item.status === "published").length : null;
           return (
             <li key={key}>
-              <Link href={`/website/${key}`} className="group flex h-full flex-col gap-3 rounded-2xl bg-white p-5 shadow-card ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:shadow-pop hover:ring-sky">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="grid grid-cols-1 size-12 place-items-center rounded-xl bg-sky-50 text-sky-700">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
-                  <ArrowRight className="size-5 text-ink-muted transition-colors group-hover:text-navy rtl:-scale-x-100" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-navy">{t.website.sections[key].title}</h2>
-                  <p className="mt-1 text-sm text-ink-muted">{t.website.sections[key].text}</p>
-                </div>
-                {items && shown !== null && <p className="mt-auto text-sm font-semibold text-sky-700">{fmt(t.website.counts, { n: shown, m: items.length })}</p>}
-              </Link>
+              <SectionCard href={`/website/${key}`} Icon={Icon} title={t.website.sections[key].title} text={t.website.sections[key].text} counts={items && shown !== null ? fmt(t.website.counts, { n: shown, m: items.length }) : null} />
             </li>
           );
         })}

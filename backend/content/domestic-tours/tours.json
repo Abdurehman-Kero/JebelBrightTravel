@@ -1,0 +1,1332 @@
+{
+ "about": "The 14 domestic tour packages from the owner's brief (December 2026). Imported once into the database; edited afterwards in the Staff Portal (Website > Tours).",
+ "tours": [
+  {
+   "slug": "tour-wenchi-crater-lake",
+   "match": [
+    "wenchi",
+    "wonchi"
+   ],
+   "theme": "nature",
+   "days": 2,
+   "nights": 1,
+   "rating": 4.8,
+   "featured": true,
+   "photo": "wenchi.jpg",
+   "focusX": 50,
+   "focusY": 45,
+   "photoCredit": "DeDuijn / Wikimedia Commons, CC BY-SA 4.0",
+   "title": {
+    "en": "Wenchi Crater Lake Tour",
+    "om": "Daawwannaa Haroo Wancii",
+    "am": "የወንጪ የእሳተ ገሞራ ሐይቅ ጉብኝት",
+    "ar": "رحلة بحيرة ونشي البركانية",
+    "so": "Safarka Harada Wenchi",
+    "ti": "ዑደት ቀላይ ወንጪ"
+   },
+   "location": {
+    "en": "Oromia, Ethiopia",
+    "om": "Oromiyaa, Itoophiyaa",
+    "am": "ኦሮሚያ፣ ኢትዮጵያ",
+    "ar": "أوروميا، إثيوبيا",
+    "so": "Oromia, Itoobiya",
+    "ti": "ኦሮሚያ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Eco Adventure",
+    "om": "Jabeenya uumamaa",
+    "am": "የተፈጥሮ ጀብድ",
+    "ar": "مغامرة بيئية",
+    "so": "Tacabur dabiici ah",
+    "ti": "ተፈጥሮኣዊ ጀብዱ"
+   },
+   "summary": {
+    "en": "A stunning highland oasis with crystal clear waters and ancient monasteries.",
+    "om": "Bakka ol ka'aa bareedaa bishaan qulqulluu fi gadaamota durii qabu.",
+    "am": "ጥርት ያለ ውሃ እና ጥንታዊ ገዳማት ያሉት ውብ የደጋ ገነት።",
+    "ar": "واحة جبلية ساحرة بمياه صافية وأديرة قديمة.",
+    "so": "Meel sare oo qurux badan oo leh biyo saafi ah iyo diyaarado qadiimi ah.",
+    "ti": "ጽሩይ ማይን ጥንታዊ ገዳማትን ዘለዎ ውቁብ ከበሳ።"
+   },
+   "details": {
+    "en": "Wenchi is a highland oasis about 155 km west of Addis Ababa. The tour includes a boat ride on the crystal clear lake, a visit to the ancient monastery on the island, and a hike through the green valley with its natural hot springs and waterfall views.",
+    "om": "Wanciin Finfinnee irraa gara dhihaatti naannoo kiiloo meetira 155 fagaattee argamti. Daawwannichi haroo qulqulluu irratti bidiruudhaan deemuu, gadaama durii odola irra jiru daawwachuu fi sulula magariisa madda ho'aa uumamaa fi mul'ata finca'aa qabu keessa miillaan deemuu of keessaa qaba.",
+    "am": "ወንጪ ከአዲስ አበባ በምዕራብ 155 ኪ.ሜ ያህል ርቆ የሚገኝ የደጋ ገነት ነው። ጉብኝቱ በጠራው ሐይቅ ላይ የጀልባ ጉዞን፣ በደሴቱ ላይ ያለውን ጥንታዊ ገዳም መጎብኘትን፣ እና የተፈጥሮ ፍል ውሃዎችና የፏፏቴ እይታዎች ባሉት አረንጓዴ ሸለቆ ውስጥ የእግር ጉዞን ያካትታል።",
+    "ar": "ونشي واحة جبلية تبعد نحو 155 كم غرب أديس أبابا. تشمل الرحلة جولة بالقارب في البحيرة الصافية، وزيارة الدير القديم على الجزيرة، ومسيرة في الوادي الأخضر حيث الينابيع الحارة الطبيعية ومناظر الشلالات.",
+    "so": "Wenchi waa meel sare oo qurux badan oo qiyaastii 155 km galbeed kaga beegan Addis Ababa. Safarku wuxuu ka kooban yahay doon ku socod harada saafiga ah, booqashada diirka qadiimiga ah ee jasiiradda, iyo socod lugeed oo dooxada cagaaran ah oo leh ilo kulul oo dabiici ah iyo muuqaallo biyo-dhac.",
+    "ti": "ወንጪ ካብ ኣዲስ ኣበባ ንምዕራብ ኣስታት 155 ኪ.ሜ ርሒቑ ዝርከብ ውቁብ ከበሳ እዩ። እቲ ዑደት ኣብቲ ጽሩይ ቀላይ ብጃልባ ምኻድ፣ ኣብ ደሴት ዘሎ ጥንታዊ ገዳም ምብጻሕ፣ ከምኡውን ኣብቲ ተፈጥሮኣዊ ውዑይ ማይን ትርኢት ፏፏቴን ዘለዎ ለምለም ሸለቆ ብእግሪ ምኻድ የጠቓልል።"
+   },
+   "includes": {
+    "en": [
+     "Boat ride on the crater lake",
+     "Visit to the ancient island monastery",
+     "Hike through the green valley",
+     "Natural hot springs and waterfall views"
+    ],
+    "om": [
+     "Haroo irratti bidiruudhaan deemuu",
+     "Gadaama durii odolaa daawwachuu",
+     "Sulula magariisa keessa miillaan deemuu",
+     "Madda ho'aa uumamaa fi mul'ata finca'aa"
+    ],
+    "am": [
+     "በሐይቁ ላይ የጀልባ ጉዞ",
+     "ጥንታዊውን የደሴት ገዳም መጎብኘት",
+     "በአረንጓዴው ሸለቆ የእግር ጉዞ",
+     "የተፈጥሮ ፍል ውሃ እና የፏፏቴ እይታ"
+    ],
+    "ar": [
+     "جولة بالقارب في البحيرة البركانية",
+     "زيارة دير الجزيرة القديم",
+     "مسيرة في الوادي الأخضر",
+     "ينابيع حارة طبيعية ومناظر للشلالات"
+    ],
+    "so": [
+     "Doon ku socod harada",
+     "Booqashada diirka qadiimiga ah ee jasiiradda",
+     "Socod lugeed oo dooxada cagaaran",
+     "Ilo kulul oo dabiici ah iyo muuqaallo biyo-dhac"
+    ],
+    "ti": [
+     "ኣብ ቀላይ ብጃልባ ምኻድ",
+     "ጥንታዊ ገዳም ደሴት ምብጻሕ",
+     "ኣብ ለምለም ሸለቆ ብእግሪ ምኻድ",
+     "ተፈጥሮኣዊ ውዑይ ማይን ትርኢት ፏፏቴን"
+    ]
+   },
+   "highlight": null
+  },
+  {
+   "slug": "tour-bale",
+   "match": [
+    "bale mountains"
+   ],
+   "theme": "wildlife",
+   "days": 4,
+   "nights": 3,
+   "rating": 4.9,
+   "featured": true,
+   "photo": "bale.jpg",
+   "focusX": 50,
+   "focusY": 45,
+   "photoCredit": "Nina R / Wikimedia Commons, CC BY 2.0",
+   "title": {
+    "en": "Bale Mountains National Park",
+    "om": "Paarkii Biyyaalessaa Gaarreen Baalee",
+    "am": "የባሌ ተራሮች ብሔራዊ ፓርክ",
+    "ar": "منتزه جبال بالي الوطني",
+    "so": "Beerta Qaranka ee Buuraha Baale",
+    "ti": "ብሄራዊ ፓርክ እምባታት ባሌ"
+   },
+   "location": {
+    "en": "Oromia, Ethiopia",
+    "om": "Oromiyaa, Itoophiyaa",
+    "am": "ኦሮሚያ፣ ኢትዮጵያ",
+    "ar": "أوروميا، إثيوبيا",
+    "so": "Oromia, Itoobiya",
+    "ti": "ኦሮሚያ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Wildlife Focus",
+    "om": "Bineensota bosonaa",
+    "am": "የዱር እንስሳት",
+    "ar": "الحياة البرية",
+    "so": "Duur-joog",
+    "ti": "እንስሳ ዘገዳም"
+   },
+   "summary": {
+    "en": "Journey into the roof of Africa to see the endemic Ethiopian wolf.",
+    "om": "Jeedala diimaa Itoophiyaa qofatti argamu ilaaluuf gara bantii Afrikaa imalaa.",
+    "am": "ብርቅዬውን የኢትዮጵያ ቀበሮ ለማየት ወደ አፍሪካ ጣሪያ ይጓዙ።",
+    "ar": "رحلة إلى سقف أفريقيا لمشاهدة الذئب الإثيوبي المستوطن.",
+    "so": "U safar saqafka Afrika si aad u aragto yeyga Itoobiya ee gaarka ah.",
+    "ti": "ንኢትዮጵያዊ ተኹላ ንምርኣይ ናብ ናሕሲ ኣፍሪቃ ተጓዓዙ።"
+   },
+   "details": {
+    "en": "A journey into the roof of Africa, with a rare chance to see the Ethiopian wolf, the mountain nyala and Menelik's bushbuck. Experience the Sanetti Plateau, the largest Afro-alpine habitat in Africa, and the Harenna Forest.",
+    "om": "Imala gara bantii Afrikaa, carraa muraasa argamu kan jeedala diimaa Itoophiyaa, niyaalaa gaaraa fi bosonuu Minilik ittiin ilaaltan. Dirree Saanattii, bakka jireenyaa Afroo-alpaayin isa guddaa Afrikaa keessaa, fi Bosona Harannaa daawwadhaa.",
+    "am": "ወደ አፍሪካ ጣሪያ የሚደረግ ጉዞ፣ የኢትዮጵያ ቀበሮን፣ የተራራ ኒያላን እና የምኒልክ ድኩላን ለማየት ብርቅ ዕድል ያለው። በአፍሪካ ትልቁ የአፍሮ-አልፓይን መኖሪያ የሆነውን የሳነቲ አምባ እና የሐረና ደንን ይጎብኙ።",
+    "ar": "رحلة إلى سقف أفريقيا مع فرصة نادرة لمشاهدة الذئب الإثيوبي وظبي النيالا الجبلي وظبي منليك. استمتع بهضبة ساناتي، أكبر موئل أفرو-ألبي في أفريقيا، وغابة هارينا.",
+    "so": "Safar loo aado saqafka Afrika, oo leh fursad dhif ah oo lagu arko yeyga Itoobiya, deerada nyala ee buuraha iyo cawsha Menelik. La soco dhulka sare ee Sanetti, hoyga ugu weyn ee Afro-alpine ee Afrika, iyo Kaynta Harenna.",
+    "ti": "ናብ ናሕሲ ኣፍሪቃ ዝግበር ጉዕዞ፣ ንኢትዮጵያዊ ተኹላ፣ ንናይ እምባ ኒያላን ንድኩላ ምኒልክን ንምርኣይ ሳሕቲ ዕድል ዘለዎ። ኣብ ኣፍሪቃ እቲ ዝዓበየ መንበሪ ኣፍሮ-ኣልፓይን ዝኾነ ጎላጉል ሳነቲን ጫካ ሓረናን ብጽሑ።"
+   },
+   "includes": {
+    "en": [
+     "A rare chance to see the Ethiopian wolf",
+     "Mountain nyala and Menelik's bushbuck",
+     "The Sanetti Plateau",
+     "The Harenna Forest"
+    ],
+    "om": [
+     "Carraa jeedala diimaa Itoophiyaa arguu",
+     "Niyaalaa gaaraa fi bosonuu Minilik",
+     "Dirree Saanattii",
+     "Bosona Harannaa"
+    ],
+    "am": [
+     "የኢትዮጵያ ቀበሮን የማየት ብርቅ ዕድል",
+     "የተራራ ኒያላ እና የምኒልክ ድኩላ",
+     "የሳነቲ አምባ",
+     "የሐረና ደን"
+    ],
+    "ar": [
+     "فرصة نادرة لرؤية الذئب الإثيوبي",
+     "ظبي النيالا الجبلي وظبي منليك",
+     "هضبة ساناتي",
+     "غابة هارينا"
+    ],
+    "so": [
+     "Fursad dhif ah oo lagu arko yeyga Itoobiya",
+     "Deerada nyala iyo cawsha Menelik",
+     "Dhulka sare ee Sanetti",
+     "Kaynta Harenna"
+    ],
+    "ti": [
+     "ኢትዮጵያዊ ተኹላ ናይ ምርኣይ ሳሕቲ ዕድል",
+     "ናይ እምባ ኒያላን ድኩላ ምኒልክን",
+     "ጎላጉል ሳነቲ",
+     "ጫካ ሓረና"
+    ]
+   },
+   "highlight": null
+  },
+  {
+   "slug": "tour-harar",
+   "match": [
+    "harar"
+   ],
+   "theme": "culture",
+   "days": 3,
+   "nights": 2,
+   "rating": 4.7,
+   "featured": true,
+   "photo": "harar.jpg",
+   "focusX": 50,
+   "focusY": 40,
+   "photoCredit": "Bikoadem / Wikimedia Commons, CC BY-SA 4.0",
+   "title": {
+    "en": "Harar Jugol Tour",
+    "om": "Daawwannaa Harar Jugol",
+    "am": "የሐረር ጁገል ጉብኝት",
+    "ar": "جولة هرر جوغول",
+    "so": "Safarka Harar Jugol",
+    "ti": "ዑደት ሓረር ጁገል"
+   },
+   "location": {
+    "en": "Harari, Ethiopia",
+    "om": "Hararii, Itoophiyaa",
+    "am": "ሐረሪ፣ ኢትዮጵያ",
+    "ar": "إقليم هرر، إثيوبيا",
+    "so": "Harari, Itoobiya",
+    "ti": "ሓረሪ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Cultural Heritage",
+    "om": "Hambaa aadaa",
+    "am": "ባህላዊ ቅርስ",
+    "ar": "تراث ثقافي",
+    "so": "Dhaxal dhaqameed",
+    "ti": "ባህላዊ ቅርሲ"
+   },
+   "summary": {
+    "en": "Explore the walled city of peace, the fourth holiest city in Islam.",
+    "om": "Magaalaa nagaa dallaadhaan marfamte, magaalaa qulqulluu afraffaa Islaamaa daawwadhaa.",
+    "am": "በእስልምና አራተኛዋ ቅድስት ከተማ የሆነችውን በግንብ የታጠረች የሰላም ከተማ ይጎብኙ።",
+    "ar": "استكشف مدينة السلام المسوّرة، رابع أقدس مدينة في الإسلام.",
+    "so": "Sahami magaalada nabadda ee deyrka leh, magaalada afraad ee ugu barakaysan Islaamka.",
+    "ti": "ኣብ እስልምና ራብዓይቲ ቅድስቲ ከተማ ዝኾነት ብመንደቕ ዝተኸበበት ከተማ ሰላም ብጽሑ።"
+   },
+   "details": {
+    "en": "Explore the City of Peace, the fourth holiest city in Islam. Within its 16th-century walls you will discover 99 mosques, colourful markets and traditional Harari homes. The night hyena-feeding ceremony is a highlight of this cultural journey.",
+    "om": "Magaalaa Nagaa, magaalaa qulqulluu afraffaa Islaamaa daawwadhaa. Dallaa ishee kan jaarraa 16ffaa keessatti masjiidota 99, gabaawwan halluu qabanii fi manneen aadaa Hararii argattu. Sirni nyaachisa waraabessaa halkanii imala aadaa kanaa keessaa isa adda ta'eedha.",
+    "am": "በእስልምና አራተኛዋ ቅድስት ከተማ የሆነችውን የሰላም ከተማ ይጎብኙ። በ16ኛው ክፍለ ዘመን ግንብ ውስጥ 99 መስጊዶችን፣ ደማቅ ገበያዎችን እና ባህላዊ የሐረሪ ቤቶችን ያገኛሉ። የሌሊት የጅብ አበላ ሥነ ሥርዓት የዚህ ባህላዊ ጉዞ ድምቀት ነው።",
+    "ar": "استكشف مدينة السلام، رابع أقدس مدينة في الإسلام. داخل أسوارها التي تعود للقرن السادس عشر ستجد 99 مسجداً وأسواقاً زاهية وبيوتاً هررية تقليدية. وتعدّ مراسم إطعام الضباع ليلاً من أبرز محطات هذه الرحلة الثقافية.",
+    "so": "Sahami Magaalada Nabadda, magaalada afraad ee ugu barakaysan Islaamka. Gudaha deyrkeeda qarnigii 16-aad waxaad ka heli doontaa 99 masaajid, suuqyo midabbo leh iyo guryo Harari oo dhaqameed. Xafladda quudinta waraabaha ee habeenkii waa qodob ku xusan safarkan dhaqameed.",
+    "ti": "ኣብ እስልምና ራብዓይቲ ቅድስቲ ከተማ ዝኾነት ከተማ ሰላም ብጽሑ። ኣብ ውሽጢ ናይ 16 ክፍለ ዘበን መንደቓ 99 መስጊዳት፣ ሕብራዊ ዕዳጋታትን ባህላዊ ኣባይቲ ሓረሪን ትረኽቡ። ናይ ለይቲ ምምጋብ ዝብኢ ስርዓት ድማ ናይዚ ባህላዊ ጉዕዞ ድምቀት እዩ።"
+   },
+   "includes": {
+    "en": [
+     "The 16th-century walled city and its mosques",
+     "Colourful markets",
+     "Traditional Harari homes",
+     "The night hyena-feeding ceremony"
+    ],
+    "om": [
+     "Magaalaa dallaa jaarraa 16ffaa fi masjiidota ishee",
+     "Gabaawwan halluu qaban",
+     "Manneen aadaa Hararii",
+     "Sirna nyaachisa waraabessaa halkanii"
+    ],
+    "am": [
+     "በ16ኛው ክፍለ ዘመን በግንብ የታጠረችው ከተማ እና መስጊዶቿ",
+     "ደማቅ ገበያዎች",
+     "ባህላዊ የሐረሪ ቤቶች",
+     "የሌሊት የጅብ አበላ ሥነ ሥርዓት"
+    ],
+    "ar": [
+     "المدينة المسوّرة من القرن السادس عشر ومساجدها",
+     "أسواق زاهية",
+     "بيوت هررية تقليدية",
+     "مراسم إطعام الضباع ليلاً"
+    ],
+    "so": [
+     "Magaalada deyrka leh ee qarnigii 16-aad iyo masaajidyadeeda",
+     "Suuqyo midabbo leh",
+     "Guryo Harari oo dhaqameed",
+     "Xafladda quudinta waraabaha ee habeenkii"
+    ],
+    "ti": [
+     "ናይ 16 ክፍለ ዘበን መንደቕ ዘለዋ ከተማን መስጊዳታን",
+     "ሕብራዊ ዕዳጋታት",
+     "ባህላዊ ኣባይቲ ሓረሪ",
+     "ናይ ለይቲ ምምጋብ ዝብኢ ስርዓት"
+    ]
+   },
+   "highlight": null
+  },
+  {
+   "slug": "tour-abijatta-shalla",
+   "match": [
+    "abijatta",
+    "abiyata",
+    "shalla"
+   ],
+   "theme": "wildlife",
+   "days": 2,
+   "nights": 1,
+   "rating": 4.6,
+   "featured": false,
+   "photo": "abijatta-shalla.jpg",
+   "focusX": 50,
+   "focusY": 55,
+   "photoCredit": "Seifu Kidane / Wikimedia Commons, CC BY 3.0",
+   "title": {
+    "en": "Abijatta-Shalla Park",
+    "om": "Paarkii Abijjaataa-Shaallaa",
+    "am": "አብጃታ-ሻላ ፓርክ",
+    "ar": "منتزه أبيجاتا-شالا",
+    "so": "Beerta Abijatta-Shalla",
+    "ti": "ፓርክ ኣቢጃታ-ሻላ"
+   },
+   "location": {
+    "en": "Rift Valley, Ethiopia",
+    "om": "Sulula Qinxamaa, Itoophiyaa",
+    "am": "ስምጥ ሸለቆ፣ ኢትዮጵያ",
+    "ar": "الأخدود العظيم، إثيوبيا",
+    "so": "Dooxada Rift, Itoobiya",
+    "ti": "ስምጥ ሸለቆ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Bird Watching",
+    "om": "Daawwannaa simbirrootaa",
+    "am": "የወፎች ምልከታ",
+    "ar": "مراقبة الطيور",
+    "so": "Daawashada shimbiraha",
+    "ti": "ምዕዛብ ኣዕዋፍ"
+   },
+   "summary": {
+    "en": "A bird-watcher's paradise with thousands of pink flamingos.",
+    "om": "Jannata warra simbirroo daawwatanii, filaamingoota diimtuu kumaatama qabu.",
+    "am": "በሺዎች የሚቆጠሩ ሮዝ ፍላሚንጎዎች ያሉበት የወፍ ወዳጆች ገነት።",
+    "ar": "جنة مراقبي الطيور بآلاف طيور الفلامنغو الوردية.",
+    "so": "Jannada daawadayaasha shimbiraha oo leh kumannaan flamingo casaan ah.",
+    "ti": "ብኣሽሓት ዝቑጸሩ ሮዛ ፍላሚንጎ ዘለዉዎ ገነት ዕዋፍ ፈተውቲ።"
+   },
+   "details": {
+    "en": "In the Great Rift Valley, this park is a bird-watcher's paradise. Watch tens of thousands of lesser flamingos and great white pelicans, relax near the hot springs and enjoy the dramatic contrast between the two lakes.",
+    "om": "Paarkiin Sulula Qinxamaa Guddaa keessatti argamu kun jannata warra simbirroo daawwataniiti. Filaamingoota xixiqqoo fi peelikaanota adii gurguddaa kumaatamaan ilaalaa, madda ho'aa biratti boqodhaa, garaagarummaa dinqisiisaa haroowwan lamaaniis dhandhamaa.",
+    "am": "በታላቁ ስምጥ ሸለቆ የሚገኘው ይህ ፓርክ የወፍ ወዳጆች ገነት ነው። በአሥር ሺዎች የሚቆጠሩ ትንንሽ ፍላሚንጎዎችን እና ታላላቅ ነጭ ፔሊካኖችን ይመልከቱ፣ በፍል ውሃዎቹ አጠገብ ይዝናኑ፣ በሁለቱ ሐይቆች መካከል ያለውን አስደናቂ ልዩነት ያጣጥሙ።",
+    "ar": "يقع هذا المنتزه في الأخدود الأفريقي العظيم، وهو جنة لمراقبي الطيور. شاهد عشرات الآلاف من الفلامنغو الصغير والبجع الأبيض الكبير، واسترخِ قرب الينابيع الحارة واستمتع بالتباين المدهش بين البحيرتين.",
+    "so": "Beertan oo ku taal Dooxada weyn ee Rift waa jannada daawadayaasha shimbiraha. Daawo tobannaan kun oo flamingo yaryar iyo pelican caddaan waaweyn, ku nasasho agagaarka ilaha kulul oo ku raaxayso kala duwanaanta labada harood.",
+    "ti": "ኣብ ዓቢ ስምጥ ሸለቆ ዝርከብ እዚ ፓርክ ገነት ዕዋፍ ፈተውቲ እዩ። ብዓሰርተታት ኣሽሓት ዝቑጸሩ ንኣሽቱ ፍላሚንጎን ዓበይቲ ጻዕዳ ፔሊካንን ርኣዩ፣ ኣብ ጥቓ ውዑይ ማይ ዕረፉ፣ ኣብ መንጎ ክልቲኡ ቀላያት ዘሎ ኣደናቒ ፍልልይ ድማ ተዘናግዑ።"
+   },
+   "includes": {
+    "en": [
+     "Lesser flamingos in their thousands",
+     "Great white pelicans",
+     "Time to relax near the hot springs",
+     "The two contrasting lakes"
+    ],
+    "om": [
+     "Filaamingoota xixiqqoo kumaatamaan",
+     "Peelikaanota adii gurguddaa",
+     "Madda ho'aa biratti boqonnaa",
+     "Haroowwan lama kan adda adda ta'an"
+    ],
+    "am": [
+     "በሺዎች የሚቆጠሩ ፍላሚንጎዎች",
+     "ታላላቅ ነጭ ፔሊካኖች",
+     "በፍል ውሃ አጠገብ የእረፍት ጊዜ",
+     "ልዩ ልዩ የሆኑት ሁለቱ ሐይቆች"
+    ],
+    "ar": [
+     "آلاف طيور الفلامنغو الصغير",
+     "البجع الأبيض الكبير",
+     "وقت للاسترخاء قرب الينابيع الحارة",
+     "البحيرتان المتباينتان"
+    ],
+    "so": [
+     "Kumannaan flamingo yaryar",
+     "Pelican caddaan waaweyn",
+     "Waqti nasasho oo agagaarka ilaha kulul",
+     "Labada harood ee kala duwan"
+    ],
+    "ti": [
+     "ብኣሽሓት ዝቑጸሩ ንኣሽቱ ፍላሚንጎ",
+     "ዓበይቲ ጻዕዳ ፔሊካን",
+     "ኣብ ጥቓ ውዑይ ማይ ናይ ዕረፍቲ ግዜ",
+     "ክልተ ዝተፈላለዩ ቀላያት"
+    ]
+   },
+   "highlight": null
+  },
+  {
+   "slug": "tour-addis-ababa-city",
+   "match": [
+    "addis ababa"
+   ],
+   "theme": "culture",
+   "days": 1,
+   "nights": 0,
+   "rating": 4.8,
+   "featured": false,
+   "photo": "addis-ababa.jpg",
+   "focusX": 45,
+   "focusY": 55,
+   "photoCredit": null,
+   "title": {
+    "en": "Addis Ababa City Tour",
+    "om": "Daawwannaa Magaalaa Finfinnee",
+    "am": "የአዲስ አበባ ከተማ ጉብኝት",
+    "ar": "جولة مدينة أديس أبابا",
+    "so": "Safarka Magaalada Addis Ababa",
+    "ti": "ዑደት ከተማ ኣዲስ ኣበባ"
+   },
+   "location": {
+    "en": "Addis Ababa, Ethiopia",
+    "om": "Finfinnee, Itoophiyaa",
+    "am": "አዲስ አበባ፣ ኢትዮጵያ",
+    "ar": "أديس أبابا، إثيوبيا",
+    "so": "Addis Ababa, Itoobiya",
+    "ti": "ኣዲስ ኣበባ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Urban Explorer",
+    "om": "Daawwannaa magaalaa",
+    "am": "የከተማ ጉብኝት",
+    "ar": "استكشاف المدينة",
+    "so": "Sahaminta magaalada",
+    "ti": "ዑደት ከተማ"
+   },
+   "summary": {
+    "en": "Discover the vibrant capital, from Lucy to the heights of Entoto.",
+    "om": "Magaalaa guddoo ho'aa, Luusii irraa hanga ol ka'iinsa Inxooxxootti baraa.",
+    "am": "ከሉሲ እስከ እንጦጦ ከፍታዎች ድረስ ደማቋን ዋና ከተማ ይወቁ።",
+    "ar": "اكتشف العاصمة النابضة بالحياة، من «لوسي» إلى مرتفعات إنتوتو.",
+    "so": "Soo ogow caasimadda firfircoon, laga bilaabo Lucy ilaa dhaadheerta Entoto.",
+    "ti": "ካብ ሉሲ ክሳብ ኩርባታት እንጦጦ ነታ ህያው ርእሰ ከተማ ፍለጡ።"
+   },
+   "details": {
+    "en": "A deep dive into the political capital of Africa. Visit the National Museum to meet Lucy, explore the grandeur of the Holy Trinity Cathedral and enjoy the panoramic view from Entoto Mountain. The tour ends with a traditional Ethiopian coffee ceremony.",
+    "om": "Gadi fageenyaan magaalaa guddoo siyaasaa Afrikaa daawwachuu. Muuziyeemii Biyyaalessaatti Luusii ilaalaa, ulfina Kaatedraalii Sillaasee Qulqulluu daawwadhaa, Gaara Inxooxxoo irraas mul'ata bal'aa dhandhamaa. Daawwannaan sirna buna aadaa Itoophiyaatiin xumurama.",
+    "am": "ወደ አፍሪካ የፖለቲካ መዲና ጥልቅ ጉብኝት። በብሔራዊ ሙዚየም ሉሲን ይመልከቱ፣ የቅድስት ሥላሴ ካቴድራልን ግርማ ይጎብኙ፣ ከእንጦጦ ተራራ ሰፊ እይታ ይደሰቱ። ጉብኝቱ በባህላዊ የኢትዮጵያ የቡና ሥነ ሥርዓት ይደመደማል።",
+    "ar": "جولة معمقة في العاصمة السياسية لأفريقيا. زر المتحف الوطني لترى «لوسي»، واستكشف عظمة كاتدرائية الثالوث المقدس، واستمتع بالإطلالة البانورامية من جبل إنتوتو. وتختتم الجولة بمراسم القهوة الإثيوبية التقليدية.",
+    "so": "Sahamin qoto dheer oo caasimadda siyaasadda ee Afrika. Booqo Matxafka Qaranka si aad ula kulanto Lucy, daawo haybadda Kaniisadda Trinity, oo ku raaxayso muuqaalka ballaaran ee Buurta Entoto. Safarku wuxuu ku dhammaadaa xaflad bun oo dhaqameed Itoobiyaan ah.",
+    "ti": "ናብ ፖለቲካዊት ርእሰ ከተማ ኣፍሪቃ ዓሚቝ ዑደት። ኣብ ብሄራዊ ቤተ መዘክር ሉሲ ርኣዩ፣ ግርማ ካቴድራል ቅድስቲ ስላሴ ብጽሑ፣ ካብ እምባ እንጦጦ ድማ ሰፊሕ ትርኢት ተዘናግዑ። እቲ ዑደት ብባህላዊ ስርዓት ቡን ኢትዮጵያ ይዛዘም።"
+   },
+   "includes": {
+    "en": [
+     "The National Museum, home of Lucy",
+     "The Holy Trinity Cathedral",
+     "Panoramic views from Entoto Mountain",
+     "A traditional Ethiopian coffee ceremony"
+    ],
+    "om": [
+     "Muuziyeemii Biyyaalessaa, mana Luusii",
+     "Kaatedraalii Sillaasee Qulqulluu",
+     "Mul'ata bal'aa Gaara Inxooxxoo irraa",
+     "Sirna buna aadaa Itoophiyaa"
+    ],
+    "am": [
+     "የሉሲ መኖሪያ የሆነው ብሔራዊ ሙዚየም",
+     "የቅድስት ሥላሴ ካቴድራል",
+     "ከእንጦጦ ተራራ ሰፊ እይታ",
+     "ባህላዊ የቡና ሥነ ሥርዓት"
+    ],
+    "ar": [
+     "المتحف الوطني حيث «لوسي»",
+     "كاتدرائية الثالوث المقدس",
+     "إطلالة بانورامية من جبل إنتوتو",
+     "مراسم القهوة الإثيوبية التقليدية"
+    ],
+    "so": [
+     "Matxafka Qaranka, hoyga Lucy",
+     "Kaniisadda Trinity",
+     "Muuqaal ballaaran oo Buurta Entoto",
+     "Xaflad bun oo dhaqameed"
+    ],
+    "ti": [
+     "ብሄራዊ ቤተ መዘክር፣ ቤት ሉሲ",
+     "ካቴድራል ቅድስቲ ስላሴ",
+     "ካብ እምባ እንጦጦ ሰፊሕ ትርኢት",
+     "ባህላዊ ስርዓት ቡን"
+    ]
+   },
+   "highlight": null
+  },
+  {
+   "slug": "tour-abba-jifar-palace",
+   "match": [
+    "jifar"
+   ],
+   "theme": "culture",
+   "days": 1,
+   "nights": 0,
+   "rating": 4.8,
+   "featured": false,
+   "photo": "abba-jifar.jpg",
+   "focusX": 50,
+   "focusY": 50,
+   "photoCredit": "Nesru Temam / Wikimedia Commons, CC BY-SA 4.0",
+   "title": {
+    "en": "Abba Jifar Palace Museum Cultural Tour",
+    "om": "Daawwannaa Aadaa Muuziyeemii Masaraa Abbaa Jifaar",
+    "am": "የአባ ጅፋር ቤተ መንግሥት ሙዚየም ባህላዊ ጉብኝት",
+    "ar": "جولة ثقافية في متحف قصر أبا جفار",
+    "so": "Safarka Dhaqanka ee Matxafka Qasriga Abba Jifar",
+    "ti": "ባህላዊ ዑደት ቤተ መዘክር ቤተ መንግስቲ ኣባ ጅፋር"
+   },
+   "location": {
+    "en": "Jimma, Ethiopia",
+    "om": "Jimmaa, Itoophiyaa",
+    "am": "ጅማ፣ ኢትዮጵያ",
+    "ar": "جيما، إثيوبيا",
+    "so": "Jimma, Itoobiya",
+    "ti": "ጅማ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Cultural Heritage",
+    "om": "Hambaa aadaa",
+    "am": "ባህላዊ ቅርስ",
+    "ar": "تراث ثقافي",
+    "so": "Dhaxal dhaqameed",
+    "ti": "ባህላዊ ቅርሲ"
+   },
+   "summary": {
+    "en": "Discover the rich history of the Oromo kingdom at the Abba Jifar Museum in Jimma.",
+    "om": "Muuziyeemii Abbaa Jifaar Jimmaatti seenaa badhaadhaa mootummaa Oromoo baraa.",
+    "am": "በጅማ በሚገኘው የአባ ጅፋር ሙዚየም የኦሮሞ መንግሥትን ሀብታም ታሪክ ይወቁ።",
+    "ar": "اكتشف التاريخ الغني لمملكة الأورومو في متحف أبا جفار بجيما.",
+    "so": "Soo ogow taariikhda hodanka ah ee boqortooyadii Oromada adigoo booqanaya Matxafka Abba Jifar ee Jimma.",
+    "ti": "ኣብ ጅማ ኣብ ዝርከብ ቤተ መዘክር ኣባ ጅፋር ሃብታም ታሪኽ መንግስቲ ኦሮሞ ፍለጡ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Guided historical tour",
+     "Cultural storytelling and heritage exploration",
+     "Traditional Jimma coffee experience",
+     "Halal-friendly travel arrangements"
+    ],
+    "om": [
+     "Daawwannaa seenaa qajeelchaa wajjin",
+     "Oduu aadaa fi qorannoo hambaa",
+     "Muuxannoo buna aadaa Jimmaa",
+     "Qophii imalaa halaalaaf mijatu"
+    ],
+    "am": [
+     "በአስጎብኚ የታገዘ ታሪካዊ ጉብኝት",
+     "ባህላዊ ትረካ እና የቅርስ ዳሰሳ",
+     "ባህላዊ የጅማ ቡና ተሞክሮ",
+     "ሐላል ተስማሚ የጉዞ ዝግጅት"
+    ],
+    "ar": [
+     "جولة تاريخية مع مرشد",
+     "حكايات ثقافية واستكشاف للتراث",
+     "تجربة قهوة جيما التقليدية",
+     "ترتيبات سفر تراعي الحلال"
+    ],
+    "so": [
+     "Safar taariikheed oo hage leh",
+     "Sheekooyin dhaqameed iyo sahaminta dhaxalka",
+     "Khibradda bunka dhaqameed ee Jimma",
+     "Diyaarin safar oo xalaal u habboon"
+    ],
+    "ti": [
+     "ብመራሒ ዝሕገዝ ታሪኻዊ ዑደት",
+     "ባህላዊ ትረኻን ምርምር ቅርስን",
+     "ተመኩሮ ባህላዊ ቡን ጅማ",
+     "ንሓላል ዝምችእ ምድላው ጉዕዞ"
+    ]
+   },
+   "highlight": {
+    "en": "A blend of history, culture and identity, ideal for those who want to understand Ethiopia's heritage deeply.",
+    "om": "Walitti makama seenaa, aadaa fi eenyummaa; warra hambaa Itoophiyaa gadi fageenyaan hubachuu barbaadaniif mijataa.",
+    "am": "ታሪክ፣ ባህል እና ማንነት የተዋሃዱበት፤ የኢትዮጵያን ቅርስ በጥልቀት መረዳት ለሚፈልጉ ተስማሚ።",
+    "ar": "مزيج من التاريخ والثقافة والهوية، مثالي لمن يريد فهم تراث إثيوبيا بعمق.",
+    "so": "Isku dhafka taariikhda, dhaqanka iyo aqoonsiga, ku habboon kuwa raba inay si qoto dheer u fahmaan dhaxalka Itoobiya.",
+    "ti": "ታሪኽ፣ ባህልን መንነትን ዝተሓወሰሉ፤ ንቅርሲ ኢትዮጵያ ብዕምቆት ክርድኡ ንዝደልዩ ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-soor-waterfall",
+   "match": [
+    "soor",
+    "sor waterfall",
+    "sor falls"
+   ],
+   "theme": "nature",
+   "days": 1,
+   "nights": 0,
+   "rating": 4.7,
+   "featured": false,
+   "photo": "soor-waterfall.jpg",
+   "focusX": 50,
+   "focusY": 50,
+   "photoCredit": "FarmAfrica, Ilu Ababor eco-tourism study",
+   "title": {
+    "en": "Soor Waterfall Adventure",
+    "om": "Jabeenya Finca'aa Sor",
+    "am": "የሶር ፏፏቴ ጀብድ",
+    "ar": "مغامرة شلال سور",
+    "so": "Tacaburka Biyo-dhaca Soor",
+    "ti": "ጀብዱ ፏፏቴ ሶር"
+   },
+   "location": {
+    "en": "Metu, Illubabor, Oromia",
+    "om": "Mattuu, Iluu Abbaa Boor, Oromiyaa",
+    "am": "መቱ፣ ኢሉባቦር፣ ኦሮሚያ",
+    "ar": "ميتو، إيلوبابور، أوروميا",
+    "so": "Metu, Illubabor, Oromia",
+    "ti": "መቱ፣ ኢሉባቦር፣ ኦሮሚያ"
+   },
+   "category": {
+    "en": "Nature Adventure",
+    "om": "Jabeenya uumamaa",
+    "am": "የተፈጥሮ ጀብድ",
+    "ar": "مغامرة طبيعية",
+    "so": "Tacabur dabiici ah",
+    "ti": "ተፈጥሮኣዊ ጀብዱ"
+   },
+   "summary": {
+    "en": "A hidden natural wonder of Ethiopia, with breathtaking views and fresh air.",
+    "om": "Dinqii uumamaa dhokataa Itoophiyaa, mul'ata ajaa'ibaa fi qilleensa qulqulluu qabu.",
+    "am": "አስደናቂ እይታ እና ንጹህ አየር ያለው የኢትዮጵያ ስውር የተፈጥሮ ድንቅ።",
+    "ar": "من عجائب الطبيعة الخفية في إثيوبيا، بمناظر آسرة وهواء نقي.",
+    "so": "Yaab dabiici ah oo qarsoon oo Itoobiya ah, leh muuqaallo cajiib ah iyo hawo nadiif ah.",
+    "ti": "ኣደናቒ ትርኢትን ጽሩይ ኣየርን ዘለዎ ሕቡእ ተፈጥሮኣዊ ድንቂ ኢትዮጵያ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Nature hiking and exploration",
+     "Scenic photography opportunities",
+     "A relaxing eco-tour",
+     "Picnic and outdoor activities"
+    ],
+    "om": [
+     "Uumama keessa miillaan deemuu fi qorachuu",
+     "Carraa suuraa bareedaa kaasuu",
+     "Daawwannaa uumamaa boqonnaa kennu",
+     "Piikinikii fi sochiiwwan alaa"
+    ],
+    "am": [
+     "የተፈጥሮ የእግር ጉዞ እና አሰሳ",
+     "ውብ የፎቶ ዕድሎች",
+     "ዘና የሚያደርግ የተፈጥሮ ጉብኝት",
+     "ፒክኒክ እና ከቤት ውጭ እንቅስቃሴዎች"
+    ],
+    "ar": [
+     "مسيرة واستكشاف في الطبيعة",
+     "فرص تصوير خلابة",
+     "جولة بيئية مريحة",
+     "نزهة وأنشطة في الهواء الطلق"
+    ],
+    "so": [
+     "Socod iyo sahamin dabiici ah",
+     "Fursado sawir qurux badan",
+     "Safar deegaan oo nasasho leh",
+     "Dalxiis iyo hawlo banaanka"
+    ],
+    "ti": [
+     "ኣብ ተፈጥሮ ምጉዓዝን ምድህሳስን",
+     "ጽቡቕ ዕድላት ስእሊ",
+     "ዘዘናግዕ ተፈጥሮኣዊ ዑደት",
+     "ፒክኒክን ናይ ደገ ንጥፈታትን"
+    ]
+   },
+   "highlight": {
+    "en": "Perfect for nature lovers and adventure seekers looking for untouched beauty.",
+    "om": "Warra uumama jaallatanii fi bareedina hin tuqamne barbaadaniif mijataa.",
+    "am": "ያልተነካ ውበት ለሚፈልጉ ተፈጥሮ ወዳጆች እና ጀብደኞች ተስማሚ።",
+    "ar": "مثالي لمحبي الطبيعة والمغامرة الباحثين عن جمال لم تمسّه يد.",
+    "so": "Ku habboon jecleeyaha dabiiciga iyo kuwa tacaburka ee raadinaya qurux aan la taaban.",
+    "ti": "ንዘይተተንከፈ ጽባቐ ንዝደልዩ ፈተውቲ ተፈጥሮን ጀብዱን ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-sofomar",
+   "match": [
+    "sof omar",
+    "sof omer"
+   ],
+   "theme": "nature",
+   "days": 2,
+   "nights": 1,
+   "rating": 4.9,
+   "featured": true,
+   "photo": "sof-omar.jpg",
+   "focusX": 50,
+   "focusY": 50,
+   "photoCredit": "Rod Waddington / Wikimedia Commons, CC BY-SA 2.0",
+   "title": {
+    "en": "Sof Omar Cave Exploration",
+    "om": "Daawwannaa Holqa Soof Umar",
+    "am": "የሶፍ ዑመር ዋሻ አሰሳ",
+    "ar": "استكشاف كهف سوف عمر",
+    "so": "Sahaminta Godka Sof Omar",
+    "ti": "ምድህሳስ በዓቲ ሶፍ ዑመር"
+   },
+   "location": {
+    "en": "Bale, Oromia",
+    "om": "Baalee, Oromiyaa",
+    "am": "ባሌ፣ ኦሮሚያ",
+    "ar": "بالي، أوروميا",
+    "so": "Baale, Oromia",
+    "ti": "ባሌ፣ ኦሮሚያ"
+   },
+   "category": {
+    "en": "Spiritual & Nature",
+    "om": "Hafuuraa fi uumama",
+    "am": "መንፈሳዊ እና ተፈጥሮ",
+    "ar": "روحانية وطبيعة",
+    "so": "Ruuxi iyo dabiici",
+    "ti": "መንፈሳውን ተፈጥሮን"
+   },
+   "summary": {
+    "en": "Explore one of the longest cave systems in Africa, with striking rock formations.",
+    "om": "Sirna holqaa Afrikaa keessaa isa dheeraa keessaa tokko, boca dhagaa dinqisiisaa waliin daawwadhaa.",
+    "am": "አስደናቂ የድንጋይ ቅርጾች ያሉትን ከአፍሪካ ረጅሙ የዋሻ ሥርዓቶች አንዱን ይጎብኙ።",
+    "ar": "استكشف أحد أطول أنظمة الكهوف في أفريقيا بتكويناته الصخرية المدهشة.",
+    "so": "Sahami mid ka mid ah nidaamyada godadka ugu dheer Afrika oo leh qaabab dhagax cajiib ah.",
+    "ti": "ሓደ ካብ ዝነውሑ ስርዓታት በዓቲ ኣፍሪቃ፣ ምስ ኣደናቒ ቅርጽታት እምኒ ብጽሑ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Guided cave exploration",
+     "Geological and cultural insights",
+     "Adventure trekking",
+     "Halal-friendly tour services"
+    ],
+    "om": [
+     "Holqa qajeelchaa wajjin qorachuu",
+     "Hubannoo ji'ooloojii fi aadaa",
+     "Deemsa miillaa jabeenyaa",
+     "Tajaajila daawwannaa halaalaaf mijatu"
+    ],
+    "am": [
+     "በአስጎብኚ የዋሻ አሰሳ",
+     "ስለ ሥነ ምድር እና ባህል ማብራሪያ",
+     "የጀብድ የእግር ጉዞ",
+     "ሐላል ተስማሚ የጉብኝት አገልግሎት"
+    ],
+    "ar": [
+     "استكشاف الكهف مع مرشد",
+     "معلومات جيولوجية وثقافية",
+     "مسيرة مغامرة",
+     "خدمات سياحية تراعي الحلال"
+    ],
+    "so": [
+     "Sahamin god oo hage leh",
+     "Aqoon dhulka iyo dhaqanka",
+     "Socod tacabur",
+     "Adeegyo dalxiis oo xalaal u habboon"
+    ],
+    "ti": [
+     "ብመራሒ ምድህሳስ በዓቲ",
+     "ብዛዕባ ስነ ምድርን ባህልን መብርሂ",
+     "ናይ ጀብዱ ጉዕዞ እግሪ",
+     "ንሓላል ዝምችእ ኣገልግሎት ዑደት"
+    ]
+   },
+   "highlight": {
+    "en": "A mix of adventure, spirituality and natural wonder.",
+    "om": "Walitti makama jabeenyaa, hafuurummaa fi dinqii uumamaa.",
+    "am": "ጀብድ፣ መንፈሳዊነት እና የተፈጥሮ ድንቅ በአንድ።",
+    "ar": "مزيج من المغامرة والروحانية وعجائب الطبيعة.",
+    "so": "Isku dhafka tacaburka, ruuxaaninimada iyo yaabka dabiiciga.",
+    "ti": "ጀብዱ፣ መንፈሳውነትን ተፈጥሮኣዊ ድንቅን ብሓደ።"
+   }
+  },
+  {
+   "slug": "tour-laphis-waterfall",
+   "match": [
+    "laphis",
+    "lephis",
+    "lafis"
+   ],
+   "theme": "relax",
+   "days": 1,
+   "nights": 0,
+   "rating": 4.6,
+   "featured": false,
+   "photo": "laphis-waterfall.jpg",
+   "focusX": 43,
+   "focusY": 55,
+   "photoCredit": "UN Tourism, Best Tourism Villages (Lephis)",
+   "title": {
+    "en": "Laphis Waterfall Escape",
+    "om": "Boqonnaa Finca'aa Laafis",
+    "am": "የላፊስ ፏፏቴ እረፍት",
+    "ar": "استراحة شلال لافيس",
+    "so": "Nasashada Biyo-dhaca Laphis",
+    "ti": "ዕረፍቲ ፏፏቴ ላፊስ"
+   },
+   "location": {
+    "en": "Negele Arsi, Oromia",
+    "om": "Nagelle Arsii, Oromiyaa",
+    "am": "ነገሌ አርሲ፣ ኦሮሚያ",
+    "ar": "نجيلي أرسي، أوروميا",
+    "so": "Negele Arsi, Oromia",
+    "ti": "ነገለ ኣርሲ፣ ኦሮሚያ"
+   },
+   "category": {
+    "en": "Scenic Escape",
+    "om": "Boqonnaa bareedaa",
+    "am": "ውብ እረፍት",
+    "ar": "استراحة وسط الطبيعة",
+    "so": "Nasasho muuqaal leh",
+    "ti": "ውቁብ ዕረፍቲ"
+   },
+   "summary": {
+    "en": "A peaceful, scenic waterfall, perfect for a relaxing day out.",
+    "om": "Finca'aa nagaa fi bareedaa, boqonnaadhaaf mijataa.",
+    "am": "ለዘና ማለት ተስማሚ የሆነ ሰላማዊና ውብ ፏፏቴ።",
+    "ar": "شلال هادئ بمناظر جميلة، مثالي ليوم من الاسترخاء.",
+    "so": "Biyo-dhac nabad ah oo qurux badan, ku habboon maalin nasasho.",
+    "ti": "ንዕረፍቲ ዝምጥን ሰላማውን ውቁብን ፏፏቴ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Light hiking and sightseeing",
+     "Photography and relaxing in nature",
+     "Group and family-friendly activities"
+    ],
+    "om": [
+     "Deemsa miillaa salphaa fi daawwannaa",
+     "Suuraa kaasuu fi uumama keessa boqochuu",
+     "Sochiiwwan garee fi maatiif mijatan"
+    ],
+    "am": [
+     "ቀላል የእግር ጉዞ እና እይታ",
+     "ፎቶ ማንሳት እና በተፈጥሮ መዝናናት",
+     "ለቡድን እና ለቤተሰብ ተስማሚ እንቅስቃሴዎች"
+    ],
+    "ar": [
+     "مسيرة خفيفة ومشاهدة المعالم",
+     "التصوير والاسترخاء في الطبيعة",
+     "أنشطة تناسب المجموعات والعائلات"
+    ],
+    "so": [
+     "Socod fudud iyo daawasho",
+     "Sawir iyo nasasho dabiiciga",
+     "Hawlo ku habboon kooxaha iyo qoysaska"
+    ],
+    "ti": [
+     "ቀሊል ጉዕዞ እግሪን ምርኣይን",
+     "ስእሊ ምልዓልን ኣብ ተፈጥሮ ምዝንጋዕን",
+     "ንጉጅለን ስድራን ዝምጥኑ ንጥፈታት"
+    ]
+   },
+   "highlight": {
+    "en": "Ideal for weekend trips and peaceful time in nature.",
+    "om": "Imala dhuma torbanii fi yeroo nagaa uumama keessaaf mijataa.",
+    "am": "ለሳምንት መጨረሻ ጉዞ እና በተፈጥሮ ሰላማዊ ጊዜ ተስማሚ።",
+    "ar": "مثالي لرحلات نهاية الأسبوع وأوقات هادئة في الطبيعة.",
+    "so": "Ku habboon safarrada dhammaadka toddobaadka iyo waqti nabdoon oo dabiiciga.",
+    "ti": "ንናይ መወዳእታ ሰሙን ጉዕዞን ሰላማዊ ግዜ ኣብ ተፈጥሮን ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-borana-national-park",
+   "match": [
+    "borana",
+    "borena"
+   ],
+   "theme": "wildlife",
+   "days": 3,
+   "nights": 2,
+   "rating": 4.9,
+   "featured": false,
+   "photo": "borana.jpg",
+   "focusX": 50,
+   "focusY": 50,
+   "photoCredit": "Richard Mortel / Flickr, CC BY 2.0",
+   "title": {
+    "en": "Borana National Park Safari",
+    "om": "Safaarii Paarkii Biyyaalessaa Booranaa",
+    "am": "የቦረና ብሔራዊ ፓርክ ሳፋሪ",
+    "ar": "سفاري منتزه بورانا الوطني",
+    "so": "Safari Beerta Qaranka ee Boorana",
+    "ti": "ሳፋሪ ብሄራዊ ፓርክ ቦረና"
+   },
+   "location": {
+    "en": "Borena, Oromia",
+    "om": "Booranaa, Oromiyaa",
+    "am": "ቦረና፣ ኦሮሚያ",
+    "ar": "بورينا، أوروميا",
+    "so": "Borena, Oromia",
+    "ti": "ቦረና፣ ኦሮሚያ"
+   },
+   "category": {
+    "en": "Wildlife Safari",
+    "om": "Safaarii bineensotaa",
+    "am": "የዱር እንስሳት ሳፋሪ",
+    "ar": "سفاري الحياة البرية",
+    "so": "Safari duur-joog",
+    "ti": "ሳፋሪ እንስሳ ዘገዳም"
+   },
+   "summary": {
+    "en": "Wildlife and adventure in the unique ecosystems of Borana National Park.",
+    "om": "Bineensota bosonaa fi jabeenya sirna naannoo addaa Paarkii Biyyaalessaa Booranaa keessatti.",
+    "am": "በቦረና ብሔራዊ ፓርክ ልዩ ሥነ ምህዳር የዱር እንስሳት እና ጀብድ።",
+    "ar": "حياة برية ومغامرة في النظم البيئية الفريدة لمنتزه بورانا الوطني.",
+    "so": "Duur-joog iyo tacabur ku jira nidaamka deegaan ee gaarka ah ee Beerta Qaranka Boorana.",
+    "ti": "ኣብ ፍሉይ ስነ ምህዳር ብሄራዊ ፓርክ ቦረና እንስሳ ዘገዳምን ጀብዱን።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Guided safari",
+     "Wildlife viewing",
+     "Cultural exchange with local communities",
+     "Camping and eco-tourism activities"
+    ],
+    "om": [
+     "Safaarii qajeelchaa wajjin",
+     "Bineensota daawwachuu",
+     "Hawaasa naannoo wajjin wal jijjiirraa aadaa",
+     "Kaampii fi sochiiwwan turizimii uumamaa"
+    ],
+    "am": [
+     "በአስጎብኚ የታገዘ ሳፋሪ",
+     "የዱር እንስሳት ምልከታ",
+     "ከአካባቢው ማኅበረሰብ ጋር የባህል ልውውጥ",
+     "ካምፒንግ እና የተፈጥሮ ቱሪዝም እንቅስቃሴዎች"
+    ],
+    "ar": [
+     "رحلة سفاري مع مرشد",
+     "مشاهدة الحيوانات البرية",
+     "تبادل ثقافي مع المجتمعات المحلية",
+     "التخييم وأنشطة السياحة البيئية"
+    ],
+    "so": [
+     "Safari hage leh",
+     "Daawashada duur-joogta",
+     "Is-dhexgal dhaqan oo bulshooyinka deegaanka",
+     "Xero iyo hawlaha dalxiiska deegaanka"
+    ],
+    "ti": [
+     "ብመራሒ ዝሕገዝ ሳፋሪ",
+     "ምዕዛብ እንስሳ ዘገዳም",
+     "ምስ ናይቲ ከባቢ ማሕበረሰብ ባህላዊ ልውውጥ",
+     "ካምፒንግን ንጥፈታት ተፈጥሮ ቱሪዝምን"
+    ]
+   },
+   "highlight": {
+    "en": "Perfect for wildlife lovers and explorers looking for a true African safari.",
+    "om": "Warra bineensota jaallatanii fi safaarii Afrikaa dhugaa barbaadaniif mijataa.",
+    "am": "እውነተኛ የአፍሪካ ሳፋሪ ለሚፈልጉ የዱር እንስሳት ወዳጆች ተስማሚ።",
+    "ar": "مثالي لمحبي الحياة البرية والباحثين عن سفاري أفريقي حقيقي.",
+    "so": "Ku habboon jecleeyaha duur-joogta iyo kuwa raadinaya safari Afrikaan ah oo dhab ah.",
+    "ti": "ሓቀኛ ሳፋሪ ኣፍሪቃ ንዝደልዩ ፈተውቲ እንስሳ ዘገዳም ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-arba-minch-nechisar",
+   "match": [
+    "arba minch",
+    "nechisar",
+    "nech sar"
+   ],
+   "theme": "wildlife",
+   "days": 3,
+   "nights": 2,
+   "rating": 4.8,
+   "featured": true,
+   "photo": "arba-minch.jpg",
+   "focusX": 52,
+   "focusY": 50,
+   "photoCredit": null,
+   "title": {
+    "en": "Arba Minch & Nechisar National Park Tour",
+    "om": "Daawwannaa Arbaa Mincii fi Paarkii Biyyaalessaa Nechisaar",
+    "am": "የአርባ ምንጭ እና የነጭሳር ብሔራዊ ፓርክ ጉብኝት",
+    "ar": "جولة أربا منش ومنتزه نيتشيسار الوطني",
+    "so": "Safarka Arba Minch iyo Beerta Qaranka Nechisar",
+    "ti": "ዑደት ኣርባ ምንጭን ብሄራዊ ፓርክ ነጭ ሳርን"
+   },
+   "location": {
+    "en": "Arba Minch, Ethiopia",
+    "om": "Arbaa Mincii, Itoophiyaa",
+    "am": "አርባ ምንጭ፣ ኢትዮጵያ",
+    "ar": "أربا منش، إثيوبيا",
+    "so": "Arba Minch, Itoobiya",
+    "ti": "ኣርባ ምንጭ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Nature & Culture",
+    "om": "Uumama fi aadaa",
+    "am": "ተፈጥሮ እና ባህል",
+    "ar": "طبيعة وثقافة",
+    "so": "Dabiici iyo dhaqan",
+    "ti": "ተፈጥሮን ባህልን"
+   },
+   "summary": {
+    "en": "The town of Forty Springs and the striking landscapes between Lakes Abaya and Chamo.",
+    "om": "Magaalaa Burqaawwan Afurtamaa fi lafa bareedaa haroo Abbayyaa fi Caamoo gidduu.",
+    "am": "የአርባ ምንጮች ከተማ እና በአባያና በጫሞ ሐይቆች መካከል ያሉ አስደናቂ መልክዓ ምድሮች።",
+    "ar": "مدينة «الأربعين نبعاً» والمناظر الخلابة بين بحيرتي أبايا وتشامو.",
+    "so": "Magaalada Afartan Il iyo muuqaallada cajiibka ah ee u dhexeeya harooyinka Abaya iyo Chamo.",
+    "ti": "ከተማ ኣርብዓ ምንጭታትን ኣብ መንጎ ቀላያት ኣባያን ጫሞን ዘሎ ኣደናቒ ትርኢትን።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Boat trip on Lake Chamo to see crocodiles and hippos",
+     "Wildlife in Nechisar National Park",
+     "Scenic viewpoints and nature walks",
+     "Cultural exchange with local communities"
+    ],
+    "om": [
+     "Haroo Caamoo irratti bidiruudhaan deemuu (naachawwanii fi roobii)",
+     "Bineensota Paarkii Biyyaalessaa Nechisaar",
+     "Bakka daawwannaa bareedaa fi deemsa miillaa",
+     "Hawaasa naannoo wajjin wal jijjiirraa aadaa"
+    ],
+    "am": [
+     "በጫሞ ሐይቅ የጀልባ ጉዞ (አዞዎች እና ጉማሬዎች)",
+     "በነጭሳር ብሔራዊ ፓርክ የዱር እንስሳት",
+     "ውብ የመመልከቻ ቦታዎች እና የእግር ጉዞ",
+     "ከአካባቢው ማኅበረሰብ ጋር የባህል ልውውጥ"
+    ],
+    "ar": [
+     "رحلة بالقارب في بحيرة تشامو (تماسيح وأفراس نهر)",
+     "الحياة البرية في منتزه نيتشيسار",
+     "نقاط مشاهدة خلابة ومسارات مشي",
+     "تبادل ثقافي مع المجتمعات المحلية"
+    ],
+    "so": [
+     "Doon ku socod Harada Chamo (yaxaasyo iyo jeer)",
+     "Duur-joogta Beerta Qaranka Nechisar",
+     "Meelo daawasho qurux badan iyo socod dabiici",
+     "Is-dhexgal dhaqan oo bulshooyinka deegaanka"
+    ],
+    "ti": [
+     "ኣብ ቀላይ ጫሞ ብጃልባ ምኻድ (ሓርገጻትን ጉማረን)",
+     "እንስሳ ዘገዳም ብሄራዊ ፓርክ ነጭ ሳር",
+     "ውቁባት ቦታታት ምርኣይን ጉዕዞ እግሪን",
+     "ምስ ናይቲ ከባቢ ማሕበረሰብ ባህላዊ ልውውጥ"
+    ]
+   },
+   "highlight": {
+    "en": "Wildlife, lakes and culture together in one unforgettable destination.",
+    "om": "Bineensota, haroowwan fi aadaa iddoo hin dagatamne tokkotti.",
+    "am": "የዱር እንስሳት፣ ሐይቆች እና ባህል በአንድ የማይረሳ መዳረሻ።",
+    "ar": "حياة برية وبحيرات وثقافة في وجهة واحدة لا تُنسى.",
+    "so": "Duur-joog, harooyin iyo dhaqan oo meel aan la illoobi karin ku wada jira.",
+    "ti": "እንስሳ ዘገዳም፣ ቀላያትን ባህልን ኣብ ሓደ ዘይርሳዕ መዓርፎ።"
+   }
+  },
+  {
+   "slug": "tour-danakil-depression",
+   "match": [
+    "danakil",
+    "dallol"
+   ],
+   "theme": "nature",
+   "days": 4,
+   "nights": 3,
+   "rating": 4.9,
+   "featured": true,
+   "photo": "danakil.jpg",
+   "focusX": 50,
+   "focusY": 55,
+   "photoCredit": "A.Savin / Wikimedia Commons, Free Art License",
+   "title": {
+    "en": "Afar: Danakil Depression Expedition",
+    "om": "Imala Lafa Gadi Bu'aa Danaakil, Afaar",
+    "am": "የዳናኪል ዝቅተኛ ስፍራ ጉዞ፣ አፋር",
+    "ar": "رحلة منخفض داناكيل، عفر",
+    "so": "Safarka Dooxada Danakil, Canfar",
+    "ti": "ጉዕዞ ዝቕተ ዳናኪል፣ ዓፋር"
+   },
+   "location": {
+    "en": "Afar Region, Ethiopia",
+    "om": "Naannoo Afaar, Itoophiyaa",
+    "am": "አፋር ክልል፣ ኢትዮጵያ",
+    "ar": "إقليم عفر، إثيوبيا",
+    "so": "Gobolka Canfarta, Itoobiya",
+    "ti": "ክልል ዓፋር፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Extreme Adventure",
+    "om": "Jabeenya ol'aanaa",
+    "am": "ከባድ ጀብድ",
+    "ar": "مغامرة قصوى",
+    "so": "Tacabur adag",
+    "ti": "ከቢድ ጀብዱ"
+   },
+   "summary": {
+    "en": "Otherworldly volcanic landscapes in one of the hottest and most unusual places on Earth.",
+    "om": "Lafa volkaanoo ajaa'ibaa bakkeewwan lafaa ho'aa fi adda ta'an keessaa tokkotti.",
+    "am": "ከምድር ሞቃታማና ልዩ ቦታዎች አንዱ በሆነው ስፍራ እንግዳ የእሳተ ገሞራ መልክዓ ምድር።",
+    "ar": "مناظر بركانية كأنها من عالم آخر، في أحد أشد بقاع الأرض حرارة وغرابة.",
+    "so": "Muuqaallo folkaano oo yaab leh oo ku jira meel ka mid ah kuwa ugu kulul uguna gaarka ah dhulka.",
+    "ti": "ኣብ ሓደ ካብ ዝሞቑን ፍሉያትን ቦታታት ምድሪ ዘደንቕ ትርኢት እሳተ ጎመራ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Visit to the Erta Ale volcano and its lava lake",
+     "The Dallol sulfur springs and salt formations",
+     "Desert expedition with experienced guides",
+     "Cultural experience with Afar communities"
+    ],
+    "om": [
+     "Volkaanoo Ertaa Alee fi haroo laavaa daawwachuu",
+     "Madda salfaraa Daaloolii fi boca soogiddaa",
+     "Imala gammoojjii qajeelchitoota muuxannoo qaban wajjin",
+     "Muuxannoo aadaa hawaasa Afaar wajjin"
+    ],
+    "am": [
+     "የኤርታ አሌ እሳተ ገሞራ እና የላቫ ሐይቁን መጎብኘት",
+     "የዳሎል የሰልፈር ምንጮች እና የጨው ቅርጾች",
+     "ከልምድ ካላቸው አስጎብኚዎች ጋር የበረሃ ጉዞ",
+     "ከአፋር ማኅበረሰብ ጋር የባህል ተሞክሮ"
+    ],
+    "ar": [
+     "زيارة بركان إرتا ألي وبحيرة الحمم",
+     "ينابيع دالول الكبريتية وتكوينات الملح",
+     "رحلة صحراوية مع مرشدين ذوي خبرة",
+     "تجربة ثقافية مع مجتمعات العفر"
+    ],
+    "so": [
+     "Booqashada folkaanaha Erta Ale iyo harada laafada",
+     "Ilaha baaruudda ee Dallol iyo qaababka milixda",
+     "Safar lamadegaan oo hageyaal khibrad leh",
+     "Khibrad dhaqan oo bulshada Canfarta"
+    ],
+    "ti": [
+     "እሳተ ጎመራ ኤርታ ኣሌን ቀላይ ላቫኡን ምብጻሕ",
+     "ምንጭታት ሰልፈር ዳሎልን ቅርጽታት ጨውን",
+     "ምስ ተመኩሮ ዘለዎም መራሕቲ ጉዕዞ በረኻ",
+     "ምስ ማሕበረሰብ ዓፋር ባህላዊ ተመኩሮ"
+    ]
+   },
+   "highlight": {
+    "en": "Ideal for adventure seekers looking for a once-in-a-lifetime experience.",
+    "om": "Warra jabeenya barbaadanii muuxannoo jireenyatti al tokko argamu eegganiif mijataa.",
+    "am": "በሕይወት አንዴ የሚገኝ ተሞክሮ ለሚፈልጉ ጀብደኞች ተስማሚ።",
+    "ar": "مثالية لعشاق المغامرة الباحثين عن تجربة لا تتكرر.",
+    "so": "Ku habboon kuwa tacaburka ee raadinaya khibrad nolosha mar.",
+    "ti": "ኣብ ህይወት ሓንሳእ ዝርከብ ተመኩሮ ንዝደልዩ ፈተውቲ ጀብዱ ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-doho-lodge",
+   "match": [
+    "doho"
+   ],
+   "theme": "relax",
+   "days": 2,
+   "nights": 1,
+   "rating": 4.7,
+   "featured": false,
+   "photo": "doho-lodge.jpg",
+   "focusX": 28,
+   "focusY": 65,
+   "photoCredit": null,
+   "title": {
+    "en": "Doho Lodge Wellness & Nature Escape",
+    "om": "Boqonnaa Fayyaa fi Uumamaa Dohoo Loojii",
+    "am": "የዶሆ ሎጅ ጤና እና ተፈጥሮ እረፍት",
+    "ar": "استجمام في منتجع دوهو الطبيعي",
+    "so": "Nasashada Caafimaadka iyo Dabiiciga Doho Lodge",
+    "ti": "ዕረፍቲ ጥዕናን ተፈጥሮን ዶሆ ሎጅ"
+   },
+   "location": {
+    "en": "Doho Lodge, Ethiopia",
+    "om": "Dohoo Loojii, Itoophiyaa",
+    "am": "ዶሆ ሎጅ፣ ኢትዮጵያ",
+    "ar": "منتجع دوهو، إثيوبيا",
+    "so": "Doho Lodge, Itoobiya",
+    "ti": "ዶሆ ሎጅ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Wellness Retreat",
+    "om": "Boqonnaa fayyaa",
+    "am": "የጤና እረፍት",
+    "ar": "استجمام وعافية",
+    "so": "Nasasho caafimaad",
+    "ti": "ዕረፍቲ ጥዕና"
+   },
+   "summary": {
+    "en": "Relax and recharge at a peaceful lodge known for its natural hot springs and scenery.",
+    "om": "Loojii nagaa madda ho'aa uumamaa fi naannoo bareedaan beekamtutti boqodhaa, humna haaromsaa.",
+    "am": "በተፈጥሮ ፍል ውሃ እና ውብ አካባቢ በሚታወቀው ሰላማዊ ሎጅ ይረፉ፣ ኃይል ያድሱ።",
+    "ar": "استرخِ وجدّد نشاطك في نُزل هادئ يشتهر بينابيعه الحارة الطبيعية ومحيطه الجميل.",
+    "so": "Ku nasasho oo cusboonaysii awooddaada hoy nabdoon oo caan ku ah ilo kulul oo dabiici ah iyo deegaan qurux badan.",
+    "ti": "ብተፈጥሮኣዊ ውዑይ ማይን ውቁብ ከባቢን ኣብ ዝፍለጥ ሰላማዊ ሎጅ ዕረፉ፣ ሓይልኹም ኣሐድሱ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Natural hot spring bathing",
+     "Rest in a peaceful eco-lodge",
+     "Quiet time for wellness and reflection",
+     "Halal-friendly meals"
+    ],
+    "om": [
+     "Madda ho'aa uumamaa keessa dhiqachuu",
+     "Loojii nagaa keessatti boqochuu",
+     "Yeroo callisaa fayyaa fi yaadaaf",
+     "Nyaata halaalaaf mijatu"
+    ],
+    "am": [
+     "በተፈጥሮ ፍል ውሃ መታጠብ",
+     "በሰላማዊ ሎጅ እረፍት",
+     "ለጤና እና ለማስተንተን ጸጥ ያለ ጊዜ",
+     "ሐላል ተስማሚ ምግብ"
+    ],
+    "ar": [
+     "الاستحمام في الينابيع الحارة الطبيعية",
+     "الراحة في نُزل بيئي هادئ",
+     "وقت هادئ للعافية والتأمل",
+     "وجبات تراعي الحلال"
+    ],
+    "so": [
+     "Ku qubeyska ilaha kulul ee dabiiciga",
+     "Nasasho hoy deegaan oo nabdoon",
+     "Waqti aamusan oo caafimaad iyo ka fikir",
+     "Cunto xalaal u habboon"
+    ],
+    "ti": [
+     "ብተፈጥሮኣዊ ውዑይ ማይ ምሕጻብ",
+     "ኣብ ሰላማዊ ሎጅ ዕረፍቲ",
+     "ንጥዕናን ምስትንታንን ህዱእ ግዜ",
+     "ንሓላል ዝምችእ ምግቢ"
+    ]
+   },
+   "highlight": {
+    "en": "Perfect for rest, wellness and leaving stress behind.",
+    "om": "Boqonnaa, fayyaa fi dhiphina irraa bilisa ta'uuf mijataa.",
+    "am": "ለእረፍት፣ ለጤና እና ከጭንቀት ለመላቀቅ ተስማሚ።",
+    "ar": "مثالي للاسترخاء والعافية والتخلص من التوتر.",
+    "so": "Ku habboon nasashada, caafimaadka iyo ka nasashada walwalka.",
+    "ti": "ንዕረፍቲ፣ ንጥዕናን ካብ ጭንቀት ንምዝንጋዕን ዝምጥን።"
+   }
+  },
+  {
+   "slug": "tour-awash-national-park",
+   "match": [
+    "awash"
+   ],
+   "theme": "wildlife",
+   "days": 2,
+   "nights": 1,
+   "rating": 4.8,
+   "featured": false,
+   "photo": "awash.jpg",
+   "focusX": 50,
+   "focusY": 50,
+   "photoCredit": "Jean Rebiffé / Wikimedia Commons, CC BY 2.0",
+   "title": {
+    "en": "Awash National Park Safari",
+    "om": "Safaarii Paarkii Biyyaalessaa Awaash",
+    "am": "የአዋሽ ብሔራዊ ፓርክ ሳፋሪ",
+    "ar": "سفاري منتزه أواش الوطني",
+    "so": "Safari Beerta Qaranka Awash",
+    "ti": "ሳፋሪ ብሄራዊ ፓርክ ኣዋሽ"
+   },
+   "location": {
+    "en": "Awash, Ethiopia",
+    "om": "Awaash, Itoophiyaa",
+    "am": "አዋሽ፣ ኢትዮጵያ",
+    "ar": "أواش، إثيوبيا",
+    "so": "Awash, Itoobiya",
+    "ti": "ኣዋሽ፣ ኢትዮጵያ"
+   },
+   "category": {
+    "en": "Wildlife Safari",
+    "om": "Safaarii bineensotaa",
+    "am": "የዱር እንስሳት ሳፋሪ",
+    "ar": "سفاري الحياة البرية",
+    "so": "Safari duur-joog",
+    "ti": "ሳፋሪ እንስሳ ዘገዳም"
+   },
+   "summary": {
+    "en": "One of Ethiopia's most accessible national parks, rich in wildlife and natural beauty.",
+    "om": "Paarkiiwwan biyyaalessaa Itoophiyaa salphaatti ga'aman keessaa tokko, bineensota fi bareedina uumamaatiin badhaadhaa.",
+    "am": "በዱር እንስሳት እና በተፈጥሮ ውበት የበለጸገ፣ በቀላሉ ከሚደረስባቸው የኢትዮጵያ ብሔራዊ ፓርኮች አንዱ።",
+    "ar": "من أسهل المنتزهات الوطنية الإثيوبية وصولاً، غني بالحياة البرية والجمال الطبيعي.",
+    "so": "Mid ka mid ah beeraha qaranka Itoobiya ee ugu fudud in la gaaro, oo hodan ku ah duur-joog iyo qurux dabiici.",
+    "ti": "ብእንስሳ ዘገዳምን ተፈጥሮኣዊ ጽባቐን ዝሃብተመ፣ ብቐሊሉ ካብ ዝብጽሑ ብሄራዊ ፓርክታት ኢትዮጵያ ሓደ።"
+   },
+   "details": null,
+   "includes": {
+    "en": [
+     "Wildlife viewing: oryx, gazelles and monkeys",
+     "Visit to Awash Falls",
+     "Guided safari drives",
+     "Optional camping"
+    ],
+    "om": [
+     "Bineensota daawwachuu: sala, kuruphee fi jaldeessota",
+     "Finca'aa Awaash daawwachuu",
+     "Imala safaarii qajeelchaa wajjin",
+     "Kaampii (filannoodhaan)"
+    ],
+    "am": [
+     "የዱር እንስሳት ምልከታ፦ ሰላ፣ ሚዳቋ እና ጦጣዎች",
+     "የአዋሽ ፏፏቴ ጉብኝት",
+     "በአስጎብኚ የታገዘ የሳፋሪ ጉዞ",
+     "ካምፒንግ (በምርጫ)"
+    ],
+    "ar": [
+     "مشاهدة الحيوانات: المها والغزلان والقرود",
+     "زيارة شلالات أواش",
+     "جولات سفاري مع مرشد",
+     "تخييم اختياري"
+    ],
+    "so": [
+     "Daawashada duur-joogta: biciid, deero iyo daanyeer",
+     "Booqashada Biyo-dhaca Awash",
+     "Safarro safari oo hage leh",
+     "Xero (ikhtiyaari)"
+    ],
+    "ti": [
+     "ምዕዛብ እንስሳ ዘገዳም፦ ኦሪክስ፣ ጤልበድዑን ህበይን",
+     "ፏፏቴ ኣዋሽ ምብጻሕ",
+     "ብመራሒ ዝሕገዝ ሳፋሪ",
+     "ካምፒንግ (ብምርጫ)"
+    ]
+   },
+   "highlight": {
+    "en": "A great choice for a short safari close to Addis Ababa.",
+    "om": "Safaarii gabaabaa Finfinneetti dhiyoo ta'eef filannoo gaarii.",
+    "am": "ከአዲስ አበባ በቅርበት ለአጭር ሳፋሪ ምርጥ ምርጫ።",
+    "ar": "خيار ممتاز لسفاري قصير بالقرب من أديس أبابا.",
+    "so": "Doorasho wanaagsan oo safari gaaban oo u dhow Addis Ababa.",
+    "ti": "ኣብ ጥቓ ኣዲስ ኣበባ ንሓጺር ሳፋሪ ጽቡቕ ምርጫ።"
+   }
+  }
+ ],
+ "placesNowTours": [
+  "Doho Lodge",
+  "Wenchi",
+  "Arba Minch"
+ ]
+}

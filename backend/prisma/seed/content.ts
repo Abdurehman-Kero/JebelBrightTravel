@@ -61,8 +61,8 @@ const trips: { id: string; youtubeId: string; category: 'umrah' | 'hajj' | 'tour
   { id: 'harar', youtubeId: '8KmTcbzglHw', category: 'tours', duration: '35:20' },
 ];
 
-const stories: { id: 'one' | 'two' | 'three'; youtubeId: string; duration: string }[] = [
-  { id: 'one', youtubeId: 'e7si9qGlgDI', duration: '0:57' },
+const stories: { id: 'one' | 'two' | 'three'; youtubeId: string; duration: string; shape?: 'phone' }[] = [
+  { id: 'one', youtubeId: 'e7si9qGlgDI', duration: '0:57', shape: 'phone' },
   { id: 'two', youtubeId: 'yVn382JrsnQ', duration: '2:20' },
   { id: 'three', youtubeId: '9VycEaQNCBA', duration: '4:22' },
 ];
@@ -129,6 +129,7 @@ export async function seedSampleContent(prisma: PrismaClient, options: { storage
         videoProvider: 'youtube',
         videoId: story.youtubeId,
         videoUrl: `https://www.youtube.com/watch?v=${story.youtubeId}`,
+        videoShape: story.shape ?? 'wide',
         duration: story.duration,
         coverId: await cover(story.youtubeId),
         consentGiven: true,

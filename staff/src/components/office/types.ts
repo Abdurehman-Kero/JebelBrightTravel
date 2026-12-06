@@ -70,6 +70,9 @@ export type CustomerDetail = {
   bookings: CustomerBooking[];
 };
 
+/** What a traveler can still be missing before they travel. */
+export type Paperwork = "passport" | "documents" | "visa" | "ticket";
+
 export type DepartureListItem = {
   id: string;
   service: "umrah" | "hajj";
@@ -83,7 +86,8 @@ export type DepartureListItem = {
   seatsLeft: number;
   bookings: number;
   travelers: number;
-  ready: { documents: number; visa: number; tickets: number };
+  /** Travelers with nothing missing: passport, documents, visa and ticket. */
+  readyTravelers: number;
   groupLeaderName: string | null;
 };
 export type DepartureDetail = Omit<DepartureListItem, "bookings" | "travelers"> & {
@@ -93,7 +97,7 @@ export type DepartureDetail = Omit<DepartureListItem, "bookings" | "travelers"> 
   flightNotes: string | null;
   prices: { roomType: RoomType | null; adultSantim: number; childSantim: number | null; infantSantim: number | null }[];
   bookings: { reference: string; customer: { id: string; name: string; phone: string }; stage: DbStage; paymentStatus: DbPaymentStatus; travelers: number; totalSantim: number | null; paidSantim: number }[];
-  travelers: { id: string; reference: string; fullName: string; kind: "adult" | "child" | "infant"; gender: "male" | "female" | null; roomType: RoomType | null; passportNumber: string | null; passportExpiry: string | null; passport: PassportState; documents: DocumentsState; visa: VisaState; ticket: TicketState }[];
+  travelers: { id: string; reference: string; fullName: string; kind: "adult" | "child" | "infant"; gender: "male" | "female" | null; roomType: RoomType | null; passportNumber: string | null; passportExpiry: string | null; passport: PassportState; documents: DocumentsState; visa: VisaState; ticket: TicketState; needs: Paperwork[] }[];
 };
 
 export type MoneySummary = { totalSantim: number; byMethod: Record<PaymentMethod, number> };

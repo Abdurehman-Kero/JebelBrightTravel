@@ -36,9 +36,10 @@ export default async function PaymentsPageRoute({ searchParams }: Props) {
 
   return (
     <div className="grid max-w-5xl grid-cols-1 gap-5 lg:gap-6">
-      <PageHeader title={t.nav.payments} subtitle={p.subtitle} />
+      <PageHeader title={t.nav.payments} subtitle={p.subtitle}>
+        <RecordPaymentForm labels={labels} />
+      </PageHeader>
       {data && <PaymentSummary today={data.summary.today} month={data.summary.month} labels={labels} locale={locale} />}
-      <RecordPaymentForm labels={labels} />
       <nav aria-label={t.nav.payments} className="flex flex-wrap gap-2">
         {statuses.map((candidate) => (
           <Link key={candidate} href={candidate === "submitted" ? "/payments" : `/payments?status=${candidate}`} aria-current={candidate === status ? "page" : undefined} className={tab(candidate === status)}>

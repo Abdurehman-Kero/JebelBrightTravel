@@ -5,22 +5,21 @@ import { ArrowDown, ArrowUp, Eye, EyeOff, LoaderCircle, Plus, Trash2 } from "luc
 import { Chip } from "@/components/ui/Chip";
 import { Card } from "@/components/ui/primitives";
 import { buttonDanger, buttonOutline, buttonPrimary, buttonQuiet } from "@/components/staff/styles";
+import { windowFooter } from "@/components/ui/FormWindow";
 import { fmt } from "@/i18n/format";
 import type { WebsiteLabels } from "./types";
 
 /** The title of a screen's list, the count, and the button that opens the form for a new item. */
-export function ListHeader({ title, count, adding, onAdd, addLabel }: { title: string; count: number; adding: boolean; onAdd: () => void; addLabel: string }) {
+export function ListHeader({ title, count, onAdd, addLabel }: { title: string; count: number; onAdd: () => void; addLabel: string }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-lg font-bold text-navy">
         {title} <span className="font-medium text-ink-muted">({count})</span>
       </h2>
-      {!adding && (
-        <button type="button" onClick={onAdd} className={buttonPrimary}>
-          <Plus className="size-5" aria-hidden="true" />
-          {addLabel}
-        </button>
-      )}
+      <button type="button" aria-haspopup="dialog" onClick={onAdd} className={buttonPrimary}>
+        <Plus className="size-5" aria-hidden="true" />
+        {addLabel}
+      </button>
     </div>
   );
 }
@@ -81,7 +80,7 @@ export function ItemActions({
   const c = labels.website.common;
   return (
     <>
-      <button type="button" onClick={onEdit} disabled={busy} className={buttonOutline}>
+      <button type="button" aria-haspopup="dialog" onClick={onEdit} disabled={busy} className={buttonOutline}>
         {c.edit}
       </button>
       {onPublish && (
@@ -115,11 +114,11 @@ export function ItemActions({
   );
 }
 
-/** Save and cancel under a form, with the error of the last try. */
+/** Save and cancel at the bottom of a form in a window, with the error of the last try. */
 export function FormFooter({ busy, error, onCancel, labels, submitLabel }: { busy: boolean; error?: string; onCancel: () => void; labels: WebsiteLabels; submitLabel?: string }) {
   const c = labels.website.common;
   return (
-    <div className="grid grid-cols-1 gap-3">
+    <div className={`grid grid-cols-1 gap-3 ${windowFooter}`}>
       {error && (
         <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
           {error}

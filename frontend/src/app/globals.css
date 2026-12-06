@@ -41,17 +41,21 @@
   --shadow-card: 0 1px 2px rgb(31 47 99 / 0.06), 0 6px 16px -4px rgb(31 47 99 / 0.08);
   --shadow-pop: 0 12px 32px -8px rgb(16 26 58 / 0.35);
 
-  /* Hero motion: only opacity and transform, so the browser animates on the GPU without re-layout.
-     prefers-reduced-motion switches all of them off (see the end of this file). */
-  /* Text transitions share the photo crossfade's rhythm (about 1.4 s), so both sides change together. */
-  --animate-word-in: word-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms both;
-  --animate-word-out: word-out 550ms cubic-bezier(0.4, 0, 0.6, 1) both;
-  --animate-hero-zoom: hero-zoom 12s ease-out both;
-  --animate-underline: underline 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 450ms both;
+  /* Hero motion: only transform, so the browser animates on the GPU without re-layout.
+     prefers-reduced-motion switches it off (see the end of this file). */
+  /* The camera move on the home hero's photo: one zooms in, the next zooms out, with a small drift. Constant speed, and
+     longer than a photo stays, so the photo is still moving when the next one fades in over it. */
+  --animate-hero-in: hero-in 9s linear both;
+  --animate-hero-out: hero-out 9s linear both;
   /* Announcement strip: glides by one half of the track (one full copy of the list), then repeats.
      The component sets animation-duration itself, because a var() here would be resolved at the root. */
   --animate-marquee: marquee 60s linear infinite;
-  --animate-fade-up: word-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 350ms both;
+  /* The request pop-up on phones: the sheet comes up from the bottom. */
+  --animate-sheet-up: sheet-up 280ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  @keyframes sheet-up {
+    from { opacity: 0.4; transform: translateY(3rem); }
+    to { opacity: 1; transform: none; }
+  }
   /* Gallery viewer: the window fades in, and each photo settles in with a very small scale. */
   --animate-viewer-in: viewer-in 220ms ease-out both;
   --animate-photo-in: photo-in 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
@@ -64,25 +68,16 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* Hero text: a soft fade with a very small drift (opacity and transform only, so it stays cheap and smooth). */
-  @keyframes word-in {
-    from { opacity: 0; transform: translateY(0.18em); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes word-out {
-    from { opacity: 1; transform: none; }
-    to { opacity: 0; transform: translateY(-0.1em); }
-  }
-  @keyframes underline {
-    from { transform: scaleX(0.35); }
-    to { transform: scaleX(1); }
-  }
   @keyframes marquee {
     to { transform: translateX(var(--marquee-end, -50%)); }
   }
-  @keyframes hero-zoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.04); }
+  @keyframes hero-in {
+    from { transform: scale(1) translate(0, 0); }
+    to { transform: scale(1.18) translate(-2%, -1%); }
+  }
+  @keyframes hero-out {
+    from { transform: scale(1.18) translate(2%, 1%); }
+    to { transform: scale(1.02) translate(0, 0); }
   }
 }
 
@@ -283,6 +278,55 @@
   }
 }
 
+@keyframes header-shrink-tall {
+  from {
+    height: 5.375rem;
+  }
+  to {
+    height: var(--header-h-small);
+    box-shadow: 0 8px 24px -14px rgb(16 26 58 / 0.4);
+  }
+}
+
+@keyframes header-logo-shrink-tall {
+  to {
+    transform: scale(0.66);
+  }
+}
+
+@keyframes header-cta-solid-soft {
+  from {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.35);
+  }
+  to {
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+  }
+}
+
+/* How far below their usual place the floating buttons start on the phone home page (not at all once the "Ready to go?"
+   pill has been closed). */
+@keyframes float-lift {
+  from {
+    translate: 0 max(0px, calc(var(--action-bar-h) - 1.75rem));
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes float-later {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .site-header-bar {
@@ -331,6 +375,43 @@
     body:has(.site-header[data-over-hero]) .hero-top .hero-inner {
       padding-top: calc(var(--header-h) + 1.5rem);
       min-height: 100svh;
+    }
+  }
+
+  /* Phones, home page (owner design): a taller bar with a larger logo over the hero, and a quieter call button. The floating
+     buttons start a little lower, where "Ready to go?" will slide in, and WhatsApp and the install pill wait for the first
+     scroll, so the first screen shows only the language and Telegram. They rise and appear together with that pill. */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 39.98rem) {
+    .site-header[data-over-hero] .site-header-bar {
+      animation-name: header-shrink-tall, header-solid;
+    }
+
+    .site-header[data-over-hero] .site-header-logo img {
+      height: 3rem;
+    }
+
+    .site-header[data-over-hero] .site-header-logo {
+      animation-name: header-logo-shrink-tall;
+    }
+
+    .site-header[data-over-hero] .site-header-cta {
+      animation-name: header-cta-solid-soft;
+    }
+
+    body:has(.site-header[data-over-hero]) .hero-top .hero-inner {
+      padding-bottom: 7.5rem;
+    }
+
+    body:has(.site-header[data-over-hero]) .float-lift {
+      animation: float-lift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 60px 180px;
+    }
+
+    body:has(.site-header[data-over-hero]) .float-later {
+      animation: float-later linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 60px 180px;
     }
   }
 
@@ -422,21 +503,25 @@ html:has(dialog[open]) {
   }
 }
 
-/* Umrah page hero: photos that crossfade one after another, with no JavaScript. Every slide runs the same
-   animation, started a slide-length apart (inline animation-delay); the cycle length is set inline as --cycle.
-   A slide fades in over the first 5% of the cycle, stays until 25% (for four slides), and fades out as the
-   next one fades in. Reduced motion: only the first photo is shown. */
+/* Inner page heroes (Umrah, Hajj, Tours...): photos that crossfade one after another, with no JavaScript. Every slide runs
+   the same animation, started a slide-length apart (inline animation-delay); the cycle length is set inline as --cycle.
+   A slide fades in over the first 5% of the cycle on top of the one before (z-index 2), stays until 25% (for four slides),
+   then waits solid underneath (z-index 1) while the next one fades in over it, so the picture never dims half way.
+   Each photo also moves the whole time it can be seen (every other one zooms in, the rest zoom out).
+   Reduced motion: only the first photo is shown, and it stands still. */
 @keyframes umrah-slide {
-  0% { opacity: 0; }
-  5%, 25% { opacity: 1; }
-  30%, 100% { opacity: 0; }
+  0% { opacity: 0; z-index: 2; }
+  5%, 25% { opacity: 1; z-index: 2; }
+  25.01%, 30% { opacity: 1; z-index: 1; }
+  30.01%, 100% { opacity: 0; z-index: 0; }
 }
 
 /* Three photos instead of four: each one holds for a third of the cycle. */
 @keyframes umrah-slide-3 {
-  0% { opacity: 0; }
-  5%, 33.33% { opacity: 1; }
-  38.33%, 100% { opacity: 0; }
+  0% { opacity: 0; z-index: 2; }
+  5%, 33.33% { opacity: 1; z-index: 2; }
+  33.34%, 38.33% { opacity: 1; z-index: 1; }
+  38.34%, 100% { opacity: 0; z-index: 0; }
 }
 
 .umrah-slide {
@@ -448,14 +533,87 @@ html:has(dialog[open]) {
   animation-name: umrah-slide-3;
 }
 
+/* The photo's own move: from when it starts to fade in until it is covered (30% of the cycle, 38.33% for three). */
+@keyframes umrah-in {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12) translate(-1.5%, -1%); }
+  30.01%, 100% { transform: scale(1); }
+}
+
+@keyframes umrah-out {
+  0% { transform: scale(1.12) translate(1.5%, 1%); }
+  30% { transform: scale(1); }
+  30.01%, 100% { transform: scale(1.12) translate(1.5%, 1%); }
+}
+
+@keyframes umrah-in-3 {
+  0% { transform: scale(1); }
+  38.33% { transform: scale(1.14) translate(-1.5%, -1%); }
+  38.34%, 100% { transform: scale(1); }
+}
+
+@keyframes umrah-out-3 {
+  0% { transform: scale(1.14) translate(1.5%, 1%); }
+  38.33% { transform: scale(1); }
+  38.34%, 100% { transform: scale(1.14) translate(1.5%, 1%); }
+}
+
+.umrah-slide > img {
+  animation: umrah-in var(--cycle, 20s) linear infinite both;
+  animation-delay: inherit;
+  will-change: transform;
+}
+
+.umrah-slide:nth-child(even) > img {
+  animation-name: umrah-out;
+}
+
+.umrah-slide[data-n="3"] > img {
+  animation-name: umrah-in-3;
+}
+
+.umrah-slide[data-n="3"]:nth-child(even) > img {
+  animation-name: umrah-out-3;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .umrah-slide {
-    animation: none;
+  .umrah-slide,
+  .umrah-slide > img {
+    animation: none !important;
   }
 
   .umrah-slide:first-child {
     opacity: 1;
   }
+}
+
+/* The Tours page: the Domestic / International switch and the type filter work with no script (radio buttons and :has). A
+   browser without :has shows every domestic package and hides the switch and the filter. */
+.tour-explorer [data-panel="international"] {
+  display: none;
+}
+
+@supports not selector(:has(*)) {
+  .tour-explorer [data-switch] {
+    display: none;
+  }
+}
+
+.tour-explorer:has(#scope-international:checked) [data-panel="international"] {
+  display: block;
+}
+
+.tour-explorer:has(#scope-international:checked) [data-panel="domestic"],
+.tour-explorer:has(#theme-nature:checked) [data-theme]:not([data-theme="nature"]),
+.tour-explorer:has(#theme-wildlife:checked) [data-theme]:not([data-theme="wildlife"]),
+.tour-explorer:has(#theme-culture:checked) [data-theme]:not([data-theme="culture"]),
+.tour-explorer:has(#theme-relax:checked) [data-theme]:not([data-theme="relax"]) {
+  display: none;
+}
+
+/* Filtered, the large first card takes one place like the others, so the grid keeps no gaps. */
+.tour-explorer:has([name="tour-theme"]:not(#theme-all):checked) .tour-feature {
+  grid-column: auto;
 }
 
 /* The announcement poster viewer (a modal <dialog>): the poster fills the screen on a dark backdrop, and the page behind does not scroll. */

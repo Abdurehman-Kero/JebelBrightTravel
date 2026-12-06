@@ -9,6 +9,9 @@ export type ApiResult<T = unknown> =
   | { kind: "error"; status: number; code: string | null; retryAfterSeconds: number | null; reasons: string[] }
   | { kind: "network" };
 
+/** A read from the browser (the Chat screen asks again every few seconds). Never taken from the browser's cache. */
+export const getJson = <T = unknown>(path: string) => send<T>(path, { method: "GET", credentials: "same-origin", cache: "no-store" });
+
 export const postJson = <T = unknown>(path: string, body?: unknown) => requestJson<T>("POST", path, body);
 
 export async function requestJson<T = unknown>(method: "POST" | "PATCH" | "PUT" | "DELETE", path: string, body?: unknown): Promise<ApiResult<T>> {

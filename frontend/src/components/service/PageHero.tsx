@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, jsonLdText } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-const SLIDE_SECONDS = 7;
+const SLIDE_SECONDS = 5;
 
 export type HeroPhoto = { id: string; image: StaticImageData; position: string };
 
@@ -36,7 +36,7 @@ type Props = {
 
 /**
  * The hero every inner page uses (Umrah, Hajj, Flights, Visas...): a breadcrumb, the title and two clear buttons at the
- * bottom-left of a photo that crossfades slowly. It is shorter than the home hero on purpose, so the first real content
+ * bottom-left of a photo that crossfades into the next every few seconds. It is shorter than the home hero on purpose, so the first real content
  * starts to show on the first screen. It sits below the solid white header, which marks the current menu item. The
  * motion is CSS only (no timer, no scroll code); with reduced motion the first photo stays. The crossfade timing in
  * globals.css (.umrah-slide) is written for three or four photos.
@@ -49,27 +49,29 @@ export function PageHero({ eyebrow, title, subtitle, common, pageName, locale, p
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(breadcrumbJsonLd(locale, common.home, pageName)) }} />
       <div aria-hidden="true" className="absolute inset-0">
-        {slides.map((s, i) => (
-          <div
-            key={s.id}
-            data-n={slides.length}
-            className="umrah-slide absolute inset-0"
-            // The first slide starts already visible; each next one starts one slide-length later.
-            style={{ ["--cycle" as string]: `${cycle}s`, animationDelay: `${i * SLIDE_SECONDS - fade}s` }}
-          >
-            <Image
-              src={s.image}
-              alt=""
-              fill
-              sizes="100vw"
-              placeholder={i === 0 ? "blur" : "empty"}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "low"}
-              className="object-cover"
-              style={{ objectPosition: s.position }}
-            />
-          </div>
-        ))}
+        <div className="absolute inset-0 isolate">
+          {slides.map((s, i) => (
+            <div
+              key={s.id}
+              data-n={slides.length}
+              className="umrah-slide absolute inset-0"
+              // The first slide starts already visible; each next one starts one slide-length later.
+              style={{ ["--cycle" as string]: `${cycle}s`, animationDelay: `${i * SLIDE_SECONDS - fade}s` }}
+            >
+              <Image
+                src={s.image}
+                alt=""
+                fill
+                sizes="100vw"
+                placeholder={i === 0 ? "blur" : "empty"}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "low"}
+                className="object-cover"
+                style={{ objectPosition: s.position }}
+              />
+            </div>
+          ))}
+        </div>
         {/* Shade: stronger toward the bottom-left, where the text is, and clear toward the top-right. */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_26_58/0.25)_0%,rgb(16_26_58/0.35)_40%,rgb(16_26_58/0.85)_100%)]" />
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(16_26_58/0.7)_0%,rgb(16_26_58/0.3)_50%,rgb(16_26_58/0)_80%)] lg:block rtl:-scale-x-100" />

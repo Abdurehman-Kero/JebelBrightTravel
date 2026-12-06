@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: "Jebel Bright Travel Agency | Umrah, Hajj, Flights and Visas in Addis Ababa",
     description:
-      "Licensed travel agency in Addis Ababa. Umrah and Hajj packages, flight tickets, Umrah and Dubai visas, tours in Ethiopia, hotels and transport. Support 24/7.",
+      "Ethiopia's first halal tourism company, in Addis Ababa: Umrah and Hajj packages, flight tickets, Umrah and Dubai visas, tours across Ethiopia, hotels and transport.",
   },
   common: {
     skipToContent: "Skip to content",
@@ -45,26 +45,21 @@ export const en = {
     about: "About us",
     contact: "Contact",
   },
+  // The home page's first screen: who the agency is and what travelling with it means. The two sentences of the
+  // headline sit on two lines; the *accented* word is sky.
   hero: {
-    eyebrow: "Licensed travel agency in Addis Ababa",
-    title: "Your {service}, simplified.",
+    eyebrow: "Ethiopia's first halal tourism company",
+    title: "Travel with *faith*.",
+    titleSecond: "Explore with purpose.",
+    lead: "Every journey has a meaning.",
     subtitle:
-      "We plan your Umrah, Hajj, flights and visas from start to finish, so you can focus on the journey.",
-    primary: "Explore Umrah packages",
-    secondary: "Watch our trips",
+      "Discover meaningful travel experiences across Ethiopia and beyond, thoughtfully designed around your faith, comfort and values.",
+    primary: "Explore our journeys",
+    secondary: "Plan your trip",
+    // What makes the trips different, in a few words each (shown under the buttons).
+    values: { stays: "Halal-friendly stays", prayer: "Time for every prayer", guides: "Multilingual guides" },
+    // The pilgrim picture of the About section (home and About pages).
     imageAlt: "A pilgrim in ihram with his luggage, and a plane taking off",
-    trust: { licensed: "Licensed agency", support: "Support 24/7", halal: "Halal at every step" },
-    cardSupportTitle: "We call you back",
-    cardSupportText: "Within 30 minutes, 8:00–20:00",
-    slides: {
-      umrah: { word: "Umrah", caption: "Umrah packages with visa, flights and hotels close to the Haram.", example: "e.g. Umrah in Ramadan for 2 people" },
-      hajj: { word: "Hajj", caption: "Register early for Hajj. We guide you from the very first step.", example: "e.g. Hajj 1448 for my parents" },
-      visa: { word: "visa", caption: "Umrah visa and Dubai visit visa, prepared for you.", example: "e.g. Dubai visit visa, 30 days" },
-      flights: { word: "flight", caption: "Flight tickets to Jeddah, Madinah and wherever you need to go.", example: "e.g. Addis Ababa to Jeddah, 12 January" },
-      hotels: { word: "hotel stay", caption: "Hotels close to the Haram in Makkah and Madinah.", example: "e.g. Makkah, 5 nights near the Haram" },
-    },
-    popularLabel: "Popular now:",
-    showSlide: "Show {name}",
   },
   services: {
     eyebrow: "Our services",
@@ -193,18 +188,29 @@ export const en = {
         },
       ],
     },
-    hotels: {
-      title: "Where you *stay*",
-      subtitle: "Hotels close to the Haram and the Prophet's Mosque, so walking is easy.",
+    // The Makkah and Madinah guide: what the days there are for, where the hotel is, and the ziyarah places.
+    cities: {
+      title: "The two holy *cities*",
+      subtitle: "Where your days are spent, what you do there, and where you stay.",
+      stayLabel: "Your hotel",
+      visitsLabel: "Ziyarah: places to visit",
       makkah: {
-        title: "Makkah",
-        text: "Walking distance to the Haram. The exact distance is shown for each departure.",
+        name: "Makkah",
+        title: "Your worship comes first",
+        text: "We take care of transfers, check-in and timings, so your days are for tawaf, prayer and the Quran.",
+        stay: "Walking distance to the Haram. The exact distance is shown for each departure.",
+        visits: ["Jabal al-Nour and the Cave of Hira", "Jabal Thawr", "Arafat", "Mina", "Muzdalifah"],
       },
       madinah: {
-        title: "Madinah",
-        text: "Close to the Prophet's Mosque, easy for the five daily prayers.",
+        name: "Madinah",
+        title: "A gentler pace",
+        text: "Days of prayer in the Prophet's Mosque, a visit to the Rawdah, and time to rest before or after Makkah.",
+        stay: "Close to the Prophet's Mosque, easy for the five daily prayers.",
+        visits: ["The Rawdah", "Quba Mosque", "Mount Uhud", "Masjid al-Qiblatayn"],
       },
     },
+    // The lines over the two full-width photos between the chapters.
+    bands: { makkah: "Every rite is explained before you arrive, and your guide walks it with you.", madinah: "In Madinah the days slow down: prayer, reflection and rest." },
     documents: {
       title: "Documents *you need*",
       subtitle: "We check everything with you before we submit it.",
@@ -499,6 +505,14 @@ export const en = {
     help: "In the meantime, call or chat with us and we will gladly explain.",
   },
   request: {
+    // The placeholder of the details field for each service that has one.
+    examples: {
+      umrah: "e.g. Umrah in Ramadan for 2 people",
+      hajj: "e.g. Hajj 1448 for my parents",
+      visas: "e.g. Dubai visit visa, 30 days",
+      flights: "e.g. Addis Ababa to Jeddah, 12 January",
+      hotels: "e.g. Makkah, 5 nights near the Haram",
+    },
     eyebrow: "Request",
     title: "Tell us what you *need*",
     subtitle: "Share a few details about your trip. We contact you with everything you need to decide, including the price, usually within 30 minutes (8:00–20:00).",
@@ -506,7 +520,6 @@ export const en = {
     steps: {
       need: "Your request",
       contact: "Your contact",
-      review: "Review",
     },
     service: "Service",
     details: "What do you need?",
@@ -532,19 +545,17 @@ export const en = {
     consent: "I agree that Jebel Bright Travel may contact me about this request.",
     next: "Continue",
     back: "Back",
-    edit: "Edit",
     call: "Call us instead",
     errors: {
       required: "Please fill this in.",
       phone: "Enter a valid phone number.",
-      consent: "Please agree to continue.",
+      consent: "Please agree to continue.",
       network: "We could not reach our server. Check your connection and try again, or call us.",
       tooMany: "You sent several requests in a short time. Please wait a little, or call us.",
       server: "Something went wrong and your request was not sent. Please try again, or call us.",
       invalid: "Please check your phone number and the details, then try again.",
     },
-    reviewTitle: "Check your request",
-    reviewHelp: "Everything correct? Send it to us in one tap.",
+    moreOptions: "More options: email, language, best time",
     send: "Send my request",
     sending: "Sending...",
     doneTitle: "We received your request",
@@ -564,7 +575,7 @@ export const en = {
     flights: { title: "Flight Tickets from Addis Ababa: Jeddah, Madinah, Dubai | Jebel Bright", description: "Domestic and international flight tickets from Addis Ababa to Jeddah, Madinah, Dubai and more, booked with Jebel Bright Travel Agency." },
     visas: { title: "Umrah Visa and Dubai Visa from Ethiopia | Jebel Bright Travel", description: "We prepare your Umrah visa and Dubai visit visa: your documents checked and every step explained, by one team in Addis Ababa." },
     hotels: { title: "Hotels in Makkah, Madinah and Dubai, Airport Transfers | Jebel Bright", description: "Hotel rooms in Makkah, Madinah, Dubai and Addis Ababa, plus airport transfers and cars with a driver, arranged by Jebel Bright Travel Agency." },
-    tours: { title: "Guided Tours in Ethiopia from Addis Ababa | Jebel Bright Travel", description: "Short guided trips across Ethiopia with transport and halal meals, from Addis Ababa. See the places and ask for dates." },
+    tours: { title: "Guided Tours in Ethiopia from Addis Ababa | Jebel Bright Travel", description: "Explore Ethiopia the halal way: 14 journeys from Wenchi Crater Lake and the Bale Mountains to Harar, the Danakil Depression and Awash, planned in Addis Ababa. Ask for your dates." },
     gallery: { title: "Photos of Our Umrah, Hajj and Ethiopia Tours | Jebel Bright Travel", description: "Real moments from Umrah, Hajj and tours with Jebel Bright Travel Agency, shared by our team and our travelers." },
     about: { title: "About Jebel Bright Travel Agency, Addis Ababa", description: "Meet the team behind Jebel Bright Travel Agency in Addis Ababa: a modern travel company serving travelers abroad and across Ethiopia." },
     faq: { title: "Umrah, Hajj, Visa and Flight Questions Answered | Jebel Bright Travel", description: "Answers to common questions about Umrah, Hajj, visas, flights, hotels and transport from Addis Ababa." },
@@ -668,18 +679,84 @@ export const en = {
     visit: "Visit our office",
     flagAlt: "The Jebel Bright flag and mug on a chair in the courtyard of the Prophet's Mosque in Madinah",
   },
+  // Tours inside Ethiopia: the home section, the Tours page and each package's page (the packages themselves are in the database).
   tours: {
-    eyebrow: "Tours in Ethiopia",
-    title: "Discover *Ethiopia* with us",
-    subtitle: "Short trips with a guide, transport and halal meals.",
-    cta: "Ask about this trip",
+    eyebrow: "Discover Ethiopia",
+    title: "Explore Ethiopia, *the Halal Way.*",
+    subtitle: "Discover the beauty of Ethiopia through thoughtfully curated journeys across breathtaking landscapes, rich cultural heritage, historic destinations and unforgettable natural experiences.",
+    homeTitle: "Discover *Ethiopia* with us",
+    homeSubtitle: "Day trips and longer journeys, from crater lakes and wildlife to the walled city of Harar.",
+    count: "{n} journeys",
+    range: "From day trips to {n}-day expeditions",
+    listTitle: "Tour packages",
+    scopeLabel: "Where to",
+    domestic: "Domestic",
+    international: "International",
+    filterLabel: "Filter by type",
+    all: "All",
+    themes: {
+      nature: "Nature & adventure",
+      wildlife: "Wildlife & safari",
+      culture: "Culture & heritage",
+      relax: "Relax & scenic",
+    },
+    view: "View details",
+    book: "Book now",
+    fullDay: "Full day",
+    daysOneNight: "{d} days / 1 night",
+    daysNights: "{d} days / {n} nights",
+    rated: "Rated {r} out of 5",
+    noPhoto: "Photo coming soon",
     more: "More places we visit",
-    viewAll: "View all destinations",
     andMore: "and more",
-    items: {
-      harar: { title: "Harar", text: "The walled old city, its gates, mosques and markets." },
-      bale: { title: "Bale Mountains", text: "Cool highlands, wildlife and fresh mountain air." },
-      sofOmar: { title: "Sof Omar Caves", text: "One of the longest cave systems in Africa." },
+    viewAll: "View all journeys",
+    custom: {
+      title: "Somewhere else in mind?",
+      text: "Tell us the places and dates, and we plan the route with you.",
+      cta: "Plan a custom trip",
+    },
+    halal: {
+      title: "Travel *the halal way*",
+      items: [
+        {
+          title: "Prayer and meals, planned with you",
+          text: "Tell us your needs when you ask. We confirm what each trip can arrange before you book.",
+        },
+        {
+          title: "Families and groups",
+          text: "Tell us who is travelling: a family weekend, friends, a school or a mosque group.",
+        },
+        {
+          title: "Help from our team",
+          text: "Our team in Addis Ababa answers 24/7, before and during your trip.",
+        },
+      ],
+    },
+    intl: {
+      title: "Journeys *beyond Ethiopia*",
+      subtitle: "Pilgrimage, visas, flights and stays abroad, arranged by the same team.",
+      open: "Explore",
+      ask: "Ask about another destination",
+      askDetails: "A trip outside Ethiopia",
+    },
+    detail: {
+      experience: "The experience",
+      includes: "Experience includes",
+      why: "Why choose this trip?",
+      plan: "Plan this trip",
+      planText: "Tell us your dates, who is travelling and any prayer or meal needs. We contact you with the details. No payment now.",
+      whatsapp: "Ask on WhatsApp",
+      message: "Hello Jebel Bright, I would like to ask about this trip: {trip}",
+      call: "Call us",
+      location: "Location",
+      duration: "Duration",
+      type: "Type of trip",
+      rating: "Rating",
+      prayerTitle: "Prayer and meals",
+      prayerText: "Tell us your needs and we confirm what this trip can arrange before you book.",
+      credit: "Photo: {credit}",
+      related: "More journeys",
+      all: "All journeys",
     },
   },
   testimonials: {
@@ -715,7 +792,7 @@ export const en = {
     email: "Email",
   },
   footer: {
-    tagline: "Your trip, simplified. We plan, you explore.",
+    tagline: "Travel with faith. Explore with purpose.",
     licensed: "Licensed travel agency",
     services: "Services",
     company: "Company",
@@ -809,6 +886,50 @@ export const en = {
           "Your passport and a printed copy",
           "A phone charger and a power bank",
           "A prayer mat and a small dua book"
+        ]
+      },
+      "prepare": {
+        "title": "Before you *travel*",
+        "subtitle": "Four things to settle in the weeks before departure. We help with each one.",
+        "items": [
+          {
+            "title": "Health",
+            "text": "See your doctor, get the meningitis (ACWY) vaccination and pack your medicines with a doctor's note. Walking a little every day helps: you will walk a lot."
+          },
+          {
+            "title": "Your visa",
+            "text": "Send us your passport and photo. We prepare and submit the Umrah visa and tell you as soon as it is ready."
+          },
+          {
+            "title": "Money and phone",
+            "text": "Bring some Saudi riyals in cash and a bank card. A Saudi SIM card or roaming keeps you in touch with your group and family."
+          },
+          {
+            "title": "Orientation meeting",
+            "text": "Before departure we meet the group to go through the programme, the rites, what to pack and how to reach your guide."
+          }
+        ]
+      },
+      "help": {
+        "title": "Help during your *trip*",
+        "subtitle": "You are never on your own, from the airport in Addis Ababa to your return.",
+        "items": [
+          {
+            "title": "Your guide, close by",
+            "text": "Your group's guide stays with you and can be reached by phone and WhatsApp at any time."
+          },
+          {
+            "title": "If you feel unwell",
+            "text": "Tell your guide straight away. They help you reach a clinic or hospital and stay in touch with your family."
+          },
+          {
+            "title": "If you get separated",
+            "text": "Keep the hotel card and your guide's number with you. Stay where you are and call; we agree a meeting point for every visit."
+          },
+          {
+            "title": "Our office answers 24/7",
+            "text": "Your family in Ethiopia can call our office at any time for news or help."
+          }
         ]
       },
       "faq": [
@@ -1158,62 +1279,6 @@ export const en = {
       ]
     },
     "tours": {
-      "kinds": {
-        "title": "Trips for *everyone*",
-        "subtitle": "Choose the style that fits you.",
-        "items": [
-          {
-            "title": "Day trips",
-            "text": "Out and back in one day, from Addis Ababa."
-          },
-          {
-            "title": "Multi-day tours",
-            "text": "Two to seven days with a guide, transport and hotels."
-          },
-          {
-            "title": "Family trips",
-            "text": "A comfortable pace, with children in mind."
-          },
-          {
-            "title": "Groups and schools",
-            "text": "Mosques, schools and companies: one plan for everyone."
-          },
-          {
-            "title": "Visiting home",
-            "text": "For families abroad who want to see Ethiopia again."
-          }
-        ]
-      },
-      "places": {
-        "title": "More *places to discover*",
-        "subtitle": "Ask us about any of these, or tell us where you want to go.",
-        "items": [
-          {
-            "title": "Harar Jugol",
-            "text": "The walled city, a centre of Islamic learning, with its mosques and markets."
-          },
-          {
-            "title": "Negash",
-            "text": "The village linked to the first Hijra, with its old mosque."
-          },
-          {
-            "title": "Lalibela",
-            "text": "The rock-hewn churches, a world heritage site."
-          },
-          {
-            "title": "Simien Mountains",
-            "text": "High peaks, deep valleys and rare wildlife."
-          },
-          {
-            "title": "Lake Tana and Bahir Dar",
-            "text": "The lake, island monasteries and the Blue Nile Falls."
-          },
-          {
-            "title": "Danakil Depression",
-            "text": "One of the hottest and most unusual places on Earth."
-          }
-        ]
-      },
       "season": {
         "title": "Best *time to go*",
         "subtitle": "Ethiopia is a good trip in every season.",
@@ -1230,18 +1295,6 @@ export const en = {
             "title": "Holidays",
             "text": "Eid and school holidays are busy. Book early."
           }
-        ]
-      },
-      "included": {
-        "title": "What is *included*",
-        "subtitle": "Each trip shows its own list.",
-        "items": [
-          "A local guide",
-          "Comfortable transport",
-          "Hotels or lodges, if you stay overnight",
-          "Halal meals",
-          "Entrance fees, if listed",
-          "Support from our team, 24/7"
         ]
       },
       "faq": [

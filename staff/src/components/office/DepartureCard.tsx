@@ -1,65 +1,50 @@
 import Link from "next/link";
-import { CalendarDays, ChevronRight, Users } from "lucide-react";
+import { ChevronRight, CircleAlert, CircleCheck } from "lucide-react";
 import { Chip } from "@/components/ui/Chip";
-import { Card } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
-import { fmt, formatDate } from "@/i18n/format";
-import { ReadyBar, SeatsBar } from "./SeatsBar";
+import { dayAndMonth, fmt } from "@/i18n/format";
+import { departureDates } from "./departure-dates";
+import { SeatsBar } from "./SeatsBar";
 import { textIn } from "./format";
 import type { DepartureListItem, OfficeLabels } from "./types";
 
-/** One departure as a card that opens its page: the level, the dates, how full it is, who is booked and how ready they are. */
-export function DepartureCard({ departure, labels, locale }: { departure: DepartureListItem; labels: OfficeLabels; locale: Locale }) {
+type Props = { departure: DepartureListItem; labels: OfficeLabels; locale: Locale; /** A departure that has left: nobody has anything to chase. */ past: boolean };
+
+/** One departure as a row that opens it: the day it leaves, the seats, and whether everyone is ready. */
+export function DepartureCard({ departure, labels, locale, past }: Props) {
   const d = labels.office.departures;
-  const days = departure.returnDate ? Math.round((Date.parse(departure.returnDate) - Date.parse(departure.date)) / 86_400_000) : null;
-  const seats = fmt(d.seats, { sold: departure.seatsSold, total: departure.capacity });
+  const { day, month } = dayAndMonth(departure.date, locale);
+  const taken = fmt(d.seats, { sold: departure.seatsSold, total: departure.capacity });
+  const left = departure.seatsLeft === 0 ? d.full : fmt(d.left, { n: departure.seatsLeft });
+  const allReady = departure.readyTravelers === departure.travelers;
+
   return (
-    <Link href={`/umrah-hajj/${departure.id}`} className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700">
-      <Card className="flex h-full flex-col gap-4 p-5 transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-pop group-hover:ring-sky">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-lg font-bold text-navy">{textIn(departure.level, locale)}</h2>
-            <p className="mt-1 flex items-center gap-2 text-sm text-ink-muted">
-              <CalendarDays className="size-4 shrink-0 text-sky-700" aria-hidden="true" />
-              <span>
-                {fmt(d.leaves, { date: formatDate(departure.date, locale) })}
-                {departure.returnDate && ` · ${fmt(d.returns, { date: formatDate(departure.returnDate, locale) })}`}
-                {days !== null && ` · ${fmt(d.days, { n: days })}`}
-              </span>
-            </p>
-          </div>
-          {departure.seatsLeft === 0 ? <Chip tone="neutral">{d.full}</Chip> : <ChevronRight className="mt-1 size-5 shrink-0 text-ink-muted transition-colors group-hover:text-navy rtl:-scale-x-100" aria-hidden="true" />}
-        </div>
+    <Link href={`/umrah-hajj/${departure.id}`} scroll={false} className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-[1.25rem] bg-white p-4 shadow-card ring-1 ring-line transition-shadow hover:shadow-pop hover:ring-royal/40 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-6 sm:p-5">
+      <span aria-hidden="true" className="grid size-16 content-center justify-items-center rounded-2xl bg-blue-100/60 text-royal sm:row-span-2 sm:size-20">
+        <span className="text-2xl font-bold leading-none sm:text-3xl">{day}</span>
+        <span className="mt-1 text-xs font-semibold">{month}</span>
+      </span>
 
-        <div>
-          <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-            <span className="font-semibold text-navy">{seats}</span>
-            <span className="text-ink-muted">{departure.seatsLeft === 0 ? d.full : fmt(d.left, { n: departure.seatsLeft })}</span>
-          </p>
-          <div className="mt-1.5">
-            <SeatsBar sold={departure.seatsSold} held={departure.seatsHeld} capacity={departure.capacity} label={`${seats}, ${fmt(d.left, { n: departure.seatsLeft })}`} />
-          </div>
-          {departure.seatsHeld > 0 && <p className="mt-1 text-xs text-ink-muted">{fmt(d.held, { n: departure.seatsHeld })}</p>}
-        </div>
+      <span className="min-w-0">
+        <h2 className="text-lg font-bold text-night">{textIn(departure.level, locale)}</h2>
+        <span className="block text-sm text-night-soft">{departureDates(departure, d, locale)}</span>
+      </span>
 
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-navy">
-          <span className="inline-flex items-center gap-1.5">
-            <Users className="size-4 text-sky-700" aria-hidden="true" />
-            {fmt(d.bookings, { n: departure.bookings })}
-          </span>
-          <span>{fmt(d.travelers, { n: departure.travelers })}</span>
-        </p>
+      <ChevronRight className="hidden size-5 text-night-soft transition-colors group-hover:text-royal sm:row-span-2 sm:block rtl:-scale-x-100" aria-hidden="true" />
 
-        {departure.travelers > 0 && (
-          <div className="grid grid-cols-1 gap-2.5">
-            <ReadyBar label={fmt(d.readyDocuments, { x: departure.ready.documents, n: departure.travelers })} done={departure.ready.documents} total={departure.travelers} />
-            <ReadyBar label={fmt(d.readyVisa, { x: departure.ready.visa, n: departure.travelers })} done={departure.ready.visa} total={departure.travelers} />
-            <ReadyBar label={fmt(d.readyTickets, { x: departure.ready.tickets, n: departure.travelers })} done={departure.ready.tickets} total={departure.travelers} />
-          </div>
-        )}
-
-        <p className="mt-auto text-sm text-ink-muted">{departure.groupLeaderName ? fmt(d.leader, { name: departure.groupLeaderName }) : d.noLeader}</p>
-      </Card>
+      <span className="col-span-2 grid gap-2 sm:col-span-1 sm:col-start-2">
+        <SeatsBar sold={departure.seatsSold} held={departure.seatsHeld} capacity={departure.capacity} label={`${taken}, ${left}`} />
+        <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <span className="text-sm font-semibold text-night">{left}</span>
+          {past || departure.travelers === 0 ? (
+            <span className="text-sm text-night-soft">{departure.travelers === 0 ? d.noTravelers : fmt(d.travelers, { n: departure.travelers })}</span>
+          ) : (
+            <Chip tone={allReady ? "success" : "warning"} Icon={allReady ? CircleCheck : CircleAlert} className="!whitespace-normal">
+              {allReady ? d.allReady : fmt(d.readyOf, { x: departure.readyTravelers, n: departure.travelers })}
+            </Chip>
+          )}
+        </span>
+      </span>
     </Link>
   );
 }

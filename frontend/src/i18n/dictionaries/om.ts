@@ -5,7 +5,7 @@ export const om: Dictionary = {
   meta: {
     title: "Jebel Bright Travel Agency | Umraa, Hajjii, Xiyyaaraa fi Viizaa Finfinnee",
     description:
-      "Dhaabbata imalaa hayyama qabu Finfinnee keessatti argamu. Paakeejii Umraa fi Hajjii, tikeetii xiyyaaraa, viizaa Umraa fi Dubai, daawwannaa Itoophiyaa keessaa, hoteela fi geejjiba. Deeggarsa 24/7.",
+      "Dhaabbata turizimii halaalaa isa jalqabaa Itoophiyaa, Finfinnee keessatti: paakeejii Umraa fi Hajjii, tikeetii xiyyaaraa, viizaa Umraa fi Dubai, daawwannaa Itoophiyaa keessaa, hoteela fi geejjiba.",
   },
   common: {
     skipToContent: "Gara qabiyyeetti darbaa",
@@ -46,26 +46,20 @@ export const om: Dictionary = {
     about: "Waa'ee keenya",
     contact: "Nu quunnamaa",
   },
+  // The home page's first screen: who the agency is and what travelling with it means. The two sentences of the
+  // headline sit on two lines; the *accented* word is sky.
   hero: {
-    eyebrow: "Dhaabbata imalaa hayyama qabu, Finfinnee",
-    title: "{service} Keessan ni salphisna.",
+    eyebrow: "Dhaabbata turizimii halaalaa isa jalqabaa Itoophiyaa",
+    title: "*Amantiidhaan* imalaa.",
+    titleSecond: "Kaayyoodhaan daawwadhaa.",
+    lead: "Imalli hundi hiika qaba.",
     subtitle:
-      "Umraa, Hajjii, xiyyaaraa fi viizaa Keessan jalqabaa hanga dhumaatti ni qopheessina; isin imala Keessan qofa irratti xiyyeeffadhaa.",
-    primary: "Paakeejii Umraa ilaalaa",
-    secondary: "Imala keenya daawwadhaa",
+      "Imala hiika qabu Itoophiyaa keessaa fi isa ol argadhaa; amantii, mijaa'ina fi duudhaalee keessan irratti hundaa'ee of eeggannoon qophaa'e.",
+    primary: "Imaloota keenya ilaalaa",
+    secondary: "Imala keessan karoorfadhaa",
+    // What makes the trips different, in a few words each (shown under the buttons).
+    values: { stays: "Bakka bultii halaalaa", prayer: "Yeroo salaata hundaaf", guides: "Qajeelchitoota afaanota hedduu" },
     imageAlt: "Hujjaajaa uffata ihraamaa uffate meeshaa isaa wajjin, fi xiyyaara ka'aa jiru",
-    trust: { licensed: "Dhaabbata hayyama qabu", support: "Deeggarsa 24/7", halal: "Halaal tarkaanfii hundaan" },
-    cardSupportTitle: "Deebisnee isin bilbilla",
-    cardSupportText: "Daqiiqaa 30 keessatti, 8:00–20:00",
-    slides: {
-      umrah: { word: "Umraa", caption: "Paakeejii Umraa viizaa, xiyyaaraa fi hoteela Haramitti dhiyoo qaban.", example: "Fakkeenyaaf: Umraa Ramadaanaa nama 2f" },
-      hajj: { word: "Hajjii", caption: "Hajjiif dursaatii Galmaa'aa. Tarkaanfii jalqabaa irraa kaasnee isin qajeelchina.", example: "Fakkeenyaaf: Hajjii 1448 warra kootiif" },
-      visa: { word: "Viizaa", caption: "Viizaa Umraa fi viizaa daawwannaa Dubai, isiniif qopheessina.", example: "Fakkeenyaaf: viizaa daawwannaa Dubai, guyyaa 30" },
-      flights: { word: "Imala xiyyaaraa", caption: "Tikeetii xiyyaaraa gara Jiddaa, Madiinaa fi bakka barbaaddan hundaatti.", example: "Fakkeenyaaf: Finfinnee irraa Jiddaa, Amajjii 12" },
-      hotels: { word: "Hoteela", caption: "Hoteela Haramitti dhiyoo Makkaa fi Madiinaa keessatti.", example: "Fakkeenyaaf: Makkaa, halkan 5 Haramitti dhiyoo" },
-    },
-    popularLabel: "Amma kan jaallatame:",
-    showSlide: "{name} agarsiisaa",
   },
   services: {
     eyebrow: "Tajaajila keenya",
@@ -194,18 +188,29 @@ export const om: Dictionary = {
         },
       ],
     },
-    hotels: {
-      title: "Bakka *keessa jiraattu*",
-      subtitle: "Hoteeloonni Haramaa fi Masjiida Nabawiitti dhiyoo, kanaaf deemuun salphaa dha.",
+    // The Makkah and Madinah guide: what the days there are for, where the hotel is, and the ziyarah places.
+    cities: {
+      title: "Magaalota qulqulluu *lamaan*",
+      subtitle: "Guyyoota keessan achitti dabarsitan, waan achitti hojjettan fi bakka bultan.",
+      stayLabel: "Hoteela keessan",
+      visitsLabel: "Ziyaaraa: bakkeewwan daawwatamuu danda'an",
       makkah: {
-        title: "Makkaa",
-        text: "Haramatti miilaan dhiyoo. Fageenyi sirrii imala hundaaf ni agarsiifama.",
+        name: "Makkaa",
+        title: "Ibaadaan keessan dursa",
+        text: "Geejjiba, galmee hoteelaa fi yeroo nuti qindeessina; guyyoonni keessan xawaafa, salaataa fi Qur'aaniif ta'u.",
+        stay: "Haramatti miilaan dhiyoo. Fageenyi sirrii imala hundaaf ni agarsiifama.",
+        visits: ["Jabal an-Nuur fi Holqa Hiraa", "Jabal Sawr", "Arafaa", "Minaa", "Muzdalifaa"],
       },
       madinah: {
-        title: "Madiinaa",
-        text: "Masjiida Nabawiitti dhiyoo, salaata guyyaa shanaaf mijataa.",
+        name: "Madiinaa",
+        title: "Saffisa tasgabbaa'aa",
+        text: "Guyyoota salaataa Masjiida Nabiyyii keessatti, daawwannaa Rawdaa, fi yeroo boqonnaa Makkaa dura ykn booda.",
+        stay: "Masjiida Nabawiitti dhiyoo, salaata guyyaa shanaaf mijataa.",
+        visits: ["Rawdaa", "Masjiida Qubaa", "Tulluu Uhud", "Masjiida Qiblatayn"],
       },
     },
+    // The lines over the two full-width photos between the chapters.
+    bands: { makkah: "Sirni hundi utuu hin gahin dura isiniif ibsama, qajeelchaan keessanis isin wajjin raawwata.", madinah: "Madiinaa keessatti guyyoonni ni tasgabbaa'u: salaata, yaada fi boqonnaa." },
     documents: {
       title: "Sanadoota *barbaachisan*",
       subtitle: "Osoo hin ergin dura waliin ni mirkaneessina.",
@@ -500,6 +505,14 @@ export const om: Dictionary = {
     help: "Yeroo ammaa nu bilbilaa yookaan nu waliin mari'adhaa, gammachuudhaan ibsina.",
   },
   request: {
+    // The placeholder of the details field for each service that has one.
+    examples: {
+      umrah: "Fakkeenyaaf: Umraa Ramadaanaa nama 2f",
+      hajj: "Fakkeenyaaf: Hajjii 1448 warra kootiif",
+      visas: "Fakkeenyaaf: viizaa daawwannaa Dubai, guyyaa 30",
+      flights: "Fakkeenyaaf: Finfinnee irraa Jiddaa, Amajjii 12",
+      hotels: "Fakkeenyaaf: Makkaa, halkan 5 Haramitti dhiyoo",
+    },
     eyebrow: "Gaaffii",
     title: "Waan *barbaaddan* nutti himaa",
     subtitle: "Waa'ee imala keessanii odeeffannoo muraasa nuuf qoodaa. Murteessuuf waan isin barbaachisu hunda, gatii dabalatee, isin quunnamna; yeroo baay'ee daqiiqaa 30 keessatti (sa'aatii 8:00–20:00).",
@@ -507,7 +520,6 @@ export const om: Dictionary = {
     steps: {
       need: "Gaaffii keessan",
       contact: "Bilbila keessan",
-      review: "Mirkaneessaa",
     },
     service: "Tajaajila",
     details: "Maal barbaaddu?",
@@ -533,7 +545,6 @@ export const om: Dictionary = {
     consent: "Jebel Bright Travel waa'ee gaaffii kanaa naaf bilbiluu danda'a jedheen walii nan galla.",
     next: "Itti fufaa",
     back: "Duubatti",
-    edit: "Sirreessaa",
     call: "Yookaan nu bilbilaa",
     errors: {
       required: "Maaloo kana guutaa.",
@@ -544,8 +555,7 @@ export const om: Dictionary = {
       server: "Rakkoon uumame; gaaffiin keessan hin ergamne. Deebi'aa yaalaa, yookaan nu waamaa.",
       invalid: "Lakkoofsa bilbilaa fi bal'ina gaaffii keessanii ilaalaatii deebi'aa yaalaa.",
     },
-    reviewTitle: "Gaaffii keessan mirkaneessaa",
-    reviewHelp: "Hundi sirriidhaa? Tuqaa tokkoon nutti ergaa.",
+    moreOptions: "Filannoo dabalataa: imeelii, afaan, yeroo",
     send: "Gaaffii koo ergi",
     sending: "Ergaa jira...",
     doneTitle: "Gaaffii keessan fudhanneerra",
@@ -565,7 +575,7 @@ export const om: Dictionary = {
     flights: { title: "Tikeetii Xiyyaaraa Finfinneerraa: Jeddaa, Madiinaa, Dubaayi | Jebel Bright", description: "Tikeetii xiyyaaraa Finfinneerraa gara Jeddaa, Madiinaa, Dubaayi fi bakka biraa deemtanii; keessaa fi alaa. Jebel Bright Travel Agency." },
     visas: { title: "Viizaa Umraa fi Viizaa Dubaayi Itoophiyaarraa | Jebel Bright Travel", description: "Viizaa Umraa fi viizaa daawwannaa Dubaayi isiniif qopheessina: sanadoota keessan ilaalla, haala hunda isiniif ibsina." },
     hotels: { title: "Hoteela Makkaa, Madiinaa fi Dubaayi, Geejjiba Buufata Xiyyaaraa | Jebel Bright", description: "Kutaa hoteelaa Makkaa, Madiinaa, Dubaayi fi Finfinnee keessatti, geejjiba buufata xiyyaaraa fi konkolaataa konkolaachisaa waliin. Jebel Bright Travel Agency." },
-    tours: { title: "Daawwannaa Itoophiyaa Qajeelchaan Finfinneerraa | Jebel Bright Travel", description: "Imala gabaabaa Itoophiyaa keessatti qajeelchaa, geejjiba fi nyaata halaalaa waliin, Finfinneerraa. Iddoowwan ilaalaa, guyyoota gaafadhaa." },
+    tours: { title: "Daawwannaa Itoophiyaa Qajeelchaan Finfinneerraa | Jebel Bright Travel", description: "Itoophiyaa karaa halaalaatiin daawwadhaa: imaloota 14, Haroo Wancii fi Gaarreen Baalee irraa hanga Harar, Danaakil fi Awaashitti, Finfinnee irraa. Guyyaa keessan gaafadhaa." },
     gallery: { title: "Suuraa Umraa, Hajjii fi Daawwannaa Keenya | Jebel Bright Travel", description: "Yeroowwan dhugaa Umraa, Hajjii fi daawwannaa Jebel Bright Travel Agency irraa, garee keenyaa fi imaltoota keenyaan qooddataman." },
     about: { title: "Waa'ee Jebel Bright Travel Agency, Finfinnee", description: "Garee Jebel Bright Travel Agency Finfinnee keessa jiru beekaa: dhaabbata imalaa ammayyaa imaltoota biyya alaa fi Itoophiyaa keessaaf tajaajilu." },
     faq: { title: "Gaaffilee Umraa, Hajjii, Viizaa fi Xiyyaaraa | Jebel Bright Travel", description: "Deebii gaaffilee baay'ee gaafataman Umraa, Hajjii, viizaa, xiyyaara, hoteela fi geejjiba Finfinneerraa." },
@@ -669,18 +679,84 @@ export const om: Dictionary = {
     visit: "Waajjira keenya daawwadhaa",
     flagAlt: "Chaappaa Jebel Bright fi mugii teessoo irra kan jiru, daandii Masjiida Nabawii Madiinaa keessatti",
   },
+  // Tours inside Ethiopia: the home section, the Tours page and each package's page (the packages themselves are in the database).
   tours: {
-    eyebrow: "Daawwannaa Itoophiyaa",
-    title: "*Itoophiyaa* nu waliin daawwadhaa",
-    subtitle: "Imala gabaabaa qajeelchaa, geejjibaa fi nyaata halaalaa qabu.",
-    cta: "Waa'ee imala kanaa gaafadhaa",
+    eyebrow: "Itoophiyaa daawwadhaa",
+    title: "Itoophiyaa *karaa halaalaatiin* daawwadhaa.",
+    subtitle: "Bareedina Itoophiyaa imaloota of eeggannoon qophaa'aniin argadhaa: lafa ajaa'ibaa, hambaa aadaa badhaadhaa, bakkeewwan seenaa fi muuxannoo uumamaa hin dagatamne.",
+    homeTitle: "*Itoophiyaa* nu waliin daawwadhaa",
+    homeSubtitle: "Imala guyyaa tokkoo fi imala dheeraa: haroo volkaanoo fi bineensota irraa hanga magaalaa dallaa Hararitti.",
+    count: "Imaloota {n}",
+    range: "Imala guyyaa tokkoo irraa hanga imala guyyaa {n}",
+    listTitle: "Paakeejota daawwannaa",
+    scopeLabel: "Eessatti",
+    domestic: "Biyya keessa",
+    international: "Biyya alaa",
+    filterLabel: "Gosaan gingilchaa",
+    all: "Hunda",
+    themes: {
+      nature: "Uumama fi jabeenya",
+      wildlife: "Bineensota fi safaarii",
+      culture: "Aadaa fi hambaa",
+      relax: "Boqonnaa fi bareedina",
+    },
+    view: "Bal'ina ilaalaa",
+    book: "Amma galmaa'aa",
+    fullDay: "Guyyaa guutuu",
+    daysOneNight: "Guyyaa {d} / halkan 1",
+    daysNights: "Guyyaa {d} / halkan {n}",
+    rated: "5 keessaa {r}",
+    noPhoto: "Suuraan dhiyootti ni dhufa",
     more: "Bakkeewwan dabalataa kan daawwannu",
-    viewAll: "Bakkeewwan hunda ilaalaa",
     andMore: "fi kan biroo",
-    items: {
-      harar: { title: "Harar", text: "Magaalaa durii dallaa qabdu, karra ishee, masjiidota fi gabaa." },
-      bale: { title: "Gaarreen Baalee", text: "Lafa olka'aa qabbanaa'aa, bineensota fi qilleensa qulqulluu." },
-      sofOmar: { title: "Holqa Soof Umar", text: "Sirna holqaa Afrikaa keessatti dheeraa ta'an keessaa tokko." },
+    viewAll: "Imaloota hunda ilaalaa",
+    custom: {
+      title: "Bakka biraa yaaddan?",
+      text: "Bakkaa fi guyyaa nutti himaa; karaa isa isin waliin karoorfanna.",
+      cta: "Imala addaa karoorfadhaa",
+    },
+    halal: {
+      title: "*Karaa halaalaatiin* imalaa",
+      items: [
+        {
+          title: "Salaataa fi nyaata, isin waliin karoorfanna",
+          text: "Yeroo gaafattan fedhii keessan nutti himaa. Osoo hin galmaa'in dura imalli hundi maal qopheessuu akka danda'u mirkaneessina.",
+        },
+        {
+          title: "Maatii fi gareewwan",
+          text: "Eenyu akka imalu nutti himaa: maatii, michoota, mana barumsaa ykn garee masjiidaa.",
+        },
+        {
+          title: "Gargaarsa garee keenyaa",
+          text: "Gareen keenya Finfinnee jiru imala dura fi yeroo imalaa 24/7 deebisa.",
+        },
+      ],
+    },
+    intl: {
+      title: "Imaloota *Itoophiyaan alatti*",
+      subtitle: "Hajjii fi Umraa, viizaa, xiyyaaraa fi bultii biyya alaa, garee tokkoon qophaa'a.",
+      open: "Ilaalaa",
+      ask: "Waa'ee bakka biraa gaafadhaa",
+      askDetails: "Imala Itoophiyaan alaa",
+    },
+    detail: {
+      experience: "Muuxannoo",
+      includes: "Muuxannoon kan of keessaa qabu",
+      why: "Imala kana maaliif filattu?",
+      plan: "Imala kana karoorfadhaa",
+      planText: "Guyyaa, eenyu akka imalu fi fedhii salaataa ykn nyaataa nutti himaa. Bal'ina isaa wajjin isin quunnamna. Ammaaf kaffaltiin hin jiru.",
+      whatsapp: "WhatsAppiin gaafadhaa",
+      message: "Akkam Jebel Bright, waa'ee imala kanaa gaafachuu barbaada: {trip}",
+      call: "Nuuf bilbilaa",
+      location: "Bakka",
+      duration: "Turtii",
+      type: "Gosa imalaa",
+      rating: "Sadarkaa",
+      prayerTitle: "Salaataa fi nyaata",
+      prayerText: "Fedhii keessan nutti himaa; osoo hin galmaa'in dura imalli kun maal qopheessuu akka danda'u mirkaneessina.",
+      credit: "Suuraa: {credit}",
+      related: "Imaloota biroo",
+      all: "Imaloota hunda",
     },
   },
   testimonials: {
@@ -716,7 +792,7 @@ export const om: Dictionary = {
     email: "Imeelii",
   },
   footer: {
-    tagline: "Imala keessan ni salphisna. Nuti karoorfanna, isin daawwattu.",
+    tagline: "Amantiidhaan imalaa. Kaayyoodhaan daawwadhaa.",
     licensed: "Dhaabbata imalaa hayyama qabu",
     services: "Tajaajilawwan",
     company: "Dhaabbata",
@@ -810,6 +886,50 @@ export const om: Dictionary = {
           "Paaspoortii keessan fi koppii maxxanfame",
           "Chaarjarii bilbilaa fi paawar baankii",
           "Sajjaadaa fi kitaaba duʼaa xiqqaa"
+        ]
+      },
+      "prepare": {
+        "title": "Imala *dura*",
+        "subtitle": "Torbanoota ka'umsaa dura waan afur xumuruu qabdan. Tokkoon tokkoon isaanii irratti isin gargaarra.",
+        "items": [
+          {
+            "title": "Fayyaa",
+            "text": "Ogeessa fayyaa mul'adhaa, talaallii meningitis (ACWY) fudhadhaa, qorichoota keessan xalayaa doktoraa wajjin qabadhaa. Guyyaa guyyaan xiqqoo deemuun isin gargaara: baay'ee deemtu."
+          },
+          {
+            "title": "Viizaa keessan",
+            "text": "Paaspoortii fi suuraa keessan nuuf ergaa. Viizaa Umraa qopheessinee galchina, akkuma qophaa'eenis isinitti himna."
+          },
+          {
+            "title": "Maallaqa fi bilbila",
+            "text": "Riyaalii Saa'udii muraasa callaan fi kaardii baankii qabadhaa. Siimii Saa'udii ykn roomingiin garee fi maatii keessan wajjin isin quunnamsiisa."
+          },
+          {
+            "title": "Walgahii qajeelfamaa",
+            "text": "Ka'umsa dura garee wajjin walgahuun sagantaa, sirnoota, waan qabattan fi akkaataa qajeelchaa keessan itti quunnamtan ilaalla."
+          }
+        ]
+      },
+      "help": {
+        "title": "Gargaarsa yeroo *imalaa*",
+        "subtitle": "Buufata xiyyaaraa Finfinnee irraa hanga deebi'utti, gonkumaa kophaa keessan hin jirtan.",
+        "items": [
+          {
+            "title": "Qajeelchaan keessan isin bira jira",
+            "text": "Qajeelchaan garee keessanii isin wajjin jiraata, yeroo kamiyyuu bilbilaa fi WhatsAppiin argama."
+          },
+          {
+            "title": "Yoo dhukkubsattan",
+            "text": "Battalumatti qajeelchaa keessanitti himaa. Kilinikii ykn hospitaala akka geessan isin gargaara, maatii keessan wajjinis wal quunnama."
+          },
+          {
+            "title": "Yoo garee irraa addaan baatan",
+            "text": "Kaardii hoteelaa fi lakkoofsa qajeelchaa keessanii of harkaa qabadhaa. Bakkuma jirtanitti turaatii bilbilaa; daawwannaa hundaaf bakka walitti dhufeenyaa waliigalla."
+          },
+          {
+            "title": "Waajjirri keenya 24/7 deebisa",
+            "text": "Maatiin keessan Itoophiyaa keessa jiru oduu ykn gargaarsaaf yeroo kamiyyuu waajjira keenya bilbiluu danda'u."
+          }
         ]
       },
       "faq": [
@@ -1159,62 +1279,6 @@ export const om: Dictionary = {
       ]
     },
     "tours": {
-      "kinds": {
-        "title": "Imala *nama hundaaf*",
-        "subtitle": "Akaakuu isiniif mijatu filadhaa.",
-        "items": [
-          {
-            "title": "Imala guyyaa tokkoo",
-            "text": "Guyyaa tokkoon deemii deebi'aa, Finfinneerraa."
-          },
-          {
-            "title": "Imala guyyoota baay'ee",
-            "text": "Guyyaa lamaa hanga torbaa, geggeessaa, geejjiba fi hoteela wajjin."
-          },
-          {
-            "title": "Imala maatii",
-            "text": "Saffisa mijataa, daa'imman yaadannee."
-          },
-          {
-            "title": "Gareewwanii fi manneen barnootaa",
-            "text": "Masjiidoota, manneen barnootaa fi kaampanoota: karoora tokko nama hundaaf."
-          },
-          {
-            "title": "Gara manaa daawwachuu",
-            "text": "Maatii biyyaa alaa Itoophiyaa deebi'anii arguu barbaaddaniif."
-          }
-        ]
-      },
-      "places": {
-        "title": "Bakkeewwan *daawwatamuu qaban* dabalataa",
-        "subtitle": "Isaan keessaa kamiyyuu nu gaafadhaa, yookaan eessa deemuu akka barbaaddan nutti himaa.",
-        "items": [
-          {
-            "title": "Harar Jugool",
-            "text": "Magaalaa dallaa qabu, giddugala barnoota Islaamaa, masjiidota fi gabaa wajjin."
-          },
-          {
-            "title": "Najaashii",
-            "text": "Gandi hijraa jalqabaa wajjin walqabatu, masjiida durii wajjin."
-          },
-          {
-            "title": "Laaliibelaa",
-            "text": "Mana kaleessaa dhagaa keessaa kottame, dhaala addunyaa."
-          },
-          {
-            "title": "Tulluu Simiyeen",
-            "text": "Fiixee ol-aanaa, gara gadi-fageenya fi bineensota hin baay'inne."
-          },
-          {
-            "title": "Haroo Taanaa fi Baahir Daar",
-            "text": "Haroo, mana barumsaa odola irra jiru fi Dhiphaa Abbayyaa."
-          },
-          {
-            "title": "Dallool Daanaakil",
-            "text": "Bakka addunyaa irratti hundumaa caalaa ho'aa fi addaa."
-          }
-        ]
-      },
       "season": {
         "title": "Yeroo *deemuuf gaarii*",
         "subtitle": "Itoophiyaan yeroo hunda imala gaarii dha.",
@@ -1231,18 +1295,6 @@ export const om: Dictionary = {
             "title": "Ayyaanota",
             "text": "Iidii fi boqonnaa manneen barnootaa hojii guddaa qaba. Dafii qabsiisaa."
           }
-        ]
-      },
-      "included": {
-        "title": "Maal *dabalata*",
-        "subtitle": "Imalli hunduu tarree mataa isaa agarsiisa.",
-        "items": [
-          "Geggeessaa naannoo",
-          "Geejjiba mijataa",
-          "Hoteela yookaan mana jireenyaa, halkan yoo bule",
-          "Nyaata halaala",
-          "Kaffaltii seensaa, yoo tarreeffame",
-          "Deeggarsa garee keenyaa, 24/7"
         ]
       },
       "faq": [

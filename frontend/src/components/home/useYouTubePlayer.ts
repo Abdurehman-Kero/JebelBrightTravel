@@ -4,13 +4,18 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 
 const ORIGIN = "https://www.youtube-nocookie.com";
 
+/** Where the sound starts rising from (of 100). */
+const QUIET = 6;
+
 /** YouTube player states reported through the embed. */
 export const YT = { ended: 0, playing: 1, paused: 2, buffering: 3 } as const;
 
 export type PlayerControls = {
   command: (func: string, args?: unknown[]) => void;
   /** Unmute and raise the volume from quiet to full. */
-  fadeIn: () => void;
+  fadeIn: (ms?: number) => void;
+  /** Turn the volume down to quiet, ready to rise again. */
+  hush: () => void;
 };
 
 /**
@@ -55,10 +60,9 @@ export function useYouTubePlayer(frame: RefObject<HTMLIFrameElement | null>, onS
    * Unmute and raise the volume from quiet to full, slowly at first and faster later, so the voice
    * "grows" into the room instead of starting at full volume.
    */
-  const fadeIn = useCallback(() => {
-    const from = 6;
+  const fadeIn = useCallback((ms = 7000) => {
+    const from = QUIET;
     const to = 100;
-    const ms = 7000;
     clearInterval(ramp.current);
     command("setVolume", [from]);
     command("unMute");
@@ -71,13 +75,17 @@ export function useYouTubePlayer(frame: RefObject<HTMLIFrameElement | null>, onS
   }, [command]);
 
   const stopFade = useCallback(() => clearInterval(ramp.current), []);
+  const hush = useCallback(() => {
+    clearInterval(ramp.current);
+    command("setVolume", [QUIET]);
+  }, [command]);
 
   useEffect(() => {
     const change = (next: number) => {
       if (next === lastState.current) return;
       lastState.current = next;
       setState(next);
-      onStateRef.current?.(next, { command, fadeIn });
+      onStateRef.current?.(next, { command, fadeIn, hush });
     };
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow || typeof e.data !== "string") return;
@@ -101,7 +109,7 @@ export function useYouTubePlayer(frame: RefObject<HTMLIFrameElement | null>, onS
       clearInterval(ramp.current);
       clearInterval(listenTimer.current);
     };
-  }, [frame, command, fadeIn]);
+  }, [frame, command, fadeIn, hush]);
 
   return { state, muted, command, listen, fadeIn, stopFade };
 }

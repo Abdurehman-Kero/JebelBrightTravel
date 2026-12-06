@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Plus, X } from "lucide-react";
 import { Field, fieldClass } from "@/components/ui/Field";
@@ -33,6 +34,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const [saved, setSaved] = useState(false);
+  const router = useRouter();
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setSaved(false);
     setValues((current) => ({ ...current, [key]: value }));
@@ -56,6 +58,7 @@ export function ContactForm({ labels, initial }: { labels: WebsiteLabels; initia
     if (result.kind !== "ok") return setError(websiteErrorMessage(result, labels));
     setValues(fromSite(result.data));
     setSaved(true);
+    router.refresh();
   }
 
   const listField = <T,>(items: T[], change: (next: T[]) => void, blank: T, render: (item: T, update: (item: T) => void, index: number) => React.ReactNode, add: string) => (

@@ -43,21 +43,21 @@ export function InstallApp({ label, tip, close }: { label: string; tip: string; 
   };
 
   return (
-    <div dir="ltr" className="fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] left-[7.4rem] z-40 lg:bottom-6 lg:left-[7.9rem]">
+    <div dir="ltr" className="float-later fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] left-[7.75rem] z-40 lg:bottom-6 lg:left-[7.9rem]">
       {showTip && (
         <p dir="auto" role="status" className="absolute bottom-full left-0 mb-3 w-60 rounded-2xl border border-line bg-white p-3 text-start text-sm text-navy shadow-pop">
           {tip}
         </p>
       )}
       <div className="flex h-11 items-center rounded-full bg-navy text-white shadow-pop ring-1 ring-white/10">
-        <button type="button" onClick={install} className="flex h-11 items-center gap-2 rounded-s-full ps-2 pe-2 text-[0.8rem] font-semibold hover:bg-navy-800 sm:text-sm">
+        <button type="button" onClick={install} className="flex h-11 items-center gap-2 rounded-s-full ps-2 pe-1.5 text-[0.8rem] font-semibold hover:bg-navy-800 sm:text-sm">
           <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-white/15">
             <Download className="size-4" />
           </span>
           {/* Below 380 px the label goes, so the pill never reaches the chat icons; its name stays for screen readers. */}
           <span dir="auto" className="whitespace-nowrap max-[379px]:sr-only">{label}</span>
         </button>
-        <button type="button" onClick={hide} aria-label={close} className="grid h-7 w-9 place-items-center border-s border-white/20 text-white/80 hover:text-white">
+        <button type="button" onClick={hide} aria-label={close} className="grid h-7 w-8 place-items-center border-s border-white/20 text-white/80 hover:text-white">
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>

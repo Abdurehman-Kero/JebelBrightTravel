@@ -1,4 +1,4 @@
-import { BarChart3, ClipboardList, Globe, Inbox, LayoutDashboard, Settings, Users, Wallet, type LucideIcon } from "lucide-react";
+import { ChartNoAxesColumn, Globe, LayoutGrid, Mail, MessagesSquare, NotepadText, Settings, Users, WalletCards, type LucideIcon } from "lucide-react";
 import { canAccess, type StaffAccess } from "@jebel/shared";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { KaabaIcon } from "@/components/ui/icons";
@@ -19,9 +19,10 @@ export const navGroups: NavGroup[] = [
   {
     group: "work",
     items: [
-      { key: "today", href: "/", Icon: LayoutDashboard },
-      { key: "inbox", href: "/inbox", Icon: Inbox },
-      { key: "bookings", href: "/bookings", Icon: ClipboardList },
+      { key: "today", href: "/", Icon: LayoutGrid },
+      { key: "inbox", href: "/inbox", Icon: Mail },
+      { key: "chat", href: "/chat", Icon: MessagesSquare },
+      { key: "bookings", href: "/bookings", Icon: NotepadText },
       { key: "customers", href: "/customers", Icon: Users },
       { key: "umrahHajj", href: "/umrah-hajj", Icon: KaabaIcon, area: "umrah_hajj" },
       { key: "website", href: "/website", Icon: Globe },
@@ -30,8 +31,8 @@ export const navGroups: NavGroup[] = [
   {
     group: "admin",
     items: [
-      { key: "payments", href: "/payments", Icon: Wallet },
-      { key: "reports", href: "/reports", Icon: BarChart3 },
+      { key: "payments", href: "/payments", Icon: WalletCards },
+      { key: "reports", href: "/reports", Icon: ChartNoAxesColumn },
       { key: "settings", href: "/settings", Icon: Settings },
     ],
   },
@@ -44,7 +45,7 @@ export const navFor = (person: StaffAccess): NavGroup[] =>
   navGroups.map((group) => ({ ...group, items: group.items.filter((item) => canAccess(person, areaOf(item))) })).filter((group) => group.items.length > 0);
 
 /** The places the phone's bottom bar already has; the Menu page lists everything else (`menuFor`). */
-export const bottomBarKeys: readonly NavKey[] = ["today", "inbox", "bookings"];
+export const bottomBarKeys: readonly NavKey[] = ["today", "inbox", "chat", "bookings"];
 
 /** What the phone's Menu page lists for this person: all their screens that the bottom bar does not have. */
 export const menuFor = (person: StaffAccess): NavGroup[] =>

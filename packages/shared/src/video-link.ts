@@ -1,4 +1,4 @@
-import type { VideoProvider } from './vocabulary.js';
+import type { VideoProvider, VideoShape } from './vocabulary.js';
 
 // What a person pastes to add a video to the website (a trip video or a traveler story), and what is kept of it.
 //
@@ -142,4 +142,16 @@ export function parseVideoLink(input: string): VideoLink | null {
   }
 
   return { provider: 'link', id: null, url: asKept(url, true) };
+}
+
+/**
+ * The shape a pasted link most likely has, used to pre-select the choice staff make for a video: TikTok videos and YouTube Shorts are
+ * upright; anything else is taken to be wide. Only a first guess: an upright video can also arrive as an ordinary YouTube address.
+ */
+export function likelyVideoShape(input: string): VideoShape {
+  const link = parseVideoLink(input);
+  if (!link) return 'wide';
+  if (link.provider === 'tiktok' || isTikTokShortLink(link.url)) return 'phone';
+  // The kept address of a YouTube video no longer says it was a Short, so what was typed is read.
+  return link.provider === 'youtube' && /\/shorts\//.test(input) ? 'phone' : 'wide';
 }

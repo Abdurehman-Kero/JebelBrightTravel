@@ -1,11 +1,11 @@
-import { useRef, useState, type FormEvent } from "react";
-import { BadgeCheck, Check, CircleAlert, CircleX, ExternalLink, FileText, LoaderCircle, Trash2, Undo2, Upload, X } from "lucide-react";
+import { useState } from "react";
+import { BadgeCheck, Check, CircleAlert, CircleX, ExternalLink, FileText, Trash2, Undo2, Upload, X } from "lucide-react";
 import type { BookingDetail, BookingDocument, DocumentKind } from "@/components/bookings/types";
 import { isClosed } from "@/components/bookings/types";
 import { Chip, type Tone } from "@/components/ui/Chip";
-import { Field, fieldClass } from "@/components/ui/Field";
 import { Card } from "@/components/ui/primitives";
 import { fmt } from "@/i18n/format";
+import { kindNamesOf, RefuseWindow, UploadWindow } from "./DocumentForms";
 import type { BookingLabels } from "./labels";
 
 const stateStyle = {
@@ -14,16 +14,16 @@ const stateStyle = {
   rejected: { tone: "danger", Icon: CircleX },
 } as const satisfies Record<BookingDocument["status"], { tone: Tone; Icon: typeof BadgeCheck }>;
 
-const kinds = ["passport", "photo", "vaccination", "receipt", "visa", "ticket", "voucher", "other"] as const satisfies readonly DocumentKind[];
-/** Papers that belong to a person: the traveler has to be chosen. */
-const personal: readonly DocumentKind[] = ["passport", "photo", "vaccination"];
-
 const size = (bytes: number) => (bytes >= 1_048_576 ? `${(bytes / 1_048_576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
 
 type Props = {
   booking: BookingDetail;
   labels: BookingLabels;
   busy: boolean;
+  /** Why the last try was not saved. */
+  problem?: string;
+  /** Called when a window opens, so an old error is not shown in it. */
+  onOpen: () => void;
   onUpload: (file: File, type: DocumentKind, travelerId: string | undefined) => Promise<boolean>;
   onDecide: (id: string, status: BookingDocument["status"], reason?: string) => Promise<boolean>;
   onRemove: (id: string) => void;
@@ -35,84 +35,37 @@ type Props = {
  * it or refuse it with a reason, put it back, or remove one that was uploaded by mistake. Checking a traveler's passport and photo is what marks
  * their documents complete.
  */
-export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRemove, className = "" }: Props) {
+export function DocumentsPanel({ booking, labels, busy, problem, onOpen, onUpload, onDecide, onRemove, className = "" }: Props) {
   const d = labels.booking.documents;
-  const kindNames = { ...d.kinds, vaccination: d.kinds.vaccine } as Record<string, string>;
+  const kindNames = kindNamesOf(labels);
   const states = { verified: d.states.verified, received: d.states.check, rejected: d.states.rejected };
   const open = !isClosed(booking.stage);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [type, setType] = useState<DocumentKind>("passport");
-  const [traveler, setTraveler] = useState(booking.travelers[0]?.id ?? "");
-  const [error, setError] = useState<string>();
-  const [refusing, setRefusing] = useState<string | null>(null);
-  const [reason, setReason] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [refusing, setRefusing] = useState<{ id: string; label: string } | null>(null);
   const button = "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors disabled:opacity-60 sm:min-h-9";
-  const needsTraveler = personal.includes(type);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    const file = fileInput.current?.files?.[0];
-    if (!file) return setError(d.upload.chooseFile);
-    if (needsTraveler && !traveler) return setError(labels.office.errors.needs_traveler);
-    setError(undefined);
-    if (await onUpload(file, type, needsTraveler || traveler ? traveler || undefined : undefined)) {
-      if (fileInput.current) fileInput.current.value = "";
-    }
-  }
-
-  async function refuse(id: string) {
-    if (reason.trim().length < 3) return setError(labels.office.errors.reason);
-    setError(undefined);
-    if (await onDecide(id, "rejected", reason.trim())) {
-      setRefusing(null);
-      setReason("");
-    }
-  }
+  const shared = { labels, busy, problem };
 
   return (
     <Card className={`p-4 sm:p-6 ${className}`}>
-      <h2 className="text-lg font-bold text-navy">{d.title}</h2>
-
-      {open && (
-        <form noValidate onSubmit={submit} className="mt-4 grid grid-cols-1 gap-3 rounded-2xl bg-surface p-3 sm:p-4">
-          <p className="font-semibold text-navy">{d.upload.title}</p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field id="doc-type" label={d.upload.type}>
-              <select id="doc-type" value={type} onChange={(e) => setType(e.target.value as DocumentKind)} className={`${fieldClass} h-11`}>
-                {kinds.map((k) => (
-                  <option key={k} value={k}>
-                    {kindNames[k]}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field id="doc-owner" label={d.upload.owner}>
-              <select id="doc-owner" value={traveler} onChange={(e) => setTraveler(e.target.value)} className={`${fieldClass} h-11`}>
-                {!needsTraveler && <option value="">{d.wholeBooking}</option>}
-                {booking.travelers.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
-          <Field id="doc-file" label={d.upload.file} help={d.upload.help}>
-            <input id="doc-file" ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className={`${fieldClass} py-2 text-sm`} />
-          </Field>
-          {error && (
-            <p role="alert" className="text-sm font-medium text-danger">
-              {error}
-            </p>
-          )}
-          <div>
-            <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800 disabled:opacity-60">
-              {busy ? <LoaderCircle className="size-4.5 animate-spin" aria-hidden="true" /> : <Upload className="size-4.5" aria-hidden="true" />}
-              {d.upload.send}
-            </button>
-          </div>
-        </form>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-navy">{d.title}</h2>
+        {open && (
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => {
+              onOpen();
+              setUploading(true);
+            }}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-navy ring-1 ring-inset ring-line hover:bg-surface"
+          >
+            <Upload className="size-4" aria-hidden="true" />
+            {d.upload.title}
+          </button>
+        )}
+      </div>
+      {uploading && <UploadWindow {...shared} booking={booking} onUpload={onUpload} onClose={() => setUploading(false)} />}
+      {refusing && <RefuseWindow {...shared} document={refusing} onRefuse={(id, reason) => onDecide(id, "rejected", reason)} onClose={() => setRefusing(null)} />}
 
       {booking.documents.length === 0 ? (
         <p className="mt-4 text-ink-muted">{d.empty}</p>
@@ -162,7 +115,7 @@ export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRe
                         <Check className="size-4" aria-hidden="true" />
                         {d.verify}
                       </button>
-                      <button type="button" disabled={busy} aria-label={fmt(d.rejectLabel, { doc: label })} onClick={() => { setRefusing(doc.id); setReason(""); setError(undefined); }} className={`${button} text-danger ring-1 ring-danger/30 hover:bg-danger-50`}>
+                      <button type="button" disabled={busy} aria-label={fmt(d.rejectLabel, { doc: label })} aria-haspopup="dialog" onClick={() => { onOpen(); setRefusing({ id: doc.id, label }); }} className={`${button} text-danger ring-1 ring-danger/30 hover:bg-danger-50`}>
                         <X className="size-4" aria-hidden="true" />
                         {d.reject}
                       </button>
@@ -180,28 +133,6 @@ export function DocumentsPanel({ booking, labels, busy, onUpload, onDecide, onRe
                     </button>
                   )}
                 </div>
-
-                {refusing === doc.id && (
-                  <div className="grid grid-cols-1 gap-2 rounded-xl bg-danger-50 p-3 ring-1 ring-danger/25 sm:ms-[3.25rem]">
-                    <label htmlFor={`refuse-${doc.id}`} className="text-sm font-semibold text-navy">
-                      {d.rejectWhy}
-                    </label>
-                    <input id={`refuse-${doc.id}`} dir="auto" value={reason} onChange={(e) => setReason(e.target.value)} className={`${fieldClass} h-11`} />
-                    {error && (
-                      <p role="alert" className="text-sm font-medium text-danger">
-                        {error}
-                      </p>
-                    )}
-                    <div className="flex flex-wrap gap-2">
-                      <button type="button" disabled={busy} onClick={() => void refuse(doc.id)} className="inline-flex min-h-11 items-center rounded-xl bg-danger px-4 font-semibold text-white hover:opacity-90 disabled:opacity-60">
-                        {d.confirmReject}
-                      </button>
-                      <button type="button" onClick={() => setRefusing(null)} className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-navy hover:bg-white">
-                        {labels.common.cancel}
-                      </button>
-                    </div>
-                  </div>
-                )}
               </li>
             );
           })}

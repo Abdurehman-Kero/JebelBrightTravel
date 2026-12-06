@@ -11,7 +11,8 @@ import { ArrowRight, Headset, Moon, Phone, ShieldCheck, UserRound } from "lucide
 import { heroPhotos, PageHero, TrustBar } from "@/components/service/PageHero";
 import { btn, flipRtl } from "@/components/ui/styles";
 import { UmrahPlanner, type DepartureView } from "@/components/umrah/UmrahPlanner";
-import { ClosingStrip, DocumentsAndPrice, Hotels, Included, Itinerary } from "@/components/umrah/UmrahSections";
+import { ClosingStrip, DocumentsAndPrice, Included, Itinerary } from "@/components/umrah/UmrahSections";
+import umrahMakkah from "@/assets/hero/umrah-makkah.jpg";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
 import { AnchorBar, UmrahExtras, umrahAnchors } from "@/components/service/ServiceExtras";
 import { FaqList } from "@/components/service/ServiceSections";
@@ -44,7 +45,6 @@ export default async function UmrahPage() {
   }));
   const requestHref = `/${locale}/request`;
 
-
   const open = departures.find((d) => d.seatsLeft > 0);
   const trust = [
     { Icon: ShieldCheck, text: u.trust.licensed },
@@ -72,7 +72,7 @@ export default async function UmrahPage() {
         next={open ? { level: open.level, date: open.date, seats: open.seats, departsLabel: dt.departs } : null}
       />
 
-      <AnchorBar label={t.extras.onThisPage} items={umrahAnchors(t.extras.umrah)} />
+      <AnchorBar label={t.extras.onThisPage} items={umrahAnchors(t.extras.umrah, u.cities)} />
 
       <section id="plan" aria-labelledby="plan-title" className="cv-auto py-14 sm:py-20">
         <div className="page-container">
@@ -103,12 +103,10 @@ export default async function UmrahPage() {
 
       <Included t={u.included} />
       <Itinerary t={u.itinerary} />
-      <Hotels t={u.hotels} />
-      <UmrahExtras x={t.extras.umrah} />
-      <DocumentsAndPrice docs={u.documents} price={u.price} />
+      <UmrahExtras x={t.extras.umrah} u={u} documents={<DocumentsAndPrice docs={u.documents} price={u.price} />} />
       <FaqList title={u.faqTitle} items={faq} />
       <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={["umrah", "travelers"]} tone="surface" />
-      <ClosingStrip t={u.cta} common={t.common} requestHref={requestHref} />
+      <ClosingStrip t={u.cta} common={t.common} requestHref={requestHref} image={umrahMakkah} />
     </>
   );
 }

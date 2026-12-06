@@ -13,19 +13,19 @@ describe("the navigation follows what each person may open", () => {
   });
 
   it("shows a new member of staff the daily work, the default areas and the website content, and no management screen", () => {
-    expect(keys(staff(...defaultStaffAreas))).toEqual(["today", "inbox", "bookings", "customers", "umrahHajj", "website"]);
+    expect(keys(staff(...defaultStaffAreas))).toEqual(["today", "inbox", "chat", "bookings", "customers", "umrahHajj", "website"]);
     expect(navFor(staff(...defaultStaffAreas)).map((group) => group.group)).toEqual(["work"]); // no empty management group
   });
 
   it("adds exactly the screens the CEO switched on, and never the settings", () => {
-    expect(keys(staff("payments"))).toEqual(["today", "inbox", "bookings", "payments"]);
-    expect(keys(staff("customers", "website", "reports"))).toEqual(["today", "inbox", "bookings", "customers", "website", "reports"]);
+    expect(keys(staff("payments"))).toEqual(["today", "inbox", "chat", "bookings", "payments"]);
+    expect(keys(staff("customers", "website", "reports"))).toEqual(["today", "inbox", "chat", "bookings", "customers", "website", "reports"]);
     expect(keys(staff(...staffAreas))).not.toContain("settings");
     expect(navFor(staff("payments")).map((group) => group.group)).toEqual(["work", "admin"]);
   });
 
-  it("keeps Today, Inbox and Bookings for everyone, even with every area switched off", () => {
-    expect(keys(staff())).toEqual(["today", "inbox", "bookings"]);
+  it("keeps Today, Inbox, Chat and Bookings for everyone, even with every area switched off", () => {
+    expect(keys(staff())).toEqual(["today", "inbox", "chat", "bookings"]);
   });
 
   it("belongs every choosable area to a screen, and the management group to nothing else", () => {

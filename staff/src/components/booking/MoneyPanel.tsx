@@ -20,6 +20,8 @@ type Props = {
   locale: Locale;
   panel: Panel;
   busy: boolean;
+  /** Why the last try in an open form was not saved. */
+  problem?: string;
   /** Whether this person may record payments (the Payments area: the CEO, and staff the CEO gave it to). */
   canRecordPayments: boolean;
   onPanel: (panel: Panel) => void;
@@ -35,7 +37,7 @@ type Props = {
 const bookedStages = ["pending_payment", "confirmed", "in_progress", "ready_to_travel", "traveling"];
 
 /** The quote, what has been paid and what is left (internal: prices never appear on the website), the payments, and the money actions. */
-export function MoneyPanel({ booking, labels, locale, panel, busy, canRecordPayments, departures, onDeparture, onPanel, onSendPrice, onAccept, onPayment, className = "" }: Props) {
+export function MoneyPanel({ booking, labels, locale, panel, busy, problem, canRecordPayments, departures, onDeparture, onPanel, onSendPrice, onAccept, onPayment, className = "" }: Props) {
   const m = labels.booking.money;
   const { money } = booking;
   const total = money.totalSantim;
@@ -97,13 +99,13 @@ export function MoneyPanel({ booking, labels, locale, panel, busy, canRecordPaym
       {(canSend || canPay) && (
         <div className="mt-5 flex flex-wrap gap-2">
           {canSend && (
-            <button type="button" id="open-price" aria-expanded={panel === "price"} onClick={() => onPanel(panel === "price" ? null : "price")} className={`${button} bg-navy text-white hover:bg-navy-800`}>
+            <button type="button" id="open-price" aria-haspopup="dialog" onClick={() => onPanel("price")} className={`${button} bg-navy text-white hover:bg-navy-800`}>
               <Send className="size-4.5" aria-hidden="true" />
               {m.sendPrice}
             </button>
           )}
           {canPay && (
-            <button type="button" id="open-payment" aria-expanded={panel === "payment"} onClick={() => onPanel(panel === "payment" ? null : "payment")} className={`${button} bg-white text-navy ring-1 ring-line hover:ring-sky`}>
+            <button type="button" id="open-payment" aria-haspopup="dialog" onClick={() => onPanel("payment")} className={`${button} bg-white text-navy ring-1 ring-line hover:ring-sky`}>
               <Banknote className="size-4.5" aria-hidden="true" />
               {m.recordPayment}
             </button>
@@ -112,9 +114,9 @@ export function MoneyPanel({ booking, labels, locale, panel, busy, canRecordPaym
       )}
       {booking.stage === "pending_payment" && !canRecordPayments && <p className="mt-4 text-sm text-ink-muted">{labels.booking.documents.confirmedBy}</p>}
 
-      {panel === "price" && canSend && <SendPriceForm booking={booking} labels={labels} locale={locale} busy={busy} onSubmit={onSendPrice} onCancel={() => onPanel(null)} />}
-      {panel === "accept" && booking.stage === "price_sent" && <AcceptForm labels={labels} busy={busy} onSubmit={onAccept} onCancel={() => onPanel(null)} />}
-      {panel === "payment" && canPay && <PaymentForm dueSantim={money.depositSantim !== null && money.paidSantim < money.depositSantim ? money.depositSantim - money.paidSantim : left} labels={labels} busy={busy} onSubmit={onPayment} onCancel={() => onPanel(null)} />}
+      {panel === "price" && canSend && <SendPriceForm booking={booking} labels={labels} locale={locale} busy={busy} problem={problem} onSubmit={onSendPrice} onCancel={() => onPanel(null)} />}
+      {panel === "accept" && booking.stage === "price_sent" && <AcceptForm labels={labels} busy={busy} problem={problem} onSubmit={onAccept} onCancel={() => onPanel(null)} />}
+      {panel === "payment" && canPay && <PaymentForm dueSantim={money.depositSantim !== null && money.paidSantim < money.depositSantim ? money.depositSantim - money.paidSantim : left} labels={labels} busy={busy} problem={problem} onSubmit={onPayment} onCancel={() => onPanel(null)} />}
 
       {booking.payments.length > 0 && (
         <div className="mt-6 border-t border-line pt-4">

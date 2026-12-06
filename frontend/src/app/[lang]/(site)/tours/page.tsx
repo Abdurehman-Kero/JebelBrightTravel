@@ -1,55 +1,43 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { Headset, Moon, ShieldCheck, UserRound } from "lucide-react";
+import harar from "@/assets/tours/harar.jpg";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFaq, getTours } from "@/lib/content";
 import { faqItems } from "@/lib/faq";
-import { Tours } from "@/components/home/Tours";
-import { PageHero, TrustBar } from "@/components/service/PageHero";
-import { tourSlides } from "@/content/hero-slides";
-import { ClosingStrip } from "@/components/umrah/UmrahSections";
+import { pageMetadata } from "@/lib/seo";
 import { GalleryStrip } from "@/components/gallery/GalleryStrip";
-import { AnchorBar, ToursExtras, toursAnchors } from "@/components/service/ServiceExtras";
+import { ToursExtras } from "@/components/service/ServiceExtras";
 import { FaqList } from "@/components/service/ServiceSections";
+import { InternationalTrips } from "@/components/tours/InternationalTrips";
+import { TourExplorer } from "@/components/tours/TourExplorer";
+import { TourIntro } from "@/components/tours/TourIntro";
+import { HalalWay, OtherPlaces } from "@/components/tours/TourSections";
+import { ClosingStrip } from "@/components/umrah/UmrahSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
   return pageMetadata({ locale, path: "/tours", title: t.seo.tours.title, description: t.seo.tours.description });
 }
 
-// All destinations: the "view all" page behind the home section. The trips with a photo card and the other places (pills) are
-// written in the Staff Portal (Website > Tours); each place gets its own detail page when the owner sends the details.
+// Journeys: a short introduction, then straight to the tour packages (Domestic, filtered by type) or the services abroad
+// (International). The packages, their photos and the other places are kept in the Staff Portal (Website > Tours); each package
+// has its own page. Static: choosing and filtering need no script.
 export default async function ToursPage() {
   const { locale, t } = await getDictionary();
   const faq = faqItems(await getFaq(), ["tour"], locale, t.extras.tours.faq);
-  const { places } = await getTours();
-  const trust = [
-    { Icon: ShieldCheck, text: t.umrah.trust.licensed },
-    { Icon: Moon, text: t.umrah.trust.halal },
-    { Icon: UserRound, text: t.umrah.trust.guide },
-    { Icon: Headset, text: t.umrah.trust.support },
-  ];
+  const { tours, places } = await getTours();
+  const request = `/${locale}/request?service=tours`;
   return (
     <>
-      <PageHero
-        eyebrow={t.tours.eyebrow}
-        title={t.tours.title}
-        subtitle={t.tours.subtitle}
-        common={t.common}
-        pageName={t.nav.tours}
-        locale={locale}
-        primary={{ href: `/${locale}/request?service=tours`, label: t.tours.cta }}
-        secondary={{ href: places.length > 0 ? "#places" : "#tours-title", label: t.tours.more }}
-        // Ethiopian photos for an Ethiopian page.
-        slides={tourSlides}
-      />
-      <TrustBar items={trust} sampleLabel={t.common.sample} />
-      <AnchorBar label={t.extras.onThisPage} items={toursAnchors(t.extras.tours)} />
-      <Tours t={t.tours} common={t.common} locale={locale} page />
+      <TourIntro tours={tours} t={t.tours} common={t.common} pageName={t.nav.tours} locale={locale} />
+      <TourExplorer tours={tours} t={t.tours} common={t.common} locale={locale} international={<InternationalTrips t={t} locale={locale} />} />
+      <div className="page-container cv-auto pb-14 sm:pb-20">
+        <OtherPlaces places={places} t={t.tours} title={t.tours.custom.title} text={t.tours.custom.text} action={{ href: request, label: t.tours.custom.cta }} />
+      </div>
+      <HalalWay t={t.tours.halal} />
       <ToursExtras x={t.extras.tours} />
       <FaqList title={t.servicePage.faqTitle} items={faq} />
       <GalleryStrip t={t.galleryPage} common={t.common} locale={locale} prefer={["tours"]} tone="surface" />
-      <ClosingStrip t={t.umrah.cta} common={t.common} requestHref={`/${locale}/request?service=tours`} />
+      <ClosingStrip t={t.umrah.cta} common={t.common} requestHref={request} image={harar} />
     </>
   );
 }

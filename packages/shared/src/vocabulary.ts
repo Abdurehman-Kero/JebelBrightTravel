@@ -69,6 +69,14 @@ export type VideoCategory = (typeof videoCategories)[number];
 export const videoProviders = ['youtube', 'tiktok', 'link'] as const;
 export type VideoProvider = (typeof videoProviders)[number];
 
+/** The shape a video was made in: `wide` for large screens (16:9), `phone` for one filmed or edited upright (9:16). The website's player takes that shape. */
+export const videoShapes = ['wide', 'phone'] as const;
+export type VideoShape = (typeof videoShapes)[number];
+
+/** The groups the website's tours are filtered by. A tour's own label ("Bird Watching") is text staff write. */
+export const tourThemes = ['nature', 'wildlife', 'culture', 'relax'] as const;
+export type TourTheme = (typeof tourThemes)[number];
+
 /**
  * What a question on the website's FAQ is about: the general questions, or one service. The topic decides where it shows: the
  * FAQ page lists every topic, and each service page shows its own (General also feeds the home page). Hotels and transport

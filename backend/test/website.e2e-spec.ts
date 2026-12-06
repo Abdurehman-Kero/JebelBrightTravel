@@ -204,7 +204,7 @@ describe('The website content API (e2e)', () => {
   });
 
   describe('trip videos', () => {
-    const youtubeVideo = (id: string) => ({ provider: 'youtube', id, url: `https://www.youtube.com/watch?v=${id}`, platform: 'YouTube' });
+    const youtubeVideo = (id: string, shape = 'wide') => ({ provider: 'youtube', id, url: `https://www.youtube.com/watch?v=${id}`, shape, platform: 'YouTube' });
 
     it.each([
       ['https://www.youtube.com/watch?v=YiCrPaeUESg&t=30s', 'YiCrPaeUESg'],
@@ -221,7 +221,7 @@ describe('The website content API (e2e)', () => {
     it('saves the cover picture in our storage when only a YouTube link is given, and shows published videos with that cover on the public site', async () => {
       const cookie = await person('staff@jebel.test', 'staff');
       const video = (await as(cookie).post('videos').send({ link: 'https://youtu.be/YiCrPaeUESg', category: 'umrah', duration: '3:13', title: { en: 'Our Umrah group', om: 'Garee keenya' }, published: true }).expect(201)).body;
-      expect(cover).toHaveBeenCalledWith('YiCrPaeUESg');
+      expect(cover).toHaveBeenCalledWith('YiCrPaeUESg', 'wide');
       expect(video.cover.key).toMatch(/^[a-f0-9]{24}\.webp$/);
       expect((await pub('videos').expect(200)).body).toEqual([
         { id: video.id, video: youtubeVideo('YiCrPaeUESg'), category: 'umrah', duration: '3:13', title: { en: 'Our Umrah group', om: 'Garee keenya' }, cover: { url: `/media/${video.cover.key}`, width: 640, height: 360 } },
@@ -231,12 +231,51 @@ describe('The website content API (e2e)', () => {
       // A new link gets the new video's cover.
       cover.mockClear();
       const changed = (await as(cookie).patch(`videos/${video.id}`).send({ link: 'https://youtu.be/Abb3gQoarRI' }).expect(200)).body;
-      expect(cover).toHaveBeenCalledWith('Abb3gQoarRI');
+      expect(cover).toHaveBeenCalledWith('Abb3gQoarRI', 'wide');
       expect(changed.video).toEqual(youtubeVideo('Abb3gQoarRI'));
       // Saving the same video again (the form sends its address back) does not fetch a cover again.
       cover.mockClear();
       await as(cookie).patch(`videos/${video.id}`).send({ link: 'https://www.youtube.com/watch?v=Abb3gQoarRI', title: { en: 'Renamed' } }).expect(200);
       expect(cover).not.toHaveBeenCalled();
+    });
+
+    it("keeps the shape staff choose, tells the website, and gets YouTube's upright cover for an upright video", async () => {
+      const cookie = await person('staff@jebel.test', 'staff');
+      const upright = (await as(cookie).post('videos').send({ link: 'https://www.youtube.com/shorts/NE1w571UOQc', shape: 'phone', category: 'umrah', title: { en: 'Filmed on a phone' }, published: true }).expect(201)).body;
+      expect(upright.video).toEqual(youtubeVideo('NE1w571UOQc', 'phone'));
+      expect(cover).toHaveBeenCalledWith('NE1w571UOQc', 'phone');
+      expect((await pub('videos').expect(200)).body[0].video.shape).toBe('phone');
+
+      // Saving without saying a shape keeps it.
+      expect((await as(cookie).patch(`videos/${upright.id}`).send({ title: { en: 'Renamed' } }).expect(200)).body.video.shape).toBe('phone');
+      expect((await as(cookie).patch(`videos/${upright.id}`).send({ shape: 'wide' }).expect(200)).body.video.shape).toBe('wide');
+
+      // A saved video that staff now say is upright gets the upright picture in place of the wide one.
+      cover.mockClear();
+      cover.mockImplementation(async () => app.get(MediaService).save(await photo(540, 960)));
+      const turned = (await as(cookie).patch(`videos/${upright.id}`).send({ shape: 'phone', link: 'https://www.youtube.com/watch?v=NE1w571UOQc' }).expect(200)).body;
+      expect(cover).toHaveBeenCalledWith('NE1w571UOQc', 'phone', { uprightOnly: true });
+      expect(turned.cover).toMatchObject({ width: 540, height: 960 });
+      expect(await prisma.mediaAsset.count()).toBe(1);
+
+      // An upright cover (here the one it has now) is never swapped for another.
+      await as(cookie).patch(`videos/${upright.id}`).send({ shape: 'wide' }).expect(200);
+      cover.mockClear();
+      expect((await as(cookie).patch(`videos/${upright.id}`).send({ shape: 'phone' }).expect(200)).body.cover.id).toBe(turned.cover.id);
+      expect(cover).not.toHaveBeenCalled();
+
+      expect((await as(cookie).patch(`videos/${upright.id}`).send({ shape: 'round' })).status).toBe(400);
+    });
+
+    it("keeps the cover when YouTube has no upright picture, and keeps the shape of a story's video", async () => {
+      const cookie = await person('staff@jebel.test', 'staff');
+      const story = (await as(cookie).post('stories').send({ name: 'Amina Yasin', text: { en: 'In peace.' }, link: 'https://youtu.be/e7si9qGlgDI', consentGiven: true, published: true }).expect(201)).body;
+      expect(story.video.shape).toBe('wide');
+      cover.mockResolvedValue(null);
+      const turned = (await as(cookie).patch(`stories/${story.id}`).send({ shape: 'phone' }).expect(200)).body;
+      expect(turned.video.shape).toBe('phone');
+      expect(turned.cover.id).toBe(story.cover.id);
+      expect((await pub('stories').expect(200)).body[0].video.shape).toBe('phone');
     });
 
     it('works without a cover when YouTube cannot be reached', async () => {
@@ -250,7 +289,7 @@ describe('The website content API (e2e)', () => {
     it('plays a TikTok video on our pages: keeps its id and a clean address, keeps the cover staff add (and then looks nothing up), and has none when TikTok gives none', async () => {
       const cookie = await person('staff@jebel.test', 'staff');
       const stored = await upload(cookie, await photo(720, 1280));
-      const tiktok = { provider: 'tiktok', id: '6718335390845095173', url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173', platform: 'TikTok' };
+      const tiktok = { provider: 'tiktok', id: '6718335390845095173', url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173', shape: 'phone', platform: 'TikTok' };
       const withCover = (await as(cookie).post('videos').send({ link: `${tiktok.url}?is_from_webapp=1&_r=1&_t=ZM-abc`, category: 'tours', duration: '0:10', title: { en: 'Harar in a minute' }, coverId: stored.id, published: true }).expect(201)).body;
       expect(withCover.video).toEqual(tiktok);
       expect(withCover.cover).toMatchObject({ id: stored.id, width: 720, height: 1280 });
@@ -434,12 +473,12 @@ describe('The website content API (e2e)', () => {
       const fetchMock = vi.fn().mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: 'https://www.tiktok.com/@chargers/video/7424320489146944814?_r=1&_t=ZP-99HCgHoZjX4' } }));
       vi.stubGlobal('fetch', fetchMock);
       const found = (await as(cookie).post('videos').send({ link: 'https://www.tiktok.com/t/ZP8vpwFEM/', category: 'story', title: { en: 'From the app' } }).expect(201)).body;
-      expect(found.video).toEqual({ provider: 'tiktok', id: '7424320489146944814', url: 'https://www.tiktok.com/@chargers/video/7424320489146944814', platform: 'TikTok' });
+      expect(found.video).toEqual({ provider: 'tiktok', id: '7424320489146944814', url: 'https://www.tiktok.com/@chargers/video/7424320489146944814', shape: 'phone', platform: 'TikTok' });
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       fetchMock.mockRejectedValueOnce(new Error('connection refused'));
       const kept = (await as(cookie).post('videos').send({ link: 'https://vm.tiktok.com/ZMabc123/', category: 'story', title: { en: 'Could not look it up' } }).expect(201)).body;
-      expect(kept.video).toEqual({ provider: 'link', id: null, url: 'https://vm.tiktok.com/ZMabc123/', platform: 'TikTok' });
+      expect(kept.video).toEqual({ provider: 'link', id: null, url: 'https://vm.tiktok.com/ZMabc123/', shape: 'wide', platform: 'TikTok' });
     });
 
     it('gives a video that changes website the cover it needs, not the old one: YouTube and TikTok get their own picture (when they give one), links none', async () => {
@@ -506,7 +545,7 @@ describe('The website content API (e2e)', () => {
           service: null,
           text: body.text,
           detail: body.detail,
-          video: { provider: 'youtube', id: 'e7si9qGlgDI', url: 'https://www.youtube.com/watch?v=e7si9qGlgDI', platform: 'YouTube' },
+          video: { provider: 'youtube', id: 'e7si9qGlgDI', url: 'https://www.youtube.com/watch?v=e7si9qGlgDI', shape: 'wide', platform: 'YouTube' },
           duration: '0:57',
           cover: { url: `/media/${story.cover.key}`, width: 640, height: 360 },
         },
@@ -533,7 +572,7 @@ describe('The website content API (e2e)', () => {
       const stored = await upload(cookie, await photo(720, 1280));
       const base = { text: { en: 'Everything was organised.' }, consentGiven: true, published: true };
       const tiktok = (await as(cookie).post('stories').send({ ...base, name: 'Sara Kedir', link: 'https://www.tiktok.com/@sara/video/7424320489146944814?_r=1', coverId: stored.id }).expect(201)).body;
-      expect(tiktok.video).toEqual({ provider: 'tiktok', id: '7424320489146944814', url: 'https://www.tiktok.com/@sara/video/7424320489146944814', platform: 'TikTok' });
+      expect(tiktok.video).toEqual({ provider: 'tiktok', id: '7424320489146944814', url: 'https://www.tiktok.com/@sara/video/7424320489146944814', shape: 'phone', platform: 'TikTok' });
       expect(cover).not.toHaveBeenCalled();
       expect(tiktokCover).not.toHaveBeenCalled(); // a cover was chosen
       const attached = (await as(cookie).post('stories').send({ ...base, name: 'Omar Said', link: 'https://www.instagram.com/reel/abc123/' }).expect(201)).body;

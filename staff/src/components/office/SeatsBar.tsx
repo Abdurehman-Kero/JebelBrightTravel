@@ -11,16 +11,3 @@ export function SeatsBar({ sold, held, capacity, label }: { sold: number; held: 
     </div>
   );
 }
-
-/** One readiness line: a sentence such as "Documents checked: 1 of 3" and a bar (green once everyone has it). */
-export function ReadyBar({ label, done, total }: { label: string; done: number; total: number }) {
-  const complete = total > 0 && done >= total;
-  return (
-    <div>
-      <p className={`text-sm ${complete ? "font-semibold text-success" : "text-navy"}`}>{label}</p>
-      <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface ring-1 ring-inset ring-line">
-        <div className={complete ? "h-full bg-success" : "h-full bg-sky"} style={{ width: `${percent(done, total)}%` }} />
-      </div>
-    </div>
-  );
-}

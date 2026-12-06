@@ -11,7 +11,7 @@ import { seedSampleContent } from './seed/content.js';
 import { runSeed } from './seed/index.js';
 import { seedSampleDocumentFiles } from './seed/sample-documents.js';
 import { DEVELOPMENT_STAFF_PASSWORD } from './seed/sample.js';
-import { seedSampleTours } from './seed/tours.js';
+import { seedTours } from './seed/tours.js';
 
 const connectionString = process.env.DATABASE_URL ?? DEVELOPMENT_DATABASE_URL;
 const production = process.env.NODE_ENV === 'production';
@@ -21,7 +21,7 @@ const pictures = sample && !process.argv.includes('--no-pictures');
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 try {
   const result = await runSeed(prisma, { sample });
-  const content = pictures ? (await seedSampleContent(prisma)) + (await seedSampleTours(prisma)) : 0;
+  const content = pictures ? (await seedSampleContent(prisma)) + (await seedTours(prisma)) : 0;
   console.log(result.sample ? `Seeded reference data and sample data (${result.bookings} new bookings, ${result.enquiries} new enquiries).` : 'Seeded reference data.');
   if (content > 0) console.log(`Seeded ${content} items of sample website content (gallery photos, videos, stories, announcements, tours) and their pictures.`);
   const files = pictures ? await seedSampleDocumentFiles(prisma) : 0;

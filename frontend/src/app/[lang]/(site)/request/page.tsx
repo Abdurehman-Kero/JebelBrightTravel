@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Headset } from "lucide-react";
-import { locales, localeInfo } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getContact } from "@/lib/contact";
 import { LetterheadTop } from "@/components/brand/Letterhead";
-import { RequestForm } from "@/components/request/RequestForm";
+import { requestOptions } from "@/components/request/request-data";
+import { RequestFromAddress } from "@/components/request/RequestFromAddress";
 import { ChatLinks } from "@/components/site/ChatLinks";
 import { Accent } from "@/components/ui/Accent";
 import { flipRtl } from "@/components/ui/styles";
@@ -15,32 +15,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ locale, path: "/request", title: t.seo.request.title, description: t.seo.request.description });
 }
 
-// Request page. Static: the form reads ?service= and ?details= in the browser after load, and sends the request to our own API, where staff
-// see it in the Staff Portal's Inbox.
+// The request page itself: what a direct visit, a reload or a search result gets (links within the site open the same form in
+// a pop-up, @modal). Static: the form reads ?service= and ?details= in the browser, and sends the request to our own API,
+// where staff see it in the Staff Portal's Inbox.
 export default async function RequestPage() {
   const { locale, t } = await getDictionary();
   const contact = await getContact();
   const r = t.request;
-
-  const services = [
-    { value: "umrah", label: t.nav.umrah },
-    { value: "hajj", label: t.nav.hajj },
-    { value: "flights", label: t.services.items.flights.title },
-    { value: "visas", label: t.nav.visas },
-    { value: "tours", label: t.services.items.tours.title },
-    { value: "hotels", label: t.services.items.hotels.title },
-    { value: "transport", label: t.services.items.transport.title },
-  ];
-  // The hero's example sentences double as placeholders for the services that have one.
-  const slides = t.hero.slides;
-  const examples: Record<string, string> = {
-    umrah: slides.umrah.example,
-    hajj: slides.hajj.example,
-    visas: slides.visa.example,
-    flights: slides.flights.example,
-    hotels: slides.hotels.example,
-  };
-  const languages = locales.map((l) => ({ value: l, label: localeInfo[l].nativeName }));
 
   const next = [r.n1, r.n2, r.n3];
 
@@ -57,14 +38,7 @@ export default async function RequestPage() {
         </div>
 
         <div className="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
-          <RequestForm
-            t={r}
-            services={services}
-            languages={languages}
-            examples={examples}
-            defaultLanguage={locale}
-            contact={{ tel: contact.mainPhone.tel }}
-          />
+          <RequestFromAddress {...requestOptions(t, locale)} contact={{ tel: contact.mainPhone.tel }} />
 
           <aside className="grid gap-6">
             <div className="rounded-3xl bg-navy p-6 text-white sm:p-8">

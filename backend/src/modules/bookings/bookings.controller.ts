@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { StaffAccessGuard } from '../auth/staff-access.guard.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
 import { BookingsActionsService } from './bookings-actions.service.js';
-import { acceptSchema, bookingsQuerySchema, contactSchema, departureSchema, entrySchema, idSchema, lostSchema, newBookingSchema, priceSchema, referenceSchema, travelerUpdateSchema } from './bookings.schemas.js';
+import { BookingsDashboard } from './bookings.dashboard.js';
+import { acceptSchema, activityQuerySchema, bookingsQuerySchema, contactSchema, departureSchema, entrySchema, idSchema, lostSchema, newBookingSchema, priceSchema, referenceSchema, travelerUpdateSchema } from './bookings.schemas.js';
 import { BookingsService } from './bookings.service.js';
 
 type Out<T extends z.ZodType> = z.output<T>;
@@ -17,6 +18,7 @@ export class BookingsController {
   constructor(
     private readonly bookings: BookingsService,
     private readonly actions: BookingsActionsService,
+    private readonly dashboard: BookingsDashboard,
   ) {}
 
   @Get()
@@ -27,6 +29,11 @@ export class BookingsController {
   @Get('today')
   today(@CurrentUser() user: StaffPrincipal) {
     return this.bookings.today(user.id);
+  }
+
+  @Get('activity')
+  activity(@Query({ schema: activityQuerySchema }) query: Out<typeof activityQuerySchema>) {
+    return this.dashboard.activity(query.page);
   }
 
   @Post()

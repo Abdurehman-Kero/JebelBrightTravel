@@ -1,10 +1,14 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import {
-  Accessibility, BadgeCheck, Bed, BedDouble, BedSingle, Bell, Building2, Bus, CalendarDays, CarFront, CircleHelp, Clock, CloudRain, Compass, Eye, GraduationCap, Globe, HeartHandshake, HeartPulse,
-  House, Landmark, MapPin, Moon, Navigation, Package, PiggyBank, Plane, PlaneLanding, Route, ShieldCheck, Stamp, Star, Sun, Syringe, Users, UsersRound, UserRound, Wallet, type LucideIcon,
+  Accessibility, BadgeCheck, Bed, BedDouble, BedSingle, Bell, Building2, Bus, CalendarDays, CarFront, CircleHelp, Clock, CloudRain, Compass, Eye, Globe, HeartHandshake, HeartPulse,
+  Landmark, MapPin, Moon, Navigation, Package, PhoneCall, PiggyBank, Plane, PlaneLanding, Route, ShieldCheck, Stamp, Star, Sun, Syringe, Users, UsersRound, UserRound, Wallet, type LucideIcon,
 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import flightsMadinah from "@/assets/hero/flights-madinah.jpg";
+import hajjHaram from "@/assets/hero/hajj-haram.jpg";
+import { HolyCities, PhotoBand } from "@/components/umrah/UmrahGuide";
 import { AnchorBar, CardsBlock, ChecklistBlock, TimelineBlock, type CardsT } from "./ExtraBlocks";
 
 type X = Dictionary["extras"];
@@ -14,16 +18,30 @@ const anchors = (items: { id: string; t: { title: string } }[]) => items.map(({ 
 // The extra sections of each tab (docs/plan/03-website.md): everything a visitor may look for before asking for a
 // price. Each function returns the sections in reading order plus, through `anchors`, the "On this page" chips.
 
-export function umrahAnchors(x: X["umrah"]) {
-  return anchors([{ id: "levels", t: x.levels }, { id: "rituals", t: x.rituals }, { id: "who", t: x.who }, { id: "pack", t: x.pack }]);
+export function umrahAnchors(x: X["umrah"], cities: { title: string }) {
+  return anchors([
+    { id: "levels", t: x.levels }, { id: "rituals", t: x.rituals }, { id: "cities", t: cities }, { id: "who", t: x.who },
+    { id: "prepare", t: x.prepare }, { id: "pack", t: x.pack }, { id: "help", t: x.help },
+  ]);
 }
-export function UmrahExtras({ x }: { x: X["umrah"] }) {
+/**
+ * The Umrah guide, in reading order: the levels, the rites (after a photo of the Haram), Makkah and Madinah, who can travel,
+ * then the preparation chapter (after a photo of Madinah): before you travel, the documents (`documents`, from the page),
+ * what to pack, and help during the trip.
+ */
+export function UmrahExtras({ x, u, documents }: { x: X["umrah"]; u: Dictionary["umrah"]; documents: ReactNode }) {
   return (
     <>
       <CardsBlock id="levels" t={x.levels} icons={[BadgeCheck, Star, Moon]} columns={3} />
+      <PhotoBand image={hajjHaram} position="50% 42%" eyebrow={u.cities.makkah.name} text={u.bands.makkah} />
       <TimelineBlock id="rituals" t={x.rituals} />
-      <CardsBlock id="who" t={x.who} icons={[Users, UserRound, Accessibility, Building2]} columns={4} />
-      <ChecklistBlock id="pack" t={x.pack} tone="surface" />
+      <HolyCities t={u.cities} />
+      <CardsBlock id="who" t={x.who} icons={[Users, UserRound, Accessibility, Building2]} columns={4} tone="surface" />
+      <PhotoBand image={flightsMadinah} position="50% 45%" eyebrow={u.cities.madinah.name} text={u.bands.madinah} />
+      <CardsBlock id="prepare" t={x.prepare} icons={[HeartPulse, Stamp, Wallet, Users]} columns={4} />
+      {documents}
+      <ChecklistBlock id="pack" t={x.pack} />
+      <CardsBlock id="help" t={x.help} icons={[UserRound, HeartPulse, MapPin, PhoneCall]} columns={4} tone="surface" />
     </>
   );
 }
@@ -80,18 +98,8 @@ export function HotelsExtras({ x }: { x: X["hotels"] }) {
   );
 }
 
-export function toursAnchors(x: X["tours"]) {
-  return anchors([{ id: "kinds", t: x.kinds }, { id: "places", t: x.places }, { id: "season", t: x.season }, { id: "included", t: x.included }]);
-}
 export function ToursExtras({ x }: { x: X["tours"] }) {
-  return (
-    <>
-      <CardsBlock id="kinds" t={x.kinds} icons={[Sun, Compass, Users, GraduationCap, House]} columns={3} />
-      <CardsBlock id="places" t={x.places} icons={[MapPin]} columns={3} tone="surface" />
-      <CardsBlock id="season" t={x.season} icons={[Sun, CloudRain, CalendarDays]} columns={3} />
-      <ChecklistBlock id="included" t={x.included} tone="surface" />
-    </>
-  );
+  return <CardsBlock id="season" t={x.season} icons={[Sun, CloudRain, CalendarDays]} columns={3} />;
 }
 
 export function AboutExtras({ x }: { x: X["about"] }) {

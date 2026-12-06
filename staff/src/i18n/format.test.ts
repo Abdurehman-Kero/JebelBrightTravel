@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fmt, formatDate, formatNumber, initialsOf, isolate } from "./format";
+import { fmt, formatDate, formatDayTitle, formatNumber, initialsOf, isolate } from "./format";
 
 describe("formatDate", () => {
   it("writes the same date for every language, from fixed tables (not from Intl, which differs between Node and browsers)", () => {
@@ -18,6 +18,13 @@ describe("formatDate", () => {
         expect(text).toContain("2027");
       }
     }
+  });
+});
+
+describe("formatDayTitle", () => {
+  it("puts the month first in English only", () => {
+    expect(formatDayTitle("2026-12-05", "en")).toBe("Dec 5, 2026");
+    expect(formatDayTitle("2026-12-05", "ar")).toBe(formatDate("2026-12-05", "ar"));
   });
 });
 

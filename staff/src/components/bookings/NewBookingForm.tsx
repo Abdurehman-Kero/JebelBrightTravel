@@ -1,14 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { LoaderCircle, Plus } from "lucide-react";
 import { officeErrorMessage, requestJson } from "@/components/auth/api";
-import type { ContactLanguage, ContactSource, DbService, OfficeLabels } from "@/components/office/types";
+import { pillOutline, pillPrimary } from "@/components/inbox/styles";
+import type { ContactLanguage, ContactSource, DbService } from "@/components/office/types";
 import { Field, fieldClass } from "@/components/ui/Field";
-import { Card } from "@/components/ui/primitives";
 import { serviceLabelKey } from "@/components/website/types";
-import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { NewBookingLabels } from "./new-booking-labels";
 
 const services = ["umrah", "hajj", "flight", "visa", "tour", "hotel", "transport"] as const satisfies readonly DbService[];
 const sources = ["office", "phone", "whatsapp", "telegram", "referral"] as const satisfies readonly ContactSource[];
@@ -16,13 +15,14 @@ const languages = ["en", "om", "am", "ar", "so", "ti"] as const satisfies readon
 
 type Errors = Partial<Record<"name" | "phone" | "summary", string>>;
 
-export type NewBookingLabels = Pick<Dictionary, "newBooking" | "services" | "office"> & { auth: Pick<Dictionary["auth"], "errors"> };
+type Props = { t: NewBookingLabels; defaultLanguage: ContactLanguage; onCancel: () => void; onBusy: (busy: boolean) => void; onCreated: (reference: string) => void };
 
-/** Makes a booking for a customer who calls or walks in: it starts as a request that is the person's own, then opens its page. */
-export function NewBookingForm({ t, defaultLanguage }: { t: NewBookingLabels; defaultLanguage: ContactLanguage }) {
+/**
+ * Makes a booking for a customer who calls or walks in: it starts as a request that is the person's own. It lives in the "New booking"
+ * window: the fields scroll when the screen is short, and the buttons stay at the bottom.
+ */
+export function NewBookingForm({ t, defaultLanguage, onCancel, onBusy, onCreated }: Props) {
   const n = t.newBooking;
-  const labels: OfficeLabels = t;
-  const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState<DbService>("umrah");
@@ -34,6 +34,11 @@ export function NewBookingForm({ t, defaultLanguage }: { t: NewBookingLabels; de
   const [problem, setProblem] = useState<string>();
   const [busy, setBusy] = useState(false);
   const control = `${fieldClass} h-11`;
+
+  const working = (value: boolean) => {
+    setBusy(value);
+    onBusy(value);
+  };
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -48,28 +53,35 @@ export function NewBookingForm({ t, defaultLanguage }: { t: NewBookingLabels; de
       document.getElementById(`nb-${first}`)?.focus();
       return;
     }
-    setBusy(true);
+    working(true);
     setProblem(undefined);
     const people = travelers
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
     const result = await requestJson<{ reference: string }>("POST", "/api/staff/bookings", { name: name.trim(), phone: phone.trim(), service, summary: summary.trim(), source, language, travelers: people });
-    setBusy(false);
-    if (result.kind !== "ok") return setProblem(officeErrorMessage(result, labels));
-    router.push(`/bookings/${result.data.reference}`);
+    if (result.kind !== "ok") {
+      working(false);
+      return setProblem(officeErrorMessage(result, t));
+    }
+    // Stays busy on success: the window is replaced by the booking's page, and a second click must not make a second booking.
+    onCreated(result.data.reference);
   }
 
   return (
-    <form noValidate onSubmit={submit} className="max-w-2xl">
-      <Card className="grid grid-cols-1 gap-5 p-4 sm:p-6">
-        <Field id="nb-name" label={n.name} error={errors.name}>
-          <input id="nb-name" dir="auto" autoComplete="off" value={name} onChange={(e) => { setName(e.target.value); setErrors((x) => ({ ...x, name: undefined })); }} aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "nb-name-error" : undefined} className={control} />
-        </Field>
-        <Field id="nb-phone" label={n.phone} help={n.phoneHelp} error={errors.phone}>
-          <input id="nb-phone" type="tel" dir="ltr" inputMode="tel" autoComplete="off" value={phone} onChange={(e) => { setPhone(e.target.value); setErrors((x) => ({ ...x, phone: undefined })); }} aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "nb-phone-error" : "nb-phone-help"} className={`${control} text-start`} />
-        </Field>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={submit} className="flex min-h-0 flex-auto flex-col">
+      <div className="grid min-h-0 flex-auto auto-rows-min grid-cols-1 gap-4 overflow-y-auto overscroll-contain px-4 py-4 sm:grid-cols-6 sm:px-6 sm:py-5">
+        <div className="sm:col-span-3">
+          <Field id="nb-name" label={n.name} error={errors.name}>
+            <input id="nb-name" dir="auto" autoComplete="off" value={name} onChange={(e) => { setName(e.target.value); setErrors((x) => ({ ...x, name: undefined })); }} aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "nb-name-error" : undefined} className={control} />
+          </Field>
+        </div>
+        <div className="sm:col-span-3">
+          <Field id="nb-phone" label={n.phone} help={n.phoneHelp} error={errors.phone}>
+            <input id="nb-phone" type="tel" dir="ltr" inputMode="tel" autoComplete="off" value={phone} onChange={(e) => { setPhone(e.target.value); setErrors((x) => ({ ...x, phone: undefined })); }} aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "nb-phone-error" : "nb-phone-help"} className={`${control} text-start`} />
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
           <Field id="nb-service" label={n.service}>
             <select id="nb-service" value={service} onChange={(e) => setService(e.target.value as DbService)} className={control}>
               {services.map((s) => (
@@ -79,6 +91,8 @@ export function NewBookingForm({ t, defaultLanguage }: { t: NewBookingLabels; de
               ))}
             </select>
           </Field>
+        </div>
+        <div className="sm:col-span-2">
           <Field id="nb-source" label={n.source}>
             <select id="nb-source" value={source} onChange={(e) => setSource(e.target.value as ContactSource)} className={control}>
               {sources.map((s) => (
@@ -89,34 +103,45 @@ export function NewBookingForm({ t, defaultLanguage }: { t: NewBookingLabels; de
             </select>
           </Field>
         </div>
-        <Field id="nb-summary" label={n.summary} help={n.summaryHelp} error={errors.summary}>
-          <textarea id="nb-summary" rows={3} dir="auto" value={summary} onChange={(e) => { setSummary(e.target.value); setErrors((x) => ({ ...x, summary: undefined })); }} aria-invalid={errors.summary ? true : undefined} aria-describedby={errors.summary ? "nb-summary-error" : "nb-summary-help"} className={`${fieldClass} py-2.5`} />
-        </Field>
-        <Field id="nb-language" label={n.language}>
-          <select id="nb-language" value={language} onChange={(e) => setLanguage(e.target.value as ContactLanguage)} className={`${control} sm:max-w-xs`}>
-            {languages.map((l) => (
-              <option key={l} value={l}>
-                {t.office.languages[l]}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field id="nb-travelers" label={n.travelers} help={n.optional}>
-          <textarea id="nb-travelers" rows={4} dir="auto" value={travelers} onChange={(e) => setTravelers(e.target.value)} aria-describedby="nb-travelers-help" className={`${fieldClass} py-2.5`} />
-        </Field>
+        <div className="sm:col-span-2">
+          <Field id="nb-language" label={n.language}>
+            <select id="nb-language" value={language} onChange={(e) => setLanguage(e.target.value as ContactLanguage)} className={control}>
+              {languages.map((l) => (
+                <option key={l} value={l}>
+                  {t.office.languages[l]}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <div className="sm:col-span-6">
+          <Field id="nb-summary" label={n.summary} help={n.summaryHelp} error={errors.summary}>
+            <textarea id="nb-summary" rows={3} dir="auto" value={summary} onChange={(e) => { setSummary(e.target.value); setErrors((x) => ({ ...x, summary: undefined })); }} aria-invalid={errors.summary ? true : undefined} aria-describedby={errors.summary ? "nb-summary-error" : "nb-summary-help"} className={`${fieldClass} py-2.5`} />
+          </Field>
+        </div>
+        <div className="sm:col-span-6">
+          <Field id="nb-travelers" label={n.travelers} help={n.optional}>
+            <textarea id="nb-travelers" rows={3} dir="auto" value={travelers} onChange={(e) => setTravelers(e.target.value)} aria-describedby="nb-travelers-help" className={`${fieldClass} py-2.5`} />
+          </Field>
+        </div>
+      </div>
 
+      <div className="grid grid-cols-1 gap-3 border-t border-line px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 sm:px-6 sm:py-4">
         {problem && (
           <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
             {problem}
           </p>
         )}
-        <div>
-          <button type="submit" disabled={busy} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-6 font-semibold text-white hover:bg-navy-800 disabled:opacity-60">
+        <div className="flex gap-2 sm:justify-end">
+          <button type="button" onClick={onCancel} disabled={busy} className={`${pillOutline} max-sm:flex-1`}>
+            {t.common.cancel}
+          </button>
+          <button type="submit" disabled={busy} className={`${pillPrimary} max-sm:flex-[2]`}>
             {busy ? <LoaderCircle className="size-5 animate-spin" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}
             {n.create}
           </button>
         </div>
-      </Card>
+      </div>
     </form>
   );
 }

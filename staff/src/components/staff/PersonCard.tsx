@@ -1,19 +1,23 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { CircleCheck, CircleSlash, Hourglass, LoaderCircle, Send } from "lucide-react";
+import { useId, useState } from "react";
+import { CalendarDays, Check, CircleDot, CircleSlash, LoaderCircle, Send, SlidersHorizontal, TriangleAlert } from "lucide-react";
 import { Chip } from "@/components/ui/Chip";
-import { Field, fieldClass } from "@/components/ui/Field";
 import { Avatar, Card } from "@/components/ui/primitives";
 import { requestJson, staffAdminErrorMessage, postJson } from "@/components/auth/api";
 import type { Locale } from "@/i18n/config";
 import { fmt, formatDate } from "@/i18n/format";
-import { initialsOf, type StaffArea, type StaffRole } from "@/lib/session-state";
-import { AccessFields } from "./AccessFields";
-import { buttonDanger, buttonOutline, buttonPrimary, buttonQuiet } from "./styles";
+import { initialsOf } from "@/lib/session-state";
+import { PersonEditWindow } from "./PersonEditWindow";
+import { PersonMenu } from "./PersonMenu";
+import { buttonDangerSoft, buttonOutline } from "./styles";
 import { choosableAreas, type AreaText, type Delivery, type Person, type StaffLabels } from "./types";
 
-/** One person: who they are, where they stand (waiting for a password, active, deactivated), what they can open, and what the CEO can do about it. */
+/**
+ * One person as a row (the owner's design): who they are and where they stand, what they can open with a check beside each,
+ * and what the manager can do about it. Three columns on a wide screen, two from tablet width (the buttons get a row of their
+ * own), one stack on a phone. "Change access" is in the round menu, the other two actions are buttons.
+ */
 export function PersonCard({
   t,
   locale,
@@ -33,34 +37,13 @@ export function PersonCard({
 }) {
   const s = t.staffAdmin;
   const [editing, setEditing] = useState(false);
-  const [name, setName] = useState(person.name);
-  const [email, setEmail] = useState(person.email);
-  const [access, setAccess] = useState<{ role: StaffRole; areas: StaffArea[] }>({ role: person.role, areas: person.areas });
-  const [busy, setBusy] = useState<"save" | "invite" | "active" | null>(null);
+  const [busy, setBusy] = useState<"invite" | "active" | null>(null);
   const [error, setError] = useState<string>();
   const [saved, setSaved] = useState(false);
+  const permissionsId = useId();
 
-  const open = person.role === "admin" ? null : [areaText.work.name, ...choosableAreas.filter((area) => person.areas.includes(area)).map((area) => areaText[area].name)];
-
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    if (name.trim().length < 2) return setError(s.errors.name);
-    setBusy("save");
-    setError(undefined);
-    const result = await requestJson<Person>("PATCH", `/api/staff/admin/staff/${person.id}`, {
-      name: name.trim(),
-      ...(person.hasPassword ? {} : { email: email.trim() }),
-      role: access.role,
-      areas: access.areas,
-    });
-    setBusy(null);
-    if (result.kind !== "ok") return setError(staffAdminErrorMessage(result, t));
-    onChanged(result.data);
-    setEditing(false);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
-  }
+  // A manager can open everything; staff get the daily work plus the areas switched on for them.
+  const open = person.role === "admin" ? [s.add.adminAll] : [areaText.work.name, ...choosableAreas.filter((area) => person.areas.includes(area)).map((area) => areaText[area].name)];
 
   async function setActive(active: boolean) {
     if (busy) return;
@@ -87,99 +70,107 @@ export function PersonCard({
   const status = !person.active
     ? { tone: "neutral" as const, Icon: CircleSlash, text: s.list.deactivated }
     : !person.hasPassword
-      ? { tone: "warning" as const, Icon: Hourglass, text: s.list.waiting }
-      : { tone: "success" as const, Icon: CircleCheck, text: s.list.active };
+      ? { tone: "warning" as const, Icon: TriangleAlert, text: s.list.waiting }
+      : { tone: "success" as const, Icon: CircleDot, text: s.list.active };
+
+  // Someone who has not chosen a password has never signed in: a dash, like the design; a person who has one but never used it says so.
+  const lastSignIn = person.lastLoginAt ? fmt(s.list.lastSignIn, { date: formatDate(person.lastLoginAt.slice(0, 10), locale) }) : person.hasPassword ? s.list.neverSignedIn : fmt(s.list.lastSignIn, { date: "–" });
 
   return (
-    <Card className="p-4 sm:p-5">
-      <div className="flex items-start gap-3">
-        <Avatar initials={initialsOf(person.name)} />
-        <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-navy">
-            <span className="break-words">{person.name}</span>
-            {isSelf && <Chip tone="info">{s.list.you}</Chip>}
-          </p>
-          <p className="break-all text-sm text-ink-muted" dir="ltr">
-            {person.email}
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Chip tone={person.role === "admin" ? "info" : "neutral"}>{t.roles[person.role]}</Chip>
-            <Chip tone={status.tone} Icon={status.Icon}>
-              {status.text}
-            </Chip>
+    <Card className="relative p-4 sm:p-5 xl:p-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-0 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_23rem]">
+        <div className="flex min-w-0 items-start gap-3.5 md:pe-6">
+          <Avatar solid size="xl" initials={initialsOf(person.name)} />
+          <div className="min-w-0 flex-1">
+            {/* On a phone the round menu sits in the card's top corner, so only the name line keeps clear of it. */}
+            <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold leading-snug text-night ${isSelf ? "" : "pe-11 md:pe-0"}`}>
+              <span className="break-words">{person.name}</span>
+              {isSelf && <Chip tone="info">{s.list.you}</Chip>}
+            </p>
+            <p className="break-all text-[0.95rem] text-ink-muted" dir="ltr">
+              {person.email}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <Chip tone="success">{t.roles[person.role]}</Chip>
+              <Chip tone={status.tone} Icon={status.Icon}>
+                {status.text}
+              </Chip>
+            </div>
+            <p className="mt-2.5 flex items-center gap-2 text-sm text-ink-muted">
+              <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
+              {lastSignIn}
+            </p>
           </div>
-          {person.hasPassword && <p className="mt-2 text-sm text-ink-muted">{person.lastLoginAt ? fmt(s.list.lastSignIn, { date: formatDate(person.lastLoginAt.slice(0, 10), locale) }) : s.list.neverSignedIn}</p>}
         </div>
+
+        <div className="border-t border-line pt-4 md:border-s md:border-t-0 md:ps-6 md:pt-0 xl:pe-6">
+          <p id={permissionsId} className="text-sm font-semibold text-night">
+            {s.list.opens}
+          </p>
+          <ul aria-labelledby={permissionsId} className="mt-2 grid grid-cols-1 gap-1.5">
+            {open.map((label) => (
+              <li key={label} className="flex items-start gap-2.5 text-sm text-navy">
+                <Check className="mt-0.5 size-4 shrink-0 text-success" strokeWidth={2.75} aria-hidden="true" />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {!isSelf && (
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-line pt-4 md:col-span-2 md:mt-4 xl:col-span-1 xl:mt-0 xl:border-s xl:border-t-0 xl:ps-6 xl:pt-0">
+            {person.active && (
+              <button type="button" onClick={sendLink} disabled={busy !== null} className={`${buttonOutline} min-w-0 flex-[1.5] text-center leading-tight xl:flex-none`}>
+                {busy === "invite" ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />}
+                {s.list.resend}
+              </button>
+            )}
+            <button type="button" onClick={() => setActive(!person.active)} disabled={busy !== null} className={`${person.active ? buttonDangerSoft : buttonOutline} min-w-0 flex-1 text-center leading-tight xl:flex-none`}>
+              {person.active ? s.list.deactivate : s.list.activate}
+            </button>
+            <PersonMenu
+              className="absolute end-3 top-3 md:relative md:end-auto md:top-auto"
+              label={fmt(s.list.more, { name: person.name })}
+              items={[
+                {
+                  key: "access",
+                  label: s.list.edit,
+                  Icon: SlidersHorizontal,
+                  onSelect: () => {
+                    setError(undefined);
+                    setEditing(true);
+                  },
+                },
+              ]}
+            />
+          </div>
+        )}
       </div>
 
-      {!editing && (
-        <div className="mt-3 border-t border-line pt-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{s.list.opens}</p>
-          {open ? (
-            <ul className="mt-1.5 flex flex-wrap gap-1.5">
-              {open.map((label) => (
-                <li key={label} className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-navy">
-                  {label}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1 text-sm text-ink-muted">{s.add.adminAll}</p>
-          )}
-        </div>
-      )}
-
       {editing && (
-        <form onSubmit={save} noValidate className="mt-4 grid grid-cols-1 gap-5 border-t border-line pt-4">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field id={`name-${person.id}`} label={s.add.name}>
-              <input id={`name-${person.id}`} value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" className={`${fieldClass} h-12`} />
-            </Field>
-            {!person.hasPassword && (
-              <Field id={`email-${person.id}`} label={s.add.email}>
-                <input id={`email-${person.id}`} type="email" dir="ltr" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${fieldClass} h-12 text-start`} />
-              </Field>
-            )}
-          </div>
-          <AccessFields t={s} areaText={areaText} idPrefix={`edit-${person.id}`} role={access.role} areas={access.areas} onChange={setAccess} />
-          <div className="flex flex-wrap gap-3">
-            <button type="submit" disabled={busy !== null} className={buttonPrimary}>
-              {busy === "save" && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-              {busy === "save" ? s.list.saving : s.list.save}
-            </button>
-            <button type="button" onClick={() => setEditing(false)} className={buttonQuiet}>
-              {s.list.cancel}
-            </button>
-          </div>
-        </form>
+        <PersonEditWindow
+          t={t}
+          areaText={areaText}
+          person={person}
+          onClose={() => setEditing(false)}
+          onSaved={(next) => {
+            onChanged(next);
+            setEditing(false);
+            setSaved(true);
+            setTimeout(() => setSaved(false), 3000);
+          }}
+        />
       )}
 
       {error && (
-        <p role="alert" className="mt-3 rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
+        <p role="alert" className="mt-4 rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
           {error}
         </p>
       )}
       {saved && (
-        <p role="status" className="mt-3 text-sm font-semibold text-success">
+        <p role="status" className="mt-4 text-sm font-semibold text-success">
           {s.list.saved}
         </p>
-      )}
-
-      {!isSelf && !editing && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => { setName(person.name); setEmail(person.email); setAccess({ role: person.role, areas: person.areas }); setEditing(true); }} className={buttonOutline}>
-            {s.list.edit}
-          </button>
-          {person.active && (
-            <button type="button" onClick={sendLink} disabled={busy !== null} className={buttonOutline}>
-              {busy === "invite" ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-              {s.list.resend}
-            </button>
-          )}
-          <button type="button" onClick={() => setActive(!person.active)} disabled={busy !== null} className={person.active ? buttonDanger : buttonOutline}>
-            {person.active ? s.list.deactivate : s.list.activate}
-          </button>
-        </div>
       )}
     </Card>
   );

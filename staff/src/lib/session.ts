@@ -34,18 +34,21 @@ export const getSession = cache(async (): Promise<SessionState> => {
 /**
  * A GET to the API as the signed-in person (the session cookie of this request is forwarded). Null when nobody is signed
  * in or the API did not answer with 200; callers decide what that means (an admin-only screen first checks `requireSession`).
+ * The same address is asked only once per request (React `cache`): the frame and the Dashboard both read today's numbers.
  */
-export async function staffApiGet<T>(path: string): Promise<T | null> {
+const getFromApi = cache(async (path: string): Promise<unknown> => {
   const jar = await cookies();
   const cookie = SESSION_COOKIE_NAMES.map((name) => ({ name, value: jar.get(name)?.value })).find((entry) => entry.value);
   if (!cookie) return null;
   try {
     const response = await fetch(`${API_ORIGIN}${path}`, { headers: { cookie: `${cookie.name}=${cookie.value}` }, cache: "no-store", signal: AbortSignal.timeout(5000) });
-    return response.ok ? ((await response.json()) as T) : null;
+    return response.ok ? ((await response.json()) as unknown) : null;
   } catch {
     return null;
   }
-}
+});
+
+export const staffApiGet = async <T,>(path: string): Promise<T | null> => (await getFromApi(path)) as T | null;
 
 /** For every screen of the portal: the signed-in person, or a redirect to wherever they belong (sign-in, choosing a password). */
 export async function requireSession() {

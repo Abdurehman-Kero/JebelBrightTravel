@@ -20,7 +20,7 @@ export function FaqPreview({ t, locale, items }: { t: Dictionary["faq"]; locale:
       <div className="page-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <SectionHeading id="faq-title" title={t.title} />
-          <Link href={`/${locale}/faq`} className="mt-6 inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:text-navy">
+          <Link href={`/${locale}/faq`} className="mx-auto mt-6 flex w-fit items-center gap-1.5 font-semibold text-sky-700 hover:text-navy md:mx-0">
             {t.all}
             <ArrowRight className={`size-4 ${flipRtl}`} aria-hidden="true" />
           </Link>

@@ -1,7 +1,7 @@
 import { PasswordHasher } from '@nestjs/authentication';
 import { birrToSantim, santimToBigInt, serviceSaleModes, type BookingStage } from '@jebel/shared';
 import type { PrismaClient } from '../../src/generated/prisma/client.js';
-import { sampleBookings, sampleEnquiries, samplePackages, samplePendingPayments, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
+import { sampleBookings, sampleChat, sampleEnquiries, samplePackages, samplePendingPayments, sampleStaff, type SampleBooking, type SampleEvent } from './sample-data.js';
 
 type Database = Pick<PrismaClient, 'booking' | 'customer' | 'traveler' | 'bookingTraveler' | 'document' | 'payment' | 'quote' | 'timelineEvent'>;
 type Ids = Map<string, string>;
@@ -256,6 +256,16 @@ export async function seedSampleData(prisma: PrismaClient, now: Date = new Date(
     await prisma.payment.create({
       data: { bookingId: booking.id, amountSantim: santim(item.birr), method: item.method, channel: item.channel, payerName: item.payer, transactionRef: item.transactionRef, status: 'submitted', recordedById: staff.get(item.by), paidAt: minutesBefore(now, item.ago), createdAt: minutesBefore(now, item.ago) },
     });
+  }
+
+  // A little chat, only while nobody has written anything yet (never added back after people delete or the table fills).
+  if ((await prisma.chatMessage.count()) === 0) {
+    for (const message of sampleChat) {
+      const [from, to] = [staff.get(message.from), staff.get(message.to)];
+      if (!from || !to) continue;
+      const at = minutesBefore(now, message.ago);
+      await prisma.chatMessage.create({ data: { senderId: from, recipientId: to, body: message.body, createdAt: at, readAt: message.read ? at : null } });
+    }
   }
   return { bookings, enquiries };
 }

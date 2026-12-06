@@ -66,6 +66,23 @@ This adds the reference data (services, FAQ, Umrah levels, page texts) and the b
 
 Everyone who knows the address can sign in with these: share the beta link only with testers, and use **Change password** after the first sign-in. For the real launch skip this step and make the real manager with `npm run staff -- create --email you@example.com --name "Your Name" --role admin` (same `DATABASE_URL`, with `NODE_ENV` unset).
 
+### The 14 domestic tour packages (once, after the API **and the website** that know them are live)
+Wait for the new website deploy too, so the packages' pages exist when they appear.
+The API's deploy adds the new columns (`db:deploy`); the packages and their photos are content, put in from your computer. It completes tours that are already there (same records, their own photos kept), adds the missing ones and never overwrites one that is already complete, so running it again is safe. PowerShell, in the repo folder, with the values from `.env.local` (the same as on Render):
+```
+$env:DATABASE_URL="<DATABASE_URL_UNPOOLED>"
+$env:STORAGE_DRIVER="s3"
+$env:S3_BUCKET="photos"
+$env:S3_REGION="us-east-2"
+$env:S3_ENDPOINT="<AWS_ENDPOINT_URL_S3, starting with https://>"
+$env:AWS_ACCESS_KEY_ID="<from .env.local>"
+$env:AWS_SECRET_ACCESS_KEY="<from .env.local>"
+npm install
+npm run build:shared
+npm run content:tours -w backend
+```
+It prints what it added and completed (with the old wording of completed ones). The website shows them within a few minutes. Afterwards close that PowerShell window, so those settings do not stay.
+
 ## 4. Website on Vercel (project 1)
 Add New > Project > your repo. **Root Directory: `frontend`** (leave "Include source files outside of the Root Directory" on). Framework Next.js, Node **22.x** (Settings > General). Add the variables **before** the first deploy; the build stops with a clear message if `API_ORIGIN` or `SITE_URL` is missing. The API must be awake and seeded (open `/api/health/ready` first), because the build reads the site's content from it.
 

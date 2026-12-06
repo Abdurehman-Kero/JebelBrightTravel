@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fmt, formatDate } from "@/i18n/format";
@@ -51,6 +51,10 @@ export const bookingsApiPath = (f: Filters): string => {
   if (f.service !== "all") params.set("service", f.service);
   return `/api/staff/bookings?${params.toString()}`;
 };
+
+/** What shows that a row opens: the arrow, which leans toward the end on hover and mirrors in right-to-left, and the focus ring on the row. */
+const rowArrow = "size-5 shrink-0 text-ink-muted transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-sky-700 group-focus-within:text-sky-700 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5";
+const rowLink = "focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-sky-700";
 
 const officeLabels = (t: Dictionary): OfficeLabels => ({ office: t.office, services: t.services, auth: t.auth });
 
@@ -139,7 +143,7 @@ function Assignee({ booking, t, meId }: { booking: BookingListItem; t: Dictionar
   );
 }
 
-/** Desktop: a table whose whole row opens the booking. Phones: one card per booking. */
+/** Desktop: a table whose whole row opens the booking, in a window over the list. Phones: one card per booking. */
 export function BookingsResults({ t, locale, data, filters, meId }: { t: Dictionary; locale: Locale; data: BookingList; filters: Filters; meId: string }) {
   const labels = officeLabels(t);
   if (data.items.length === 0) return <p className="rounded-2xl bg-white p-6 text-ink-muted shadow-card ring-1 ring-line">{t.bookings.empty}</p>;
@@ -165,15 +169,18 @@ export function BookingsResults({ t, locale, data, filters, meId }: { t: Diction
               <th scope="col" className={head}>{c.payment}</th>
               <th scope="col" className={`${head} hidden xl:table-cell`}>{c.assignee}</th>
               <th scope="col" className={`${head} hidden 2xl:table-cell`}>{c.updated}</th>
+              <th scope="col" className="w-12 px-3 py-3">
+                <span className="sr-only">{t.common.open}</span>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {data.items.map((b) => {
               const Icon = serviceIcon[b.service];
               return (
-                <tr key={b.reference} className="relative transition-colors hover:bg-surface">
+                <tr key={b.reference} className="group relative cursor-pointer transition-colors hover:bg-sky-50 focus-within:bg-sky-50">
                   <td className="whitespace-nowrap px-4 py-3.5 font-semibold text-navy">
-                    <Link href={`/bookings/${b.reference}`} className="after:absolute after:inset-0" dir="ltr">
+                    <Link href={`/bookings/${b.reference}`} scroll={false} className={`${rowLink} group-hover:text-sky-700 group-hover:underline`} dir="ltr">
                       {b.reference}
                     </Link>
                   </td>
@@ -198,6 +205,9 @@ export function BookingsResults({ t, locale, data, filters, meId }: { t: Diction
                     <Assignee booking={b} t={t} meId={meId} />
                   </td>
                   <td className="hidden whitespace-nowrap px-4 py-3.5 text-ink-muted 2xl:table-cell">{ago(minutesSinceIso(b.updatedAt), t.common.time)}</td>
+                  <td className="px-3 py-3.5">
+                    <ChevronRight className={rowArrow} aria-hidden="true" />
+                  </td>
                 </tr>
               );
             })}
@@ -209,12 +219,15 @@ export function BookingsResults({ t, locale, data, filters, meId }: { t: Diction
         {data.items.map((b) => {
           const Icon = serviceIcon[b.service];
           return (
-            <li key={b.reference} className="relative rounded-2xl bg-white p-4 shadow-card ring-1 ring-line transition-colors hover:ring-sky">
+            <li key={b.reference} className="group relative cursor-pointer rounded-2xl bg-white p-4 shadow-card ring-1 ring-line transition-colors hover:ring-sky focus-within:ring-sky active:bg-sky-50">
               <div className="flex items-start justify-between gap-3">
-                <Link href={`/bookings/${b.reference}`} className="font-bold text-navy after:absolute after:inset-0 after:rounded-2xl" dir="ltr">
+                <Link href={`/bookings/${b.reference}`} scroll={false} className={`${rowLink} font-bold text-navy after:rounded-2xl`} dir="ltr">
                   {b.reference}
                 </Link>
-                <StageBadge stage={b.stage} labels={labels} />
+                <span className="flex items-center gap-1.5">
+                  <StageBadge stage={b.stage} labels={labels} />
+                  <ChevronRight className={rowArrow} aria-hidden="true" />
+                </span>
               </div>
               <p dir="auto" className="mt-2 font-semibold text-navy">{b.customer.name}</p>
               <p dir="auto" className="mt-0.5 flex items-start gap-2 text-sm text-ink-muted">

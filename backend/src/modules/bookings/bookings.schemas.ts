@@ -14,6 +14,9 @@ export const bookingsQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(1000).catch(1).default(1),
 });
 
+/** The Dashboard's "See all" list of what happened. */
+export const activityQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(1000).catch(1).default(1) });
+
 export const referenceSchema = z.string().regex(/^JB-\d{2}-\d{6}$/, 'Not a booking reference');
 
 /** A price sent to the customer: whole or two-decimal birr, valid for 1 to 3 days. A different price than the list needs a reason (kept in the history). */

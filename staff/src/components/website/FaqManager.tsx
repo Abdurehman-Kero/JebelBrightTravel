@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Field, fieldClass } from "@/components/ui/Field";
-import { Card } from "@/components/ui/primitives";
+import { EditorWindow } from "./EditorWindow";
 import { FormFooter, ItemActions, ItemCard, ListError, ListHeader, PublishChip } from "./Controls";
 import { TextFields } from "./TextFields";
 import { cleanTexts, emptyTexts, faqTopics, type FaqItem, type FaqTopic, type Texts, type WebsiteLabels } from "./types";
@@ -32,30 +32,27 @@ function FaqForm({ labels, initial, startTopic, busy, error, onSubmit, onCancel 
   }
 
   return (
-    <Card className="p-4 sm:p-6">
-      <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
-        <h3 className="text-lg font-bold text-navy">{initial ? c.edit : f.add}</h3>
-        <Field id={`topic-${id}`} label={f.topic} help={f.topicHelp}>
-          <select id={`topic-${id}`} value={values.topic} onChange={(event) => set("topic", event.target.value as FaqTopic)} className={`${fieldClass} h-12`}>
-            {faqTopics.map((topic) => (
-              <option key={topic} value={topic}>
-                {f.topics[topic]}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <TextFields id={`question-${id}`} label={f.question} value={values.question} onChange={(question) => set("question", question)} labels={labels} rows={2} error={problem.question} />
-        <div>
-          <TextFields id={`answer-${id}`} label={f.answer} value={values.answer} onChange={(answer) => set("answer", answer)} labels={labels} rows={5} error={problem.answer} />
-          <p className="mt-1 text-sm text-ink-muted">{f.noPrices}</p>
-        </div>
-        <label className="flex min-h-11 items-center gap-3">
-          <input type="checkbox" checked={values.published} onChange={(event) => set("published", event.target.checked)} className="size-4 accent-navy" />
-          <span className="font-semibold text-navy">{c.publish}</span>
-        </label>
-        <FormFooter busy={busy} error={error} onCancel={onCancel} labels={labels} />
-      </form>
-    </Card>
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5">
+      <Field id={`topic-${id}`} label={f.topic} help={f.topicHelp}>
+        <select id={`topic-${id}`} value={values.topic} onChange={(event) => set("topic", event.target.value as FaqTopic)} className={`${fieldClass} h-12`}>
+          {faqTopics.map((topic) => (
+            <option key={topic} value={topic}>
+              {f.topics[topic]}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <TextFields id={`question-${id}`} label={f.question} value={values.question} onChange={(question) => set("question", question)} labels={labels} rows={2} error={problem.question} />
+      <div>
+        <TextFields id={`answer-${id}`} label={f.answer} value={values.answer} onChange={(answer) => set("answer", answer)} labels={labels} rows={5} error={problem.answer} />
+        <p className="mt-1 text-sm text-ink-muted">{f.noPrices}</p>
+      </div>
+      <label className="flex min-h-11 items-center gap-3">
+        <input type="checkbox" checked={values.published} onChange={(event) => set("published", event.target.checked)} className="size-4 accent-navy" />
+        <span className="font-semibold text-navy">{c.publish}</span>
+      </label>
+      <FormFooter busy={busy} error={error} onCancel={onCancel} labels={labels} />
+    </form>
   );
 }
 
@@ -80,23 +77,8 @@ export function FaqManager({ labels, initial }: { labels: WebsiteLabels; initial
 
   return (
     <div className="grid grid-cols-1 gap-4">
-      <ListHeader title={f.title} count={content.items.length} adding={mode === "add"} onAdd={() => { content.setError(undefined); setMode("add"); }} addLabel={f.add} />
-      {mode === "add" && (
-        <FaqForm
-          labels={labels}
-          startTopic={filter === "all" ? "general" : filter}
-          busy={content.busy === "create"}
-          error={content.error}
-          onCancel={() => setMode(null)}
-          onSubmit={async (values) => {
-            if (await content.create(body(values))) {
-              setMode(null);
-              setFilter(values.topic); // show where it went
-            }
-          }}
-        />
-      )}
-      {mode !== "add" && <ListError message={content.error} />}
+      <ListHeader title={f.title} count={content.items.length} onAdd={() => { content.setError(undefined); setMode("add"); }} addLabel={f.add} />
+      {mode === null && <ListError message={content.error} />}
 
       <div role="group" aria-label={f.topic} className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")} className={pill(filter === "all")}>
@@ -109,7 +91,7 @@ export function FaqManager({ labels, initial }: { labels: WebsiteLabels; initial
         ))}
       </div>
 
-      {content.items.length === 0 && mode !== "add" && <p className="text-ink-muted">{c.empty}</p>}
+      {content.items.length === 0 && <p className="text-ink-muted">{c.empty}</p>}
       {shownTopics.map((topic) => {
         const list = content.items.filter((item) => item.topic === topic);
         if (filter === "all" && list.length === 0) return null;
@@ -123,48 +105,49 @@ export function FaqManager({ labels, initial }: { labels: WebsiteLabels; initial
             <ul className="grid grid-cols-1 gap-3">
               {list.map((item, index) => (
                 <li key={item.id}>
-                  {mode === item.id ? (
-                    <FaqForm
-                      labels={labels}
-                      initial={item}
-                      startTopic={item.topic}
-                      busy={content.busy === item.id}
-                      error={content.error}
-                      onCancel={() => setMode(null)}
-                      onSubmit={async (values) => {
-                        if (await content.update(item.id, body(values), values.topic !== item.topic)) {
-                          setMode(null);
-                          if (filter !== "all") setFilter(values.topic); // follow the question to its new topic
-                        }
-                      }}
-                    />
-                  ) : (
-                    <ItemCard
-                      title={item.question.en}
-                      lines={[excerpt(item.answer.en)]}
-                      chips={<PublishChip published={item.published} labels={labels} />}
-                      actions={
-                        <ItemActions
-                          labels={labels}
-                          name={item.question.en}
-                          published={item.published}
-                          busy={busy}
-                          index={index}
-                          count={list.length}
-                          onEdit={() => { content.setError(undefined); setMode(item.id); }}
-                          onPublish={() => void content.update(item.id, { published: !item.published })}
-                          onMove={(direction) => void content.move(item.id, direction)}
-                          onDelete={() => void content.remove(item.id)}
-                        />
-                      }
-                    />
-                  )}
+                  <ItemCard
+                    title={item.question.en}
+                    lines={[excerpt(item.answer.en)]}
+                    chips={<PublishChip published={item.published} labels={labels} />}
+                    actions={
+                      <ItemActions
+                        labels={labels}
+                        name={item.question.en}
+                        published={item.published}
+                        busy={busy}
+                        index={index}
+                        count={list.length}
+                        onEdit={() => { content.setError(undefined); setMode(item.id); }}
+                        onPublish={() => void content.update(item.id, { published: !item.published })}
+                        onMove={(direction) => void content.move(item.id, direction)}
+                        onDelete={() => void content.remove(item.id)}
+                      />
+                    }
+                  />
                 </li>
               ))}
             </ul>
           </section>
         );
       })}
+      <EditorWindow mode={mode} items={content.items} addTitle={f.add} nameOf={(item) => item.question.en} labels={labels} busy={busy} onClose={() => setMode(null)}>
+        {(item) => (
+          <FaqForm
+            labels={labels}
+            startTopic={item?.topic ?? (filter === "all" ? "general" : filter)}
+            initial={item}
+            busy={busy}
+            error={content.error}
+            onCancel={() => setMode(null)}
+            onSubmit={async (values) => {
+              const saved = item ? await content.update(item.id, body(values), values.topic !== item.topic) : await content.create(body(values));
+              if (!saved) return;
+              setMode(null);
+              if (!item || filter !== "all") setFilter(values.topic); // show where it went
+            }}
+          />
+        )}
+      </EditorWindow>
     </div>
   );
 }

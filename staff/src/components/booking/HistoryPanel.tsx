@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { UserRound } from "lucide-react";
+import { Plus, UserRound } from "lucide-react";
 import type { BookingDetail } from "@/components/bookings/types";
 import { minutesSinceIso } from "@/components/office/format";
 import { Field, fieldClass } from "@/components/ui/Field";
+import { FormWindow, windowFooter } from "@/components/ui/FormWindow";
 import { Avatar, Card } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import { ago } from "@/i18n/time";
@@ -14,6 +15,10 @@ type Props = {
   labels: BookingLabels;
   locale: Locale;
   busy: boolean;
+  /** Why the last try was not saved. */
+  problem?: string;
+  /** Called when the window opens, so an old error is not shown in it. */
+  onOpen: () => void;
   onAdd: (kind: "note" | "call", text: string) => Promise<boolean>;
   className?: string;
 };
@@ -26,8 +31,10 @@ const initialsOf = (name: string) =>
     .join("")
     .toUpperCase();
 
-/** Everything that happened to the booking, newest first, with a box to add a note or log a call. */
-export function HistoryPanel({ booking, labels, locale, busy, onAdd, className = "" }: Props) {
+type NoteProps = Pick<Props, "labels" | "busy" | "problem" | "onAdd"> & { onClose: () => void };
+
+/** A note for colleagues, or what was said on a call. */
+function NoteWindow({ labels, busy, problem, onAdd, onClose }: NoteProps) {
   const h = labels.booking.history;
   const [kind, setKind] = useState<"note" | "call">("note");
   const [text, setText] = useState("");
@@ -40,13 +47,8 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
       document.getElementById("hist-text")?.focus();
       return;
     }
-    if (await onAdd(kind, text.trim())) {
-      setText("");
-      setError(undefined);
-    }
+    if (await onAdd(kind, text.trim())) onClose();
   };
-
-  const entries = [...booking.timeline].reverse();
 
   const tab = (value: "note" | "call", label: string) => (
     <button
@@ -60,10 +62,8 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
   );
 
   return (
-    <Card className={`p-4 sm:p-6 ${className}`}>
-      <h2 className="text-lg font-bold text-navy">{h.title}</h2>
-
-      <form noValidate onSubmit={submit} className="mt-4 grid grid-cols-1 gap-3 rounded-2xl bg-surface p-3 sm:p-4">
+    <FormWindow title={h.add} closeLabel={labels.common.cancel} busy={busy} onClose={onClose}>
+      <form noValidate onSubmit={submit} className="grid grid-cols-1 gap-4">
         <div role="group" aria-label={h.add} className="flex w-full gap-1 rounded-xl bg-line/60 p-1 sm:w-fit">
           {tab("note", h.note)}
           {tab("call", h.call)}
@@ -71,7 +71,7 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
         <Field id="hist-text" label={h.add} error={error}>
           <textarea
             id="hist-text"
-            rows={3}
+            rows={5}
             dir="auto"
             value={text}
             onChange={(e) => {
@@ -84,12 +84,50 @@ export function HistoryPanel({ booking, labels, locale, busy, onAdd, className =
             className={`${fieldClass} py-2.5`}
           />
         </Field>
-        <div>
-          <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800 disabled:opacity-60">
-            {labels.common.save}
-          </button>
+        <div className={`grid grid-cols-1 gap-3 ${windowFooter}`}>
+          {problem && (
+            <p role="alert" className="rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
+              {problem}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-800 disabled:opacity-60">
+              {labels.common.save}
+            </button>
+            <button type="button" onClick={onClose} disabled={busy} className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-navy hover:bg-surface">
+              {labels.common.cancel}
+            </button>
+          </div>
         </div>
       </form>
+    </FormWindow>
+  );
+}
+
+/** Everything that happened to the booking, newest first, with a button to add a note or log a call. */
+export function HistoryPanel({ booking, labels, locale, busy, problem, onOpen, onAdd, className = "" }: Props) {
+  const h = labels.booking.history;
+  const [adding, setAdding] = useState(false);
+  const entries = [...booking.timeline].reverse();
+
+  return (
+    <Card className={`p-4 sm:p-6 ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-navy">{h.title}</h2>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            onOpen();
+            setAdding(true);
+          }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-navy ring-1 ring-inset ring-line hover:bg-surface"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {h.add}
+        </button>
+      </div>
+      {adding && <NoteWindow labels={labels} busy={busy} problem={problem} onAdd={onAdd} onClose={() => setAdding(false)} />}
 
       <ol aria-live="polite" aria-relevant="additions" className="mt-6 grid grid-cols-1 gap-5">
         {entries.map((entry) => (

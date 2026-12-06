@@ -100,6 +100,10 @@ export type BookingDetail = {
   timeline: TimelineEntry[];
 };
 
+/** One line of "what happened", for the Dashboard and the full list. */
+export type ActivityItem = { id: string; type: TimelineEntry["type"]; who: string | null; reference: string; customer: string; text: string | null; data: Record<string, unknown> | null; createdAt: string };
+export type ActivityPage = { page: number; pageSize: number; total: number; items: ActivityItem[] };
+
 export type TodayData = {
   stats: {
     price: { count: number; oldestMinutes: number };
@@ -110,7 +114,11 @@ export type TodayData = {
     visas: { count: number };
   };
   tasks: { kind: "price" | "priceExpiring" | "docs"; reference: string; name: string; waitingMinutes: number | null }[];
-  activity: { id: string; type: TimelineEntry["type"]; who: string | null; reference: string; customer: string; text: string | null; data: Record<string, unknown> | null; createdAt: string }[];
+  /** What the signed-in person finished today. (This and `overview` are missing while an older API is still running.) */
+  completed?: { kind: "contacted" | "priced" | "docs"; reference: string; name: string; at: string }[];
+  activity: ActivityItem[];
+  /** Today at a glance (the agency's day); the active time is the signed-in person's. */
+  overview?: { newBookings: number; activities: number; activeMinutes: number };
 };
 
 /** The stages in order, as the progress bar shows them. */

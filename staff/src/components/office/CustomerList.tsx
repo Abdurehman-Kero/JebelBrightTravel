@@ -10,7 +10,7 @@ import type { CustomerListItem, OfficeLabels } from "./types";
 
 const grid = "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_7rem_5.5rem_minmax(0,1.8fr)_1.5rem] md:items-center md:gap-4";
 
-/** The customers as one row each: a card on phones, a table-like row from `md`. Every row opens the customer. */
+/** The customers as one row each: a card on phones, a table-like row from `md`. Every row opens the customer, in a window over the list. */
 export function CustomerList({ items, labels, locale }: { items: CustomerListItem[]; labels: OfficeLabels; locale: Locale }) {
   const c = labels.office.customers;
   return (
@@ -26,7 +26,7 @@ export function CustomerList({ items, labels, locale }: { items: CustomerListIte
       <ul className="divide-y divide-line">
         {items.map((item) => (
           <li key={item.id}>
-            <Link href={`/customers/${item.id}`} className={`group grid gap-1.5 px-4 py-3.5 transition-colors hover:bg-sky-50/60 ${grid}`}>
+            <Link href={`/customers/${item.id}`} scroll={false} className={`group grid gap-1.5 px-4 py-3.5 transition-colors hover:bg-sky-50/60 ${grid}`}>
               <span className="flex min-w-0 items-center gap-3">
                 <Avatar initials={initialsOf(item.name)} />
                 <span className="min-w-0">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTikTokShortLink, parseVideoLink, platformName } from './video-link.js';
+import { isTikTokShortLink, likelyVideoShape, parseVideoLink, platformName } from './video-link.js';
 
 const YT = 'YiCrPaeUESg';
 const youtube = (id = YT) => ({ provider: 'youtube', id, url: `https://www.youtube.com/watch?v=${id}` });
@@ -165,5 +165,12 @@ describe('platformName', () => {
     expect(platformName('https://tiktok.com.evil.example/a')).toBe('tiktok.com.evil.example');
     expect(platformName('https://nottiktok.com/a')).toBe('nottiktok.com');
     expect(platformName('not a url')).toBe('');
+  });
+});
+
+describe('likelyVideoShape', () => {
+  it('takes TikTok videos and YouTube Shorts to be upright, and everything else to be wide', () => {
+    for (const link of [`https://www.youtube.com/shorts/${YT}?si=abc`, `youtube.com/shorts/${YT}`, `https://www.tiktok.com/@jebel/video/${TT}`, 'https://vm.tiktok.com/ZMabc123/']) expect(likelyVideoShape(link), link).toBe('phone');
+    for (const link of [`https://www.youtube.com/watch?v=${YT}`, `https://youtu.be/${YT}`, YT, 'https://www.instagram.com/reel/abc/', 'not a link', '']) expect(likelyVideoShape(link), link).toBe('wide');
   });
 });

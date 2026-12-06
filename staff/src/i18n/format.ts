@@ -43,6 +43,19 @@ export function formatDate(iso: string, locale: Locale): string {
   return `${day} ${name} ${year}`;
 }
 
+/** The day and short month of an ISO date, for the date tile of a list. */
+export function dayAndMonth(iso: string, locale: Locale): { day: number; month: string } {
+  const [, month, day] = iso.split("-").map(Number);
+  return { day, month: MONTHS[locale][month - 1] };
+}
+
+/** The date in the Dashboard's greeting: "Dec 5, 2026" in English, the usual form in the other languages. */
+export function formatDayTitle(iso: string, locale: Locale): string {
+  if (locale !== "en") return formatDate(iso, locale);
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${MONTHS.en[month - 1]} ${day}, ${year}`;
+}
+
 /** "AH" from "Abdi Hassan": for avatars. */
 export function initialsOf(name: string): string {
   return name

@@ -36,6 +36,18 @@ const nextConfig: NextConfig = {
     // The root layout lives under /[lang], so URLs outside any language need their own 404 page.
     globalNotFound: true,
   },
+  // `npm run dev` prints a line per request. The pages are worth seeing; the pictures are not: one gallery page asks for
+  // 71 of them and buries everything else. Development only, so the production build is unaffected.
+  logging: {
+    incomingRequests: {
+      ignore: [/^\/_next\/image/, /^\/(media|icons|brand)\//, /^\/(favicon|apple-icon|opengraph-image|twitter-image|manifest)/],
+    },
+    // Next forwards the browser's errors to the terminal. Chrome extensions put their own attributes on <html> and <body>
+    // (crxlauncher, ColorZilla's cz-shortcut-listen), which React reports as a hydration mismatch on every page load: a
+    // 40-line red block, three times a visit, about something that is not in our code. Client errors still show in the
+    // browser's console and in Next's error overlay, which is where client code is debugged. Set it to 'warn' to restore.
+    browserToTerminal: false,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

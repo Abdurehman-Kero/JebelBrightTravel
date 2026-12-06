@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import type { TranslatedText, VideoLink } from '@jebel/shared';
+import type { TranslatedText, VideoLink, VideoShape } from '@jebel/shared';
 import type { z } from 'zod';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
 import { MediaService, type StoredImage } from './media.service.js';
 import { RevalidateService } from './revalidate.service.js';
-import { sameVideo, videoDto } from './video-fields.js';
+import { defaultShape, sameVideo, videoDto } from './video-fields.js';
 import { VideoLinksService } from './video-links.service.js';
 import { bad, missing } from './website-errors.js';
 import type {
@@ -55,8 +55,8 @@ export class WebsiteContentService {
    * The cover of a video that was just added or whose address changed. The cover of a YouTube or TikTok video is fetched once and
    * saved in our storage (best effort); other websites give none, so staff add one (and also when a lookup fails).
    */
-  private async coverOf(link: VideoLink): Promise<string | null> {
-    if (link.provider === 'youtube' && link.id) return (await this.media.saveYoutubeCover(link.id))?.id ?? null;
+  private async coverOf(link: VideoLink, shape: VideoShape): Promise<string | null> {
+    if (link.provider === 'youtube' && link.id) return (await this.media.saveYoutubeCover(link.id, shape))?.id ?? null;
     if (link.provider === 'tiktok') return (await this.media.saveTikTokCover(link))?.id ?? null;
     return null;
   }
@@ -65,15 +65,34 @@ export class WebsiteContentService {
    * A cover for a saved YouTube or TikTok video that has none, or null: a video whose cover was never fetched (it was added before covers
    * were fetched, or the lookup failed that time) gets another try when it is saved again. Other links and videos with a cover are left alone.
    */
-  private async missingCover(coverId: string | null, provider: VideoLink['provider'] | null, id: string | null, url: string | null): Promise<string | null> {
+  private async missingCover(coverId: string | null, provider: VideoLink['provider'] | null, id: string | null, url: string | null, shape: VideoShape): Promise<string | null> {
     if (coverId !== null || url === null || (provider !== 'youtube' && provider !== 'tiktok')) return null;
-    return this.coverOf({ provider, id, url });
+    return this.coverOf({ provider, id, url }, shape);
+  }
+
+  /**
+   * A cover for a video that is saved again with the same address, or undefined to keep what it has. A YouTube video that staff now
+   * say is upright gets YouTube's upright picture in place of a wide one (which has filled sides); an upright cover is kept. Otherwise
+   * a video without a cover gets another try, when its address was sent along.
+   */
+  private async coverForSameVideo(saved: { coverId: string | null; provider: VideoLink['provider'] | null; id: string | null; url: string | null; shape: VideoShape }, shape: VideoShape, addressSent: boolean): Promise<string | undefined> {
+    if (saved.shape === 'wide' && shape === 'phone' && saved.provider === 'youtube' && saved.id && !(await this.isUpright(saved.coverId))) {
+      const upright = await this.media.saveYoutubeCover(saved.id, 'phone', { uprightOnly: true });
+      if (upright) return upright.id;
+    }
+    return addressSent ? ((await this.missingCover(saved.coverId, saved.provider, saved.id, saved.url, shape)) ?? undefined) : undefined;
+  }
+
+  private async isUpright(pictureId: string | null): Promise<boolean> {
+    if (pictureId === null) return false;
+    const picture = await this.prisma.mediaAsset.findUnique({ where: { id: pictureId }, select: { width: true, height: true } });
+    return (picture?.height ?? 0) > (picture?.width ?? 0);
   }
 
   /** The "Get the cover" button: fetches the cover of a saved video again, for the ones that have none. */
-  private async freshCover(provider: VideoLink['provider'] | null, id: string | null, url: string | null): Promise<string> {
+  private async freshCover(provider: VideoLink['provider'] | null, id: string | null, url: string | null, shape: VideoShape): Promise<string> {
     if (url === null || (provider !== 'youtube' && provider !== 'tiktok')) bad('no_cover_source', 'Only a YouTube or TikTok video can get its cover by itself');
-    const coverId = await this.coverOf({ provider: provider!, id, url: url! });
+    const coverId = await this.coverOf({ provider: provider!, id, url: url! }, shape);
     if (!coverId) bad('cover_unavailable', 'The cover could not be fetched: choose a picture instead');
     return coverId!;
   }
@@ -146,7 +165,7 @@ export class WebsiteContentService {
   private videoDto(row: Prisma.VideoGetPayload<{ include: { cover: true } }>) {
     return {
       id: row.id,
-      video: videoDto(row.provider, row.externalId, row.url)!,
+      video: videoDto(row.provider, row.externalId, row.url, row.shape)!,
       category: row.category,
       duration: row.duration,
       title: row.title as unknown as TranslatedText,
@@ -165,13 +184,15 @@ export class WebsiteContentService {
   async createVideo(actor: StaffPrincipal, input: Create<typeof videoCreateSchema>) {
     await this.assertImage(input.coverId);
     const link = await this.links.resolve(input.link);
-    const coverId = input.coverId ?? (await this.coverOf(link));
+    const shape = input.shape ?? defaultShape(link);
+    const coverId = input.coverId ?? (await this.coverOf(link, shape));
     const last = await this.prisma.video.aggregate({ _max: { position: true } });
     const row = await this.prisma.video.create({
       data: {
         provider: link.provider,
         externalId: link.id,
         url: link.url,
+        shape,
         category: input.category,
         duration: input.duration,
         title: input.title as Prisma.InputJsonObject,
@@ -194,11 +215,14 @@ export class WebsiteContentService {
     const changed = link !== undefined && !sameVideo({ provider: before.provider, id: before.externalId, url: before.url }, link);
     // A new address without a chosen cover: the old cover belonged to the old video, so the video gets its own cover (YouTube, TikTok) or none.
     // Saving the same video again (the form sends its address back) tries once more to get a cover it does not have yet.
-    const coverId = input.coverId !== undefined ? input.coverId : changed ? await this.coverOf(link!) : link !== undefined ? ((await this.missingCover(before.coverId, before.provider, before.externalId, before.url)) ?? undefined) : undefined;
+    const shape = input.shape ?? before.shape;
+    const saved = { coverId: before.coverId, provider: before.provider, id: before.externalId, url: before.url, shape: before.shape };
+    const coverId = input.coverId !== undefined ? input.coverId : changed ? await this.coverOf(link!, shape) : await this.coverForSameVideo(saved, shape, link !== undefined);
     const row = await this.prisma.video.update({
       where: { id },
       data: {
         ...(changed ? { provider: link!.provider, externalId: link!.id, url: link!.url } : {}),
+        shape,
         ...(input.category ? { category: input.category } : {}),
         ...(input.duration !== undefined ? { duration: input.duration } : {}),
         ...(input.title ? { title: input.title as Prisma.InputJsonObject } : {}),
@@ -216,7 +240,7 @@ export class WebsiteContentService {
   async fetchVideoCover(actor: StaffPrincipal, id: string) {
     const before = await this.prisma.video.findUnique({ where: { id } });
     if (!before) return missing('video');
-    const coverId = await this.freshCover(before.provider, before.externalId, before.url);
+    const coverId = await this.freshCover(before.provider, before.externalId, before.url, before.shape);
     const row = await this.prisma.video.update({ where: { id }, data: { coverId }, include: { cover: true } });
     if (before.coverId && before.coverId !== coverId) await this.media.removeIfUnused(before.coverId);
     await this.audit(actor, 'video', id, 'cover_fetched', { provider: row.provider });
@@ -247,7 +271,7 @@ export class WebsiteContentService {
       serviceKey: row.serviceKey,
       text: row.text as unknown as TranslatedText,
       detail: (row.detail as unknown as TranslatedText | null) ?? null,
-      video: videoDto(row.videoProvider, row.videoId, row.videoUrl),
+      video: videoDto(row.videoProvider, row.videoId, row.videoUrl, row.videoShape),
       duration: row.duration,
       cover: image(row.cover),
       consentGiven: row.consentGiven,
@@ -266,7 +290,8 @@ export class WebsiteContentService {
     if (input.published && !input.consentGiven) bad('needs_consent', 'A story is published only with the traveler\'s consent');
     await this.assertImage(input.coverId);
     const link = input.link ? await this.links.resolve(input.link) : null;
-    const coverId = input.coverId ?? (link ? await this.coverOf(link) : null);
+    const shape = input.shape ?? defaultShape(link);
+    const coverId = input.coverId ?? (link ? await this.coverOf(link, shape) : null);
     const last = await this.prisma.testimonial.aggregate({ _max: { position: true } });
     const row = await this.prisma.testimonial.create({
       data: {
@@ -277,6 +302,7 @@ export class WebsiteContentService {
         videoProvider: link?.provider ?? null,
         videoId: link?.id ?? null,
         videoUrl: link?.url ?? null,
+        videoShape: shape,
         duration: input.duration,
         coverId,
         consentGiven: input.consentGiven,
@@ -298,7 +324,9 @@ export class WebsiteContentService {
     const link = input.link ? await this.links.resolve(input.link) : input.link; // a video, no video (null) or unchanged (undefined)
     const changed = link !== undefined && !sameVideo({ provider: before.videoProvider, id: before.videoId, url: before.videoUrl }, link);
     // A different video without a chosen cover gets its own cover (YouTube, TikTok) or none; taking the video away leaves the cover alone.
-    const coverId = input.coverId !== undefined ? input.coverId : changed && link ? await this.coverOf(link) : link ? ((await this.missingCover(before.coverId, before.videoProvider, before.videoId, before.videoUrl)) ?? undefined) : undefined;
+    const shape = input.shape ?? before.videoShape;
+    const saved = { coverId: before.coverId, provider: before.videoProvider, id: before.videoId, url: before.videoUrl, shape: before.videoShape };
+    const coverId = input.coverId !== undefined ? input.coverId : changed ? (link ? await this.coverOf(link, shape) : undefined) : link === null ? undefined : await this.coverForSameVideo(saved, shape, link !== undefined);
     const row = await this.prisma.testimonial.update({
       where: { id },
       data: {
@@ -308,6 +336,7 @@ export class WebsiteContentService {
         ...(input.detail !== undefined ? { detail: json(input.detail) } : {}),
         ...(changed ? { videoProvider: link?.provider ?? null, videoId: link?.id ?? null, videoUrl: link?.url ?? null } : {}),
         ...(input.duration !== undefined ? { duration: input.duration } : {}),
+        videoShape: shape,
         ...(coverId !== undefined ? { coverId } : {}),
         ...(input.consentGiven !== undefined ? { consentGiven: input.consentGiven } : {}),
         ...(input.published !== undefined ? { published: input.published } : {}),
@@ -323,7 +352,7 @@ export class WebsiteContentService {
   async fetchStoryCover(actor: StaffPrincipal, id: string) {
     const before = await this.prisma.testimonial.findUnique({ where: { id } });
     if (!before) return missing('story');
-    const coverId = await this.freshCover(before.videoProvider, before.videoId, before.videoUrl);
+    const coverId = await this.freshCover(before.videoProvider, before.videoId, before.videoUrl, before.videoShape);
     const row = await this.prisma.testimonial.update({ where: { id }, data: { coverId }, include: { cover: true } });
     if (before.coverId && before.coverId !== coverId) await this.media.removeIfUnused(before.coverId);
     await this.audit(actor, 'story', id, 'cover_fetched', { provider: row.videoProvider });

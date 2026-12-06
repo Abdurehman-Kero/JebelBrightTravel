@@ -1,5 +1,19 @@
 // The shared parser has no dependency (it is the same rule as the API's), so the portal's forms can use it without sending zod to the browser.
-import { isTikTokShortLink, parseVideoLink, platformName } from "@jebel/shared/video-link";
+import { isTikTokShortLink, likelyVideoShape, parseVideoLink, platformName } from "@jebel/shared/video-link";
+
+/** The two shapes a video can have, in the order the form offers them (the API's list). */
+export const videoShapes = ["phone", "wide"] as const;
+export type VideoShape = (typeof videoShapes)[number];
+
+/**
+ * The shape the form shows and sends: what the person chose just now; otherwise what is saved, while the link is still the saved one;
+ * otherwise what the link suggests (TikTok and YouTube Shorts are made upright).
+ */
+export function videoShapeOf(chosen: VideoShape | null, link: string, saved?: { url: string; shape: VideoShape } | null): VideoShape {
+  if (chosen) return chosen;
+  if (saved && link.trim() === saved.url) return saved.shape;
+  return likelyVideoShape(link);
+}
 
 /** What the website will do with a pasted video link. */
 export type LinkKind =

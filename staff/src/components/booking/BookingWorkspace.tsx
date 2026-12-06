@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { officeErrorMessage, requestJson, uploadDocument, type ApiResult } from "@/components/auth/api";
 import { checklistStep, isClosed, type BookingDetail, type DepartureOption, type DocumentKind, type LostReason } from "@/components/bookings/types";
 import type { PaymentMethod } from "@/components/office/types";
@@ -17,8 +17,7 @@ import { TravelersPanel } from "./TravelersPanel";
 
 type Open = Exclude<Panel, null>;
 
-/** The first field of each form (it gets the keyboard when the form opens) and the button that opens it (it gets it back). */
-const firstField: Record<Open, string> = { price: "sp-amount", accept: "ac-deposit", payment: "pay-amount", lost: "lost-reason" };
+/** The button that opens each form: it gets the keyboard back when the form's window closes. */
 const opener: Record<Open, string> = { price: "open-price", accept: "booking-next", payment: "open-payment", lost: "booking-lost" };
 
 /** Puts the keyboard on the first of these elements that exists once React has updated the page. */
@@ -54,16 +53,6 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
   const [problem, setProblem] = useState<string>();
   const reference = booking.reference;
 
-  // A form that opens takes the keyboard and scrolls into view (without animation for people who asked for less motion).
-  useEffect(() => {
-    if (!panel) return;
-    const field = document.getElementById(firstField[panel]);
-    if (!field) return;
-    field.focus({ preventScroll: true });
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    field.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
-  }, [panel]);
-
   /** Runs one request; on success the page is read again. Returns whether it worked, and shows what went wrong when it did not. */
   async function run(send: () => Promise<ApiResult>): Promise<boolean> {
     if (busy) return false;
@@ -81,7 +70,13 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
   const call = (method: "POST" | "PATCH" | "DELETE", path: string, body?: object) => run(() => requestJson(method, path, method === "DELETE" ? undefined : (body ?? {})));
   const act = (path: string, body?: object) => call("POST", `/api/staff/bookings/${reference}${path}`, body);
 
+  /** Opens a form (or closes the one that is up) without the error of an earlier try. */
+  const open = (next: Panel) => {
+    setProblem(undefined);
+    setPanel(next);
+  };
   const close = (from: Open) => {
+    setProblem(undefined);
     setPanel(null);
     focusSoon(opener[from], "booking-title");
   };
@@ -95,11 +90,11 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
     const n = labels.booking.next;
     switch (booking.stage) {
       case "new_request":
-        return { label: n.request, run: () => setPanel("price") };
+        return { label: n.request, run: () => open("price") };
       case "price_sent":
-        return { label: n.priced, run: () => setPanel("accept") };
+        return { label: n.priced, run: () => open("accept") };
       case "pending_payment":
-        return canRecordPayments ? { label: n.accepted, run: () => setPanel("payment") } : null;
+        return canRecordPayments ? { label: n.accepted, run: () => open("payment") } : null;
       case "confirmed":
         return { label: n.deposit, run: () => void act("/advance") };
       case "in_progress":
@@ -120,9 +115,9 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:gap-6">
-      <BookingHeader booking={booking} labels={labels} locale={locale} canTake={canTake} busy={busy} nextLabel={next?.label ?? null} onNext={() => next?.run()} onLost={() => setPanel("lost")} onTake={() => void act("/assign")} onContact={(via) => void act("/contacted", { via })} onUndoContact={() => void act("/contacted", { done: false })}>
-        {panel === "lost" && !closed && <LostForm cancelling={!early} labels={labels} busy={busy} onSubmit={(reason: LostReason) => void closeAfter("lost")(act("/lost", { reason }))} onCancel={() => close("lost")} />}
-        {problem && (
+      <BookingHeader booking={booking} labels={labels} locale={locale} canTake={canTake} busy={busy} nextLabel={next?.label ?? null} onNext={() => next?.run()} onLost={() => open("lost")} onTake={() => void act("/assign")} onContact={(via) => void act("/contacted", { via })} onUndoContact={() => void act("/contacted", { done: false })}>
+        {panel === "lost" && !closed && <LostForm cancelling={!early} labels={labels} busy={busy} problem={problem} onSubmit={(reason: LostReason) => void closeAfter("lost")(act("/lost", { reason }))} onCancel={() => close("lost")} />}
+        {problem && panel === null && (
           <p role="alert" className="mt-4 rounded-xl bg-danger-50 px-4 py-3 text-sm font-medium text-danger">
             {problem}
           </p>
@@ -139,8 +134,9 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
           locale={locale}
           panel={panel}
           busy={busy}
+          problem={problem}
           canRecordPayments={canRecordPayments}
-          onPanel={setPanel}
+          onPanel={(next) => (next === null && panel ? close(panel) : open(next))}
           departures={departures}
           onDeparture={(departureId) => void act("/departure", { departureId })}
           onSendPrice={(amountBirr, validDays, reason) => void closeAfter("price")(act("/price", { amountBirr, validDays, ...(reason ? { reason } : {}) }))}
@@ -153,12 +149,14 @@ export function BookingWorkspace({ booking, labels, locale, meId, isAdmin, depar
           booking={booking}
           labels={labels}
           busy={busy}
+          problem={problem}
+          onOpen={() => setProblem(undefined)}
           onUpload={(file: File, type: DocumentKind, travelerId: string | undefined) => run(() => uploadDocument(reference, file, { type, travelerId }))}
           onDecide={(id, status, reason) => call("POST", `/api/staff/documents/${id}/decision`, { status, ...(reason ? { reason } : {}) })}
           onRemove={(id) => void call("DELETE", `/api/staff/documents/${id}`)}
           className={side}
         />
-        <HistoryPanel booking={booking} labels={labels} locale={locale} busy={busy} onAdd={(kind, text) => act("/entries", { kind, text })} className={side} />
+        <HistoryPanel booking={booking} labels={labels} locale={locale} busy={busy} problem={problem} onOpen={() => setProblem(undefined)} onAdd={(kind, text) => act("/entries", { kind, text })} className={side} />
       </div>
     </div>
   );

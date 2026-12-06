@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Play, Wifi } from "lucide-react";
+import { isUpright, uprightSizes, uprightWidth } from "./video-shape";
 import { VideoPlayer } from "./VideoPlayer";
 import type { VideoCategory, VideoRef } from "@/lib/content";
 import { SampleBadge } from "@/components/ui/SampleBadge";
@@ -48,8 +49,7 @@ const tones: Record<VideoCategory, string> = {
 };
 
 function Poster({ video, large }: { video: GalleryVideo; large?: boolean }) {
-  // A TikTok video is vertical: its player box is a narrow portrait, so its picture is never asked for at the full width of the card.
-  const portrait = large && video.video?.provider === "tiktok" && video.video.id !== null;
+  const upright = isUpright(video.video);
   if (video.thumbnail) {
     return (
       <Image
@@ -57,7 +57,7 @@ function Poster({ video, large }: { video: GalleryVideo; large?: boolean }) {
         src={video.thumbnail}
         alt=""
         fill
-        sizes={portrait ? "(min-width: 640px) 360px, 90vw" : large ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 1024px) 160px, 240px"}
+        sizes={large ? (upright ? uprightSizes(video.thumbnail, 360) : "(min-width: 1024px) 720px, 100vw") : "(min-width: 1024px) 160px, 240px"}
         className="object-cover object-[50%_30%]"
       />
     );
@@ -90,6 +90,7 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
     listRef.current?.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [activeId, chosen]);
   if (!active) return null;
+  const upright = isUpright(active.video);
 
   const choose = (id: string) => {
     setActiveId(id);
@@ -101,7 +102,7 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
     <>
     {/* grid-cols-1 and min-w-0: a wide row of playlist cards must never stretch the player (and the page) on a phone. */}
     <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
-      <div className="relative min-w-0 self-start">
+      <div className={`relative min-w-0 self-start ${upright ? `mx-auto ${uprightWidth}` : ""}`}>
       <div ref={playerRef} className="overflow-hidden rounded-2xl bg-navy-950 text-white shadow-pop ring-1 ring-navy/20 sm:rounded-3xl">
         {active.video ? (
           <VideoPlayer
@@ -109,6 +110,7 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
             video={active.video}
             title={active.title}
             poster={<Poster video={active} large />}
+            cover={active.thumbnail}
             overlay={active.duration ? <span className="absolute bottom-3 end-3 rounded-md bg-navy-950/80 px-2 py-0.5 text-sm font-semibold" dir="ltr">{active.duration}</span> : undefined}
             auto={!chosen}
             chosen={chosen}
@@ -124,9 +126,9 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
             </div>
           </div>
         )}
-        <div className="flex flex-col items-center gap-3 p-4 text-center sm:flex-row sm:justify-between sm:gap-4 sm:p-6 sm:text-start">
+        <div className={`flex flex-col items-center gap-3 p-4 text-center ${upright ? "sm:p-5 md:flex-row md:justify-between md:gap-4 md:p-6 md:text-start" : "sm:flex-row sm:justify-between sm:gap-4 sm:p-6 sm:text-start"}`}>
           <div>
-            <p className="flex items-center justify-center gap-2 text-xs font-semibold text-sky sm:justify-start sm:text-sm">
+            <p className={`flex items-center justify-center gap-2 text-xs font-semibold text-sky sm:text-sm ${upright ? "md:justify-start" : "sm:justify-start"}`}>
               {active.categoryLabel}
               {active.sample && <SampleBadge label={labels.sample} tone="dark" />}
             </p>
@@ -149,6 +151,7 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
       >
         {videos.map((video) => {
           const current = video.id === active.id;
+          const tall = isUpright(video.video);
           return (
             <li key={video.id} className="w-40 shrink-0 snap-start sm:w-60 lg:w-auto">
               <button
@@ -158,7 +161,8 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
                 aria-current={current ? "true" : undefined}
                 className="group flex w-full flex-col gap-2 rounded-xl p-1.5 text-start ring-1 ring-transparent transition-colors hover:bg-surface aria-[current]:bg-sky-50 aria-[current]:ring-sky lg:flex-row lg:items-center lg:gap-3"
               >
-                <span className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-lg lg:w-40">
+                {/* On phones an upright video has an upright picture, as high as the others; from tablet width all are wide. */}
+                <span className={`relative block shrink-0 overflow-hidden rounded-lg ${tall ? "aspect-[9/16] w-[31.640625%] self-center md:aspect-video md:w-full md:self-auto lg:w-40" : "aspect-video w-full lg:w-40"}`}>
                   <Poster video={video} />
                   <span className="absolute inset-0 grid place-items-center">
                     <span className="grid size-8 place-items-center rounded-full bg-white/90 text-navy sm:size-10">
@@ -166,7 +170,7 @@ export function VideoGallery({ videos, labels, ctaHref }: { videos: GalleryVideo
                     </span>
                   </span>
                   {video.duration && <span className="absolute bottom-1.5 end-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white" dir="ltr">{video.duration}</span>}
-                  {video.video && video.video.provider !== "youtube" && <span className="absolute start-1.5 top-1.5 rounded bg-navy-950/80 px-1.5 text-xs font-semibold text-white">{video.video.platform}</span>}
+                  {video.video && video.video.provider !== "youtube" && <span className={`absolute rounded bg-navy-950/80 font-semibold text-white ${tall ? "start-0.5 top-0.5 px-0.5 text-[0.6rem] md:start-1.5 md:top-1.5 md:px-1.5 md:text-xs" : "start-1.5 top-1.5 px-1.5 text-xs"}`}>{video.video.platform}</span>}
                 </span>
                 <span className="min-w-0 px-1 lg:px-0">
                   <span className="block text-[0.7rem] font-semibold text-sky-700 sm:text-xs">{video.categoryLabel}</span>

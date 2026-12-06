@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AuthenticationModule } from '@nestjs/authentication';
 import type { Env } from '../../config/env.js';
 import { StaffAccessGuard } from './staff-access.guard.js';
+import { StaffActiveTime, StaffActiveTimeInterceptor } from './staff-active-time.js';
 import { StaffAdminController } from './staff-admin.controller.js';
 import { StaffAuthController } from './staff-auth.controller.js';
 import { StaffInviteController } from './staff-invite.controller.js';
@@ -33,7 +35,7 @@ import { StaffSessionProvider } from './staff-session.provider.js';
     }),
   ],
   controllers: [StaffAuthController, StaffInviteController, StaffAdminController],
-  providers: [StaffAuthStore, StaffSessionProvider, StaffAuthService, StaffInvitations, StaffAccessGuard],
+  providers: [StaffAuthStore, StaffSessionProvider, StaffAuthService, StaffInvitations, StaffAccessGuard, StaffActiveTime, { provide: APP_INTERCEPTOR, useClass: StaffActiveTimeInterceptor }],
   exports: [StaffAccessGuard],
 })
 export class AuthModule {}

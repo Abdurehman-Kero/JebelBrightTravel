@@ -1,8 +1,6 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, BedDouble, Banknote, CarFront, ChevronDown, CircleCheck, CircleX, FileText, Headset, Plane, Stamp, UserRound, type LucideIcon } from "lucide-react";
-import hotelsMakkah from "@/assets/hero/hotels-makkah.jpg";
-import visaMadinah from "@/assets/hero/visa-madinah.jpg";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/i18n/config";
 import { ChatLinks } from "@/components/site/ChatLinks";
@@ -79,34 +77,6 @@ export function Itinerary({ t }: { t: U["itinerary"] }) {
   );
 }
 
-/** Hotels in Makkah and Madinah, one photo each. */
-export function Hotels({ t }: { t: U["hotels"] }) {
-  const cards = [
-    { key: "makkah", image: hotelsMakkah, position: "50% 20%", ...t.makkah },
-    { key: "madinah", image: visaMadinah, position: "55% 40%", ...t.madinah },
-  ];
-  return (
-    <section aria-labelledby="hotels-title" className={`cv-auto ${band}`}>
-      <div className="page-container">
-        <SectionHeading id="hotels-title" title={t.title} subtitle={t.subtitle} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2">
-          {cards.map((c) => (
-            <li key={c.key} className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-line">
-              <div className="relative aspect-[16/9] bg-surface">
-                <Image src={c.image} alt="" sizes="(min-width: 768px) 560px, 100vw" className="size-full object-cover" style={{ objectPosition: c.position }} />
-              </div>
-              <div className="p-5 sm:p-6">
-                <h3 className="text-xl font-bold text-navy">{c.title}</h3>
-                <p className="mt-1 text-ink-muted">{c.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /** Documents checklist next to the "how price and payment work" note. */
 export function DocumentsAndPrice({ docs, price }: { docs: U["documents"]; price: U["price"] }) {
   return (
@@ -115,7 +85,10 @@ export function DocumentsAndPrice({ docs, price }: { docs: U["documents"]; price
         <div className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
           <h2 id="documents-title" className="flex items-center gap-3 text-2xl font-bold text-navy">
             <FileText className="size-6 shrink-0 text-sky-700" aria-hidden="true" />
-            <Accent text={docs.title} className="text-sky-600" />
+            {/* One box for the whole title: `Accent` returns loose text beside a span, and as direct children of a flex row they would become two items. */}
+            <span>
+              <Accent text={docs.title} className="text-sky-600" />
+            </span>
           </h2>
           <p className="mt-2 text-ink-muted">{docs.subtitle}</p>
           <ul className="mt-5 grid gap-3">
@@ -127,33 +100,45 @@ export function DocumentsAndPrice({ docs, price }: { docs: U["documents"]; price
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl bg-navy p-6 text-white sm:p-8">
-          <h2 className="flex items-center gap-3 text-2xl font-bold">
-            <Banknote className="size-6 shrink-0 text-sky" aria-hidden="true" />
+        {/* The price note: everything on the middle line, an icon badge on top, a short sky bar under the title (as on the request pop-up). */}
+        <div className="flex flex-col items-center rounded-3xl bg-navy px-6 py-8 text-center text-white sm:px-10 sm:py-10 lg:justify-center">
+          <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-white/10 ring-1 ring-white/20">
+            <Banknote className="size-7 text-sky" />
+          </span>
+          <h2 className="mt-5 max-w-xs text-balance text-2xl font-bold leading-snug sm:max-w-none sm:text-3xl">
             <Accent text={price.title} className="text-sky" />
           </h2>
-          <p className="mt-3 text-lg text-on-navy">{price.text}</p>
+          <span aria-hidden="true" className="mt-4 h-[3px] w-10 rounded-full bg-sky" />
+          <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-on-navy sm:text-lg">{price.text}</p>
         </div>
       </div>
     </section>
   );
 }
 
-
-
-/** Closing strip: the three ways to reach the agency, and the request button once more. */
-export function ClosingStrip({ t, common, requestHref }: { t: U["cta"]; common: Dictionary["common"]; locale?: Locale; requestHref: string }) {
+/**
+ * Closing strip: the three ways to reach the agency, and the request button once more. With `image` (the Umrah page) it is a
+ * navy card with the photo fading in on the end side; without, the light card of the other pages.
+ */
+export function ClosingStrip({ t, common, requestHref, image }: { t: U["cta"]; common: Dictionary["common"]; locale?: Locale; requestHref: string; image?: StaticImageData }) {
+  const dark = Boolean(image);
   return (
     <section aria-labelledby="umrah-cta-title" className="cv-auto pb-16 sm:pb-24">
       <div className="page-container">
-        <div className="grid gap-6 rounded-3xl bg-surface p-6 ring-1 ring-line sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
+        <div className={`relative isolate grid gap-6 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12 ${dark ? "bg-navy text-white" : "bg-surface ring-1 ring-line"}`}>
+          {image && (
+            <div aria-hidden="true" className="absolute inset-y-0 end-0 -z-10 w-full lg:w-3/5">
+              <Image src={image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover opacity-35" />
+              <div className={`absolute inset-0 bg-[linear-gradient(90deg,var(--color-navy)_0%,rgb(31_47_99/0.6)_45%,rgb(31_47_99/0.25)_100%)] ${flipRtl}`} />
+            </div>
+          )}
           <div>
-            <h2 id="umrah-cta-title" className="flex items-center gap-3 text-2xl font-bold text-navy sm:text-3xl">
-              <Headset className="size-7 shrink-0 text-sky-700" aria-hidden="true" />
+            <h2 id="umrah-cta-title" className={`flex items-center gap-3 text-2xl font-bold sm:text-3xl ${dark ? "text-white" : "text-navy"}`}>
+              <Headset className={`size-7 shrink-0 ${dark ? "text-sky" : "text-sky-700"}`} aria-hidden="true" />
               {t.title}
             </h2>
-            <p className="mt-3 text-lg text-ink-muted">{t.text}</p>
-            <Link href={requestHref} className={`${btn("primary", "lg")} mt-6 rounded-full`}>
+            <p className={`mt-3 text-lg ${dark ? "text-on-navy" : "text-ink-muted"}`}>{t.text}</p>
+            <Link href={requestHref} className={`${btn(dark ? "accent" : "primary", "lg")} mt-6 rounded-full`}>
               {common.getPrice}
               <ArrowRight className={`size-5 ${flipRtl}`} aria-hidden="true" />
             </Link>

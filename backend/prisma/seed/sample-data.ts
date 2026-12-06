@@ -181,3 +181,12 @@ export const sampleEnquiries = [
   { name: 'Bilal Nasir', phone: phone(202), service: 'umrah', language: 'en', message: 'What documents do I need for Umrah? I only have a passport so far.', ago: 95 },
   { name: 'Zahra Kemal', phone: phone(203), service: 'flight', language: 'om', message: 'Please call me about flights to Madinah. Best time: 14:30.', ago: 150 },
 ] as const satisfies readonly { name: string; phone: string; service: ServiceKey; language: Language; message: string; ago: number }[];
+
+/** A few chat messages so the Staff Portal's Chat has something to show in development: oldest first, `ago` in minutes, `read` = the receiver opened it. Made only while the chat is empty. */
+export const sampleChat = [
+  { from: 'hanan', to: 'admin', ago: 190, read: true, body: 'Good morning! The Dubai visa documents for Rahma Suleiman are ready. Can you check JB-26-529118?' },
+  { from: 'admin', to: 'hanan', ago: 184, read: true, body: 'Checking now. Please also call Hawa Usman about the blurry passport scan.' },
+  { from: 'hanan', to: 'admin', ago: 170, read: true, body: 'Done, she will send a new photo this afternoon.' },
+  { from: 'selam', to: 'admin', ago: 25, read: false, body: 'Two payments are waiting to be verified. I recorded them, so someone else needs to check them.' },
+  { from: 'selam', to: 'admin', ago: 24, read: false, body: 'Can you take one of them when you are free?' },
+] as const satisfies readonly { from: string; to: string; ago: number; read: boolean; body: string }[];

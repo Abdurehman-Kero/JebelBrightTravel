@@ -3,6 +3,7 @@ import { isPageTextKey, type TranslatedText } from '@jebel/shared';
 import { PrismaService } from '../../database/prisma.service.js';
 import { isoDay, lengthInDays, seatsLeftOf } from './departure-fields.js';
 import { topicOf } from './faq-topics.js';
+import { fromTenths, linesOf, optionalTranslation, tourSlug } from './tour-fields.js';
 import { videoDto } from './video-fields.js';
 import { hasLines, type SiteEmail, type SitePhone } from './website-content.service.js';
 
@@ -41,7 +42,7 @@ export class PublicContentService {
 
   async videos() {
     const rows = await this.prisma.video.findMany({ where: { published: true }, orderBy: [{ position: 'asc' }, { createdAt: 'asc' }], include: { cover: true } });
-    return rows.map((row) => ({ id: row.id, video: videoDto(row.provider, row.externalId, row.url)!, category: row.category, duration: row.duration, title: translated(row.title), cover: image(row.cover) }));
+    return rows.map((row) => ({ id: row.id, video: videoDto(row.provider, row.externalId, row.url, row.shape)!, category: row.category, duration: row.duration, title: translated(row.title), cover: image(row.cover) }));
   }
 
   /** Stories published with the traveler's consent. */
@@ -53,7 +54,7 @@ export class PublicContentService {
       service: row.serviceKey,
       text: translated(row.text),
       detail: hasEnglish(row.detail) ? row.detail : null,
-      video: videoDto(row.videoProvider, row.videoId, row.videoUrl),
+      video: videoDto(row.videoProvider, row.videoId, row.videoUrl, row.videoShape),
       duration: row.duration,
       cover: image(row.cover),
     }));
@@ -100,10 +101,10 @@ export class PublicContentService {
     }));
   }
 
-  /** The tours of the tours page and the home page (published, with their photo), and the other places the tours page names. */
+  /** The published tour packages (their cards and their pages), in the order staff set, and the other places the tours page names. */
   async tours() {
     const rows = await this.prisma.package.findMany({
-      where: { serviceKey: 'tour', status: 'published', media: { some: {} } },
+      where: { serviceKey: 'tour', status: 'published' },
       orderBy: [{ position: 'asc' }, { createdAt: 'asc' }],
       include: { media: { orderBy: { position: 'asc' }, take: 1, include: { media: true } } },
     });
@@ -111,12 +112,23 @@ export class PublicContentService {
     return {
       tours: rows.map((row) => ({
         id: row.id,
+        slug: tourSlug(row.slug),
         title: translated(row.title),
         text: translated(row.summary),
+        location: optionalTranslation(row.location),
+        category: optionalTranslation(row.category),
+        theme: row.theme,
         days: row.lengthDays,
+        nights: row.nights,
+        rating: fromTenths(row.ratingTenths),
+        details: optionalTranslation(row.details),
+        includes: linesOf(row.inclusions),
+        highlight: optionalTranslation(row.highlight),
         photo: image(row.media[0]?.media ?? null),
+        photoCredit: row.media[0] ? row.photoCredit : null,
         focusX: row.focusX,
         focusY: row.focusY,
+        featured: row.featured,
       })),
       places: Array.isArray(settings?.tourPlaces) ? (settings.tourPlaces as unknown[]).filter((place): place is string => typeof place === 'string') : [],
     };

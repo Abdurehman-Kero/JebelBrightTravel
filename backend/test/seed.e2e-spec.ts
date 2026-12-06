@@ -2,10 +2,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { NodeAdapter, type NestNodeApplication } from '@nestjs/platform-node';
+import { LocalDisk } from '@nestjs/storage';
 import { Test } from '@nestjs/testing';
 import { isBookingReference, isInternationalPhone, santimFromBigInt, serviceKeys } from '@jebel/shared';
 import { runSeed } from '../prisma/seed/index.js';
-import { seedSampleTours } from '../prisma/seed/tours.js';
+import { importDomesticTours, seedTours } from '../prisma/seed/tours.js';
 import type { PrismaService } from '../src/database/prisma.service.js';
 import { emptyDatabase } from './empty-database.js';
 
@@ -216,20 +217,38 @@ describe('Seed script (e2e)', () => {
       await rm(storage, { recursive: true, force: true });
     });
 
-    it('adds the three tours with their photos and six languages once, and leaves what staff changed alone', async () => {
+    it('adds the 14 tour packages with their texts in six languages once, and leaves what staff changed alone', async () => {
       await runSeed(prisma, { sample: true });
-      expect(await seedSampleTours(prisma, { storageRoot: storage })).toBe(3);
+      expect(await seedTours(prisma, { storageRoot: storage })).toBe(14);
       const tours = await prisma.package.findMany({ where: { serviceKey: 'tour' }, orderBy: { position: 'asc' }, include: { media: true } });
-      expect(tours.map((tour) => (tour.title as { en: string }).en)).toEqual(['Harar', 'Bale Mountains', 'Sof Omar Caves']);
+      expect(tours.map((tour) => tour.slug)).toEqual(['wenchi-crater-lake', 'bale', 'harar', 'abijatta-shalla', 'addis-ababa-city', 'abba-jifar-palace', 'soor-waterfall', 'sofomar', 'laphis-waterfall', 'borana-national-park', 'arba-minch-nechisar', 'danakil-depression', 'doho-lodge', 'awash-national-park'].map((slug) => `tour-${slug}`));
       for (const tour of tours) {
         expect(tour.status).toBe('published');
-        expect(tour.media, tour.slug).toHaveLength(1);
-        expect(Object.keys(tour.summary as object).sort(), tour.slug).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
+        expect(tour.theme, tour.slug).not.toBeNull();
+        for (const text of [tour.title, tour.summary, tour.location, tour.category, tour.inclusions]) expect(Object.keys(text as object).sort(), tour.slug).toEqual(['am', 'ar', 'en', 'om', 'so', 'ti']);
       }
+      // Every package has a photo of its own: no photo is shared between two places.
+      const photos = tours.flatMap((tour) => tour.media.map((item) => item.mediaId));
+      expect(photos).toHaveLength(14);
+      expect(new Set(photos).size).toBe(14);
 
-      await prisma.package.update({ where: { id: tours[0]!.id }, data: { title: { en: 'Our Harar' } } });
-      expect(await seedSampleTours(prisma, { storageRoot: storage })).toBe(0);
-      expect((await prisma.package.findUniqueOrThrow({ where: { id: tours[0]!.id } })).title).toEqual({ en: 'Our Harar' });
+      await prisma.package.update({ where: { id: tours[0]!.id }, data: { title: { en: 'Our Wenchi' } } });
+      expect(await seedTours(prisma, { storageRoot: storage })).toBe(0);
+      expect((await importDomesticTours(prisma, new LocalDisk({ root: join(storage, 'photos') }))).kept).toHaveLength(14);
+      expect((await prisma.package.findUniqueOrThrow({ where: { id: tours[0]!.id } })).title).toEqual({ en: 'Our Wenchi' });
+    });
+
+    it('completes a tour that is already there in place: same record, its own photo kept, no second copy', async () => {
+      await runSeed(prisma, { sample: true });
+      await prisma.package.deleteMany({ where: { serviceKey: 'tour' } });
+      const old = await prisma.package.create({ data: { serviceKey: 'tour', slug: 'tour-2-day-danakil-depression-abc123', title: { en: '2-Day Danakil Depression Tour' }, summary: { en: 'Old words' }, status: 'published' } });
+      await prisma.siteSettings.upsert({ where: { id: 'site' }, update: { tourPlaces: ['Dinsho', 'Wenchi'] }, create: { id: 'site', tourPlaces: ['Dinsho', 'Wenchi'] } });
+      const result = await importDomesticTours(prisma, new LocalDisk({ root: join(storage, 'photos') }));
+      expect([result.created.length, result.updated.length, result.placesRemoved]).toEqual([13, 1, ['Wenchi']]);
+      const danakil = await prisma.package.findUniqueOrThrow({ where: { id: old.id }, include: { media: true } });
+      expect([danakil.slug, danakil.lengthDays, danakil.nights, danakil.media.length]).toEqual(['tour-danakil-depression', 4, 3, 1]);
+      expect(await prisma.package.count({ where: { serviceKey: 'tour' } })).toBe(14);
+      expect((await prisma.siteSettings.findUniqueOrThrow({ where: { id: 'site' } })).tourPlaces).toEqual(['Dinsho']);
     });
   });
 });

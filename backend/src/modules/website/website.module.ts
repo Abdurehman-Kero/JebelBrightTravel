@@ -9,6 +9,7 @@ import { PublicContentService } from './public-content.service.js';
 import { RevalidateService } from './revalidate.service.js';
 import { TextsAdminController } from './texts-admin.controller.js';
 import { TextsContentService } from './texts-content.service.js';
+import { ToursContentService } from './tours-content.service.js';
 import { VideoLinksService } from './video-links.service.js';
 import { WebsiteAdminController } from './website-admin.controller.js';
 import { WebsiteContentService } from './website-content.service.js';
@@ -20,7 +21,7 @@ import { WebsiteContentService } from './website-content.service.js';
  */
 @Module({
   controllers: [WebsiteAdminController, CatalogAdminController, TextsAdminController, PublicContentController],
-  providers: [MediaService, RevalidateService, VideoLinksService, WebsiteContentService, FaqContentService, PackagesContentService, DeparturesContentService, TextsContentService, PublicContentService],
+  providers: [MediaService, RevalidateService, VideoLinksService, WebsiteContentService, FaqContentService, PackagesContentService, ToursContentService, DeparturesContentService, TextsContentService, PublicContentService],
   exports: [MediaService, RevalidateService],
 })
 export class WebsiteModule {}

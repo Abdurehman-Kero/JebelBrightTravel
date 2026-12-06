@@ -5,7 +5,7 @@ export const so: Dictionary = {
   meta: {
     title: "Jebel Bright Travel Agency | Cumrad, Xaj, Tigidhada Diyaaradda iyo Fiisooyin Addis Ababa",
     description:
-      "Wakaalad safar oo shati leh oo ku taal Addis Ababa. Xirmooyinka Cumrada iyo Xajka, tigidhada diyaaradda, fiisaha Cumrada iyo Dubai, socdaallo gudaha Itoobiya, hudheello iyo gaadiid. Taageero 24/7.",
+      "Shirkadda ugu horreysa ee dalxiiska xalaasha ah ee Itoobiya, Addis Ababa: xirmooyinka Cumrada iyo Xajka, tigidhada diyaaradda, fiisaha Cumrada iyo Dubai, socdaallo Itoobiya oo dhan, hudheello iyo gaadiid.",
   },
   common: {
     skipToContent: "U bood nuxurka",
@@ -46,26 +46,20 @@ export const so: Dictionary = {
     about: "Annaga",
     contact: "Nala soo xiriir",
   },
+  // The home page's first screen: who the agency is and what travelling with it means. The two sentences of the
+  // headline sit on two lines; the *accented* word is sky.
   hero: {
-    eyebrow: "Wakaalad safar oo shati leh, Addis Ababa",
-    title: "{service}, si fudud.",
+    eyebrow: "Shirkadda ugu horreysa ee dalxiiska xalaasha ah ee Itoobiya",
+    title: "Ku safar *iimaan*.",
+    titleSecond: "Ku sahami ujeeddo.",
+    lead: "Safar kastaa macne ayuu leeyahay.",
     subtitle:
-      "Waxaan qorsheynaa Cumradaada, Xajkaaga, duulimaadyadaada iyo fiisahaaga bilow ilaa dhammaad, si aad diiradda u saarto safarka.",
-    primary: "Eeg xirmooyinka Cumrada",
-    secondary: "Daawo safaradeena",
+      "Hel safarro macne leh oo gudaha Itoobiya iyo ka baxsanba ah, si taxaddar leh loogu diyaariyey iimaankaaga, raaxadaada iyo qiyamkaaga.",
+    primary: "Eeg safarradayada",
+    secondary: "Qorshee safarkaaga",
+    // What makes the trips different, in a few words each (shown under the buttons).
+    values: { stays: "Hoy xalaal ah", prayer: "Waqti salaad kasta", guides: "Hagayaal luqado badan" },
     imageAlt: "Xaaji xiran dharka ihraamka oo wata shandaddiisa, iyo diyaarad duulaysa",
-    trust: { licensed: "Wakaalad shati leh", support: "Taageero 24/7", halal: "Xalaal tallaabo kasta" },
-    cardSupportTitle: "Dib ayaan kuu soo wacaynaa",
-    cardSupportText: "30 daqiiqo gudahood, 8:00–20:00",
-    slides: {
-      umrah: { word: "Cumradaada", caption: "Xirmooyinka Cumrada oo leh fiiso, duulimaad iyo hudheello u dhow Xaramka.", example: "Tusaale: Cumrada Ramadaanka 2 qof" },
-      hajj: { word: "Xajkaaga", caption: "Hore isu diiwaangeli Xajka. Waxaan kugu hagaynaa tallaabada ugu horreysa.", example: "Tusaale: Xajka 1448 waalidkay" },
-      visa: { word: "Fiisahaaga", caption: "Fiisaha Cumrada iyo fiisaha booqashada Dubai, annagaa kuu diyaarinayna.", example: "Tusaale: fiisaha booqashada Dubai, 30 maalmood" },
-      flights: { word: "Duulimaadkaaga", caption: "Tigidhada diyaaradda ee Jidda, Madiina iyo meel kasta oo aad u baahan tahay.", example: "Tusaale: Addis Ababa ilaa Jidda, 12 Janaayo" },
-      hotels: { word: "Hudheelkaaga", caption: "Hudheello u dhow Xaramka ee Makka iyo Madiina.", example: "Tusaale: Makka, 5 habeen oo u dhow Xaramka" },
-    },
-    popularLabel: "Hadda caan ah:",
-    showSlide: "Tus {name}",
   },
   services: {
     eyebrow: "Adeegyadeena",
@@ -194,18 +188,29 @@ export const so: Dictionary = {
         },
       ],
     },
-    hotels: {
-      title: "Meesha *aad degi doonto*",
-      subtitle: "Hudheello u dhow Xaramka iyo Masjidka Nebiga, sidaas darteed socodku waa fudud yahay.",
+    // The Makkah and Madinah guide: what the days there are for, where the hotel is, and the ziyarah places.
+    cities: {
+      title: "Labada magaalo ee *barakeysan*",
+      subtitle: "Halka aad maalmahaaga ku qaadato, waxa aad halkaas ku samayso iyo halka aad degto.",
+      stayLabel: "Hudheelkaaga",
+      visitsLabel: "Siyaaro: meelo la booqan karo",
       makkah: {
-        title: "Makka",
-        text: "Masaafo lugeed ah oo Xaramka ah. Masaafada saxda ah waxaa lagu muujiyaa bixitaan kasta.",
+        name: "Makka",
+        title: "Cibaadadaadu ayaa ka horreysa",
+        text: "Gaadiidka, gelitaanka hudheelka iyo waqtiyada annaga ayaa qabanna, si maalmahaagu ugu noqdaan dawaafka, salaadda iyo Quraanka.",
+        stay: "Masaafo lugeed ah oo Xaramka ah. Masaafada saxda ah waxaa lagu muujiyaa bixitaan kasta.",
+        visits: ["Jabal al-Nuur iyo Godka Xiraa", "Jabal Thawr", "Carafo", "Minaa", "Muzdalifa"],
       },
       madinah: {
-        title: "Madiina",
-        text: "U dhow Masjidka Nebiga, waxay fududaysaa shanta salaadood.",
+        name: "Madiina",
+        title: "Xawaare deggan",
+        text: "Maalmo salaad ah oo Masjidka Nabiga ah, booqasho Rawdada, iyo waqti nasasho ka hor ama ka dib Makka.",
+        stay: "U dhow Masjidka Nebiga, waxay fududaysaa shanta salaadood.",
+        visits: ["Rawdada", "Masjidka Qubaa", "Buurta Uxud", "Masjidka Qiblatayn"],
       },
     },
+    // The lines over the two full-width photos between the chapters.
+    bands: { makkah: "Cibaado kasta waa laguu sharxaa ka hor intaadan imaan, hagahaaguna wuu kula sameeyaa.", madinah: "Madiina maalmuhu way degaan: salaad, ka fikir iyo nasasho." },
     documents: {
       title: "Dukumiintiyada *aad u baahan tahay*",
       subtitle: "Wax walba waan kula hubinaa ka hor intaan gudbin.",
@@ -500,6 +505,14 @@ export const so: Dictionary = {
     help: "Intaa ka hor, nagu soo wac ama nala sheekeyso, si farxad leh ayaan kuu sharxi doonnaa.",
   },
   request: {
+    // The placeholder of the details field for each service that has one.
+    examples: {
+      umrah: "Tusaale: Cumrada Ramadaanka 2 qof",
+      hajj: "Tusaale: Xajka 1448 waalidkay",
+      visas: "Tusaale: fiisaha booqashada Dubai, 30 maalmood",
+      flights: "Tusaale: Addis Ababa ilaa Jidda, 12 Janaayo",
+      hotels: "Tusaale: Makka, 5 habeen oo u dhow Xaramka",
+    },
     eyebrow: "Codsi",
     title: "Noo sheeg waxaad *u baahan tahay*",
     subtitle: "Nala wadaag xoogaa faahfaahin ah oo ku saabsan safarkaaga. Waxaan kula soo xiriiraynaa wax kasta oo aad go'aan ku gaarto, oo ay ku jirto qiimaha, badanaa 30 daqiiqo gudahood (8:00–20:00).",
@@ -507,7 +520,6 @@ export const so: Dictionary = {
     steps: {
       need: "Codsigaaga",
       contact: "Xidhiidhkaaga",
-      review: "Hubi",
     },
     service: "Adeeg",
     details: "Maxaad u baahan tahay?",
@@ -533,7 +545,6 @@ export const so: Dictionary = {
     consent: "Waan ogolahay in Jebel Bright Travel igala soo xidhiidho codsigan.",
     next: "Sii wad",
     back: "Dib",
-    edit: "Wax ka beddel",
     call: "Nagu soo wac",
     errors: {
       required: "Fadlan buuxi.",
@@ -544,8 +555,7 @@ export const so: Dictionary = {
       server: "Wax khalad ah ayaa dhacay, codsigaagana lama dirin. Fadlan dib isku day, ama nagu soo wac.",
       invalid: "Fadlan hubi lambarkaaga taleefanka iyo faahfaahinta, kadibna dib isku day.",
     },
-    reviewTitle: "Hubi codsigaaga",
-    reviewHelp: "Wax walba sax miyay yihiin? Mar keliya noo dir.",
+    moreOptions: "Doorashooyin dheeraad ah: iimayl, luqad, waqti",
     send: "Dir codsigayga",
     sending: "Waa la dirayaa...",
     doneTitle: "Codsigaaga waan helnay",
@@ -565,7 +575,7 @@ export const so: Dictionary = {
     flights: { title: "Tigidhada Diyaaradda Addis Ababa: Jeddah, Madiinah, Dubai | Jebel Bright", description: "Tigidhada diyaaradda gudaha iyo dibadda Addis Ababa una socda Jeddah, Madiinah, Dubai iyo meelo kale oo kaga hel Jebel Bright Travel Agency." },
     visas: { title: "Fiisaha Cumrada iyo Fiisaha Dubai Itoobiya | Jebel Bright Travel", description: "Waxaan kuu diyaarinaa fiisaha Cumrada iyo fiisaha booqashada Dubai: waraaqahaaga waan hubinaa, tallaabo kasta waan kuu sharaxaynaa." },
     hotels: { title: "Hudheellada Makkah, Madiinah iyo Dubai, Gaadiidka Garoonka | Jebel Bright", description: "Qolal hudheel ah oo ku yaal Makkah, Madiinah, Dubai iyo Addis Ababa, iyo gaadiid garoonka laga qaado iyo baabuur darawal leh; waxaa abaabula Jebel Bright Travel Agency." },
-    tours: { title: "Socdaallo Itoobiya Gudaheeda Hage La Socda | Jebel Bright Travel", description: "Safarro gaaban oo hage leh gudaha Itoobiya, gaadiid iyo cunto xalaal ah, laga bilaabo Addis Ababa. Fiiri meelaha oo weydii taariikhaha." },
+    tours: { title: "Socdaallo Itoobiya Gudaheeda Hage La Socda | Jebel Bright Travel", description: "Ku sahami Itoobiya si xalaal ah: 14 safar laga bilaabo Harada Wenchi iyo Buuraha Baale ilaa Harar, Danakil iyo Awash, oo Addis Ababa laga qorsheeyo. Weydii taariikhahaaga." },
     gallery: { title: "Sawirrada Cumradeena, Xajkeena iyo Socdaallada | Jebel Bright Travel", description: "Wakhtiyo dhab ah oo Cumrad, Xaj iyo socdaallo ah oo Jebel Bright Travel Agency kala wadaagay kooxdeena iyo socotadayada." },
     about: { title: "Annaga: Jebel Bright Travel Agency, Addis Ababa", description: "La kulan kooxda Jebel Bright Travel Agency ee Addis Ababa: shirkad safar oo casri ah oo u adeegta socotada dibadda iyo gudaha Itoobiya." },
     faq: { title: "Su'aalaha Cumrada, Xajka, Fiisaha iyo Duulimaadka | Jebel Bright", description: "Jawaabo su'aalaha badanaa la weydiiyo ee ku saabsan Cumrada, Xajka, fiisooyinka, duulimaadyada, hudheellada iyo gaadiidka Addis Ababa." },
@@ -669,18 +679,84 @@ export const so: Dictionary = {
     visit: "Booqo xafiiskeena",
     flagAlt: "Calanka Jebel Bright iyo koob kursi ku yaal bannaanka Masjidka Nebiga ee Madiina",
   },
+  // Tours inside Ethiopia: the home section, the Tours page and each package's page (the packages themselves are in the database).
   tours: {
-    eyebrow: "Socdaallo Itoobiya",
-    title: "*Itoobiya* nala soo booqo",
-    subtitle: "Safarro gaagaaban oo leh hage, gaadiid iyo cunto xalaal ah.",
-    cta: "Wax ka weydii safarkan",
-    more: "Goobo kale oo aan booqanno",
-    viewAll: "Eeg dhammaan goobaha",
+    eyebrow: "Soo ogow Itoobiya",
+    title: "Ku sahami Itoobiya *si xalaal ah.*",
+    subtitle: "Soo ogow quruxda Itoobiya adigoo maraya safarro si taxaddar leh loo diyaariyey: muuqaallo cajiib ah, dhaxal dhaqameed hodan ah, meelo taariikhi ah iyo khibrado dabiici ah oo aan la illoobayn.",
+    homeTitle: "Nala soo ogow *Itoobiya*",
+    homeSubtitle: "Safarro maalin ah iyo kuwo dheer, laga bilaabo harooyinka folkaanaha iyo duur-joogta ilaa magaalada deyrka leh ee Harar.",
+    count: "{n} safar",
+    range: "Laga bilaabo safar maalin ah ilaa safar {n} maalmood",
+    listTitle: "Xirmooyinka dalxiiska",
+    scopeLabel: "Xaggee",
+    domestic: "Gudaha",
+    international: "Dibadda",
+    filterLabel: "Nooc ku shaandhee",
+    all: "Dhammaan",
+    themes: {
+      nature: "Dabiici iyo tacabur",
+      wildlife: "Duur-joog iyo safari",
+      culture: "Dhaqan iyo dhaxal",
+      relax: "Nasasho iyo muuqaal",
+    },
+    view: "Eeg faahfaahinta",
+    book: "Hadda buug",
+    fullDay: "Maalin buuxda",
+    daysOneNight: "{d} maalmood / 1 habeen",
+    daysNights: "{d} maalmood / {n} habeen",
+    rated: "{r} ka mid ah 5",
+    noPhoto: "Sawirka dhawaan",
+    more: "Meelo kale oo aan booqanno",
     andMore: "iyo kuwo kale",
-    items: {
-      harar: { title: "Harar", text: "Magaalada qadiimiga ah ee darbiga leh, irdaheeda, masaajiddeeda iyo suuqyadeeda." },
-      bale: { title: "Buuraha Baale", text: "Dhul sare oo qabow, duurjoog iyo hawo buureed oo nadiif ah." },
-      sofOmar: { title: "Godadka Soof Cumar", text: "Mid ka mid ah nidaamyada godadka ugu dheer Afrika." },
+    viewAll: "Eeg safarrada oo dhan",
+    custom: {
+      title: "Meel kale ma ku fikireysaa?",
+      text: "Noo sheeg meelaha iyo taariikhaha, waddada ayaan kula qorsheynaynaa.",
+      cta: "Qorshee safar gaar ah",
+    },
+    halal: {
+      title: "U safar *si xalaal ah*",
+      items: [
+        {
+          title: "Salaadda iyo cuntada, kula qorshayn",
+          text: "Markaad wax weydiiso noo sheeg baahidaada. Ka hor intaadan buug waxaan xaqiijinaynaa waxa safar kasta la diyaarin karo.",
+        },
+        {
+          title: "Qoysaska iyo kooxaha",
+          text: "Noo sheeg cidda safraysa: nasasho qoys, saaxiibbo, dugsi ama koox masjid.",
+        },
+        {
+          title: "Caawimaad kooxdayada",
+          text: "Kooxdayada Addis Ababa waxay jawaabtaa 24/7, safarka ka hor iyo inta lagu jiro.",
+        },
+      ],
+    },
+    intl: {
+      title: "Safarro *ka baxsan Itoobiya*",
+      subtitle: "Xaj iyo Cumro, fiisooyin, duulimaadyo iyo hoy dibadda, oo isla kooxdu diyaariso.",
+      open: "Sahami",
+      ask: "Weydii meel kale",
+      askDetails: "Safar ka baxsan Itoobiya",
+    },
+    detail: {
+      experience: "Khibradda",
+      includes: "Khibraddu waxay ka kooban tahay",
+      why: "Maxaad u dooran safarkan?",
+      plan: "Qorshee safarkan",
+      planText: "Noo sheeg taariikhahaaga, cidda safraysa iyo baahi kasta oo salaad ama cunto. Faahfaahinta ayaan kugula soo xiriiraynaa. Hadda lacag ma jirto.",
+      whatsapp: "Ku weydii WhatsApp",
+      message: "Salaan Jebel Bright, waxaan rabaa inaan wax ka weydiiyo safarkan: {trip}",
+      call: "Na soo wac",
+      location: "Goobta",
+      duration: "Muddada",
+      type: "Nooca safarka",
+      rating: "Qiimaynta",
+      prayerTitle: "Salaadda iyo cuntada",
+      prayerText: "Noo sheeg baahidaada, waxaan xaqiijinaynaa waxa safarkan la diyaarin karo ka hor intaadan buug.",
+      credit: "Sawir: {credit}",
+      related: "Safarro kale",
+      all: "Safarrada oo dhan",
     },
   },
   testimonials: {
@@ -716,7 +792,7 @@ export const so: Dictionary = {
     email: "Iimayl",
   },
   footer: {
-    tagline: "Safarkaaga, si fudud. Annagaa qorsheyna, adiguna sahamiso.",
+    tagline: "Ku safar iimaan. Ku sahami ujeeddo.",
     licensed: "Wakaalad safar oo shati leh",
     services: "Adeegyada",
     company: "Shirkadda",
@@ -810,6 +886,50 @@ export const so: Dictionary = {
           "Baasaboorkaaga iyo koobi daabacan",
           "Chargerka taleefanka iyo power bank",
           "Sajaado salaad iyo buug yar oo ducooyin ah"
+        ]
+      },
+      "prepare": {
+        "title": "Safarka *ka hor*",
+        "subtitle": "Afar arrimood oo aad dhammaystirto toddobaadyada ka horreeya bixitaanka. Mid kasta waan kaa caawinaynaa.",
+        "items": [
+          {
+            "title": "Caafimaadka",
+            "text": "La tasho dhakhtarkaaga, qaado tallaalka qoorgooyaha (ACWY), una qaado daawooyinkaaga warqad dhakhtar. Maalin kasta wax yar socodku wuu ku caawinayaa: aad ayaad u socon doontaa."
+          },
+          {
+            "title": "Fiisahaaga",
+            "text": "Noo soo dir baasaboorkaaga iyo sawirkaaga. Waxaan diyaarinaynaa oo gudbinaynaa fiisaha Cumrada, waxaanan kuu sheegaynaa marka uu diyaar noqdo."
+          },
+          {
+            "title": "Lacagta iyo taleefanka",
+            "text": "Wado xoogaa riyaal Sacuudi ah oo caddaan ah iyo kaar bangi. Sim kaar Sacuudi ah ama roaming ayaa kugu xiriirinaya kooxdaada iyo qoyskaaga."
+          },
+          {
+            "title": "Kulanka hanuuninta",
+            "text": "Bixitaanka ka hor waxaan la kulannaa kooxda si aan u eegno barnaamijka, cibaadooyinka, waxa la qaato iyo sida loo helo hagahaaga."
+          }
+        ]
+      },
+      "help": {
+        "title": "Caawimaad inta lagu jiro *safarka*",
+        "subtitle": "Weligaa kaligaa ma noqon doontid, laga bilaabo garoonka Addis Ababa ilaa aad ka soo noqoto.",
+        "items": [
+          {
+            "title": "Hagahaagu waa kuu dhow yahay",
+            "text": "Hagaha kooxdaadu wuu kula joogaa, waxaana lagu heli karaa taleefan iyo WhatsApp waqti kasta."
+          },
+          {
+            "title": "Haddii aad xanuunsato",
+            "text": "Isla markiiba u sheeg hagahaaga. Wuxuu kaa caawinayaa inaad gaarto rug caafimaad ama isbitaal, wuxuuna la xiriirayaa qoyskaaga."
+          },
+          {
+            "title": "Haddii aad ka lumto kooxda",
+            "text": "Haysto kaarka hudheelka iyo lambarka hagahaaga. Meesha aad joogto ku sii jir oo wac; booqasho kasta waxaan ku heshiinnaa meel lagu kulmo."
+          },
+          {
+            "title": "Xafiiskayagu wuxuu jawaabaa 24/7",
+            "text": "Qoyskaaga Itoobiya jooga waxay wici karaan xafiiskayaga waqti kasta si ay war ama caawimaad u helaan."
+          }
         ]
       },
       "faq": [
@@ -1159,62 +1279,6 @@ export const so: Dictionary = {
       ]
     },
     "tours": {
-      "kinds": {
-        "title": "Safarro *qof kasta*",
-        "subtitle": "Dooro nooca kuu habboon.",
-        "items": [
-          {
-            "title": "Safarro hal maalin ah",
-            "text": "Tag oo dib u soo noqo hal maalin, laga bilaabo Addis Ababa."
-          },
-          {
-            "title": "Socdaallo maalmo badan",
-            "text": "Laba ilaa toddoba maalmood oo hage, gaadiid iyo hudheello leh."
-          },
-          {
-            "title": "Safarro qoys",
-            "text": "Xawaare raaxo leh, carruurta la tix-gelinayo."
-          },
-          {
-            "title": "Kooxo iyo dugsiyo",
-            "text": "Masaajid, dugsiyo iyo shirkado: hal qorshe dhammaan."
-          },
-          {
-            "title": "Booqashada gurigaaga",
-            "text": "Qoysaska dibadda jooga ee rabta inay mar kale arkaan Itoobiya."
-          }
-        ]
-      },
-      "places": {
-        "title": "Meelo kale oo *la ogaado*",
-        "subtitle": "Noo weydii mid kasta, ama noo sheeg halka aad rabto inaad tagto.",
-        "items": [
-          {
-            "title": "Harar Jugol",
-            "text": "Magaalada derbiyada leh, xarunta aqoonta Islaamka, masaajidkeeda iyo suuqyadeeda."
-          },
-          {
-            "title": "Negash",
-            "text": "Tuulada la xiriirta Hijrada koowaad, masjidkeeda hore."
-          },
-          {
-            "title": "Lalibela",
-            "text": "Kaniisadaha dhagaxa laga qoday, hiddaha adduunka."
-          },
-          {
-            "title": "Buuraha Simien",
-            "text": "Dhaladyo sare, dooxooyin qoto dheer iyo duur-joog dhif ah."
-          },
-          {
-            "title": "Harada Tana iyo Bahir Dar",
-            "text": "Harada, hoyga diimeed ee jasiiradaha iyo Biyo-dhaca Nile-ka Buluuga ah."
-          },
-          {
-            "title": "Godka Danakil",
-            "text": "Mid ka mid ah meelaha ugu kulul oo ugu yaabka badan dhulka."
-          }
-        ]
-      },
       "season": {
         "title": "*Waqtiga ugu wanaagsan* ee safarka",
         "subtitle": "Itoobiya waa safar wanaagsan xilli kasta.",
@@ -1231,18 +1295,6 @@ export const so: Dictionary = {
             "title": "Fasaxyada",
             "text": "Ciidda iyo fasaxa dugsiyadu way mashquulaan. Hore u ballansan."
           }
-        ]
-      },
-      "included": {
-        "title": "Waxa *ku jira*",
-        "subtitle": "Safar kastaa wuxuu muujiyaa liiskiisa.",
-        "items": [
-          "Hage deegaanka ah",
-          "Gaadiid raaxo leh",
-          "Hudheello ama hoyaad, haddii aad habeen jooganayso",
-          "Cunto xalaal ah",
-          "Qiimaha gelitaanka, haddii la taxay",
-          "Taageero kooxdeena, 24/7"
         ]
       },
       "faq": [

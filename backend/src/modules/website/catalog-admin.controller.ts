@@ -5,6 +5,7 @@ import { RequiresArea, StaffAccessGuard } from '../auth/staff-access.guard.js';
 import type { StaffPrincipal } from '../auth/staff-principal.js';
 import { DeparturesContentService } from './departures-content.service.js';
 import { PackagesContentService } from './packages-content.service.js';
+import { ToursContentService } from './tours-content.service.js';
 import {
   departureCreateSchema,
   departureUpdateSchema,
@@ -30,6 +31,7 @@ type Body<T extends z.ZodType> = z.output<T>;
 export class CatalogAdminController {
   constructor(
     private readonly packages: PackagesContentService,
+    private readonly tours: ToursContentService,
     private readonly departures: DeparturesContentService,
   ) {}
 
@@ -88,39 +90,39 @@ export class CatalogAdminController {
   // ── Tours ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   @Get('tours')
   listTours() {
-    return this.packages.listTours();
+    return this.tours.list();
   }
 
   @Post('tours')
   @HttpCode(201)
   createTour(@CurrentUser() actor: StaffPrincipal, @Body({ schema: tourCreateSchema }) body: Body<typeof tourCreateSchema>) {
-    return this.packages.createTour(actor, body);
+    return this.tours.create(actor, body);
   }
 
   @Post('tours/reorder')
   @HttpCode(204)
   async reorderTours(@CurrentUser() actor: StaffPrincipal, @Body({ schema: reorderSchema }) body: Body<typeof reorderSchema>) {
-    await this.packages.reorderTours(actor, body.ids);
+    await this.tours.reorder(actor, body.ids);
   }
 
   @Patch('tours/:id')
   updateTour(@CurrentUser() actor: StaffPrincipal, @Param('id', { schema: idSchema }) id: string, @Body({ schema: tourUpdateSchema }) body: Body<typeof tourUpdateSchema>) {
-    return this.packages.updateTour(actor, id, body);
+    return this.tours.update(actor, id, body);
   }
 
   @Delete('tours/:id')
   @HttpCode(204)
   async removeTour(@CurrentUser() actor: StaffPrincipal, @Param('id', { schema: idSchema }) id: string) {
-    await this.packages.removeTour(actor, id);
+    await this.tours.remove(actor, id);
   }
 
   @Get('tour-places')
   getTourPlaces() {
-    return this.packages.getTourPlaces();
+    return this.tours.getPlaces();
   }
 
   @Put('tour-places')
   saveTourPlaces(@CurrentUser() actor: StaffPrincipal, @Body({ schema: tourPlacesSchema }) body: Body<typeof tourPlacesSchema>) {
-    return this.packages.saveTourPlaces(actor, body);
+    return this.tours.savePlaces(actor, body);
   }
 }

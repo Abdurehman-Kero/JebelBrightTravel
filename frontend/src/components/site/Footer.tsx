@@ -25,11 +25,12 @@ const socialNetworks: { key: SocialKey; name: string; icon: SimpleIcon }[] = [
 /** Contact line in the letterhead style: text next to a small sky square with a white icon. */
 function ContactLine({ Icon, children }: { Icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <li className="flex items-start gap-3 text-start">
+    // Phones: the icon above its lines, everything centred like the rest of the footer; from md the icon sits at the start.
+    <li className="flex flex-col items-center gap-2 text-center md:flex-row md:items-start md:gap-3 md:text-start">
       <span className="grid size-9 shrink-0 place-items-center rounded-md bg-sky text-white">
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <span className="pt-1.5">{children}</span>
+      <span className="md:pt-1.5">{children}</span>
     </li>
   );
 }

@@ -27,7 +27,7 @@ const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISO
 
 type Level = { id: string; title: { en: string }; published: boolean; position: number; departureCount: number };
 type Departure = { id: string; levelId: string; level: { en: string }; date: string; returnDate: string | null; days: number | null; capacity: number; seatsSold: number; seatsHeld: number; seatsLeft: number; hotelDistanceM: number | null; includes: string[]; shown: boolean };
-type Tour = { id: string; title: { en: string }; text: { en: string }; days: number | null; photo: { id: string; key: string; width: number; height: number } | null; focusX: number; focusY: number; position: number; published: boolean };
+type Tour = { id: string; title: { en: string }; text: { en: string }; days: number | null; photo: { id: string; key: string; width: number; height: number } | null; focusX: number; focusY: number; position: number; published: boolean } & Record<string, unknown>;
 
 // What the Staff Portal's Website area manages besides the pictures and videos: the levels of Umrah, the Umrah departures the
 // website lists, and the tours inside Ethiopia, with what the public website may read of them.
@@ -229,23 +229,29 @@ describe('Umrah levels, departures and tours (e2e)', () => {
   });
 
   describe('tours', () => {
-    it('need a photo to be shown; a tour with a photo is public with its texts, length, photo address and focus point', async () => {
+    it('is public with its page: texts, place, group, length, rating, what it includes, the photo and its credit; never a price', async () => {
       const cookie = await person('staff@jebel.test', 'staff');
-      const noPhoto = await as(cookie).post('tours').send({ title: { en: 'Harar' }, text: { en: 'The walled old city.' }, published: true });
-      expect(noPhoto.status).toBe(400);
-      expect(noPhoto.body.error).toBe('needs_photo');
       expect((await as(cookie).post('tours').send({ title: { en: 'Harar' }, text: { en: 'x' }, photoId: '00000000-0000-4000-8000-000000000000' })).body.error).toBe('unknown_image');
       expect((await as(cookie).post('tours').send({ title: { en: 'Harar' } })).status).toBe(400); // the text is required too
+      for (const bad of [{ theme: 'beach' }, { rating: 5.4 }, { rating: 0 }, { nights: -1 }, { days: 0 }, { location: { am: 'ሐረር' } }]) {
+        expect((await as(cookie).post('tours').send({ title: { en: 'Harar' }, text: { en: 'x' }, ...bad })).status, JSON.stringify(bad)).toBe(400);
+      }
       expect(await prisma.package.count({ where: { serviceKey: 'tour' } })).toBe(0);
 
       const stored = await upload(cookie);
-      const tour = (await as(cookie).post('tours').send({ title: { en: 'Harar', om: 'Harar' }, text: { en: 'The walled old city.' }, days: 2, photoId: stored.id, focusX: 40, focusY: 30, published: true }).expect(201)).body as Tour;
-      expect(tour).toMatchObject({ days: 2, focusX: 40, focusY: 30, published: true, position: 0, photo: { id: stored.id, key: stored.key } });
+      const details = { location: { en: 'Harari, Ethiopia', am: 'ሐረሪ' }, category: { en: 'Cultural Heritage' }, theme: 'culture', days: 3, nights: 2, rating: 4.7, details: { en: 'The City of Peace.' }, highlight: { en: 'History.' }, photoCredit: 'A photographer, CC BY 4.0' };
+      const tour = (await as(cookie).post('tours').send({ title: { en: 'Harar', om: 'Harar' }, text: { en: 'The walled old city.' }, includes: { en: ' Mosques \n\nMarkets', ar: 'الأسواق' }, ...details, photoId: stored.id, focusX: 40, focusY: 30, featured: true, published: true }).expect(201)).body as Tour;
+      expect(tour).toMatchObject({ ...details, includes: { en: 'Mosques\nMarkets', ar: 'الأسواق' }, focusX: 40, focusY: 30, featured: true, published: true, position: 0, photo: { id: stored.id, key: stored.key } });
       expect(notify).toHaveBeenCalledWith('tours');
       const publicTours = (await pub('tours').expect(200)).body as { tours: Record<string, unknown>[]; places: string[] };
-      expect(publicTours.tours).toEqual([{ id: tour.id, title: { en: 'Harar', om: 'Harar' }, text: { en: 'The walled old city.' }, days: 2, photo: { url: `/media/${stored.key}`, width: 1600, height: 1200 }, focusX: 40, focusY: 30 }]);
+      expect(publicTours.tours).toEqual([{ id: tour.id, slug: expect.stringMatching(/^harar-[0-9a-f]{6}$/), title: { en: 'Harar', om: 'Harar' }, text: { en: 'The walled old city.' }, ...details, includes: { en: ['Mosques', 'Markets'], ar: ['الأسواق'] }, photo: { url: `/media/${stored.key}`, width: 1600, height: 1200 }, focusX: 40, focusY: 30, featured: true }]);
       expect(publicTours.places).toHaveLength(13); // the owner's list, from the reference data
       expect((await pub('tours')).headers['cache-control']).toContain('s-maxage=60');
+      expect(JSON.stringify(publicTours)).not.toMatch(/price|santim|amount|deposit/i);
+
+      // A part that is emptied leaves the page; the rest stays.
+      const emptied = (await as(cookie).patch(`tours/${tour.id}`).send({ rating: null, includes: null, details: null, nights: null }).expect(200)).body as Tour;
+      expect(emptied).toMatchObject({ rating: null, includes: null, details: null, nights: null, highlight: { en: 'History.' }, theme: 'culture' });
     });
 
     it('can be hidden, reordered, given another photo (the old file goes) and deleted (its photo goes)', async () => {
@@ -268,7 +274,10 @@ describe('Umrah levels, departures and tours (e2e)', () => {
       expect(replaced.photo?.id).toBe(third.id);
       expect(await prisma.mediaAsset.findUnique({ where: { id: first.id } })).toBeNull(); // nothing else used the old photo
       expect(await prisma.packageMedia.count({ where: { packageId: harar.id } })).toBe(1);
-      expect((await as(cookie).patch(`tours/${harar.id}`).send({ photoId: null }).expect(400)).body.error).toBe('needs_photo'); // it is shown: it cannot lose its photo
+      // Another photo does not keep the old photographer's name; without a photo the tour stays shown, as a plain card.
+      await as(cookie).patch(`tours/${harar.id}`).send({ photoCredit: 'Someone, CC BY 2.0' }).expect(200);
+      expect(((await as(cookie).patch(`tours/${harar.id}`).send({ photoId: null }).expect(200)).body as Tour)).toMatchObject({ photo: null, photoCredit: null, published: true });
+      expect(await prisma.mediaAsset.findUnique({ where: { id: third.id } })).toBeNull();
 
       await as(cookie).delete(`tours/${bale.id}`).expect(204);
       expect(await prisma.mediaAsset.findUnique({ where: { id: second.id } })).toBeNull();
@@ -276,11 +285,11 @@ describe('Umrah levels, departures and tours (e2e)', () => {
       expect((await prisma.auditLog.findMany({ where: { entity: 'tour' } })).map((log) => log.action)).toContain('website.tour.deleted');
     });
 
-    it('never shows a tour without a photo or a draft, and one that bookings refer to cannot be deleted', async () => {
+    it('never shows a draft; a tour without a photo is shown without one; one that bookings refer to cannot be deleted', async () => {
       const cookie = await person('staff@jebel.test', 'staff');
       const row = await prisma.package.create({ data: { serviceKey: 'tour', slug: 'tour-no-photo', title: { en: 'No photo' }, summary: { en: 'x' }, status: 'published' } });
       await as(cookie).post('tours').send({ title: { en: 'A draft' }, text: { en: 'x' }, photoId: (await upload(cookie)).id }).expect(201);
-      expect(((await pub('tours')).body.tours as unknown[]).length).toBe(0);
+      expect((await pub('tours')).body.tours).toMatchObject([{ id: row.id, slug: 'no-photo', photo: null, includes: null, rating: null, theme: null }]);
 
       const customer = await prisma.customer.create({ data: { name: 'Abdi Hassan', phone: '+251910000103' } });
       await prisma.booking.create({ data: { reference: createBookingReference(), serviceKey: 'tour', saleMode: 'package', customerId: customer.id, packageId: row.id } });

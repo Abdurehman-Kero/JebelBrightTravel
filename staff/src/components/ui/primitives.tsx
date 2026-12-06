@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { formatNumber } from "@/i18n/format";
 import type { Locale } from "@/i18n/config";
 
-const sizes = { sm: "size-7 text-[0.65rem]", md: "size-9 text-xs", lg: "size-11 text-sm" } as const;
+const sizes = { sm: "size-7 text-[0.65rem]", md: "size-9 text-xs", lg: "size-11 text-sm", xl: "size-12 text-base sm:size-14 sm:text-lg" } as const;
 
-/** A round badge with initials (staff and customers). `onDark` is for the navy sidebar. */
-export function Avatar({ initials, size = "md", onDark = false }: { initials: string; size?: keyof typeof sizes; onDark?: boolean }) {
+/** A round badge with initials (staff and customers). `onDark` is for the navy sidebar, `solid` is the filled blue one of the Settings list. */
+export function Avatar({ initials, size = "md", onDark = false, solid = false }: { initials: string; size?: keyof typeof sizes; onDark?: boolean; solid?: boolean }) {
+  const look = onDark ? "bg-white/15 text-white" : solid ? "bg-royal-badge text-white" : "bg-navy/10 text-navy";
   return (
-    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-bold ${sizes[size]} ${onDark ? "bg-white/15 text-white" : "bg-navy/10 text-navy"}`}>
+    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-bold ${sizes[size]} ${look}`}>
       {initials}
     </span>
   );

@@ -194,7 +194,7 @@ describe('The back office areas (e2e)', () => {
       const past = await newDeparture(-20);
       const upcoming = (await get(staff.cookie, 'umrah-hajj/departures').expect(200)).body as Record<string, unknown>[];
       expect(upcoming.map((item) => item.id)).toEqual([departure.id]);
-      expect(upcoming[0]).toMatchObject({ service: 'umrah', date: iso(day(20)), capacity: 40, seatsSold: 3, seatsLeft: 37, bookings: 2, travelers: 3, ready: { documents: 1, visa: 2, tickets: 2 } }); // the lost booking is not counted
+      expect(upcoming[0]).toMatchObject({ service: 'umrah', date: iso(day(20)), capacity: 40, seatsSold: 3, seatsLeft: 37, bookings: 2, travelers: 3, readyTravelers: 1 }); // the lost booking is not counted
       expect(upcoming[0]!.level).toMatchObject({ en: 'Standard Umrah' });
       expect(((await get(staff.cookie, 'umrah-hajj/departures?scope=past').expect(200)).body as { id: string }[]).map((item) => item.id)).toEqual([past.id]);
       expect((await get(staff.cookie, 'umrah-hajj/departures?scope=never')).status).toBe(400);
@@ -204,7 +204,8 @@ describe('The back office areas (e2e)', () => {
       const staff = await person('plain', 'staff');
       const { departure, ready } = await fixture();
       const detail = (await get(staff.cookie, `umrah-hajj/departures/${departure.id}`).expect(200)).body;
-      expect(detail).toMatchObject({ id: departure.id, service: 'umrah', date: iso(day(20)), returnDate: iso(day(34)), seatsLeft: 37, groupLeaderName: null, outbound: null, ready: { documents: 1, visa: 2, tickets: 2 } });
+      expect(detail).toMatchObject({ id: departure.id, service: 'umrah', date: iso(day(20)), returnDate: iso(day(34)), seatsLeft: 37, groupLeaderName: null, outbound: null, readyTravelers: 1 });
+      expect(detail.travelers.map((entry: { needs: string[] }) => entry.needs)).toEqual([[], ['passport', 'documents', 'visa', 'ticket'], ['passport', 'documents']]); // what keeps each one from travelling
       expect(detail.bookings.map((booking: { reference: string }) => booking.reference)).toContain(ready.reference);
       expect(detail.bookings).toHaveLength(2);
       expect(detail.bookings.find((booking: { reference: string }) => booking.reference === ready.reference)).toMatchObject({ travelers: 2, totalSantim: 20_000_000, paidSantim: 0, stage: 'confirmed', customer: { name: expect.any(String), phone: expect.stringMatching(/^\+251/) } });
@@ -319,7 +320,7 @@ describe('The back office areas (e2e)', () => {
       const cashier = await person('cashier', 'staff', ['payments']);
       const { booking, payment } = await pending(100, cashier.id);
       const answers = await Promise.all([post(first.cookie, `payments/${payment.id}/verify`), post(second.cookie, `payments/${payment.id}/verify`)]);
-      expect(answers.map((answer) => answer.status).sort()).toEqual([200, 400]);
+      expect(answers.map((answer) => answer.status).sort((a, b) => a - b)).toEqual([200, 400]);
       expect(await prisma.timelineEvent.count({ where: { bookingId: booking.id, type: 'payment' } })).toBe(1);
       expect(await prisma.auditLog.count({ where: { action: 'payment.verified' } })).toBe(1);
       expect((await prisma.booking.findUniqueOrThrow({ where: { id: booking.id } })).paymentStatus).toBe('partly_paid');

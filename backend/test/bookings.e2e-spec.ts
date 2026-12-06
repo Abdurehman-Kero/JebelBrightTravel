@@ -250,8 +250,42 @@ describe('Bookings (e2e)', () => {
     expect(today.stats).toMatchObject({ price: { count: 1 }, docs: { count: 1 }, departures: { count: 1, travelers: 2 }, expiring: { count: 1 }, visas: { count: 1 }, verify: { count: 0 } });
     expect(today.stats.price.oldestMinutes).toBeGreaterThanOrEqual(45);
     expect(today.tasks.map((task: { kind: string; reference: string }) => [task.kind, task.reference])).toEqual([['price', old], ['priceExpiring', expiring], ['docs', ready]]);
-    expect(today.activity.length).toBeGreaterThan(5);
+    expect(today.activity).toHaveLength(5);
     expect(today.activity[0]).toMatchObject({ reference: expect.stringMatching(/^JB-/), customer: 'Abdi Hassan' });
+  });
+
+  it('shows on the Dashboard what the person finished today, today at a glance, the active time and the whole activity', async () => {
+    const hanan = await person('hanan', 'staff');
+    const selam = await person('selam', 'staff');
+    const first = (await create(hanan.cookie)).reference;
+    await create(hanan.cookie);
+    await post(hanan.cookie, `/${first}/contacted`, { via: 'call' }).expect(200);
+    await post(hanan.cookie, `/${first}/price`, { amountBirr: 5000 }).expect(200);
+
+    const today = (await get(hanan.cookie, '/today').expect(200)).body;
+    expect(today.overview).toMatchObject({ newBookings: 2, activeMinutes: 0 });
+    expect(today.overview.activities).toBeGreaterThanOrEqual(4);
+    expect(today.activity).toHaveLength(Math.min(5, today.overview.activities));
+    expect(today.completed.map((entry: { kind: string; reference: string }) => [entry.kind, entry.reference])).toEqual([['priced', first], ['contacted', first]]);
+    // Somebody else finished nothing.
+    expect((await get(selam.cookie, '/today').expect(200)).body.completed).toEqual([]);
+
+    // Two requests close together add the time between them; a long pause does not.
+    const rewind = async (minutes: number) => {
+      await new Promise((resolve) => setTimeout(resolve, 200)); // let the writes of the earlier requests finish
+      await prisma.staffActivityDay.updateMany({ where: { staffUserId: hanan.id }, data: { activeSeconds: 3600, lastSeenAt: new Date(Date.now() - minutes * 60_000) } });
+      await get(hanan.cookie, '/today').expect(200);
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return (await get(hanan.cookie, '/today').expect(200)).body.overview.activeMinutes as number;
+    };
+    expect(await rewind(10)).toBe(70);
+    expect(await rewind(90)).toBe(60);
+
+    const all = (await get(hanan.cookie, '/activity').expect(200)).body;
+    expect(all).toMatchObject({ page: 1, pageSize: 25, total: today.overview.activities });
+    expect(all.items[0]).toMatchObject({ reference: expect.stringMatching(/^JB-/) });
+    expect((await get(hanan.cookie, '/activity?page=2').expect(200)).body.items).toEqual([]);
+    await request(server).get('/api/staff/bookings/activity').expect(401);
   });
 
   it('prices a booking from the price list of its departure: the departure, the room and kind of each traveler, and a reason when the price is not the list price', async () => {

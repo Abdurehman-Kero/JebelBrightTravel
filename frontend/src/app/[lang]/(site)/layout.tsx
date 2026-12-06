@@ -5,12 +5,14 @@ import { Footer } from "@/components/site/Footer";
 import { ChatIcons, PlanDock } from "@/components/site/FloatingActions";
 import { InstallApp } from "@/components/site/InstallApp";
 import { Header } from "@/components/site/Header";
+import { HideOnRequestPage } from "@/components/site/HideOnRequestPage";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { PopoverBehavior } from "@/components/site/PopoverBehavior";
 
 // Public pages: header, footer, the phone action bar, the chat button and the language pill.
-// Only two tiny client parts here: the language pill (needs the current path) and the menu closer.
-export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
+// Only tiny client parts here: the language pill and the "Ready to go?" pill (need the current path) and the menu closer. `modal` is the request
+// form's pop-up, empty until a "Book" or "Request" link is followed (@modal).
+export default async function SiteLayout({ children, modal }: LayoutProps<"/[lang]">) {
   const { locale, t } = await getDictionary();
   const contact = await getContact();
   return (
@@ -26,11 +28,14 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
       <Header t={t} locale={locale} />
       <main id="content">{children}</main>
       <Footer t={t} locale={locale} />
-      <PlanDock t={t.common} requestHref={`/${locale}/request`} />
+      <HideOnRequestPage>
+        <PlanDock t={t.common} requestHref={`/${locale}/request`} />
+      </HideOnRequestPage>
       <ChatIcons t={t.common} />
       <InstallApp label={t.common.installApp} tip={t.common.installTip} close={t.common.close} />
       <LanguageSwitcher locale={locale} variant="pill" labels={{ language: t.common.language, chooseLanguage: t.common.chooseLanguage }} />
       <PopoverBehavior />
+      {modal}
     </>
   );
 }

@@ -6,6 +6,7 @@ import { passportStatus } from '../../common/passport.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
 import { bookingViews, PAGE_SIZE, type BookingView, type bookingsQuerySchema } from './bookings.schemas.js';
+import { BookingsDashboard } from './bookings.dashboard.js';
 import { listPrice } from './bookings.pricing.js';
 import { DEPARTING_DAYS, searchWhere, startOfDay, viewWhere } from './bookings.views.js';
 
@@ -39,7 +40,10 @@ type DetailRow = Prisma.BookingGetPayload<{ include: typeof detailInclude }>;
  */
 @Injectable()
 export class BookingsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly dashboard: BookingsDashboard,
+  ) {}
 
   private async verifiedByBooking(ids: string[]): Promise<Map<string, number>> {
     if (ids.length === 0) return new Map();
@@ -100,11 +104,11 @@ export class BookingsService {
     return Object.fromEntries(entries) as Record<BookingView, number>;
   }
 
-  /** The Today screen: six numbers for everyone, the signed-in person's own tasks (what is assigned to them), and what happened lately. */
+  /** The Dashboard: six numbers for everyone, the signed-in person's own tasks (open and finished today), what happened lately and today at a glance. */
   async today(userId: string) {
     const now = new Date();
     const departingWhere = viewWhere('departing', userId, now);
-    const [counts, uncontacted, oldest, verify, docsTravelers, departing, taskRequests, taskExpiring, taskDocs, events] = await Promise.all([
+    const [counts, uncontacted, oldest, verify, docsTravelers, departing, taskRequests, taskExpiring, taskDocs, activity, completed, overview] = await Promise.all([
       this.counts(userId),
       this.prisma.booking.count({ where: { stage: 'new_request', contactedAt: null } }),
       this.prisma.booking.findFirst({ where: { stage: 'new_request', contactedAt: null }, orderBy: { requestReceivedAt: 'asc' }, select: { requestReceivedAt: true } }),
@@ -114,12 +118,9 @@ export class BookingsService {
       this.prisma.booking.findMany({ where: { stage: 'new_request', contactedAt: null, assigneeId: userId }, orderBy: { requestReceivedAt: 'asc' }, take: 8, include: { customer: { select: { name: true } } } }),
       this.prisma.booking.findMany({ where: { AND: [viewWhere('expiring', userId, now), { assigneeId: userId }] }, orderBy: { updatedAt: 'asc' }, take: 5, include: { customer: { select: { name: true } } } }),
       this.prisma.booking.findMany({ where: { AND: [viewWhere('docs', userId, now), { assigneeId: userId }] }, orderBy: { updatedAt: 'asc' }, take: 5, include: { customer: { select: { name: true } } } }),
-      this.prisma.timelineEvent.findMany({
-        where: { type: { in: ['created', 'stage_change', 'quote', 'payment', 'note', 'call'] } },
-        orderBy: { createdAt: 'desc' },
-        take: 12,
-        include: { actor: { select: { name: true } }, booking: { select: { reference: true, customer: { select: { name: true } } } } },
-      }),
+      this.dashboard.latest(5),
+      this.dashboard.completed(userId, now),
+      this.dashboard.overview(userId, now),
     ]);
     return {
       stats: {
@@ -135,16 +136,9 @@ export class BookingsService {
         ...taskExpiring.map((row) => ({ kind: 'priceExpiring' as const, reference: row.reference, name: row.customer.name, waitingMinutes: null })),
         ...taskDocs.map((row) => ({ kind: 'docs' as const, reference: row.reference, name: row.customer.name, waitingMinutes: null })),
       ],
-      activity: events.map((event) => ({
-        id: event.id,
-        type: event.type,
-        who: event.actor?.name ?? null,
-        reference: event.booking.reference,
-        customer: event.booking.customer.name,
-        text: event.text,
-        data: event.data as Record<string, unknown> | null,
-        createdAt: event.createdAt,
-      })),
+      completed,
+      activity,
+      overview,
     };
   }
 

@@ -1,4 +1,4 @@
-import { faqTopics, galleryCategories, MAX_VIDEO_LINK_LENGTH, packageIncludes, parseVideoLink, publishStatuses, serviceKeySchema, translatedTextSchema, videoCategories } from '@jebel/shared';
+import { faqTopics, galleryCategories, MAX_VIDEO_LINK_LENGTH, packageIncludes, parseVideoLink, publishStatuses, serviceKeySchema, tourThemes, translatedTextSchema, videoCategories, videoShapes } from '@jebel/shared';
 import { z } from 'zod';
 
 // What the Staff Portal may send for each kind of website content. The create schemas fill in defaults (a new item is a
@@ -57,6 +57,8 @@ export const galleryUpdateSchema = z.object({
 // ── Trip videos ────────────────────────────────────────────────────────────────────────────────────────────────────
 export const videoCreateSchema = z.object({
   link: videoLink,
+  /** Left out, a TikTok video is upright (`phone`) and any other is `wide`. */
+  shape: z.enum(videoShapes).optional(),
   category: z.enum(videoCategories),
   duration: shortText.default(null),
   title: text,
@@ -66,6 +68,7 @@ export const videoCreateSchema = z.object({
 });
 export const videoUpdateSchema = z.object({
   link: videoLink.optional(),
+  shape: z.enum(videoShapes).optional(),
   category: z.enum(videoCategories).optional(),
   duration: shortText.optional(),
   title: text.optional(),
@@ -81,6 +84,7 @@ export const storyCreateSchema = z.object({
   text,
   detail: optionalText.default(null),
   link: videoLink.nullable().default(null),
+  shape: z.enum(videoShapes).optional(),
   duration: shortText.default(null),
   coverId: optionalId.default(null),
   /** Published only with the traveler's consent. */
@@ -93,6 +97,7 @@ export const storyUpdateSchema = z.object({
   text: text.optional(),
   detail: optionalText.optional(),
   link: videoLink.nullable().optional(),
+  shape: z.enum(videoShapes).optional(),
   duration: shortText.optional(),
   coverId: optionalId.optional(),
   consentGiven: z.boolean().optional(),
@@ -153,23 +158,60 @@ const day = z.iso.date();
 export const levelCreateSchema = z.object({ title: text, published: z.boolean().default(false) });
 export const levelUpdateSchema = z.object({ title: text.optional(), published: z.boolean().optional() });
 
-/** A tour inside Ethiopia: one card with a photo on the home page and on the tours page. */
+/**
+ * A tour package inside Ethiopia: a card on the home and tours pages and a page of its own. Only the name and the short
+ * description are required; a part left empty is left out of the page. `includes` is typed one per line.
+ */
+const tourFields = {
+  location: optionalText,
+  category: optionalText,
+  theme: z.enum(tourThemes).nullable(),
+  days: z.number().int().min(1).max(60).nullable(),
+  nights: z.number().int().min(0).max(60).nullable(),
+  /** Kept with one decimal. */
+  rating: z.number().min(1).max(5).nullable(),
+  details: optionalText,
+  includes: optionalText,
+  highlight: optionalText,
+  photoId: optionalId,
+  photoCredit: z.string().trim().max(160).nullable(),
+};
 export const tourCreateSchema = z.object({
   title: text,
   text,
-  days: z.number().int().min(1).max(60).nullable().default(null),
-  photoId: optionalId.default(null),
+  location: tourFields.location.default(null),
+  category: tourFields.category.default(null),
+  theme: tourFields.theme.default(null),
+  days: tourFields.days.default(null),
+  nights: tourFields.nights.default(null),
+  rating: tourFields.rating.default(null),
+  details: tourFields.details.default(null),
+  includes: tourFields.includes.default(null),
+  highlight: tourFields.highlight.default(null),
+  photoId: tourFields.photoId.default(null),
+  photoCredit: tourFields.photoCredit.default(null),
   focusX: percent.default(50),
   focusY: percent.default(50),
+  featured: z.boolean().default(false),
   published: z.boolean().default(false),
 });
 export const tourUpdateSchema = z.object({
   title: text.optional(),
   text: text.optional(),
-  days: z.number().int().min(1).max(60).nullable().optional(),
-  photoId: optionalId.optional(),
+  location: tourFields.location.optional(),
+  category: tourFields.category.optional(),
+  theme: tourFields.theme.optional(),
+  days: tourFields.days.optional(),
+  nights: tourFields.nights.optional(),
+  rating: tourFields.rating.optional(),
+  details: tourFields.details.optional(),
+  includes: tourFields.includes.optional(),
+  highlight: tourFields.highlight.optional(),
+  photoId: tourFields.photoId.optional(),
+  photoCredit: tourFields.photoCredit.optional(),
   focusX: percent.optional(),
   focusY: percent.optional(),
+  featured: z.boolean().optional(),
   published: z.boolean().optional(),
 });
 /** The other places of the tours page: names of places, kept in Latin letters, in the order they are shown. */

@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ExternalLink, Play } from "lucide-react";
-
-const ORIGIN = "https://www.tiktok.com";
-/** If the player has not said it is ready by then (slow network, an ad blocker, a country where TikTok is closed), the visitor is shown the link too. */
-const READY_TIMEOUT_MS = 10000;
-/** Below this much visible it pauses itself, so nothing plays off screen. */
-const STOP_RATIO = 0.2;
+import { useMayAutoStart } from "./motion-prefs";
+import { TIKTOK, useTikTokPlayer } from "./useTikTokPlayer";
+import { frameShape } from "./video-shape";
+import { VideoStage } from "./VideoStage";
 
 type Props = {
   /** The TikTok post id (digits); the player address is built from it. */
@@ -17,8 +15,14 @@ type Props = {
   poster: ReactNode;
   /** Small badges drawn over the picture (the length, "Sample"). */
   overlay?: ReactNode;
+  /** The featured video may start by itself when it is scrolled into view. */
+  auto: boolean;
   /** The visitor chose to watch (tapped this video, or another one before it): the player is created now. */
   chosen: boolean;
+  /** The video was made upright (TikTok videos usually are). */
+  upright: boolean;
+  /** What shows beside an upright video in a wide player. */
+  sides?: ReactNode;
   onChoose: () => void;
   /** Where the video lives and the name of that website, for the link that always works. */
   href: string;
@@ -28,104 +32,42 @@ type Props = {
 
 /**
  * A TikTok video, played by TikTok's own embedded player (https://www.tiktok.com/player/v1/<id>), which is a plain iframe: no TikTok
- * script is loaded, and nothing at all from TikTok before the visitor taps play. It is never started by itself (TikTok's player
- * brings its own controls, and its video is vertical, so it sits in a portrait box). The page only listens to what the player says:
- * our cover picture stays until the player says it is ready (so a blocked or failing player never shows the browser's error page in
- * the card); if it is slow, the visitor is shown the link that opens the video on TikTok next to the cover (and it goes away again
- * if the player does come up); if the player reports that it cannot play the video, it is removed and the link stays.
- * It pauses when scrolled out of view and when the browser tab is hidden. The iframe is sandboxed: it cannot navigate this page.
+ * script is loaded. Like a YouTube one, the featured video starts by itself when the visitor scrolls to it (never with reduced motion or
+ * data saver on); any other one is created when tapped. It starts without sound and TikTok's own speaker button turns it on: the player
+ * has no volume level a page can set, only mute and unmute (see useTikTokPlayer for what it tells us and when it pauses). Our cover stays
+ * until the player is ready; if it is slow the visitor is also offered the link that opens the video on TikTok, and if it says it cannot
+ * play (or TikTok refuses more players for a while) it is removed and the link stays. The iframe is sandboxed: it cannot navigate this page.
  */
-export function TikTokPlayer({ id, title, poster, overlay, chosen, onChoose, href, platform, labels }: Props) {
+export function TikTokPlayer({ id, title, poster, overlay, auto, chosen, upright, sides, onChoose, href, platform, labels }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
-  const playing = useRef(false);
-  const readyRef = useRef(false);
-  // TikTok's own picture or video is showing, so ours can go.
-  const [shown, setShown] = useState(false);
-  // The player has been starting for too long: the link is offered, the player is still waited for.
-  const [late, setLate] = useState(false);
-  // The player reported that it cannot play this video here: it is removed and the link stays.
-  const [failed, setFailed] = useState(false);
-  const mounted = chosen && !failed;
+  const [armed, setArmed] = useState(false);
+  const mayAutoStart = useMayAutoStart(auto);
+  const { shown, late, failed } = useTikTokPlayer(box, frame, { wanted: armed || chosen, mayAutoStart, onInView: () => setArmed(true) });
+  const mounted = (armed || chosen) && !failed;
   const open = labels.openOn.replace("{platform}", platform);
   const problem = failed || (late && !shown);
 
-  // What the player tells us, through its own message channel.
-  useEffect(() => {
-    if (!mounted) return;
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== ORIGIN || event.source !== frame.current?.contentWindow) return;
-      const data = event.data as { type?: string; value?: unknown } | null;
-      if (data === null || typeof data !== "object") return; // TikTok also posts plain text for its own statistics
-      if (data.type === "onPlayerReady") {
-        readyRef.current = true;
-        setShown(true);
-        setLate(false);
-      } else if (data.type === "onStateChange") {
-        playing.current = data.value === 1;
-        if (data.value === 1) {
-          setShown(true);
-          setLate(false);
-        }
-      } else if (data.type === "onPlayerError") {
-        const value = data.value as { errorCode?: number } | number | null;
-        const code = typeof value === "number" ? value : value?.errorCode;
-        // 1001 the video is gone, 2001 TikTok cannot serve it, 3001 it cannot play. (3002 only means autoplay was refused: its own play button is there.)
-        if (code === 1001 || code === 2001 || code === 3001) setFailed(true);
-      }
-    };
-    window.addEventListener("message", onMessage);
-    const timer = window.setTimeout(() => {
-      if (!readyRef.current) setLate(true);
-    }, READY_TIMEOUT_MS);
-    return () => {
-      window.removeEventListener("message", onMessage);
-      window.clearTimeout(timer);
-    };
-  }, [mounted]);
-
-  // Pause when scrolled away (it is not started again by itself).
-  useEffect(() => {
-    const node = box.current;
-    if (!node || !mounted) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < STOP_RATIO && playing.current) frame.current?.contentWindow?.postMessage({ type: "pause", "x-tiktok-player": true }, ORIGIN);
-      },
-      { threshold: [0, STOP_RATIO] },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [mounted]);
-
-  // Pause when the browser tab is hidden (another tab, a minimised window, a locked phone); it is not started again by itself.
-  useEffect(() => {
-    if (!mounted) return;
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden" && playing.current) frame.current?.contentWindow?.postMessage({ type: "pause", "x-tiktok-player": true }, ORIGIN);
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [mounted]);
-
   return (
-    // TikTok's videos are vertical: a portrait box, as wide as fits the screen and never taller than 80% of it.
-    <div ref={box} className="relative mx-auto aspect-[9/16] w-[min(100%,22.5rem,max(16rem,calc(80svh*9/16)))] overflow-hidden bg-navy-950">
-      {mounted && (
-        <iframe
-          ref={frame}
-          src={`${ORIGIN}/player/v1/${id}?autoplay=1&rel=0&native_context_menu=0`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
-          className="absolute inset-0 size-full border-0"
-        />
-      )}
+    <div ref={box} className={`relative overflow-hidden bg-navy-950 ${frameShape(upright)}`}>
+      {sides}
+      <VideoStage upright={upright}>
+        {mounted && (
+          <iframe
+            ref={frame}
+            src={`${TIKTOK}/player/v1/${id}?autoplay=1&rel=0&native_context_menu=0`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+            className="absolute inset-0 size-full border-0"
+          />
+        )}
+        <div className={`absolute inset-0 transition-opacity duration-500 ${shown ? "pointer-events-none opacity-0" : "opacity-100"}`}>{poster}</div>
+      </VideoStage>
 
-      {/* Picture and badges; fades away once TikTok's player says it is ready. */}
-      <div className={`absolute inset-0 transition-opacity duration-500 ${shown && !failed ? "pointer-events-none opacity-0" : "opacity-100"}`}>
-        {poster}
+      {/* The play button and badges, over the whole player; they fade with the picture once TikTok's player says it is ready. */}
+      <div className={`absolute inset-0 transition-opacity duration-500 ${shown ? "pointer-events-none opacity-0" : "opacity-100"}`}>
         <span className="absolute start-3 top-3 rounded-md bg-navy-950/80 px-2 py-0.5 text-xs font-semibold text-white">{platform}</span>
         {!mounted && !failed && (
           <button type="button" onClick={onChoose} aria-label={labels.play.replace("{title}", title)} className="group absolute inset-0">

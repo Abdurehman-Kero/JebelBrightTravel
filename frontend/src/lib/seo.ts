@@ -80,14 +80,16 @@ export function businessJsonLd(contact: Contact, locale: Locale, description: st
   };
 }
 
-/** The trail "Home > this page" for a page with a hero (shown by Google instead of the long address). */
-export function breadcrumbJsonLd(locale: Locale, homeName: string, pageName: string) {
+/** The trail "Home > (the page in between) > this page" for a page with a title block (shown by Google instead of the long address). */
+export function breadcrumbJsonLd(locale: Locale, homeName: string, pageName: string, parent?: { name: string; path: string }) {
+  const trail = [
+    { name: homeName, item: `${agency.url}/${locale}` },
+    ...(parent ? [{ name: parent.name, item: `${agency.url}/${locale}${parent.path}` }] : []),
+    { name: pageName },
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: homeName, item: `${agency.url}/${locale}` },
-      { "@type": "ListItem", position: 2, name: pageName },
-    ],
+    itemListElement: trail.map((entry, i) => ({ "@type": "ListItem", position: i + 1, ...entry })),
   };
 }

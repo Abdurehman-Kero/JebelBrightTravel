@@ -54,11 +54,11 @@ export function LanguageSwitcher({ locale, labels, variant }: Props) {
     <details
       data-popover
       dir="ltr"
-      className="fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] left-4 z-40 lg:bottom-6 lg:left-6"
+      className="float-lift fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] left-4 z-40 lg:bottom-6 lg:left-6"
     >
       <summary
         aria-label={`${labels.language}: ${localeInfo[locale].nativeName}`}
-        className="flex h-11 items-center gap-2 rounded-full bg-navy ps-3.5 pe-3 text-white shadow-pop ring-1 ring-white/10 hover:bg-navy-800"
+        className="flex h-11 items-center gap-2 rounded-full bg-navy-900 ps-4 pe-3.5 text-white shadow-pop ring-1 ring-white/15 hover:bg-navy-800"
       >
         <Globe className="size-4.5 text-sky" aria-hidden="true" />
         <span className="text-sm font-semibold tracking-wide">{localeInfo[locale].code}</span>

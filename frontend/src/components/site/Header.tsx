@@ -54,9 +54,9 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
           <a
             href={`tel:${mainPhone.tel}`}
             aria-label={t.common.callUs}
-            className="site-header-cta ms-auto grid size-9 place-items-center rounded-full border border-transparent bg-navy text-white sm:hidden"
+            className="site-header-cta ms-auto grid size-10 place-items-center rounded-full border border-transparent bg-navy text-white sm:hidden"
           >
-            <Phone className="size-4" aria-hidden="true" />
+            <Phone className="size-4.5" aria-hidden="true" />
           </a>
           <a href={`tel:${mainPhone.tel}`} className={`site-header-cta ${btn("primary", "sm")} ms-auto whitespace-nowrap border border-transparent max-sm:hidden xl:ms-3`}>
             <Phone className="size-4" aria-hidden="true" />
@@ -64,9 +64,9 @@ export async function Header({ t, locale }: { t: Dictionary; locale: Locale }) {
           </a>
 
           <details data-popover className="group sm:ms-0 xl:hidden">
-            <summary aria-label={t.common.menu} className="grid size-9 place-items-center rounded-lg border border-current/25 hover:bg-current/10 sm:size-11 sm:rounded-xl">
-              <Menu className="size-5 group-open:hidden" aria-hidden="true" />
-              <X className="hidden size-5 group-open:block" aria-hidden="true" />
+            <summary aria-label={t.common.menu} className="grid size-10 place-items-center rounded-xl border border-current/25 hover:bg-current/10 sm:size-11">
+              <Menu className="size-5.5 group-open:hidden" aria-hidden="true" />
+              <X className="hidden size-5.5 group-open:block" aria-hidden="true" />
             </summary>
             <div className="absolute inset-x-0 top-full max-h-[50dvh] overflow-y-auto border-b border-line bg-white text-navy shadow-pop">
               <nav aria-label={t.common.menu} className="page-container py-2 sm:py-3">

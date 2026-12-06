@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { VideoShape } from "./video-link-kind";
 
 /** The languages of the public website (the portal's own interface has four of them). English is required, the rest fall back to it. */
 export const textLanguages = ["en", "om", "am", "ar", "so", "ti"] as const;
@@ -29,9 +30,9 @@ export const serviceLabelKey: Record<ServiceKey, keyof Dictionary["services"]> =
 export type GalleryItem = { id: string; image: Img; category: GalleryCategory; serviceKey: ServiceKey | null; focusX: number; focusY: number; caption: Texts; featured: boolean; position: number; published: boolean };
 /**
  * A video as the API stores it: where it lives (`url`, always) and the name of that website; a `youtube` or `tiktok` video with an `id`
- * plays on the public website, a `link` (any other website) opens there.
+ * plays on the public website, a `link` (any other website) opens there. `shape` is how it was made: upright for phones, or wide.
  */
-export type VideoRef = { provider: "youtube" | "tiktok" | "link"; id: string | null; url: string; platform: string };
+export type VideoRef = { provider: "youtube" | "tiktok" | "link"; id: string | null; url: string; shape: VideoShape; platform: string };
 export type VideoItem = { id: string; video: VideoRef; category: VideoCategory; duration: string | null; title: Texts; cover: Img | null; position: number; published: boolean };
 export type StoryItem = { id: string; name: string; serviceKey: ServiceKey | null; text: Texts; detail: Texts | null; video: VideoRef | null; duration: string | null; cover: Img | null; consentGiven: boolean; position: number; published: boolean };
 /** An Umrah level (Economy, Standard, Ramadan...): the package every Umrah departure belongs to. */
@@ -55,8 +56,31 @@ export type DepartureItem = {
   includes: PackageInclude[];
   shown: boolean;
 };
-/** A tour inside Ethiopia: a card with a photo (the photo is required to show it). */
-export type TourItem = { id: string; title: Texts; text: Texts; days: number | null; photo: Img | null; focusX: number; focusY: number; position: number; published: boolean };
+/** The groups the website's tours are filtered by (the API's list). */
+export const tourThemes = ["nature", "wildlife", "culture", "relax"] as const;
+export type TourTheme = (typeof tourThemes)[number];
+/** A tour package inside Ethiopia: a card on the website and a page of its own. `includes` is typed one per line. */
+export type TourItem = {
+  id: string;
+  title: Texts;
+  text: Texts;
+  location: Texts | null;
+  category: Texts | null;
+  theme: TourTheme | null;
+  days: number | null;
+  nights: number | null;
+  rating: number | null;
+  details: Texts | null;
+  includes: Texts | null;
+  highlight: Texts | null;
+  photo: Img | null;
+  photoCredit: string | null;
+  focusX: number;
+  focusY: number;
+  featured: boolean;
+  position: number;
+  published: boolean;
+};
 /** A text of the website that staff edit (About, why us, how it works, the About page, the legal pages), with what is saved for it. */
 export type PageTextKind = "title" | "subtitle" | "text" | "missionTitle" | "mission" | "visionTitle" | "vision" | "quote" | "quoteBy" | "body";
 export type PageTextField = { key: string; kind: PageTextKind; item?: number; rows: number; accent?: boolean };

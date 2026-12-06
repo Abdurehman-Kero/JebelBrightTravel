@@ -165,7 +165,7 @@ describe('Inbox (e2e)', () => {
     const b = await person('b', 'staff');
     const id = await idOf(await ask());
     const answers = await Promise.all([post(a.cookie, `requests/${id}/price`).send({ amountBirr: 100 }), post(b.cookie, `requests/${id}/price`).send({ amountBirr: 200 })]);
-    expect(answers.map((answer) => answer.status).sort()).toEqual([200, 400]);
+    expect(answers.map((answer) => answer.status).sort((a, b) => a - b)).toEqual([200, 400]);
     expect(await prisma.quote.count({ where: { bookingId: id } })).toBe(1);
   });
 

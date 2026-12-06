@@ -78,6 +78,20 @@ enum VideoProvider {
   link
 }
 
+/// The shape a video was made in (the list in packages/shared `videoShapes`): wide for large screens, phone for an upright one.
+enum VideoShape {
+  wide
+  phone
+}
+
+/// The group a tour is filtered by on the website (packages/shared `tourThemes`).
+enum TourTheme {
+  nature
+  wildlife
+  culture
+  relax
+}
+
 /// Where a customer or a request came from.
 /// How staff reached a customer.
 enum ContactVia {
@@ -348,8 +362,48 @@ model StaffUser {
   auditLogs         AuditLog[]
   credential        StaffCredential?
   invites           StaffInvite[]
+  activityDays      StaffActivityDay[]
+  chatSent          ChatMessage[]      @relation("ChatSender")
+  chatReceived      ChatMessage[]      @relation("ChatRecipient")
 
   @@map("staff_users")
+}
+
+/// A private message from one staff member to another (the Staff Portal's Chat, like Telegram's one-to-one chats). Everyone who works
+/// in the portal can write to everyone else; a conversation is simply the messages between two people. Ordered by `createdAt`, then `id`.
+model ChatMessage {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  senderId    String    @db.Uuid
+  recipientId String    @db.Uuid
+  body        String
+  /// The message this one answers (in the same conversation); emptied if that message is ever removed.
+  replyToId   String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  /// When the recipient opened the conversation with this message in it: empty = one grey tick, set = two.
+  readAt      DateTime? @db.Timestamptz(3)
+
+  sender    StaffUser     @relation("ChatSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient StaffUser     @relation("ChatRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  replyTo   ChatMessage?  @relation("ChatReply", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   ChatMessage[] @relation("ChatReply")
+
+  @@index([senderId, recipientId, createdAt])
+  @@index([recipientId, readAt])
+  @@map("chat_messages")
+}
+
+/// How long a staff member worked in the portal on one day (the agency's day, Addis Ababa): the dashboard's "Active time".
+/// Counted from their requests: the time between two requests that are close together is added.
+model StaffActivityDay {
+  staffUserId   String   @db.Uuid
+  day           DateTime @db.Date
+  activeSeconds Int      @default(0)
+  lastSeenAt    DateTime @db.Timestamptz(3)
+
+  staffUser StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+
+  @@id([staffUserId, day])
+  @@map("staff_activity_days")
 }
 
 // ── Staff sign-in (@nestjs/authentication; src/modules/auth). The user id columns are plain text without a foreign key on
@@ -516,6 +570,21 @@ model Package {
   /// Where the subject is in the package's photo, in percent: keeps it visible when the photo is cropped into a card (tours).
   focusX      Int           @default(50)
   focusY      Int           @default(50)
+  /// Tours only, from here to `photoCredit`. Where the place is. Translated.
+  location    Json?
+  /// The trip's own label, such as "Bird Watching". Translated.
+  category    Json?
+  theme       TourTheme?
+  /// Nights away; 0 or empty for a day trip.
+  nights      Int?
+  /// The agency's rating in tenths (48 is 4.8), shown only when set.
+  ratingTenths Int?
+  /// The full description of the experience. Translated.
+  details     Json?
+  /// "Why choose this trip?". Translated.
+  highlight   Json?
+  /// Photographer and licence of the photo, shown on the trip's page (Creative Commons licences ask for it).
+  photoCredit String?
   publishedAt DateTime?     @db.Timestamptz(3)
   createdAt   DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
@@ -1019,6 +1088,7 @@ model Video {
   externalId String?
   /// Where the video lives, for the "Open on ..." link (always kept, whatever the provider).
   url        String
+  shape      VideoShape    @default(wide)
   category   VideoCategory
   /// As shown on the card, for example "3:13".
   duration   String?
@@ -1121,6 +1191,8 @@ model Testimonial {
   videoProvider VideoProvider?
   videoId       String?
   videoUrl      String?
+  /// Means something only when there is a video.
+  videoShape    VideoShape     @default(wide)
   duration      String?
   /// Translated, for example "Addis Ababa · Umrah".
   detail        Json?

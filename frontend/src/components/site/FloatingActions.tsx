@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Phone, Send, X } from "lucide-react";
 import { siTelegram, siWhatsapp } from "simple-icons";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -29,10 +30,10 @@ export async function PlanDock({ t, requestHref }: { t: Dictionary["common"]; re
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
             <span className="truncate">{t.readyToGo}</span>
           </span>
-          <a href={requestHref} className="ms-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-sky px-3.5 text-sm font-semibold text-navy hover:bg-sky-300 lg:ms-0">
+          <Link href={requestHref} className="ms-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-sky px-3.5 text-sm font-semibold text-navy hover:bg-sky-300 lg:ms-0">
             {t.planMyTrip}
             <Send className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-          </a>
+          </Link>
           <label htmlFor="dock-hide" aria-label={t.close} className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-ink-muted hover:bg-surface">
             <X className="size-4" aria-hidden="true" />
           </label>
@@ -42,21 +43,25 @@ export async function PlanDock({ t, requestHref }: { t: Dictionary["common"]; re
   );
 }
 
-/** The two chat apps as plain round icons (Telegram, WhatsApp), on every screen; an app the agency does not use is left out. */
+/**
+ * The two chat apps as plain round icons (WhatsApp above Telegram), on every screen; an app the agency does not use is left
+ * out. Over the home hero on phones only Telegram shows at first, a little lower; WhatsApp joins after the first scroll
+ * (owner design; see `.float-lift` and `.float-later` in globals.css).
+ */
 export async function ChatIcons({ t }: { t: Dictionary["common"] }) {
   const contact = await getContact();
-  const icon = "grid size-11 place-items-center rounded-full text-white shadow-pop ring-1 ring-white/20 transition-transform hover:scale-105 lg:size-12";
+  const icon = "grid size-12 place-items-center rounded-full text-white shadow-pop ring-1 ring-white/20 transition-transform hover:scale-105";
   if (!contact.telegramUrl && !contact.whatsappNumber) return null;
   return (
-    <div className="fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] right-4 z-40 flex flex-col gap-3 lg:bottom-6 lg:right-6">
+    <div className="float-lift fixed bottom-[calc(var(--action-bar-h)+env(safe-area-inset-bottom)+0.75rem)] right-4 z-40 flex flex-col gap-3 lg:bottom-6 lg:right-6">
+      {contact.whatsappNumber && (
+        <a href={whatsappLink(contact.whatsappNumber, t.whatsappGreeting)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp} className={`float-later ${icon} bg-[#25D366]`}>
+          <BrandIcon icon={siWhatsapp} className="size-6" />
+        </a>
+      )}
       {contact.telegramUrl && (
         <a href={contact.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label={t.telegram} className={`${icon} bg-[#229ED9]`}>
           <BrandIcon icon={siTelegram} className="size-6" />
-        </a>
-      )}
-      {contact.whatsappNumber && (
-        <a href={whatsappLink(contact.whatsappNumber, t.whatsappGreeting)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp} className={`${icon} bg-[#25D366]`}>
-          <BrandIcon icon={siWhatsapp} className="size-6" />
         </a>
       )}
     </div>

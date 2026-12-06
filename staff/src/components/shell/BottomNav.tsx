@@ -1,4 +1,5 @@
 import { ChevronDown, Menu } from "lucide-react";
+import { ChatBadge } from "@/components/chat/ChatBadge";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { NavItem } from "./NavItem";
 import { bottomBarKeys, navGroups } from "./nav";
@@ -7,7 +8,7 @@ import { bottomBarKeys, navGroups } from "./nav";
  * Phones: the places staff use all day (`bottomBarKeys`, the same for every role), in the thumb's reach. "More" opens the
  * Menu page with everything else for the signed-in role and the language choice. The sidebar takes over from `lg`.
  */
-export function BottomNav({ t, inboxCount }: { t: Dictionary; inboxCount: number }) {
+export function BottomNav({ t, inboxCount, chatUnread }: { t: Dictionary; inboxCount: number; chatUnread: number }) {
   const all = navGroups.flatMap((group) => group.items);
   const items = [
     ...bottomBarKeys.map((key) => {
@@ -29,7 +30,7 @@ export function BottomNav({ t, inboxCount }: { t: Dictionary; inboxCount: number
             <ChevronDown className="bottom-nav-chevron size-4 transition-transform" aria-hidden="true" />
           </label>
           <nav aria-label={t.nav.quick}>
-            <ul className="grid grid-cols-4">
+            <ul className="grid grid-cols-5">
               {items.map(({ href, label, Icon, badge }) => (
                 <li key={href}>
                   <NavItem
@@ -44,6 +45,7 @@ export function BottomNav({ t, inboxCount }: { t: Dictionary; inboxCount: number
                           {badge}
                         </span>
                       ) : null}
+                      {href === "/chat" && <ChatBadge initial={chatUnread} label={t.chat.unreadCount} className="absolute -top-1.5 -end-3 rounded-full bg-sky px-1 text-[0.6rem] font-bold leading-3.5 text-navy" />}
                     </span>
                     {label}
                   </NavItem>

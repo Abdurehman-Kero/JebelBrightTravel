@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { InjectDisk, StorageDisk, StorageFileNotFoundError } from '@nestjs/storage';
-import type { VideoLink } from '@jebel/shared';
+import type { VideoLink, VideoShape } from '@jebel/shared';
 import sharp, { type OutputInfo } from 'sharp';
 import { PrismaService } from '../../database/prisma.service.js';
 import { COVER_USER_AGENT, fetchTikTokPage, tiktokCoverAddresses } from './tiktok-cover.js';
@@ -69,8 +69,10 @@ export class MediaService {
    * The cover picture of a YouTube video, saved once into our own storage (the website never asks YouTube for a picture, so
    * a cover cannot break when YouTube changes). Best effort: null when YouTube does not answer or has no picture.
    */
-  async saveYoutubeCover(youtubeId: string): Promise<StoredImage | null> {
-    for (const name of ['maxresdefault', 'hqdefault']) {
+  async saveYoutubeCover(youtubeId: string, shape: VideoShape = 'wide', { uprightOnly = false } = {}): Promise<StoredImage | null> {
+    // `oardefault` is the picture in the video's own shape, which YouTube has for upright videos.
+    const wide = ['maxresdefault', 'hqdefault'];
+    for (const name of uprightOnly ? ['oardefault'] : shape === 'phone' ? ['oardefault', ...wide] : wide) {
       try {
         const response = await fetch(`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/${name}.jpg`, { signal: AbortSignal.timeout(8000) });
         if (!response.ok || !(response.headers.get('content-type') ?? '').startsWith('image/')) continue;

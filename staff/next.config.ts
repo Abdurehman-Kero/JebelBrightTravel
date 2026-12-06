@@ -28,6 +28,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The floating Next.js badge of `npm run dev` sat on top of the sidebar's Sign out button. Errors still show as an overlay.
   devIndicators: false,
+  // `npm run dev` prints a line per request. Screens are worth seeing; the icons, the manifest and the pictures of the
+  // Website area are not. Development only, so the production build is unaffected.
+  logging: {
+    incomingRequests: {
+      ignore: [/^\/_next\/image/, /^\/(icons|media)\//, /^\/(favicon|apple-icon|opengraph-image|twitter-image|manifest)/],
+    },
+    // Same as the website: browser extensions add attributes to <html> and <body>, React calls that a hydration mismatch,
+    // and the terminal filled with a red block that is not about our code. Errors still show in the browser. 'warn' restores it.
+    browserToTerminal: false,
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

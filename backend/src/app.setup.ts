@@ -2,6 +2,7 @@ import { StandardSchemaValidationPipe, type INestApplication } from '@nestjs/com
 import { ConfigService } from '@nestjs/config';
 import compression from 'compression';
 import helmet from 'helmet';
+import { bootLogger } from './boot-logger.js';
 import type { Env } from './config/env.js';
 
 /**
@@ -10,6 +11,8 @@ import type { Env } from './config/env.js';
  */
 export function configureApp(app: INestApplication) {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
+  // Called before `init()`, so the e2e tests skip Nest's route lines too (`main.ts` sets the same logger earlier still).
+  app.useLogger(bootLogger);
   const publicOrigins = config.get('CORS_ORIGINS', { infer: true });
   const staffOrigins = config.get('STAFF_ORIGINS', { infer: true });
 

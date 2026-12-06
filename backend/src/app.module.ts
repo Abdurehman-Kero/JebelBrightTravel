@@ -13,6 +13,7 @@ import { CustomersModule } from './modules/customers/customers.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { BookingsModule } from './modules/bookings/bookings.module.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
+import { ChatModule } from './modules/chat/chat.module.js';
 import { InboxModule } from './modules/inbox/inbox.module.js';
 import { PaymentsModule } from './modules/payments/payments.module.js';
 import { RequestsModule } from './modules/requests/requests.module.js';
@@ -72,6 +73,8 @@ import { WebsiteModule } from './modules/website/website.module.js';
     // The public "Ask for your price" form: requests that land in the Staff Portal's Inbox.
     RequestsModule,
     InboxModule,
+    // Private one-to-one messages between the people who work in the portal.
+    ChatModule,
     BookingsModule,
     DocumentsModule,
     HealthModule,

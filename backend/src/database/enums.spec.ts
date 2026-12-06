@@ -11,6 +11,8 @@ const counterparts = {
   GalleryCategory: shared.galleryCategories,
   VideoCategory: shared.videoCategories,
   VideoProvider: shared.videoProviders,
+  VideoShape: shared.videoShapes,
+  TourTheme: shared.tourThemes,
   ContactSource: shared.contactSources,
   ContactVia: shared.contactVias,
   Gender: shared.genders,

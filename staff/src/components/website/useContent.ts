@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { requestJson, websiteErrorMessage } from "@/components/auth/api";
 import { moveWithin } from "./reorder";
@@ -7,7 +8,7 @@ import type { WebsiteLabels } from "./types";
 
 /**
  * The list of one kind of website content and the four things staff do with it: add, change, delete, reorder. Each one calls
- * the Website API (`/api/staff/admin/website/<kind>`) and keeps the list in step with the answer, so nothing is reloaded.
+ * the Website API (`/api/staff/admin/website/<kind>`) and keeps the list in step with the answer, without reloading the screen.
  * Every call returns what it made (or null/false) and leaves a readable `error` for the screen to show.
  * `groupOf` is for a list that is ordered group by group (the FAQ, by topic): an item then moves up and down only among its group.
  */
@@ -16,6 +17,7 @@ export function useContent<T extends { id: string }>(initial: T[], kind: string,
   const [items, setItems] = useState(initial);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState<string | null>(null);
+  const router = useRouter();
 
   async function run<R>(key: string, call: () => Promise<{ ok: true; data: R } | { ok: false; message: string }>): Promise<R | null> {
     if (busy) return null;
@@ -27,6 +29,8 @@ export function useContent<T extends { id: string }>(initial: T[], kind: string,
       setError(result.message);
       return null;
     }
+    // The list here is already right; this reads the server's pages again (the counts on the Website screen behind the window).
+    router.refresh();
     return result.data;
   }
   const answer = async <R,>(method: "POST" | "PATCH" | "DELETE", path: string, body?: unknown) => {

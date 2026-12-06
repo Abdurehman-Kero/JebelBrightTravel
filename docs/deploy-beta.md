@@ -42,7 +42,7 @@ S3_ENDPOINT=<AWS_ENDPOINT_URL_S3 from .env.local, starting with https://>
 AWS_ACCESS_KEY_ID=<from .env.local>
 AWS_SECRET_ACCESS_KEY=<from .env.local>
 ```
-Render sets `PORT` itself. No quotes, no spaces, no trailing `/` on any address. Optional: `SMTP_URL`, `MAIL_FROM`, `REQUEST_NOTIFY_EMAILS` (emails; without them nothing is emailed and the Inbox still gets every request).
+Render sets `PORT` itself. No quotes, no spaces, no trailing `/` on any address. Optional: `BREVO_API_KEY` (or `SMTP_URL`), `MAIL_FROM`, `REQUEST_NOTIFY_EMAILS` (emails; without them nothing is emailed and the Inbox still gets every request).
 
 Pictures and documents live in the Neon buckets, so they survive restarts and redeploys. Check: `https://jebel-api.onrender.com/api/health/ready` shows `{"status":"ok","database":"up"}`.
 
@@ -67,7 +67,16 @@ This adds the reference data (services, FAQ, Umrah levels, page texts) and the b
 Everyone who knows the address can sign in with these: share the beta link only with testers, and use **Change password** after the first sign-in. The real **Super Admin** `jebelbright@gmail.com` is in the seed too, but in an online database **without a password** (its development password exists only in a database on your computer). Give it one with `npm run staff -- reset-password --email jebelbright@gmail.com` (same `DATABASE_URL`, `NODE_ENV` unset): it prints a temporary password once and the account must choose its own at the first sign-in. For the real launch skip the sample accounts and make the real manager with `npm run staff -- create --email jebelbright@gmail.com --name "Super Admin" --role admin`.
 
 ### Email (so new staff get their password link by email)
-The Super Admin adds people in **Settings**; each gets an email with a link to choose their own password, and the Super Admin never sees the link. This needs a mail server on Render, otherwise the screen falls back to showing the link to pass on by hand (and the API logs a warning at start-up). With a Gmail account: turn on 2-Step Verification, create an **app password** (Google account > Security > App passwords) and add on Render `SMTP_URL=smtps://jebelbright%40gmail.com:THE-APP-PASSWORD@smtp.gmail.com:465` and `MAIL_FROM=Jebel Bright Travel <jebelbright@gmail.com>` (a `@` in the address is written `%40`; the app password has no spaces). Gmail sends up to about 500 emails a day, plenty for this. The links point to `STAFF_PORTAL_URL`. With Gmail the message is always sent from the Gmail account itself (`MAIL_FROM`'s name is kept and its address becomes the Reply-To). If a message cannot be sent the screen shows the mail server's own reason under the warning, and the API log has the same line (`The invitation email to ... was not sent`). Check: add a test person from **Settings**; the screen says "An email ... was sent to ..." and the message arrives (look in spam the first time).
+The Super Admin adds people in **Settings**; each gets an email with a link to choose their own password, and the Super Admin never sees the link. This needs a mail service on Render, otherwise the screen falls back to showing the link to pass on by hand (and the API logs a warning at start-up).
+
+**Render's free plan blocks every outgoing SMTP port (25, 465, 587)**, so Gmail's SMTP fails there with `ETIMEDOUT` ("SMTP connection to smtp.gmail.com:465 failed"). Use Brevo's web API, which goes over HTTPS and is not blocked (free: 300 emails a day):
+1. Create a free account at https://www.brevo.com.
+2. **Senders, Domains & Dedicated IPs > Senders > Add a sender**: name `Jebel Bright Travel`, address `jebelbright@gmail.com`. Brevo emails a code to that address: enter it to verify.
+3. **SMTP & API > API keys > Generate a new API key**. Copy it (it starts with `xkeysib-`).
+4. On Render (API service > Environment) add `BREVO_API_KEY` = that key and `MAIL_FROM` = `Jebel Bright Travel <jebelbright@gmail.com>` (exactly the verified sender). Leave `SMTP_URL` out (or delete it): `BREVO_API_KEY` wins anyway. Save; Render redeploys.
+A sender on a free address like gmail.com can land in the recipient's spam folder; for the real launch verify the agency's own domain in Brevo (Senders, Domains > Domains: three DNS records) and use an address on it.
+
+Gmail's SMTP (`SMTP_URL=smtps://jebelbright%40gmail.com:APP-PASSWORD@smtp.gmail.com:465`, an app password from Google, `@` written `%40`) only works on a host that allows SMTP (a paid Render instance, a VPS, your own computer). With Gmail the message is always sent from the Gmail account itself (`MAIL_FROM`'s name is kept and its address becomes the Reply-To). If a message cannot be sent the screen shows the mail server's own reason under the warning, and the API log has the same line (`The invitation email to ... was not sent`). Check: add a test person from **Settings**; the screen says "An email ... was sent to ..." and the message arrives (look in spam the first time). The links point to `STAFF_PORTAL_URL`.
 
 ### The 14 domestic tour packages (once, after the API **and the website** that know them are live)
 Wait for the new website deploy too, so the packages' pages exist when they appear.

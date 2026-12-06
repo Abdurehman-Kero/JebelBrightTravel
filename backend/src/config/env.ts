@@ -42,6 +42,9 @@ export const envSchema = z
     // Without it nothing is sent: the admin is shown the invitation link instead and passes it on by hand (development also logs it).
     // With it, the link goes only in the email to the new person (the admin never sees it).
     SMTP_URL: z.string().url().optional(),
+    // Staff emails through Brevo's web API instead (a key from Brevo > SMTP & API > API keys; chosen before SMTP_URL when both are set). This is the
+    // one that works on Render's free plan, which blocks every outgoing SMTP port. MAIL_FROM's address must be a sender verified in Brevo.
+    BREVO_API_KEY: z.string().min(10).optional(),
     // Emails (comma separated) of the people who get an alert when a request arrives from the website (optional: the Staff Portal's Inbox
     // always has the request; this only saves keeping it open). Needs SMTP_URL.
     REQUEST_NOTIFY_EMAILS: z

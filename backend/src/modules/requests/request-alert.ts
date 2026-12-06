@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Mailer } from '@nestjs/mail';
 import type { Env } from '../../config/env.js';
+import { mailIsSetUp } from '../../common/mail/mail-setup.js';
 
 export interface NewRequest {
   reference: string;
@@ -48,9 +49,9 @@ export class RequestAlert {
     const recipients = this.config.get('REQUEST_NOTIFY_EMAILS', { infer: true }) ?? [];
     if (recipients.length === 0) return;
     const inboxUrl = `${this.config.get('STAFF_PORTAL_URL', { infer: true })}/inbox`;
-    if (!this.config.get('SMTP_URL', { infer: true })) {
+    if (!mailIsSetUp(this.config)) {
       // Development: no mail server, so say so in the log (the Inbox shows the request anyway).
-      if (this.config.get('NODE_ENV', { infer: true }) !== 'production') this.logger.log(`New request ${request.reference} (no SMTP_URL, so no alert was emailed to ${recipients.length} address(es))`);
+      if (this.config.get('NODE_ENV', { infer: true }) !== 'production') this.logger.log(`New request ${request.reference} (no mail service is set, so no alert was emailed to ${recipients.length} address(es))`);
       return;
     }
     try {

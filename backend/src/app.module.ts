@@ -21,6 +21,7 @@ import { ReportsModule } from './modules/reports/reports.module.js';
 import { UmrahHajjModule } from './modules/umrah-hajj/umrah-hajj.module.js';
 import { WebsiteModule } from './modules/website/website.module.js';
 import { mailSender } from './modules/auth/mail-sender.js';
+import { BrevoTransport } from './common/mail/brevo-transport.js';
 
 @Module({
   imports: [
@@ -40,8 +41,11 @@ import { mailSender } from './modules/auth/mail-sender.js';
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => {
         const smtp = config.get('SMTP_URL', { infer: true });
-        const sender = mailSender(smtp, config.get('MAIL_FROM', { infer: true }));
-        return { transport: smtp ? new SmtpTransport({ url: smtp, pool: true }) : new LogMailTransport(), ...sender };
+        const brevo = config.get('BREVO_API_KEY', { infer: true });
+        const from = config.get('MAIL_FROM', { infer: true });
+        // Brevo's web API first (it works where SMTP ports are blocked), then SMTP, else nothing is sent (development).
+        if (brevo) return { transport: new BrevoTransport(brevo), from };
+        return { transport: smtp ? new SmtpTransport({ url: smtp, pool: true }) : new LogMailTransport(), ...mailSender(smtp, from) };
       },
     }),
     // Two disks. "photos": pictures staff upload to the website (public, reached through /api/public/media). "documents": customers' passports,

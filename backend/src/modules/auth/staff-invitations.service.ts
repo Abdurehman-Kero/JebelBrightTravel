@@ -4,6 +4,7 @@ import { PasswordHasher } from '@nestjs/authentication';
 import { Mailer } from '@nestjs/mail';
 import type { Env } from '../../config/env.js';
 import { PrismaService } from '../../database/prisma.service.js';
+import { mailIsSetUp } from '../../common/mail/mail-setup.js';
 import { buildInviteEmail } from './invite-email.js';
 import { INVITE_DAYS, StaffAdmin, StaffAdminError, type CreateStaffInput, type Invitation, type StaffSummary, type UpdateStaffInput } from './staff-admin.js';
 import type { StaffPrincipal } from './staff-principal.js';
@@ -37,8 +38,8 @@ export class StaffInvitations {
     private readonly mailer: Mailer,
   ) {
     // Without a mail server nobody gets their invitation by email: the admin would have to pass each link on by hand.
-    if (config.get('NODE_ENV', { infer: true }) === 'production' && !config.get('SMTP_URL', { infer: true })) {
-      this.logger.warn('SMTP_URL is not set: invitations to new staff cannot be emailed (the admin is shown the link instead). See docs/deploy-beta.md, "Email".');
+    if (config.get('NODE_ENV', { infer: true }) === 'production' && !mailIsSetUp(config)) {
+      this.logger.warn('No mail service is set (BREVO_API_KEY or SMTP_URL): invitations to new staff cannot be emailed (the admin is shown the link instead). See docs/deploy-beta.md, "Email".');
     }
   }
 
@@ -114,10 +115,10 @@ export class StaffInvitations {
     const link = `${this.config.get('STAFF_PORTAL_URL', { infer: true })}/invite/${token}?lang=${user.language}`;
     const result: InviteDelivery = { link, expiresAt, emailed: false };
 
-    if (!this.config.get('SMTP_URL', { infer: true })) {
+    if (!mailIsSetUp(this.config)) {
       result.emailProblem = 'not_configured';
       // A development convenience (the admin's screen shows the link too). Never in production: logs are not a safe place for a link.
-      if (this.config.get('NODE_ENV', { infer: true }) !== 'production') this.logger.log(`Invitation for ${user.email} (no SMTP_URL, so no email was sent): ${link}`);
+      if (this.config.get('NODE_ENV', { infer: true }) !== 'production') this.logger.log(`Invitation for ${user.email} (no mail service is set, so no email was sent): ${link}`);
       return result;
     }
     try {

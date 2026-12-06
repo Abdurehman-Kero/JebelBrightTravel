@@ -7,7 +7,7 @@
 export type MapTarget = {
   /** What the map is asked to show: "lat,lng" or a text to search. */
   query: string;
-  /** The embeddable map (no API key; Google shows its own marker). */
+  /** The embeddable map, in satellite ("Earth") view (no API key; Google shows its own marker). */
   embedSrc: string;
   /** Where a tap goes: directions to the office, or the saved link when it hides its spot. */
   href: string;
@@ -46,7 +46,8 @@ export function mapTarget(mapUrl: string | null, address: readonly string[]): Ma
   const webLink = mapUrl && /^https?:\/\//i.test(mapUrl) ? mapUrl : null;
   return {
     query,
-    embedSrc: `https://www.google.com/maps?q=${encoded}&z=17&output=embed`,
+    // `t=k` is Google's satellite ("Earth") imagery with the street names and places drawn over it.
+    embedSrc: `https://www.google.com/maps?q=${encoded}&z=17&t=k&output=embed`,
     href: fromSaved || !webLink ? `https://www.google.com/maps/dir/?api=1&destination=${encoded}` : webLink,
   };
 }

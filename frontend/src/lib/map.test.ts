@@ -7,7 +7,7 @@ describe("mapTarget", () => {
   it("uses the spot inside a Google Maps link, and sends a tap to directions", () => {
     const withPin = mapTarget("https://www.google.com/maps/place/Kelela+Building/@8.958,38.716,17z/data=abc", address);
     expect(withPin.query).toBe("8.958,38.716");
-    expect(withPin.embedSrc).toBe("https://www.google.com/maps?q=8.958%2C38.716&z=17&output=embed");
+    expect(withPin.embedSrc).toBe("https://www.google.com/maps?q=8.958%2C38.716&z=17&t=k&output=embed");
     expect(withPin.href).toBe("https://www.google.com/maps/dir/?api=1&destination=8.958%2C38.716");
   });
 

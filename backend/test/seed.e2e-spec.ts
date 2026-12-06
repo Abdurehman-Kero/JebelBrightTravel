@@ -99,7 +99,7 @@ describe('Seed script (e2e)', () => {
   it('makes the agency manager the Super Admin of the development database, with their own password', async () => {
     const { PasswordHasher } = await import('@nestjs/authentication');
     await runSeed(prisma, { sample: true });
-    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'abbajabal@gmail.com' }, include: { credential: true } });
+    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'jebelbright@gmail.com' }, include: { credential: true } });
     expect(admin).toMatchObject({ name: 'Super Admin', role: 'admin', active: true });
     expect(admin.credential?.mustChangePassword).toBe(false);
     const hasher = new PasswordHasher({ logN: 12 });
@@ -114,7 +114,7 @@ describe('Seed script (e2e)', () => {
     const { PasswordHasher } = await import('@nestjs/authentication');
     const old = await prisma.staffUser.create({ data: { name: 'Manager Example', email: 'admin@example.test', role: 'admin', credential: { create: { passwordHash: await new PasswordHasher({ logN: 12 }).hash('jebel-dev-password') } } } });
     await runSeed(prisma, { sample: true });
-    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'abbajabal@gmail.com' } });
+    const admin = await prisma.staffUser.findUniqueOrThrow({ where: { email: 'jebelbright@gmail.com' } });
     expect(admin.id).toBe(old.id); // the same record: its bookings, chat and history are still its own
     expect(admin.name).toBe('Super Admin');
     expect(await prisma.staffUser.count({ where: { role: 'admin' } })).toBe(1);

@@ -19,7 +19,7 @@ export type DevAccount = { name: string; email: string; role: string; password: 
 
 const superAdmin: DevAccount | null =
   process.env.NODE_ENV !== "production"
-    ? { name: "Super Admin", email: "abbajabal@gmail.com", role: "Super Admin: opens everything", password: "abbajabal@0974" }
+    ? { name: "Super Admin", email: "jebelbright@gmail.com", role: "Super Admin: opens everything", password: "abbajabal@0974" }
     : null;
 
 export const devAccounts: DevAccount[] = [

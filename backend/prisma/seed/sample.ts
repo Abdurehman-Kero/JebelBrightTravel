@@ -13,7 +13,7 @@ const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00
 
 /**
  * The password of every sample staff account, for development only (the sample data is never seeded in production).
- * The super admin (abbajabal@gmail.com) has a password of their own, set only when the database is on this computer: the sample data
+ * The super admin (jebelbright@gmail.com) has a password of their own, set only when the database is on this computer: the sample data
  * can also be put into a shared beta database (docs/deploy-beta.md), and a known password must never become the real manager's there.
  */
 export const DEVELOPMENT_STAFF_PASSWORD = 'jebel-dev-password';

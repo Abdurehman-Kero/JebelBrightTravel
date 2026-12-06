@@ -8,7 +8,7 @@ import type { BookingStage, ContactSource, Language, LostReason, PaymentStatus, 
 export type SampleStaff = { key: string; name: string; email: string; role: StaffRole; areas?: StaffArea[]; password?: string };
 
 /** The email the development database's super admin signs in with (the agency's real manager). */
-export const SUPER_ADMIN_EMAIL = 'abbajabal@gmail.com';
+export const SUPER_ADMIN_EMAIL = 'jebelbright@gmail.com';
 /** The development password of that account (set only in a database on this computer, never in an online one: see `seedStaff`). */
 export const DEVELOPMENT_SUPER_ADMIN_PASSWORD = 'abbajabal@0974';
 /** The sample manager this account replaced: its row is renamed in place, so everything it owns stays. */

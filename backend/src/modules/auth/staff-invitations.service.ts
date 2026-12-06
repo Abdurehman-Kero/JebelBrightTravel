@@ -21,6 +21,8 @@ export interface InviteDelivery {
   emailed: boolean;
   /** Why it was not emailed: no mail server is configured, or the mail server refused it. */
   emailProblem?: 'not_configured' | 'send_failed';
+  /** What the mail server said, for the admin and for whoever sets the server up (no password or link in it). */
+  emailDetail?: string;
 }
 
 /** What the Staff Portal's Settings screen and the invitation page need: StaffAdmin's rules, the link, the email, and clear HTTP errors. */
@@ -125,8 +127,10 @@ export class StaffInvitations {
       delete result.link;
     } catch (error) {
       // The address (not the link) goes in the log: the admin has the link on screen and can send it by hand.
-      this.logger.error(`The invitation email to ${user.email} was not sent: ${error instanceof Error ? error.message : String(error)}`);
+      const reason = error instanceof Error ? error.message : String(error);
+      this.logger.error(`The invitation email to ${user.email} was not sent: ${reason}`);
       result.emailProblem = 'send_failed';
+      result.emailDetail = reason.replace(/\s+/g, ' ').slice(0, 300);
     }
     return result;
   }

@@ -188,7 +188,7 @@ describe('Adding staff and choosing what each can open (e2e)', () => {
       const added = await add(cookie, { name: 'Selam Tesfaye', email: 'selam@jebel.test' }).expect(201);
       expect(added.body.invite).toMatchObject({ emailed: false, emailProblem: 'send_failed' });
       expect(added.body.invite.link).toContain('/invite/');
-      expect(JSON.stringify(added.body)).not.toContain('connection refused'); // no server details for the browser
+      expect(added.body.invite.emailDetail).toBe('connection refused'); // only the signed-in admin sees why, so the mail server can be fixed
     });
 
     it('lets an admin add another admin, who can then add people too', async () => {

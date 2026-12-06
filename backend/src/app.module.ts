@@ -20,6 +20,7 @@ import { RequestsModule } from './modules/requests/requests.module.js';
 import { ReportsModule } from './modules/reports/reports.module.js';
 import { UmrahHajjModule } from './modules/umrah-hajj/umrah-hajj.module.js';
 import { WebsiteModule } from './modules/website/website.module.js';
+import { mailSender } from './modules/auth/mail-sender.js';
 
 @Module({
   imports: [
@@ -39,7 +40,8 @@ import { WebsiteModule } from './modules/website/website.module.js';
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => {
         const smtp = config.get('SMTP_URL', { infer: true });
-        return { transport: smtp ? new SmtpTransport({ url: smtp, pool: true }) : new LogMailTransport(), from: config.get('MAIL_FROM', { infer: true }) };
+        const sender = mailSender(smtp, config.get('MAIL_FROM', { infer: true }));
+        return { transport: smtp ? new SmtpTransport({ url: smtp, pool: true }) : new LogMailTransport(), ...sender };
       },
     }),
     // Two disks. "photos": pictures staff upload to the website (public, reached through /api/public/media). "documents": customers' passports,

@@ -37,6 +37,11 @@ export function InviteResult({ t, locale, person, delivery, onClose }: { t: Staf
         <div>
           <p className="font-semibold text-navy">{delivery.emailed ? fmt(s.sent, { email: person.email }) : delivery.emailProblem === "send_failed" ? s.sendFailed : s.notConfigured}</p>
           {delivery.emailed && <p className="mt-1 text-sm text-ink-muted">{fmt(s.sentHelp, { date: formatDate(delivery.expiresAt.slice(0, 10), locale) })}</p>}
+          {!delivery.emailed && delivery.emailDetail && (
+            <p dir="ltr" className="mt-1 break-words text-start text-xs text-ink-muted">
+              {delivery.emailDetail}
+            </p>
+          )}
         </div>
       </div>
 

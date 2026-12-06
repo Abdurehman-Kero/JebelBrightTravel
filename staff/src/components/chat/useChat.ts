@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getJson, postJson } from "@/components/auth/api";
+import { getJson, postJson, requestJson } from "@/components/auth/api";
 import { firstUnreadId, mergeMessages } from "./chat-format";
-import type { ChatMessage, ChatPerson } from "./types";
+import type { ChatMessage, ChatPerson, ChatPinned } from "./types";
 import { setChatUnread } from "./unread-store";
 
 const EVERY_MS = 4000;
-type Page = { hasMore: boolean; messages: ChatMessage[] };
-export type Conversation = { id: string; loading: boolean; failed: boolean; hasMore: boolean; messages: ChatMessage[]; unreadFrom: string | null };
+type Page = { hasMore: boolean; pinned?: ChatPinned | null; messages: ChatMessage[] };
+export type Conversation = { id: string; loading: boolean; failed: boolean; hasMore: boolean; messages: ChatMessage[]; unreadFrom: string | null; pinned: ChatPinned | null };
 
 /**
  * The state of the Chat screen: the people (last message, unread, who is online) and the open conversation, read again every few seconds while the
@@ -50,14 +50,15 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
       const result = await getJson<Page>(`/api/staff/chat/people/${id}/messages`);
       if (open.current !== id) return; // they moved to someone else while this was on its way
       if (result.kind !== "ok" || !Array.isArray(result.data?.messages)) {
-        if (first) setConversation({ id, loading: false, failed: true, hasMore: false, messages: [], unreadFrom: null });
+        if (first) setConversation({ id, loading: false, failed: true, hasMore: false, messages: [], unreadFrom: null, pinned: null });
         return;
       }
       const { messages, hasMore } = result.data;
+      const pinned = result.data.pinned ?? null;
       setConversation((c) => {
-        if (first) return { id, loading: false, failed: false, hasMore, messages, unreadFrom: firstUnreadId(messages) };
+        if (first) return { id, loading: false, failed: false, hasMore, messages, unreadFrom: firstUnreadId(messages), pinned };
         if (!c || c.id !== id) return c;
-        return { ...c, loading: false, failed: false, messages: mergeMessages(c.messages, messages) };
+        return { ...c, loading: false, failed: false, pinned, messages: mergeMessages(c.messages, messages) };
       });
       if (messages.some((message) => !message.mine && !message.read)) void markRead(id);
     },
@@ -93,7 +94,7 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
   const send = useCallback(
     async (id: string, body: string, replyTo: ChatMessage | null): Promise<boolean> => {
       const tempId = `sending-${(counter.current += 1)}`;
-      const local: ChatMessage = { id: tempId, mine: true, body, createdAt: new Date().toISOString(), read: false, pending: true, replyTo: replyTo ? { id: replyTo.id, mine: replyTo.mine, body: replyTo.body } : null };
+      const local: ChatMessage = { id: tempId, mine: true, body, createdAt: new Date().toISOString(), read: false, pending: true, edited: false, pinned: false, forwardedFrom: null, replyTo: replyTo ? { id: replyTo.id, mine: replyTo.mine, body: replyTo.body } : null };
       setConversation((c) => (c && c.id === id ? { ...c, messages: [...c.messages, local] } : c));
       const result = await postJson<ChatMessage>(`/api/staff/chat/people/${id}/messages`, { body, ...(replyTo && !replyTo.pending ? { replyToId: replyTo.id } : {}) });
       setConversation((c) => {
@@ -118,7 +119,82 @@ export function useChat(initialPeople: ChatPerson[], openId: string | null) {
     setConversation((c) => (c && c.id === id ? { ...c, hasMore, messages: [...messages, ...c.messages] } : c));
   }, []);
 
+  /** Reads older pages until the message is on the screen (the pinned one, or one a reply quotes). Returns false when it is not in this conversation any more. */
+  const loadUntil = useCallback(async (id: string, target: string): Promise<boolean> => {
+    let current = shown.current;
+    for (let pages = 0; pages < 30; pages += 1) {
+      if (!current || current.id !== id) return false;
+      if (current.messages.some((message) => message.id === target)) return true;
+      const oldest = current.messages.find((message) => !message.pending);
+      if (!oldest || !current.hasMore) return false;
+      const result = await getJson<Page>(`/api/staff/chat/people/${id}/messages?before=${oldest.id}`);
+      if (result.kind !== "ok" || !Array.isArray(result.data?.messages)) return false;
+      const page = result.data;
+      current = { ...current, hasMore: page.hasMore, messages: [...page.messages, ...current.messages] };
+      setConversation((c) => (c && c.id === id ? { ...c, hasMore: page.hasMore, messages: [...page.messages, ...c.messages] } : c));
+    }
+    return false;
+  }, []);
+
+  /** Saves the new text of a message I wrote. */
+  const edit = useCallback(
+    async (id: string, message: ChatMessage, body: string): Promise<boolean> => {
+      const result = await requestJson<ChatMessage>("PATCH", `/api/staff/chat/messages/${message.id}`, { body });
+      if (result.kind !== "ok") return false;
+      setConversation((c) => (c && c.id === id ? { ...c, messages: c.messages.map((m) => (m.id === message.id ? result.data : m)) } : c));
+      void loadPeople();
+      return true;
+    },
+    [loadPeople],
+  );
+
+  /** Deletes one message: on my side only (`me`) or for both (`everyone`, my own messages). */
+  const remove = useCallback(
+    async (id: string, message: ChatMessage, scope: "me" | "everyone"): Promise<boolean> => {
+      const result = await requestJson("DELETE", `/api/staff/chat/messages/${message.id}?for=${scope}`);
+      if (result.kind !== "ok") return false;
+      setConversation((c) => (c && c.id === id ? { ...c, pinned: c.pinned?.id === message.id ? null : c.pinned, messages: c.messages.filter((m) => m.id !== message.id) } : c));
+      void loadPeople();
+      return true;
+    },
+    [loadPeople],
+  );
+
+  /** Clears the whole conversation on my side, and on theirs too when asked. */
+  const clear = useCallback(
+    async (id: string, alsoThem: boolean): Promise<boolean> => {
+      const result = await requestJson("DELETE", `/api/staff/chat/people/${id}/messages?alsoThem=${alsoThem}`);
+      if (result.kind !== "ok") return false;
+      setConversation((c) => (c && c.id === id ? { ...c, hasMore: false, pinned: null, unreadFrom: null, messages: [] } : c));
+      void loadPeople();
+      return true;
+    },
+    [loadPeople],
+  );
+
+  /** Pins a message to the top of the conversation, or takes the pin off. */
+  const pin = useCallback(
+    async (id: string, messageId: string, on: boolean): Promise<boolean> => {
+      const result = await requestJson(on ? "POST" : "DELETE", `/api/staff/chat/messages/${messageId}/pin`);
+      if (result.kind !== "ok") return false;
+      await loadMessages(id, false);
+      return true;
+    },
+    [loadMessages],
+  );
+
+  /** Sends a copy of a message to someone else. */
+  const forward = useCallback(
+    async (messageId: string, toId: string): Promise<boolean> => {
+      const result = await postJson(`/api/staff/chat/people/${toId}/forward`, { messageId });
+      if (result.kind !== "ok") return false;
+      void loadPeople();
+      return true;
+    },
+    [loadPeople],
+  );
+
   // Someone just opened: show an empty "loading" conversation at once, and the real one when it has been read.
-  const current = openId ? (conversation && conversation.id === openId ? conversation : ({ id: openId, loading: true, failed: false, hasMore: false, messages: [], unreadFrom: null } satisfies Conversation)) : null;
-  return { people, conversation: current, now, send, loadOlder };
+  const current = openId ? (conversation && conversation.id === openId ? conversation : ({ id: openId, loading: true, failed: false, hasMore: false, messages: [], unreadFrom: null, pinned: null } satisfies Conversation)) : null;
+  return { people, conversation: current, now, send, loadOlder, loadUntil, edit, remove, clear, pin, forward };
 }

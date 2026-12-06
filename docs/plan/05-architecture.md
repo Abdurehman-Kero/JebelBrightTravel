@@ -157,7 +157,7 @@ The Staff Portal's Customers, Umrah & Hajj, Payments and Reports areas read and 
 
 ### Staff Chat (built: `backend/src/modules/chat/`)
 
-One table, `chat_messages` (sender, recipient, body, optional reply, `readAt`), and five routes under `/api/staff/chat` for the Staff Portal's Chat: the CEO and every staff member are on each other's list by default, write one-to-one like Telegram, see one tick (sent) or two (seen), reply to a message and get an unread badge. It is plain HTTP that the screen reads again every few seconds while visible (no websocket to host or secure); a conversation is visible to its two people only. Not built: groups, attachments, editing or deleting, push notifications.
+One table, `chat_messages` (sender, recipient, body, optional reply, `readAt`, `editedAt`, per-side "deleted for me" flags, `pinnedAt`, `forwardedFrom`), and the routes under `/api/staff/chat` for the Staff Portal's Chat: the CEO and every staff member are on each other's list by default, write one-to-one like Telegram, see one tick (sent) or two (seen), reply to, copy, edit, pin, forward and delete a message (for themselves, or for both when it is their own) and clear a conversation, and get an unread badge. It is plain HTTP that the screen reads again every few seconds while visible (no websocket to host or secure); a conversation is visible to its two people only. Not built: groups, attachments, push notifications.
 
 ### Website requests and the Inbox (built: `backend/src/modules/{requests,inbox}/`)
 

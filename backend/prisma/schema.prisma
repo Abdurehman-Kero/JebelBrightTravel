@@ -348,16 +348,16 @@ model StaffUser {
   createdAt   DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
 
-  assignedBookings  Booking[]        @relation("BookingAssignee")
-  contactedBookings Booking[]        @relation("BookingContactedBy")
+  assignedBookings  Booking[]          @relation("BookingAssignee")
+  contactedBookings Booking[]          @relation("BookingContactedBy")
   timelineEvents    TimelineEvent[]
   quotesSent        Quote[]
-  paymentsRecorded  Payment[]        @relation("PaymentRecordedBy")
-  paymentsVerified  Payment[]        @relation("PaymentVerifiedBy")
-  refundsRequested  Refund[]         @relation("RefundRequestedBy")
-  refundsApproved   Refund[]         @relation("RefundApprovedBy")
-  documentsUploaded Document[]       @relation("DocumentUploadedBy")
-  documentsVerified Document[]       @relation("DocumentVerifiedBy")
+  paymentsRecorded  Payment[]          @relation("PaymentRecordedBy")
+  paymentsVerified  Payment[]          @relation("PaymentVerifiedBy")
+  refundsRequested  Refund[]           @relation("RefundRequestedBy")
+  refundsApproved   Refund[]           @relation("RefundApprovedBy")
+  documentsUploaded Document[]         @relation("DocumentUploadedBy")
+  documentsVerified Document[]         @relation("DocumentVerifiedBy")
   enquiries         Enquiry[]
   auditLogs         AuditLog[]
   credential        StaffCredential?
@@ -372,15 +372,24 @@ model StaffUser {
 /// A private message from one staff member to another (the Staff Portal's Chat, like Telegram's one-to-one chats). Everyone who works
 /// in the portal can write to everyone else; a conversation is simply the messages between two people. Ordered by `createdAt`, then `id`.
 model ChatMessage {
-  id          String    @id @default(uuid(7)) @db.Uuid
-  senderId    String    @db.Uuid
-  recipientId String    @db.Uuid
-  body        String
+  id                String    @id @default(uuid(7)) @db.Uuid
+  senderId          String    @db.Uuid
+  recipientId       String    @db.Uuid
+  body              String
   /// The message this one answers (in the same conversation); emptied if that message is ever removed.
-  replyToId   String?   @db.Uuid
-  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  replyToId         String?   @db.Uuid
+  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
   /// When the recipient opened the conversation with this message in it: empty = one grey tick, set = two.
-  readAt      DateTime? @db.Timestamptz(3)
+  readAt            DateTime? @db.Timestamptz(3)
+  /// Set when the sender changed the text afterwards ("edited").
+  editedAt          DateTime? @db.Timestamptz(3)
+  /// "Delete for me": the message is gone from that person's side only. When both sides have hidden it, it is deleted.
+  hiddenBySender    Boolean   @default(false)
+  hiddenByRecipient Boolean   @default(false)
+  /// Pinned to the top of the conversation (for both people); one message at a time per conversation.
+  pinnedAt          DateTime? @db.Timestamptz(3)
+  /// A forwarded copy: the name of the person who first wrote it.
+  forwardedFrom     String?
 
   sender    StaffUser     @relation("ChatSender", fields: [senderId], references: [id], onDelete: Cascade)
   recipient StaffUser     @relation("ChatRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
@@ -544,50 +553,50 @@ model Service {
 }
 
 model Package {
-  id          String        @id @default(uuid(7)) @db.Uuid
-  serviceKey  ServiceKey
-  slug        String        @unique
+  id           String        @id @default(uuid(7)) @db.Uuid
+  serviceKey   ServiceKey
+  slug         String        @unique
   /// Translated.
-  title       Json
+  title        Json
   /// Translated.
-  summary     Json
+  summary      Json
   /// Translated, one entry per day: [{ title, text }].
-  itinerary   Json          @default("[]")
-  lengthDays  Int?
+  itinerary    Json          @default("[]")
+  lengthDays   Int?
   /// Translated lists of strings.
-  inclusions  Json          @default("[]")
-  exclusions  Json          @default("[]")
+  inclusions   Json          @default("[]")
+  exclusions   Json          @default("[]")
   /// [{ city, name, stars, distanceToHaramMeters }].
-  hotels      Json          @default("[]")
+  hotels       Json          @default("[]")
   /// { kind: "fixed" | "percent", amountSantim?, percent? }; the deposit pre-fills the quote.
-  depositRule Json?
+  depositRule  Json?
   /// How many hours seats stay held while a quote is valid.
-  holdHours   Int           @default(48)
-  status      PublishStatus @default(draft)
-  featured    Boolean       @default(false)
+  holdHours    Int           @default(48)
+  status       PublishStatus @default(draft)
+  featured     Boolean       @default(false)
   /// The order on the website (the Umrah levels, the tours).
-  position    Int           @default(0)
+  position     Int           @default(0)
   /// Where the subject is in the package's photo, in percent: keeps it visible when the photo is cropped into a card (tours).
-  focusX      Int           @default(50)
-  focusY      Int           @default(50)
+  focusX       Int           @default(50)
+  focusY       Int           @default(50)
   /// Tours only, from here to `photoCredit`. Where the place is. Translated.
-  location    Json?
+  location     Json?
   /// The trip's own label, such as "Bird Watching". Translated.
-  category    Json?
-  theme       TourTheme?
+  category     Json?
+  theme        TourTheme?
   /// Nights away; 0 or empty for a day trip.
-  nights      Int?
+  nights       Int?
   /// The agency's rating in tenths (48 is 4.8), shown only when set.
   ratingTenths Int?
   /// The full description of the experience. Translated.
-  details     Json?
+  details      Json?
   /// "Why choose this trip?". Translated.
-  highlight   Json?
+  highlight    Json?
   /// Photographer and licence of the photo, shown on the trip's page (Creative Commons licences ask for it).
-  photoCredit String?
-  publishedAt DateTime?     @db.Timestamptz(3)
-  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+  photoCredit  String?
+  publishedAt  DateTime?     @db.Timestamptz(3)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
 
   service      Service        @relation(fields: [serviceKey], references: [key])
   departures   Departure[]

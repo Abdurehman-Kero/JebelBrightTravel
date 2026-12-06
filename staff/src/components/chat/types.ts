@@ -24,6 +24,29 @@ export type ChatMessage = {
   /** For my own messages: the other person has opened the conversation (two ticks). */
   read: boolean;
   replyTo: { id: string; mine: boolean; body: string } | null;
+  /** The sender changed the text afterwards. */
+  edited: boolean;
+  /** The message pinned to the top of the conversation. */
+  pinned: boolean;
+  /** A forwarded copy: the name of the person who first wrote it. */
+  forwardedFrom: string | null;
   /** Shown at once while it travels to the API; replaced by the saved message. */
   pending?: boolean;
+};
+
+/** The message pinned at the top of a conversation (what the bar under the name shows). */
+export type ChatPinned = { id: string; mine: boolean; body: string };
+
+/** What the open conversation can do, already bound to that person (each one says whether it worked). */
+export type ChatActions = {
+  send: (body: string, replyTo: ChatMessage | null) => Promise<boolean>;
+  older: () => void;
+  /** Reads older pages until this message is on the screen. */
+  until: (id: string) => Promise<boolean>;
+  edit: (message: ChatMessage, body: string) => Promise<boolean>;
+  remove: (message: ChatMessage, scope: "me" | "everyone") => Promise<boolean>;
+  clear: (alsoThem: boolean) => Promise<boolean>;
+  pin: (messageId: string, on: boolean) => Promise<boolean>;
+  /** Copies the message into the other person's conversation and opens it. */
+  forward: (message: ChatMessage, toId: string) => Promise<boolean>;
 };

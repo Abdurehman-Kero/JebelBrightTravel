@@ -3,7 +3,7 @@ import { addisDay, dayHeading, firstUnreadId, groupByDay, listTime, mergeMessage
 import type { ChatMessage } from "./types";
 
 const words = { today: "Today", yesterday: "Yesterday" };
-const message = (id: string, createdAt: string, extra: Partial<ChatMessage> = {}): ChatMessage => ({ id, mine: false, body: id, createdAt, read: true, replyTo: null, ...extra });
+const message = (id: string, createdAt: string, extra: Partial<ChatMessage> = {}): ChatMessage => ({ id, mine: false, body: id, createdAt, read: true, replyTo: null, edited: false, pinned: false, forwardedFrom: null, ...extra });
 // 2026-12-06 11:42 UTC is 14:42 in Addis Ababa.
 const noon = Date.parse("2026-12-06T09:00:00Z");
 

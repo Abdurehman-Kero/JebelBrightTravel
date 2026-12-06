@@ -11,6 +11,13 @@ describe("mapTarget", () => {
     expect(withPin.href).toBe("https://www.google.com/maps/dir/?api=1&destination=8.958%2C38.716");
   });
 
+  it("opens the very place when the link carries its number, for the map and for a tap", () => {
+    const place = mapTarget("https://www.google.com/maps?cid=14762590680684977695", address);
+    expect(place.embedSrc).toBe("https://www.google.com/maps?cid=14762590680684977695&z=17&t=k&output=embed");
+    expect(place.href).toBe("https://www.google.com/maps?cid=14762590680684977695");
+    expect(mapTarget("https://www.google.com/maps?cid=abc", address).query).toBe("Jemo 1, Kelela Building, Addis Ababa, Ethiopia"); // not a number: ignored
+  });
+
   it("reads the query of a search link, as coordinates or as words", () => {
     expect(mapTarget("https://www.google.com/maps/search/?api=1&query=8.9578,38.7161", address).query).toBe("8.9578,38.7161");
     expect(mapTarget("https://www.google.com/maps/search/?api=1&query=Kelela+Building+Jemo+1+Addis+Ababa", address).query).toBe("Kelela Building Jemo 1 Addis Ababa");

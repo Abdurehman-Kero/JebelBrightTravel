@@ -11,7 +11,7 @@ const contact: Contact = {
   emails: [{ label: "General", address: "hello@example.test" }],
   address: ["Jemo 1, Kelela Building", "4th floor, office no. 4", "Addis Ababa, Ethiopia"],
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Kelela+Building",
-  telegramUrl: null,
+  telegramUrl: "https://t.me/Abbaa_jabal",
   whatsappNumber: null,
   hours: null,
   licenseNumber: null,

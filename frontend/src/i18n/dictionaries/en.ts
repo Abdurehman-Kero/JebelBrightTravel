@@ -789,6 +789,7 @@ export const en = {
     chatText: "Send us a message on Telegram or WhatsApp.",
     office: "Office",
     openMap: "Open in Google Maps",
+    mapHint: "Tap the map to zoom and move around",
     email: "Email",
   },
   footer: {

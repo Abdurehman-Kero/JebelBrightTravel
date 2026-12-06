@@ -789,6 +789,7 @@ export const om: Dictionary = {
     chatText: "Telegram ykn WhatsApp irratti ergaa nuuf ergaa.",
     office: "Waajjira",
     openMap: "Google Maps irratti banaa",
+    mapHint: "Kaartaa tuqaa; guddisaa, xiqqeessaa fi naannoo ilaalaa",
     email: "Imeelii",
   },
   footer: {

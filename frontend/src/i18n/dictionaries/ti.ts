@@ -789,6 +789,7 @@ export const ti: Dictionary = {
     chatText: "ብTelegram ወይ ብWhatsApp መልእኽቲ ስደዱልና።",
     office: "ቤት ጽሕፈት",
     openMap: "ብGoogle Maps ክፈቱ",
+    mapHint: "ካርታ ተንከፉ፤ ኣዓብዩ፣ ኣንእሱ፣ ኣብ ዙርያኡ ድማ ተዛወሩ",
     email: "ኢመይል",
   },
   footer: {

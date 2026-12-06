@@ -96,7 +96,7 @@ export async function ContactSection({ t, common, page = false }: { t: Dictionar
         </div>
         {/* The office on a real map; a tap opens directions to it. */}
         <div className="mt-5">
-          <OfficeMap title={t.office} openLabel={t.openMap} mapUrl={contact.mapUrl} address={contact.address} />
+          <OfficeMap title={t.office} openLabel={t.openMap} hint={t.mapHint} mapUrl={contact.mapUrl} address={contact.address} />
         </div>
       </div>
     </section>

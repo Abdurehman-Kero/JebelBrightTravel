@@ -46,13 +46,15 @@ const visaProducts = [
 /** The agency's real contact details (frontend/src/content/agency.ts). Hours, social links and accounts wait for the owner. */
 const siteSettings = {
   phones: [
-    { display: '+251 91 228 9996', tel: '+251912289996', whatsapp: true, telegram: true },
+    { display: '+251 91 228 9996', tel: '+251912289996', whatsapp: true, telegram: false },
     { display: '+251 98 877 0707', tel: '+251988770707', whatsapp: false, telegram: false },
   ],
   emails: [{ label: 'General', address: 'jebelbrighttravel@gmail.com' }],
   address: { lines: ['Jemo 1, Kelela Building', '4th floor, office no. 4', 'Addis Ababa, Ethiopia'], city: 'Addis Ababa', country: 'ET' },
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kelela+Building+Jemo+1+Addis+Ababa',
+  mapUrl: 'https://www.google.com/maps?cid=14762590680684977695', // the place "Kelela Building | ከለላ ህንፃ, XP67+7PM", by its own number
   /** The owner's list of other places of the tours page (names of places, in Latin letters). */
+  /** Telegram is reached by the agency's username, not by a phone number. */
+  socials: { telegram: 'https://t.me/Abbaa_jabal' },
   tourPlaces: ['Dinsho', 'Wendo', 'Hawassa', 'Beynuna Village', 'Doho Lodge', 'Arba Minch', 'Sannate', 'Qondodo', 'Asgori', 'Wenchi', 'Langano', 'Bishoftu', 'Nejashi Mosque'],
 };
 

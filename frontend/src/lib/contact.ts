@@ -15,8 +15,8 @@ export type Contact = {
   emails: { label: string; address: string }[];
   address: string[];
   mapUrl: string;
-  /** Where "Chat on Telegram" goes: the agency's Telegram link if one was saved, else the first phone that is on Telegram. Null hides the button. */
-  telegramUrl: string | null;
+  /** Where "Chat on Telegram" goes: the Telegram link saved in the Staff Portal (Website, Contact), else the built-in username `@Abbaa_jabal`. */
+  telegramUrl: string;
   /** The number "Chat on WhatsApp" opens (digits only), from the first phone that is on WhatsApp. Null hides the button. */
   whatsappNumber: string | null;
   /** Opening and answering times as written by the agency, or null to keep the built-in text of the Contact page. */
@@ -25,14 +25,15 @@ export type Contact = {
   socials: SiteDetails["socials"];
 };
 
-const builtInPhones: Phone[] = agency.phones.map((phone, index) => ({ ...phone, whatsapp: index === 0, telegram: index === 0 }));
+const builtInTelegram = `https://t.me/${agency.telegramUsername}`;
+// The phones are for calls and WhatsApp; Telegram is reached by the username.
+const builtInPhones: Phone[] = agency.phones.map((phone, index) => ({ ...phone, whatsapp: index === 0, telegram: false }));
 
 export async function getContact(): Promise<Contact> {
   const site = await getSite();
   const phones = site.phones.length > 0 ? site.phones : builtInPhones;
   const emails = site.emails.length > 0 ? site.emails : [{ label: "General", address: agency.email }];
   const address = site.address && site.address.lines.length > 0 ? site.address.lines : [...agency.address];
-  const telegramPhone = phones.find((phone) => phone.telegram);
   const whatsappPhone = phones.find((phone) => phone.whatsapp);
   return {
     phones,
@@ -40,11 +41,12 @@ export async function getContact(): Promise<Contact> {
     emails,
     address,
     mapUrl: site.mapUrl ?? agency.mapUrl,
-    telegramUrl: site.socials.telegram ?? (telegramPhone ? `https://t.me/${telegramPhone.tel}` : null),
+    telegramUrl: site.socials.telegram ?? builtInTelegram,
     whatsappNumber: whatsappPhone ? whatsappPhone.tel.replace(/\D/g, "") : null,
     hours: site.hours,
     licenseNumber: site.licenseNumber ?? agency.licenseNumber,
-    socials: site.socials,
+    // The Telegram account is always among the social links (a saved one wins).
+    socials: { ...site.socials, telegram: site.socials.telegram ?? builtInTelegram },
   };
 }
 

@@ -790,6 +790,7 @@ export const ar: Dictionary = {
     chatText: "أرسل لنا رسالة عبر تيليجرام أو واتساب.",
     office: "المكتب",
     openMap: "افتح في خرائط Google",
+    mapHint: "المس الخريطة للتكبير والتصغير والتنقل",
     email: "البريد الإلكتروني",
   },
   footer: {

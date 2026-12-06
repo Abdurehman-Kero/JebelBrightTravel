@@ -1,4 +1,5 @@
 // Where the office map points. The agency saves a "Map link" in the Staff Portal (Website > Contact); the embedded map follows it:
+//   - a Google Maps link of a place (`https://www.google.com/maps?cid=...`, the number of the place) opens that very place on the map and on a tap;
 //   - a Google Maps link that carries the spot (`.../@8.95,38.71,17z`, `?q=8.95,38.71`, `?query=Kelela+Building`, `destination=...`) is used as it is;
 //   - a short share link (maps.app.goo.gl) hides the spot, so the map searches the office address instead, and the click still opens that link;
 //   - with no link at all, the address lines are used.
@@ -37,7 +38,19 @@ function fromLink(mapUrl: string): string | null {
   return null;
 }
 
+/** The number of a place in a Google Maps link (`?cid=14762590680684977695`), or null. */
+function placeNumber(mapUrl: string): string | null {
+  try {
+    const cid = new URL(mapUrl).searchParams.get("cid");
+    return cid && /^\d{5,25}$/.test(cid) ? cid : null;
+  } catch {
+    return null;
+  }
+}
+
 export function mapTarget(mapUrl: string | null, address: readonly string[]): MapTarget {
+  const cid = mapUrl ? placeNumber(mapUrl) : null;
+  if (cid) return { query: `cid:${cid}`, embedSrc: `https://www.google.com/maps?cid=${cid}&z=17&t=k&output=embed`, href: `https://www.google.com/maps?cid=${cid}` };
   const fromSaved = mapUrl ? fromLink(mapUrl) : null;
   // Of the address, the building and the city are what a map can find; the floor and the office number only get in the way.
   const fromAddress = [address[0], address[address.length - 1]].filter(Boolean).join(", ");

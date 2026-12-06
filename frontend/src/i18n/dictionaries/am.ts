@@ -790,6 +790,7 @@ export const am: Dictionary = {
     chatText: "በTelegram ወይም በWhatsApp መልዕክት ይላኩልን።",
     office: "ቢሮ",
     openMap: "በGoogle Maps ይክፈቱ",
+    mapHint: "ካርታውን ይንኩ፤ ያሳድጉ፣ ያሳንሱ እና በዙሪያው ይዘዋወሩ",
     email: "ኢሜይል",
   },
   footer: {

@@ -789,6 +789,7 @@ export const so: Dictionary = {
     chatText: "Fariin noogu soo dir Telegram ama WhatsApp.",
     office: "Xafiis",
     openMap: "Ka fur Google Maps",
+    mapHint: "Taabo khariidadda si aad u weynayso, u yareyso oo ugu wareegto",
     email: "Iimayl",
   },
   footer: {

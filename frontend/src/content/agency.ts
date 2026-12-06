@@ -14,9 +14,12 @@ export const agency = {
     { display: "+251 98 877 0707", tel: "+251988770707" },
   ],
   mainPhone: { display: "+251 91 228 9996", tel: mainPhone },
+  /** The agency's Telegram account (the username without the @); "Chat on Telegram" opens https://t.me/<username>, not a phone number. */
+  telegramUsername: "Abbaa_jabal",
   /** Switches to info@jebelbrighttravel.com once that mailbox exists (Q33). */
   email: "jebelbrighttravel@gmail.com",
   address: ["Jemo 1, Kelela Building", "4th floor, office no. 4", "Addis Ababa, Ethiopia"],
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Kelela+Building+Jemo+1+Addis+Ababa",
+  /** The place "Kelela Building | ከለላ ህንፃ, XP67+7PM, Addis Ababa" on Google Maps, by its own number (`cid`), so it is that building for every visitor, wherever they are. */
+  mapUrl: "https://www.google.com/maps?cid=14762590680684977695",
   licenseNumber: null as string | null,
 } as const;
